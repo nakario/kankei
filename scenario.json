@@ -1,0 +1,175 @@
+{
+  "profile": "iflp-draft-0.1/text",
+  "files": {
+    "server.py": "def amount(cart):\n    return cart.subtotal + cart.shipping\n\n@app.get(\"/total\")\ndef get_total():\n    return amount(current_cart())\n",
+    "client.ts": "export const fetchTotal = () => fetch(\"/total\");\n",
+    "guide.md": "## お支払い\n合計額には送料を含みます。\n"
+  },
+  "index": {
+    "anchors": {
+      "definition": {
+        "path": "server.py",
+        "status": "resolved",
+        "binding": {
+          "revision": "sha256:c2e60e4190a84172fc0f16a9e93867016d403f30b1bd29b7826c35bf8d14b2a1",
+          "start": 4,
+          "end": 10,
+          "exact": "amount"
+        }
+      },
+      "use": {
+        "path": "server.py",
+        "status": "resolved",
+        "binding": {
+          "revision": "sha256:c2e60e4190a84172fc0f16a9e93867016d403f30b1bd29b7826c35bf8d14b2a1",
+          "start": 107,
+          "end": 113,
+          "exact": "amount"
+        }
+      },
+      "handler": {
+        "path": "server.py",
+        "status": "resolved",
+        "binding": {
+          "revision": "sha256:c2e60e4190a84172fc0f16a9e93867016d403f30b1bd29b7826c35bf8d14b2a1",
+          "start": 83,
+          "end": 92,
+          "exact": "get_total"
+        }
+      },
+      "client": {
+        "path": "client.ts",
+        "status": "resolved",
+        "binding": {
+          "revision": "sha256:cd0cf4d7bf317735c3a14743110768a39ca696012c130aa9dd85a375169ee12c",
+          "start": 32,
+          "end": 47,
+          "exact": "fetch(\"/total\")"
+        }
+      },
+      "rule": {
+        "path": "guide.md",
+        "status": "resolved",
+        "binding": {
+          "revision": "sha256:663ef9217d76eb766b923af50a70a1c58ab8abcf26d5d6cbd6118eb2641eba2d",
+          "start": 16,
+          "end": 55,
+          "exact": "合計額には送料を含みます。"
+        }
+      }
+    },
+    "links": {
+      "l1": {
+        "source": "use",
+        "rel": "references",
+        "target": "definition",
+        "owner": "python",
+        "status": "active"
+      },
+      "l2": {
+        "source": "rule",
+        "rel": "explains",
+        "target": "definition",
+        "owner": "human",
+        "status": "active"
+      },
+      "l3": {
+        "source": "client",
+        "rel": "calls",
+        "target": "handler",
+        "owner": "http",
+        "status": "active",
+        "evidence": {
+          "service": "shop",
+          "method": "GET",
+          "route": "/total"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "event": "appliedRename",
+      "path": "server.py",
+      "content": "def order_amount(cart):\n    return cart.subtotal + cart.shipping\n\n@app.get(\"/total\")\ndef get_total():\n    return order_amount(current_cart())\n",
+      "expectedBindings": {
+        "definition": {
+          "revision": "sha256:de33ca5abead47c4ad870ff73b1c8a53d7a77fb90b6eb997c5adfbde7561dc51",
+          "start": 4,
+          "end": 16,
+          "exact": "order_amount"
+        },
+        "use": {
+          "revision": "sha256:de33ca5abead47c4ad870ff73b1c8a53d7a77fb90b6eb997c5adfbde7561dc51",
+          "start": 113,
+          "end": 125,
+          "exact": "order_amount"
+        },
+        "handler": {
+          "revision": "sha256:de33ca5abead47c4ad870ff73b1c8a53d7a77fb90b6eb997c5adfbde7561dc51",
+          "start": 89,
+          "end": 98,
+          "exact": "get_total"
+        }
+      },
+      "expectedInbound": {
+        "definition": [
+          "l1",
+          "l2"
+        ]
+      }
+    },
+    {
+      "event": "rewrite",
+      "path": "guide.md",
+      "content": "## お支払い\n表示額は配送料込みです。\n",
+      "proposal": {
+        "revision": "sha256:14dc0049995706b89ba178269a9301ac83bc51261a5b34ae0ba550bf3158d98e",
+        "start": 16,
+        "end": 52,
+        "exact": "表示額は配送料込みです。"
+      },
+      "expected": {
+        "anchor": "rule",
+        "status": "review",
+        "link": "l2",
+        "linkStatus": "review"
+      }
+    },
+    {
+      "event": "rewrite",
+      "path": "guide.md",
+      "content": "## お支払い\n表示額に配送料は含まれません。\n",
+      "proposal": {
+        "revision": "sha256:f9fd6f5084a4320ec45f0b9ce8ad1aa63794dbe92fb0e1642f3ba150fe4a9c87",
+        "start": 16,
+        "end": 61,
+        "exact": "表示額に配送料は含まれません。"
+      },
+      "expected": {
+        "anchor": "rule",
+        "status": "review",
+        "link": "l2",
+        "linkStatus": "review"
+      }
+    },
+    {
+      "event": "acceptLocation",
+      "anchor": "rule",
+      "revision": "sha256:14dc0049995706b89ba178269a9301ac83bc51261a5b34ae0ba550bf3158d98e",
+      "expected": {
+        "error": "revisionMismatch"
+      }
+    },
+    {
+      "event": "acceptLocation",
+      "anchor": "rule",
+      "revision": "sha256:f9fd6f5084a4320ec45f0b9ce8ad1aa63794dbe92fb0e1642f3ba150fe4a9c87",
+      "expected": {
+        "status": "resolved",
+        "link": "l2",
+        "linkStatus": "review"
+      }
+    }
+  ]
+}

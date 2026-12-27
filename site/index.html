@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IFLP — コードと文書を外からつなぐ</title>
+<meta name="description" content="Inter-File Link Protocol のレビュー版。コード、Markdown、テキスト、画像の間を行き来できる外部リンク規格と参照実装。">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="snapshots.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6M7 11l-2 2a4 4 0 0 0 6 6l2-2M17 13l2-2a4 4 0 0 0-6-6l-2 2"/></symbol>
+</svg>
+<header id="top">
+<div class="shell nav">
+<a class="brand" href="#top"><img src="mark.svg" alt="" width="38" height="38">IFLP</a>
+<nav aria-label="メイン"><a href="#demo">デモ</a><a href="#start">導入</a><a href="spec.html">仕様書</a><a href="plan.html">開発計画</a></nav>
+<a class="btn dark compact" href="iflp-0.2.0.zip" download><svg><use href="#download"/></svg>一式を入手</a>
+</div>
+</header>
+
+<main>
+<section class="mast">
+<div class="shell hero">
+<div class="heroText">
+<div class="eyebrow"><span class="release">v0.2.0</span> INTER-FILE LINK PROTOCOL</div>
+<h1>コードと文書を、<br><span>外から</span>つなぐ。</h1>
+<p>元のファイルに手を加えず、関数と仕様書、メモ、画像の一部分をリンク。どちらからでもたどれて、編集後のずれも確認できます。</p>
+<div class="actions">
+<a class="btn accent" href="#demo"><svg><use href="#play"/></svg>デモを試す</a>
+<a class="btn outline" href="spec.html"><svg><use href="#book"/></svg>仕様書を読む</a>
+</div>
+</div>
+<div class="art" role="group" aria-label="料金計算と説明文や検証メモのリンク例。ファイルを選ぶとデモが開きます。">
+<div class="artInner">
+<svg class="wires" viewBox="0 0 600 440" fill="none" aria-hidden="true">
+<path d="M279 76H426Q452 76 452 102V164" stroke="#159985"/>
+<path d="M110 355V255Q110 230 135 230H194" stroke="#4f70d8"/>
+<path class="thin" d="M452 302V353Q452 378 477 378H610M8 78H-38M54 305H-38"/>
+<circle cx="452" cy="118" r="5" fill="white" stroke="#159985"/>
+<circle cx="110" cy="282" r="5" fill="white" stroke="#4f70d8"/>
+</svg>
+<button data-file="guide.md" class="fileCard guide">
+<span class="fileTitle"><span class="kind md">M↓</span>guide.md <span class="dots"></span></span>
+<span class="quote"><mark>合計額には送料を含みます。</mark></span>
+<span class="port"></span>
+</button>
+<span class="trace rule">explains</span>
+<button data-file="pricing.py" class="fileCard python">
+<span class="fileTitle"><span class="kind py">Py</span>pricing.py<span class="dots"></span></span>
+<span class="snippet"><b>1</b><span class="kw">def</span> <mark>amount</mark>(subtotal, shipping):<br><b>2</b>    <span class="kw">return</span> subtotal + shipping</span>
+<span class="port"></span><span class="port two"></span>
+</button>
+<span class="trace note">verifies</span>
+<button data-file="notes.txt" class="fileCard notes">
+<span class="fileTitle"><span class="kind txt">T</span>notes.txt<span class="dots"></span></span>
+<span class="quote"><mark>合計金額を明細と照合する。</mark></span>
+<span class="port"></span>
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="shell demo" id="demo">
+<div class="sectionHeader"><div><div class="overline">PLAYGROUND</div><h2>リンクをたどる</h2></div>
+<div class="switches" id="modes" role="group" aria-label="編集シナリオ">
+<button data-mode="base" aria-pressed="true">元の状態</button><button data-mode="renamed" aria-pressed="false">関数を改名</button><button data-mode="changed" aria-pressed="false">説明を書き換え</button>
+</div></div>
+<p class="intro">関数名を変えたときと、説明の意味が変わったとき。リンクがどう動くか、ショップの例で比べられます。</p>
+<div class="workbench">
+<div class="bar"><span class="folder"><svg viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v10H2Z"/></svg>shop</span><span class="meta" id="counts"></span><button class="reset" id="reset"><svg><use href="#restart"/></svg>リセット</button></div>
+<div class="workspace">
+<div id="files" role="group" aria-label="ファイルを選択"></div>
+<div class="editor"><div class="fileHead" id="fileHead"></div>
+<div class="content" id="code" tabindex="0" aria-label="ファイル内容"></div>
+<div class="anchorInfo" id="location"></div></div>
+<div class="relations"><h3><svg><use href="#link"/></svg>関連リンク <span id="num"></span></h3><div id="links"></div></div>
+</div>
+<div class="stage" id="stage" aria-live="polite"></div>
+</div>
+<p class="caption">参照実装で作成した索引をブラウザー上で切り替えるデモです。操作はサンプル内に限られます。</p>
+</section>
+<section class="overview">
+<div class="shell">
+<div class="overline">HOW IT WORKS</div><h2>リンクは、ファイルの外に。</h2>
+<div class="explain">
+<div><div class="illustration"><span class="mini">guide.md</span><svg><use href="#link"/></svg><span class="mini mono">a_471a</span></div><h3>場所に ID を付ける</h3><p>関数名や段落、画像の領域をアンカーとして保存。ファイル名や位置が変わっても、同じ対象だと分かれば ID を引き継ぎます。</p><a href="spec.html">交換形式を読む</a></div>
+<div><div class="illustration"><span class="mini">TS</span><span class="inlineCode">GET /total</span><span class="mini">Py</span></div><h3>異なる言語をつなぐ</h3><p>構文解析でコードの参照を抽出。設定したサービスでは HTTP のメソッドと経路から、クライアントと処理関数も対応付けます。</p><a href="adapters.html">対応範囲を確認する</a></div>
+<div><div class="illustration"><span class="mini ok">位置を確定</span><span class="mini pending">関係を確認</span></div><h3>変わった意味を見直す</h3><p>文章が変わったら、新しい位置を選びます。その文が今も実装を説明しているかは、別の手順で人が確認します。</p><a href="protocol.html">確認の手順を読む</a></div>
+</div>
+</div>
+</section>
+<section id="start">
+<div class="shell install">
+<div><div class="overline">GET STARTED</div><h2>手元で試す</h2>
+<p>レビュー版 0.2.0。同梱のショップで始められます。通常の索引作成はローカルで完結します。</p>
+<a class="btn light" href="iflp-0.2.0.zip" download><svg><use href="#download"/></svg>一式をダウンロード<span>ZIP</span></a>
+<p class="small">ソース、ビルド済み CLI、VSIX、仕様書、サンプル</p></div>
+<div class="instructions">
+<div class="toolTabs" role="group" aria-label="導入方法"><button data-tool="vscode" aria-pressed="true">VS Code</button><button data-tool="cli" aria-pressed="false">CLI</button><button data-tool="data" aria-pressed="false">交換データ</button></div>
+<div id="vscode" class="tool">
+<ol><li>VSIX を保存し、拡張機能ビューの「…」から「VSIX からのインストール」を選択。</li><li>信頼できるローカルフォルダーで <strong>IFLP: ショップのサンプルを作成</strong> を実行。</li><li><code>pricing.py</code> の <code>amount</code> にカーソルを置き、Explorer の IFLP を開きます。</li></ol>
+<a href="iflp-0.2.0.vsix" download><svg><use href="#download"/></svg>VSIX を入手</a>
+<small>署名なしのテスト用拡張です。VS Code 1.151.1 で動作確認済み。</small>
+</div>
+<div id="cli" class="tool" hidden><p>Node.js 20.19 以降が必要です。一式を展開し、ルートで実行します。</p>
+<div class="terminal"><pre id="commands">cd examples/shop
+node ../../dist/cli.cjs index
+node ../../dist/cli.cjs import shop.iflp
+node ../../dist/cli.cjs links pricing.py::amount --in</pre><button id="copyBtn" aria-label="コマンドをコピー"><svg><use href="#copy"/></svg></button></div>
+<a href="iflp-cli-0.2.0.tgz" download><svg><use href="#download"/></svg>CLI 単体を入手（tgz）</a><small id="copyStatus" aria-live="polite">サンプルは一式の ZIP に含まれます。</small>
+</div>
+<div id="data" class="tool" hidden><p>手動で作成した 3 件の関係と、書き出し形式を検証するスキーマです。インポートには ZIP 内の同じ版のファイルを使います。</p>
+<a href="shop.iflp" download><svg><use href="#download"/></svg>shop.iflp</a>
+<a href="iflp.schema.json" download><svg><use href="#download"/></svg>JSON Schema</a>
+<small>索引には原文とパスが含まれます。共有前に内容を確認してください。</small></div>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="shell"><a class="brand" href="#top"><img src="mark.svg" alt="" width="32" height="32">IFLP</a>
+<span>Inter-File Link Protocol</span><nav><a href="verification.html">検証手順</a><a href="security.html">データ管理</a><a href="SHA256SUMS" download>SHA-256</a></nav></div></footer>
+</body></html>

@@ -1,0 +1,281 @@
+import {
+  Anchor,
+  Binding,
+  Candidate,
+  Graph,
+  Link,
+  TextBinding,
+  durable,
+  fresh,
+  pair,
+  shape,
+  fail,
+} from './model'
+import { Document } from './document'
+import { Workspace } from './storage'
+import { discover } from './adapters'
+
+function group<T>(items: T[], key: (x: T) => string) {
+  const m = new Map<string, T[]>()
+  for (const item of items) {
+    const k = key(item),
+      entry = m.get(k)
+    if (entry) entry.push(item)
+    else m.set(k, [item])
+  }
+  return m
+}
+function context(a: TextBinding, b: TextBinding) {
+  let prefix = 0,
+    suffix = 0
+  while (
+    prefix < Math.min(a.prefix.length, b.prefix.length) &&
+    a.prefix.at(-1 - prefix) === b.prefix.at(-1 - prefix)
+  )
+    prefix++
+  while (suffix < Math.min(a.suffix.length, b.suffix.length) && a.suffix[suffix] === b.suffix[suffix])
+    suffix++
+  return prefix + suffix
+}
+function uniqueContext<T extends { binding: Binding }>(old: TextBinding, options: T[]) {
+  const scores = options
+    .map((x) => ({ x, score: x.binding.kind === 'text' ? context(old, x.binding) : 0 }))
+    .sort((a, b) => b.score - a.score)
+  if (scores.length && scores[0].score >= 8 && scores[0].score > (scores[1]?.score ?? 0) + 4)
+    return scores[0].x
+}
+function grams(s: string) {
+  const chars = Array.from(s.toLowerCase().replace(/\s+/gu, ' '))
+  return new Set(chars.map((v, i) => v + (chars[i + 1] ?? '')))
+}
+function similarLines(doc: Document, old: TextBinding): Candidate[] {
+  const original = grams(old.exact),
+    ranked: { binding: TextBinding; score: number }[] = []
+  for (let i = 0; i < doc.lines.length && i < 10000; i++) {
+    const { start, end } = doc.lineRange(i)
+    if (end <= start || end - start > 4000) continue
+    const text = doc.text.slice(start, end)
+    if (!text.trim()) continue
+    const b = doc.range(start, end)
+    const next = grams(text)
+    let common = 0
+    for (const s of next) if (original.has(s)) common++
+    const sim = (2 * common) / (next.size + original.size)
+    const score = sim + Math.min(0.6, context(old, b) / 16)
+    if (score >= 0.18) ranked.push({ binding: b, score })
+  }
+  return ranked
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map(({ binding }) => ({ binding, reason: 'nearby context or similar text' }))
+}
+
+function pending(a: Anchor, issue: string, candidates: Candidate[] = []): Anchor {
+  return { ...a, status: candidates.length ? 'review' : 'unresolved', issue, candidates }
+}
+function relocateSelection(a: Anchor, doc: Document): Anchor {
+  const old = a.binding
+  if (old.kind === 'file') {
+    if (a.status !== 'resolved')
+      return pending(a, 'File reappeared', [{ binding: doc.bind(old), reason: 'same path' }])
+    return { ...a, status: 'resolved', label: doc.path, binding: doc.bind(old) }
+  }
+  if (old.kind === 'rect') {
+    try {
+      return pending(a, 'Image changed', [{ binding: doc.bind(old), reason: 'previous coordinates' }])
+    } catch {
+      return pending(a, 'Image changed or resized')
+    }
+  }
+  const choices: Candidate[] = []
+  for (let i = 0; choices.length < 10;) {
+    i = doc.text.indexOf(old.exact, i)
+    if (i < 0) break
+    choices.push({ binding: doc.range(i, i + old.exact.length), reason: 'exact quote' })
+    i += 1
+  }
+  const picked =
+    choices.length === 1 ? choices[0] : choices.length < 10 ? uniqueContext(old, choices) : undefined
+  if (picked && a.status === 'resolved' && a.kind === 'selection') return { ...a, binding: picked.binding }
+  if (choices.length) return pending(a, 'Confirm the intended occurrence', choices)
+  return pending(a, 'Original text no longer found', similarLines(doc, old))
+}
+
+function matchDocument(
+  doc: Document,
+  previous: Anchor[],
+  next: Anchor[],
+  pinned: Set<string>,
+  changed: Set<string>,
+) {
+  const old = previous.filter((a) => a.status === 'resolved')
+  const assigned = new Set<Anchor>(),
+    matched = new Set<string>()
+  function bind(a: Anchor, b: Anchor) {
+    b.id = a.id
+    assigned.add(b)
+    matched.add(a.id)
+    if (a.fingerprint && a.fingerprint !== b.fingerprint && a.kind === 'definition') changed.add(a.id)
+    if (a.binding.kind === 'file' && a.binding.revision !== b.binding.revision) changed.add(a.id)
+  }
+  const key = (a: Anchor) => a.kind + '\0' + (a.binding.kind === 'text' ? a.binding.exact : shape(a.binding))
+  const prior = group(old, key),
+    current = group(next, key)
+  const sameRange = new Map(next.map((n) => [n.kind + shape(n.binding), n]))
+  for (const a of old) {
+    if (a.binding.revision === doc.info.revision) {
+      const b = sameRange.get(a.kind + shape(a.binding))
+      if (b && !assigned.has(b)) bind(a, b)
+      continue
+    }
+    const k = key(a),
+      options = current.get(k) ?? [],
+      before = prior.get(k)!
+    if (before.length === 1 && options.length === 1) {
+      bind(a, options[0])
+      continue
+    }
+    if (a.binding.kind !== 'text' || options.length > 128 || before.length > 128) continue
+    const b = uniqueContext(a.binding, options)
+    if (b && !assigned.has(b) && b.binding.kind === 'text' && uniqueContext(b.binding, before) === a)
+      bind(a, b)
+  }
+  // Only infer a rename on a unique, unchanged declaration or call shape.
+  // Repeated signatures, swaps and previously missing nodes require explicit review.
+  const sig = (a: Anchor) => a.kind + '\0' + a.fingerprint
+  const prevSig = group(
+      old.filter((a) => !!a.fingerprint),
+      sig,
+    ),
+    nextSig = group(
+      next.filter((a) => !!a.fingerprint),
+      sig,
+    )
+  for (const a of old) {
+    if (!a.fingerprint || matched.has(a.id) || !['definition', 'use'].includes(a.kind)) continue
+    const options = nextSig.get(sig(a))
+    if (
+      prevSig.get(sig(a))?.length === 1 &&
+      options?.length === 1 &&
+      !assigned.has(options[0]) &&
+      !current.has(key(a)) &&
+      !prior.has(key(options[0]))
+    )
+      bind(a, options[0])
+  }
+  const result: Anchor[] = []
+  for (const a of previous) {
+    if (!pinned.has(a.id) || matched.has(a.id)) continue
+    if (a.status === 'resolved' && a.binding.revision === doc.info.revision) {
+      result.push(a)
+    } else if (
+      a.status === 'review' &&
+      a.candidates?.every((c) => c.binding.revision === doc.info.revision) &&
+      a.candidates.length
+    ) {
+      result.push(a)
+    } else {
+      const updated = relocateSelection(a, doc)
+      if (updated.status !== 'resolved' || a.binding.kind === 'file') changed.add(a.id)
+      if (
+        ['markdown', 'text'].includes(doc.info.format) &&
+        a.binding.kind === 'text' &&
+        updated.binding.kind === 'text'
+      ) {
+        const lineContext = (b: TextBinding) =>
+          [b.prefix.split('\n').at(-1), b.suffix.split('\n')[0]].join('\0')
+        if (lineContext(a.binding) !== lineContext(updated.binding)) changed.add(a.id)
+      }
+      result.push(updated)
+    }
+  }
+  return result
+}
+
+export async function indexWorkspace(ws: Workspace) {
+  return ws.update(async (g) => {
+    const policy = ws.policy()
+    const diagnostics: Graph['diagnostics'] = []
+    const retained = new Set(g.links.filter(durable).flatMap((l) => [l.source, l.target]))
+    const extra = new Set(g.anchors.filter((a) => retained.has(a.id)).map((a) => a.path))
+    const { docs, includeAsset } = ws.scan(extra, diagnostics)
+    const { all, edges } = await discover(docs, ws.config(), includeAsset)
+    const oldFiles = new Set(g.resources.map((d) => d.path))
+    const freshFiles = group(
+      [...docs.values()].filter((d) => !oldFiles.has(d.path)),
+      (d) => d.info.revision,
+    )
+    const gone = group(
+      g.resources.filter((d) => !docs.has(d.path)),
+      (d) => d.revision,
+    )
+    const moved = new Map<string, string>()
+    for (const [rev, prev] of gone) {
+      const possible = freshFiles.get(rev)
+      if (prev.length === 1 && possible?.length === 1 && possible[0].info.format === prev[0].format)
+        moved.set(prev[0].path, possible[0].path)
+    }
+    const before = group(
+      g.anchors.map((a) => ({
+        ...a,
+        path: moved.get(a.path) ?? a.path,
+        label: a.kind === 'file' ? (moved.get(a.path) ?? a.label) : a.label,
+      })),
+      (a) => a.path,
+    )
+    const oldById = new Map(g.anchors.map((a) => [a.id, a]))
+    const failed = new Set<string>()
+    for (const f of all.values()) {
+      diagnostics.push(...f.diagnostics)
+      if (f.diagnostics.some((d) => d.message.startsWith('Syntax error'))) failed.add(f.path)
+    }
+    const preserved = g.links.filter(
+      (l) => durable(l) || [l.source, l.target].some((id) => failed.has(oldById.get(id)!.path)),
+    )
+    const pinned = new Set(preserved.flatMap((l) => [l.source, l.target]))
+    const changed = new Set<string>()
+    const anchors: Anchor[] = []
+    for (const [p, f] of all) {
+      anchors.push(...f.items, ...matchDocument(f.doc, before.get(p) ?? [], f.items, pinned, changed))
+    }
+    for (const [p, old] of before)
+      if (!docs.has(p)) {
+        for (const a of old)
+          if (pinned.has(a.id)) {
+            anchors.push(pending(a, 'File missing, ignored or unavailable'))
+            changed.add(a.id)
+          }
+      }
+    const current = new Map(anchors.map((a) => [a.id, a]))
+    const links: Link[] = preserved.map((l) => {
+      const stale = [l.source, l.target].some(
+        (id) =>
+          changed.has(id) ||
+          current.get(id)?.status !== 'resolved' ||
+          (l.owner === 'lsp' && oldById.get(id)?.binding.revision !== current.get(id)?.binding.revision),
+      )
+      if (l.status === 'retired') return l
+      return stale || !durable(l) ? { ...l, status: 'review' } : l
+    })
+    const known = new Set(links.map(pair))
+    const priorLinks = new Map(g.links.map((l) => [pair(l), l.id]))
+    for (const { source, target, owner, rel, evidence } of edges) {
+      const e = { source: source.id, target: target.id, owner, rel }
+      const k = pair(e)
+      if (known.has(k) || e.source === e.target) continue
+      known.add(k)
+      links.push({ ...e, id: priorLinks.get(k) ?? fresh('l'), status: 'active', evidence })
+    }
+    // Re-read before committing. Consumers also check the revision at navigation time.
+    for (const d of docs.values()) ws.current(d.path, d.info.revision)
+    if (policy !== ws.policy()) fail('revisionMismatch', 'Configuration changed during indexing')
+    Object.assign(g, {
+      policy,
+      resources: [...docs.values()].map((d) => d.info),
+      anchors,
+      links,
+      diagnostics,
+    })
+    return g
+  }, true)
+}

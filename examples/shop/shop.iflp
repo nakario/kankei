@@ -1,0 +1,122 @@
+{
+  "iflp": "0.2",
+  "resources": [
+    {
+      "path": "checkout.png",
+      "revision": "sha256:9dfc9a4389e939521dad0a4e6d620ec72a7aaba9737c700ee414ce79a7073fdd",
+      "format": "png",
+      "size": 27802
+    },
+    {
+      "path": "guide.md",
+      "revision": "sha256:e02b8925cec0728645a4ed9ab3e8199468ec4635917ab030e3733b309cb8a69d",
+      "format": "markdown",
+      "size": 145
+    },
+    {
+      "path": "notes.txt",
+      "revision": "sha256:36303de9104cca604b10ced099832ee4cb8b8bf2e8ee8d826bd5f80a0d65bd8a",
+      "format": "text",
+      "size": 159
+    },
+    {
+      "path": "pricing.py",
+      "revision": "sha256:fb27bbfae5c6c248939e60b5119a078598759d64d8e6694ab238f44278499b70",
+      "format": "python",
+      "size": 80
+    }
+  ],
+  "anchors": [
+    {
+      "id": "a_471a1bc5-52b0-4060-8df3-fe85c61b500f",
+      "path": "guide.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "合計額には送料を含みます。",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:e02b8925cec0728645a4ed9ab3e8199468ec4635917ab030e3733b309cb8a69d",
+        "start": 36,
+        "end": 75,
+        "exact": "合計額には送料を含みます。",
+        "prefix": "# 注文ガイド\n\n## お支払い\n\n",
+        "suffix": "\n\n[配送について](shipping.md#送料)もご確認ください。\n"
+      }
+    },
+    {
+      "id": "a_33460c9f-9d51-4575-8063-59e44395d16d",
+      "path": "notes.txt",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "注文の合計金額をカートの明細と照合する。",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:36303de9104cca604b10ced099832ee4cb8b8bf2e8ee8d826bd5f80a0d65bd8a",
+        "start": 31,
+        "end": 91,
+        "exact": "注文の合計金額をカートの明細と照合する。",
+        "prefix": "リリース前の確認事項\n",
+        "suffix": "\nAPI の `get_total` が 5,400 円を返すことを確認する。\n"
+      }
+    },
+    {
+      "id": "a_ee26cdd8-1eca-4c74-ba02-349f543cafb9",
+      "path": "pricing.py",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "amount",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:fb27bbfae5c6c248939e60b5119a078598759d64d8e6694ab238f44278499b70",
+        "start": 4,
+        "end": 10,
+        "exact": "amount",
+        "prefix": "def ",
+        "suffix": "(subtotal: int, shipping: int) -> int:\n    return subtotal + shipping\n"
+      },
+      "fingerprint": "sha256:90494b3f109002148624de9f1c383d7cc0f0a5ac33fee600dce0288c9df18a86"
+    },
+    {
+      "id": "a_4b8e2064-6187-44b1-ae35-2a6c2f2df5b9",
+      "path": "checkout.png",
+      "kind": "region",
+      "label": "r48,280,624,96",
+      "binding": {
+        "kind": "rect",
+        "revision": "sha256:9dfc9a4389e939521dad0a4e6d620ec72a7aaba9737c700ee414ce79a7073fdd",
+        "x": 48,
+        "y": 280,
+        "width": 624,
+        "height": 96
+      },
+      "status": "resolved"
+    }
+  ],
+  "links": [
+    {
+      "id": "l_2e2b0426-0749-4cda-9d04-26aeb54a009a",
+      "source": "a_471a1bc5-52b0-4060-8df3-fe85c61b500f",
+      "target": "a_ee26cdd8-1eca-4c74-ba02-349f543cafb9",
+      "owner": "human",
+      "rel": "explains",
+      "status": "active"
+    },
+    {
+      "id": "l_c1c8822f-68a4-411d-8de7-ff2fe7163b34",
+      "source": "a_4b8e2064-6187-44b1-ae35-2a6c2f2df5b9",
+      "target": "a_471a1bc5-52b0-4060-8df3-fe85c61b500f",
+      "owner": "human",
+      "rel": "illustrates",
+      "status": "active"
+    },
+    {
+      "id": "l_ebbe36b3-19a3-4b07-8133-6d5cedc76790",
+      "source": "a_33460c9f-9d51-4575-8063-59e44395d16d",
+      "target": "a_ee26cdd8-1eca-4c74-ba02-349f543cafb9",
+      "owner": "human",
+      "rel": "verifies",
+      "status": "active"
+    }
+  ],
+  "diagnostics": []
+}

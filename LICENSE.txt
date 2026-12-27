@@ -1,0 +1,8 @@
+IFLP review build 0.2.0
+
+The original project files are provided to the project owner for review and
+development. No public distribution license has been selected. No claim of
+standardization or endorsement by a standards body is made.
+
+Third-party components remain under their own licenses. Their notices are
+included in THIRD-PARTY-NOTICES.txt and licenses/ in the source distribution.

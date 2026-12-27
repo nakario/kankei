@@ -1,0 +1,87 @@
+const fs = require('node:fs')
+const assert = require('node:assert/strict')
+const v = require('vscode')
+const cmd = (name, ...args) => v.commands.executeCommand(name, ...args)
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+exports.run = async () => {
+  const folder = v.workspace.workspaceFolders[0].uri
+  const uri = (p) => v.Uri.joinPath(folder, p)
+  assert(fs.existsSync(extPath('shop/client.ts')))
+  function extPath(p) {
+    return require('node:path').join(v.extensions.getExtension('iflp-lab.iflp').extensionPath, p)
+  }
+  const graph = () => JSON.parse(fs.readFileSync(uri('.iflp/index.json').fsPath, 'utf8'))
+  async function select(file, quote) {
+    const text = await v.workspace.openTextDocument(uri(file))
+    const e = await v.window.showTextDocument(text, { preview: false })
+    const start = text.getText().indexOf(quote)
+    assert(start >= 0)
+    e.selection = new v.Selection(text.positionAt(start), text.positionAt(start + quote.length))
+    return e
+  }
+  const ext = v.extensions.getExtension('iflp-lab.iflp')
+  assert(ext)
+  await ext.activate()
+  console.log('IFLP activated', v.version)
+  const result = await cmd('iflp.index')
+  assert.equal(result?.links, 5, 'index worker')
+  const source = await select('guide.md', '合計額には送料を含みます。')
+  const from = await cmd('iflp.source')
+  assert.equal(from.path, 'guide.md')
+  const target = await select('pricing.py', 'amount')
+  const link = await cmd('iflp.target', 'explains')
+  assert.equal(link.rel, 'explains')
+  assert.equal(graph().links.length, 6)
+  const defs = await cmd('vscode.executeDefinitionProvider', source.document.uri, source.selection.start)
+  assert(
+    defs.some((l) => (l.uri ?? l.targetUri).fsPath === target.document.uri.fsPath),
+    'definition from prose',
+  )
+  const refs = await cmd('vscode.executeReferenceProvider', target.document.uri, target.selection.start)
+  assert(
+    refs.some((l) => l.uri.fsPath === source.document.uri.fsPath),
+    'reference to prose',
+  )
+  const ts = await select('client.ts', 'fetch("/total")')
+  const http = await cmd('vscode.executeDefinitionProvider', ts.document.uri, ts.selection.start)
+  assert(
+    http.some((l) => (l.uri ?? l.targetUri).fsPath === uri('server.py').fsPath),
+    'cross-language HTTP route',
+  )
+  await cmd('iflp.open', link.source)
+  assert.equal(
+    v.window.activeTextEditor.document.getText(v.window.activeTextEditor.selection),
+    '合計額には送料を含みます。',
+  )
+  const provider = v.languages.registerDefinitionProvider(
+    { scheme: 'file', language: 'plaintext' },
+    {
+      provideDefinition: () => new v.Location(target.document.uri, target.selection),
+    },
+  )
+  const plain = await select('notes.txt', '注文の合計金額')
+  assert.equal(await cmd('iflp.capture'), 1)
+  provider.dispose()
+  assert(graph().links.some((l) => l.owner === 'lsp'))
+  const usages = v.languages.registerReferenceProvider(
+    { scheme: 'file', language: 'python' },
+    {
+      provideReferences: () => [new v.Location(plain.document.uri, plain.selection)],
+    },
+  )
+  await select('pricing.py', 'amount')
+  assert.equal(await cmd('iflp.usages'), 1)
+  usages.dispose()
+  const edited = await select('guide.md', '合計額には送料を含みます。')
+  await edited.edit((b) => b.replace(edited.selection, '送料は別途請求されます。'))
+  await edited.document.save()
+  for (let i = 0; i < 60; i++) {
+    if (graph().links.find((l) => l.id === link.id)?.status === 'review') break
+    await wait(250)
+  }
+  assert.equal(graph().links.find((l) => l.id === link.id).status, 'review', 'auto index on save')
+  console.log(
+    'IFLP PASS · index · create · definitions · references · HTTP · open · provider capture · auto review',
+  )
+}

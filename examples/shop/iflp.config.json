@@ -1,0 +1,6 @@
+{
+  "mentions": true,
+  "services": [
+    { "name": "shop", "clients": ["client.ts"], "servers": ["server.py"] }
+  ]
+}

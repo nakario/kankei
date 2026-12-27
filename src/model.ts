@@ -1,0 +1,121 @@
+import { createHash, randomUUID } from 'node:crypto'
+
+export const VERSION = '0.2'
+export type AnchorKind =
+  | 'definition'
+  | 'use'
+  | 'heading'
+  | 'paragraph'
+  | 'mention'
+  | 'url'
+  | 'request'
+  | 'selection'
+  | 'file'
+  | 'region'
+export type Range = { kind: 'text'; start: number; end: number }
+export type Rect = { kind: 'rect'; x: number; y: number; width: number; height: number }
+export type Selector = Range | Rect | { kind: 'file' }
+export type TextBinding = Range & { revision: string; exact: string; prefix: string; suffix: string }
+export type Binding = TextBinding | ((Rect | { kind: 'file' }) & { revision: string })
+export type Candidate = { binding: Binding; reason: string }
+export type Anchor = {
+  id: string
+  path: string
+  kind: AnchorKind
+  label: string
+  status: 'resolved' | 'review' | 'unresolved'
+  binding: Binding
+  // A signature without the declared name. Never used as an ID.
+  fingerprint?: string
+  issue?: string
+  candidates?: Candidate[]
+}
+export type Link = {
+  id: string
+  source: string
+  target: string
+  rel: string
+  owner: 'human' | 'syntax' | 'http' | 'markdown' | 'mentions' | 'lsp'
+  status: 'active' | 'review' | 'retired'
+  evidence?: string
+}
+export type Resource = { path: string; revision: string; format: string; size: number }
+export type Diagnostic = { path: string; message: string }
+export type Graph = {
+  iflp: typeof VERSION
+  policy?: string
+  resources: Resource[]
+  anchors: Anchor[]
+  links: Link[]
+  diagnostics: Diagnostic[]
+}
+export type Config = {
+  mentions?: boolean
+  services?: { name: string; clients: string[]; servers: string[] }[]
+}
+export type Endpoint = string | { path: string; revision: string; selector: Selector }
+export function empty(): Graph {
+  return { iflp: VERSION, resources: [], anchors: [], links: [], diagnostics: [] }
+}
+export function fail(code: string, message: string): never {
+  throw Object.assign(new Error(message), { code })
+}
+export function requireValue<T>(v: T | undefined | null, code: string, message: string): T {
+  return v ?? fail(code, message)
+}
+export const hash = (bytes: Buffer | string) => 'sha256:' + createHash('sha256').update(bytes).digest('hex')
+export const fresh = (type: 'a' | 'l') => type + '_' + randomUUID()
+export function shortLabel(text: string) {
+  return Array.from(text.trim().replace(/\s+/gu, ' ')).slice(0, 120).join('') || '(selection)'
+}
+export function shape(b: Selector): string {
+  if (b.kind === 'text') return 't' + b.start + '-' + b.end
+  if (b.kind === 'rect') return 'r' + [b.x, b.y, b.width, b.height].join(',')
+  return 'f'
+}
+export const pair = (l: Pick<Link, 'source' | 'target' | 'rel' | 'owner'>) =>
+  JSON.stringify([l.source, l.target, l.rel, l.owner])
+export const durable = (l: Link) => l.owner === 'human' || l.owner === 'lsp'
+export const findAnchor = (g: Graph, id: string) =>
+  requireValue(
+    g.anchors.find((a) => a.id === id),
+    'notFound',
+    'Unknown anchor ' + id,
+  )
+export const findLink = (g: Graph, id: string) =>
+  requireValue(
+    g.links.find((l) => l.id === id),
+    'notFound',
+    'Unknown link ' + id,
+  )
+export function anchorAt(g: Graph, path: string, byte: number) {
+  return g.anchors
+    .filter(
+      (a) =>
+        a.path === path &&
+        a.status === 'resolved' &&
+        a.binding.kind === 'text' &&
+        byte >= a.binding.start &&
+        byte < a.binding.end,
+    )
+    .sort((a, b) => {
+      const width = (x: Binding) => (x.kind === 'text' ? x.end - x.start : 0)
+      return width(a.binding) - width(b.binding)
+    })
+}
+export function pendingAnchors(g: Graph) {
+  const open = new Set(
+    g.links.filter((l) => l.status === 'review' && durable(l)).flatMap((l) => [l.source, l.target]),
+  )
+  return g.anchors.filter((a) => a.status !== 'resolved' && open.has(a.id))
+}
+export function stats(g: Graph) {
+  return {
+    files: g.resources.length,
+    anchors: g.anchors.length,
+    links: g.links.filter((l) => l.status === 'active').length,
+    pendingAnchors: pendingAnchors(g).length,
+    pendingLinks: g.links.filter((l) => l.status === 'review' && durable(l)).length,
+    diagnostics: g.diagnostics.length,
+  }
+}

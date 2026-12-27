@@ -1,0 +1,42 @@
+{
+  "name": "iflp-reference",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Inter-File Link Protocol reference implementation",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "bin": {
+    "iflp": "./dist/cli.cjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "npm run check && npm run build && node --test test/*.test.cjs",
+    "demo": "node dist/cli.cjs index --root examples/shop",
+    "test:vscode": "node scripts/test-vscode.mjs",
+    "vsix": "node -e \"require(\\\"fs\\\").mkdirSync(\\\"artifacts\\\",{recursive:true})\" && cd extension && vsce package --no-dependencies --allow-missing-repository --out ../artifacts/iflp-0.2.0.vsix",
+    "test:python": "python3 -m unittest discover -s test -p \"*_test.py\"",
+    "release": "npm test && npm run test:python && npm run vsix && python3 scripts/release.py",
+    "site": "node scripts/site.mjs",
+    "test:site": "npm run site && node test/site.cjs"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@types/markdown-it": "14.2.0",
+    "@types/node": "22.20.8",
+    "@types/vscode": "1.99.0",
+    "@vscode/test-electron": "2.5.2",
+    "@vscode/tree-sitter-wasm": "0.3.1",
+    "@vscode/vsce": "3.9.2",
+    "ajv": "8.21.0",
+    "esbuild": "0.28.2",
+    "ignore": "7.0.18",
+    "jsdom": "26.1.0",
+    "markdown-it": "14.4.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-language-server": "4.3.4",
+    "vscode-jsonrpc": "8.2.1"
+  }
+}

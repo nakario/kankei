@@ -1,0 +1,11 @@
+node_modules/
+artifacts/
+dist/
+.vscode-test/
+*.vsix
+*.tgz
+.iflp/
+*.log
+.DS_Store
+extension/shop/
+__pycache__/

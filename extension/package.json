@@ -1,0 +1,182 @@
+{
+  "name": "iflp",
+  "displayName": "IFLP — Inter-File Links",
+  "description": "Navigate code, Markdown, text and PNG regions through an external link index. Includes a local sample project.",
+  "version": "0.2.0",
+  "publisher": "iflp-lab",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "links",
+    "references",
+    "documentation",
+    "IFLP",
+    "graph"
+  ],
+  "activationEvents": [
+    "workspaceContains:.iflp/index.json"
+  ],
+  "main": "./dist/main.cjs",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "iflp.index",
+        "title": "%index%",
+        "category": "IFLP",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "iflp.find",
+        "title": "%find%",
+        "category": "IFLP",
+        "icon": "$(search)"
+      },
+      {
+        "command": "iflp.links",
+        "title": "%links%",
+        "category": "IFLP",
+        "icon": "$(link)"
+      },
+      {
+        "command": "iflp.source",
+        "title": "%source%",
+        "category": "IFLP",
+        "icon": "$(link)"
+      },
+      {
+        "command": "iflp.target",
+        "title": "%target%",
+        "category": "IFLP",
+        "icon": "$(insert)"
+      },
+      {
+        "command": "iflp.unlink",
+        "title": "%unlink%",
+        "category": "IFLP"
+      },
+      {
+        "command": "iflp.review",
+        "title": "%review%",
+        "category": "IFLP",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "iflp.capture",
+        "title": "%capture%",
+        "category": "IFLP"
+      },
+      {
+        "command": "iflp.import",
+        "title": "%import%",
+        "category": "IFLP"
+      },
+      {
+        "command": "iflp.export",
+        "title": "%export%",
+        "category": "IFLP"
+      },
+      {
+        "command": "iflp.demo",
+        "title": "%demo%",
+        "category": "IFLP"
+      },
+      {
+        "command": "iflp.usages",
+        "title": "%usages%",
+        "category": "IFLP"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "iflp.linksView",
+          "name": "IFLP",
+          "visibility": "collapsed"
+        }
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "iflp.links",
+          "when": "resourceScheme == file",
+          "group": "iflp@0"
+        },
+        {
+          "command": "iflp.source",
+          "when": "resourceScheme == file",
+          "group": "iflp@1"
+        },
+        {
+          "command": "iflp.target",
+          "when": "resourceScheme == file",
+          "group": "iflp@2"
+        },
+        {
+          "command": "iflp.capture",
+          "when": "resourceScheme == file",
+          "group": "iflp@3"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "iflp.review",
+          "when": "view == iflp.linksView",
+          "group": "navigation@0"
+        },
+        {
+          "command": "iflp.find",
+          "when": "view == iflp.linksView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "iflp.index",
+          "when": "view == iflp.linksView",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "IFLP",
+      "properties": {
+        "iflp.autoIndex": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "%auto%"
+        },
+        "iflp.navigation": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "%nav%"
+        },
+        "iflp.notifyOnReview": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "%notify%"
+        }
+      }
+    }
+  }
+}
