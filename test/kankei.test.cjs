@@ -521,11 +521,11 @@ test('GitHub Action downloadReleaseCli fetches and extracts kankei-cli tarball c
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }))
 
   const fakeFetch = async (url) => {
-    if (url.includes('/releases/tags/v0.3.0')) {
+    if (url.includes('/releases/tags/v0.4.0')) {
       return {
         ok: true,
         json: async () => ({
-          assets: [{ name: 'kankei-cli-0.3.0.tgz', url: 'https://api.github.com/assets/99' }],
+          assets: [{ name: 'kankei-cli-0.4.0.tgz', url: 'https://api.github.com/assets/99' }],
         }),
       }
     }
@@ -538,7 +538,7 @@ test('GitHub Action downloadReleaseCli fetches and extracts kankei-cli tarball c
   const cliPath = await downloadReleaseCli({
     apiBase: 'https://api.github.com',
     repo: 'nakario/kankei',
-    tag: 'v0.3.0',
+    tag: 'v0.4.0',
     token: 'tok',
     cacheDir: tmp,
     fetchImpl: fakeFetch,
