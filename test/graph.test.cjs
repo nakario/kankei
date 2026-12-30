@@ -158,6 +158,145 @@ test('manual PNG region bounds and whole binary file, then a changed image needs
   fs.appendFileSync(path.join(root, 'checkout.png'), 'new')
   assert.equal(api.findAnchor(await index(), l.source).status, 'review')
 })
+test('JPEG and WebP region bounds (including EXIF orientation, VP8/VP8L/VP8X) and resize drift detection', async (t) => {
+  const exifTiff = (orientation, littleEndian = true) => {
+    const b = Buffer.alloc(26)
+    b.write(littleEndian ? 'II' : 'MM', 0, 'ascii')
+    const w16 = (v, o) => (littleEndian ? b.writeUInt16LE(v, o) : b.writeUInt16BE(v, o))
+    const w32 = (v, o) => (littleEndian ? b.writeUInt32LE(v, o) : b.writeUInt32BE(v, o))
+    w16(42, 2)
+    w32(8, 4)
+    w16(1, 8)
+    w16(0x0112, 10)
+    w16(3, 12)
+    w32(1, 14)
+    w16(orientation, 18)
+    w32(0, 20)
+    return b
+  }
+  const makeJpeg = (width, height, { sof = 0xc0, orientation, littleEndian = true } = {}) => {
+    const parts = [Buffer.from([0xff, 0xd8])]
+    if (orientation !== undefined) {
+      const payload = Buffer.concat([Buffer.from('Exif\0\0', 'ascii'), exifTiff(orientation, littleEndian)])
+      const hdr = Buffer.alloc(4)
+      hdr[0] = 0xff
+      hdr[1] = 0xe1
+      hdr.writeUInt16BE(payload.length + 2, 2)
+      parts.push(hdr, payload)
+    }
+    const sofSeg = Buffer.alloc(13)
+    sofSeg[0] = 0xff
+    sofSeg[1] = sof
+    sofSeg.writeUInt16BE(11, 2)
+    sofSeg[4] = 8
+    sofSeg.writeUInt16BE(height, 5)
+    sofSeg.writeUInt16BE(width, 7)
+    sofSeg[9] = 1
+    parts.push(sofSeg, Buffer.from([0xff, 0xda, 0x00, 0x08, 0x01, 0x01, 0x00, 0x00, 0x3f, 0x00, 0xff, 0xd9]))
+    return Buffer.concat(parts)
+  }
+  const makeRiff = (chunks) => {
+    const body = Buffer.concat(
+      chunks.map(([fourcc, data]) => {
+        const hdr = Buffer.alloc(8)
+        hdr.write(fourcc, 0, 'ascii')
+        hdr.writeUInt32LE(data.length, 4)
+        return data.length % 2 ? Buffer.concat([hdr, data, Buffer.from([0])]) : Buffer.concat([hdr, data])
+      }),
+    )
+    const riff = Buffer.alloc(12)
+    riff.write('RIFF', 0, 'ascii')
+    riff.writeUInt32LE(4 + body.length, 4)
+    riff.write('WEBP', 8, 'ascii')
+    return Buffer.concat([riff, body])
+  }
+  const makeWebpVp8 = (width, height) => {
+    const payload = Buffer.alloc(10)
+    payload[3] = 0x9d
+    payload[4] = 0x01
+    payload[5] = 0x2a
+    payload.writeUInt16LE(width & 0x3fff, 6)
+    payload.writeUInt16LE(height & 0x3fff, 8)
+    return makeRiff([['VP8 ', payload]])
+  }
+  const makeWebpVp8l = (width, height) => {
+    const payload = Buffer.alloc(5)
+    payload[0] = 0x2f
+    const bits = ((width - 1) & 0x3fff) | (((height - 1) & 0x3fff) << 14)
+    payload.writeUInt32LE(bits >>> 0, 1)
+    return makeRiff([['VP8L', payload]])
+  }
+  const makeWebpVp8x = (width, height, orientation) => {
+    const vp8x = Buffer.alloc(10)
+    if (orientation !== undefined) vp8x[0] = 0x08
+    const w = width - 1,
+      h = height - 1
+    vp8x[4] = w & 0xff
+    vp8x[5] = (w >> 8) & 0xff
+    vp8x[6] = (w >> 16) & 0xff
+    vp8x[7] = h & 0xff
+    vp8x[8] = (h >> 8) & 0xff
+    vp8x[9] = (h >> 16) & 0xff
+    const chunks = [['VP8X', vp8x]]
+    if (orientation !== undefined) chunks.push(['EXIF', exifTiff(orientation, false)])
+    return makeRiff(chunks)
+  }
+
+  const jpg = makeJpeg(320, 180)
+  const progJpg = makeJpeg(200, 100, { sof: 0xc2, orientation: 6, littleEndian: true })
+  const webpLossy = makeWebpVp8(240, 160)
+  const webpLossless = makeWebpVp8l(150, 90)
+  const webpExtended = makeWebpVp8x(300, 120, 8)
+
+  assert.deepEqual(api.inspectImage(jpg), { format: 'jpeg', mime: 'image/jpeg', width: 320, height: 180 })
+  assert.deepEqual(api.inspectImage(progJpg), { format: 'jpeg', mime: 'image/jpeg', width: 100, height: 200 })
+  assert.deepEqual(api.inspectImage(webpLossy), { format: 'webp', mime: 'image/webp', width: 240, height: 160 })
+  assert.deepEqual(api.inspectImage(webpLossless), { format: 'webp', mime: 'image/webp', width: 150, height: 90 })
+  assert.deepEqual(api.inspectImage(webpExtended), { format: 'webp', mime: 'image/webp', width: 120, height: 300 })
+  assert.equal(api.inspectImage(Buffer.from('GIF89a\x01\x00\x01\x00')), undefined)
+
+  const { ws, index, write, link } = fixture(t, {
+    'spec.md': '# Checkout\n\nTotal includes shipping.\n',
+    'photo.jpg': jpg,
+    'rotated.jpeg': progJpg,
+    'lossy.webp': webpLossy,
+    'lossless.webp': webpLossless,
+    'rotated.webp': webpExtended,
+    'broken.jpg': Buffer.from([0xff, 0xd8, 0xff, 0xd9]),
+  })
+  const base = await index()
+  assert.equal(base.resources.find((r) => r.path === 'photo.jpg').format, 'jpeg')
+  assert.equal(base.resources.find((r) => r.path === 'rotated.jpeg').format, 'jpeg')
+  assert.equal(base.resources.find((r) => r.path === 'lossy.webp').format, 'webp')
+
+  await assert.rejects(link('broken.jpg::xywh=0,0,10,10', 'illustrates', 'spec.md::Total includes shipping.'), {
+    code: 'badSelector',
+  })
+  await assert.rejects(link('photo.jpg::xywh=300,0,30,10', 'illustrates', 'spec.md::Total includes shipping.'), {
+    code: 'badRange',
+  })
+  // Rotated JPEG (raw 200x100, EXIF orientation 6 -> 100x200)
+  await assert.rejects(link('rotated.jpeg::xywh=110,10,20,20', 'illustrates', 'spec.md::Total includes shipping.'), {
+    code: 'badRange',
+  })
+  const lJpg = await link('photo.jpg::xywh=10,20,300,150', 'illustrates', 'spec.md::Total includes shipping.')
+  const lRotJpg = await link('rotated.jpeg::xywh=10,120,80,70', 'illustrates', 'spec.md::Total includes shipping.')
+  const lWebp = await link('lossy.webp::xywh=0,0,240,160', 'illustrates', 'spec.md::Total includes shipping.')
+  await link('lossless.webp::xywh=10,10,100,70', 'illustrates', 'spec.md::Total includes shipping.')
+  await link('rotated.webp::xywh=10,200,100,90', 'illustrates', 'spec.md::Total includes shipping.')
+
+  assert(api.validateWorkspace(ws, await index()))
+
+  // Changing bytes within same dimensions -> review with previous coordinates candidate
+  write('photo.jpg', makeJpeg(320, 180, { sof: 0xc2 }))
+  // Shrinking image so existing rect no longer fits -> unresolved
+  write('lossy.webp', makeWebpVp8(100, 100))
+  const after = await index()
+  assert.equal(api.findAnchor(after, lJpg.source).status, 'review')
+  assert.equal(api.findAnchor(after, lJpg.source).candidates.length, 1)
+  assert.equal(api.findAnchor(after, lRotJpg.source).status, 'resolved')
+  assert.equal(api.findAnchor(after, lWebp.source).status, 'unresolved')
+})
 test('local Ollama adapter accepts only an existing line, keeps it pending, refuses stale inference', async (t) => {
   const { ws, index, write, link } = fixture(t, { 'old.txt': 'original', 'code.py': 'def code(): pass' })
   await index()

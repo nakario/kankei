@@ -12,6 +12,7 @@ import {
   findAnchor,
   stats,
   Document,
+  inspectImage,
   listLinkbaseFiles,
   writeLinkbase,
 } from '../src/index'
@@ -211,14 +212,15 @@ export class Session implements vscode.Disposable {
     const loc = this.location(a)
     if (a.binding.kind === 'rect') {
       const bytes = verify(this.ws, a).data
-      const w = bytes.readUInt32BE(16),
-        h = bytes.readUInt32BE(20)
+      const image = inspectImage(bytes)
+      if (!image) throw new Error(tr('未対応の画像形式です。', 'Unsupported image format.'))
+      const { width: w, height: h, mime, format } = image
       const { x, y, width, height } = a.binding
       const panel = vscode.window.createWebviewPanel('kankei.rect', a.path, vscode.ViewColumn.Active, {
         enableScripts: false,
         localResourceRoots: [],
       })
-      panel.webview.html = `<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"><style>figure{position:relative;margin:2rem auto;width:min(100%,${w}px)}img{display:block;width:100%}div{position:absolute;box-sizing:border-box;outline:3px solid #f97316;background:#ff92091a}</style></head><body><figure><img src="data:image/png;base64,${bytes.toString('base64')}" alt="PNG"><div style="left:${(x * 100) / w}%;top:${(y * 100) / h}%;width:${(width * 100) / w}%;height:${(height * 100) / h}%"></div></figure><p>xywh = ${x}, ${y}, ${width}, ${height}</p></body></html>`
+      panel.webview.html = `<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"><style>figure{position:relative;margin:2rem auto;width:min(100%,${w}px)}img{display:block;width:100%}div{position:absolute;box-sizing:border-box;outline:3px solid #f97316;background:#ff92091a}</style></head><body><figure><img src="data:${mime};base64,${bytes.toString('base64')}" alt="${format.toUpperCase()}"><div style="left:${(x * 100) / w}%;top:${(y * 100) / h}%;width:${(width * 100) / w}%;height:${(height * 100) / h}%"></div></figure><p>xywh = ${x}, ${y}, ${width}, ${height}</p></body></html>`
       return
     }
     if (a.binding.kind === 'file') return vscode.commands.executeCommand('vscode.open', loc.uri)

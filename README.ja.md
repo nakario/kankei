@@ -27,7 +27,7 @@ Node.js 20.19 以降が必要です。ソースから試す場合は先に `npm 
 # 1. リポジトリを初期化（.kankei/links.json と .kankei/.gitignore を作成・初回索引）
 kankei init
 
-# 2. 仕様書・テスト・画像領域をコードへリンク（元ファイルは無改変）
+# 2. 仕様書・テスト・画像領域（PNG / JPEG / WebP）をコードへリンク（元ファイルは無改変）
 kankei link 'guide.md::The total includes shipping.' explains 'pricing.py::amount' \
   --note '支払いガイドの記述が amount() の計算仕様と一致すること'
 kankei link 'checkout.png::xywh=48,280,624,96' illustrates 'guide.md::The total includes shipping.'
@@ -122,8 +122,8 @@ Kankei は **「コードと仕様書・テスト・UI スクショの境界」�
 
 | カテゴリ / 代表ツール | 主な対象 | 元ファイル改変 | CI の決定性（LLM不要） | Kankei との違い・棲み分け |
 | --- | --- | --- | --- | --- |
-| **Kankei (v0.4.0)** | コード ↔ 仕様 ↔ テスト ↔ HTTP ↔ **PNG 矩形** | **なし**（`.kankei/links.json`） | **はい**（`--fast` 5ms 未満） | 完全非侵襲、位置と意味の承認分離、5エージェント MCP + Hook 統合 |
-| **決定論的ドリフト CLI** (`fiberplane/drift`, `artgraph`, `ContextGit`) | コード ↔ Markdown / 要求 ID | あり（frontmatter / `// @impl` 等） | はい | 最直接競合。Kankei は元ファイル無改変・PNG 矩形・二段階承認・5エージェント対応で差別化 |
+| **Kankei (v0.4.0)** | コード ↔ 仕様 ↔ テスト ↔ HTTP ↔ **画像矩形 (PNG/JPEG/WebP)** | **なし**（`.kankei/links.json`） | **はい**（`--fast` 5ms 未満） | 完全非侵襲、位置と意味の承認分離、5エージェント MCP + Hook 統合 |
+| **決定論的ドリフト CLI** (`fiberplane/drift`, `artgraph`, `ContextGit`) | コード ↔ Markdown / 要求 ID | あり（frontmatter / `// @impl` 等） | はい | 最直接競合。Kankei は元ファイル無改変・画像矩形（PNG/JPEG/WebP）・二段階承認・5エージェント対応で差別化 |
 | **コードグラフ MCP** (`Google SpannerCG`, `SCIP`, `Serena`, `GitNexus`) | **コード ↔ コード**（多言語・マルチリポ） | 最小 / なし | 対象外（読取コードグラフ） | **補完関係**: コード内コールグラフは SpannerCG / SCIP、仕様・テスト・UI のドリフト検知＆承認は Kankei |
 | **仕様駆動開発 (SDD)** (`Spec Kit`, `Kiro`, `OpenSpec`, `Tessl`) | 仕様 → 計画 → 実装（**前半工程**） | 仕様テンプレート | 検証は多くが LLM 依存 | **補完関係**: SDD で作った仕様と実装の**後半ドリフト検証**を Kankei が決定論的に担保 |
 | **LLM ドリフト SaaS** (`DeepDocs`, `Moxie Docs`, `DocDrift`, `Dosu`) / Post-Swimm | コード ↔ ドキュメント | 修正 PR を自動作成 | いいえ（トークン・月額課金） | Kankei は MIT OSS・トークン不要の CI ゲートを提供し、修正はローカルのエージェントが MCP 経由で実施 |

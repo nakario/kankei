@@ -3,9 +3,9 @@
   "resources": [
     {
       "path": "README.md",
-      "revision": "sha256:b2f3a341de75769d72a0630bfb56528daed7429d7da057096d9021578da01b17",
+      "revision": "sha256:b7a90260d6e71a2fefc580c3a5a17745d7027754ebacc8f518045905c3fd4c10",
       "format": "markdown",
-      "size": 12606
+      "size": 12691
     },
     {
       "path": "SECURITY.md",
@@ -15,21 +15,21 @@
     },
     {
       "path": "docs/adapters.md",
-      "revision": "sha256:1d439f05063a9f361655f8ebb609c59658cb5e13b21f8caedd72325b989b37dc",
+      "revision": "sha256:87970afe0910acecdbd5d70b6975dda8fe428b9cddacb0ef798a4198071fabd4",
       "format": "markdown",
-      "size": 6507
+      "size": 6560
     },
     {
       "path": "docs/protocol.md",
-      "revision": "sha256:01a834cb1e6914b8a5079e07ccc3ebb1eab6e80f11cf365c08ea96813f2222b1",
+      "revision": "sha256:9c80fa5cc561443a5ea15891d453d93951f7a36eef7d07f75e4f8df1b26b989e",
       "format": "markdown",
-      "size": 4199
+      "size": 4225
     },
     {
       "path": "docs/spec.md",
-      "revision": "sha256:a3adf04bbce8b1be27f6b6266fae7257a6668a8e058d91adc10eab44714e22ab",
+      "revision": "sha256:d76cedf6ff3f79266a52ce27560ea725d46e67c1b6b4f5f9329f27ad93522508",
       "format": "markdown",
-      "size": 12829
+      "size": 12883
     },
     {
       "path": "scripts/action.mjs",
@@ -63,9 +63,9 @@
     },
     {
       "path": "src/document.ts",
-      "revision": "sha256:dbc62a65206fc8745ee543c92e90cf5dcce7fa866da509ed9ae57599de3ab182",
+      "revision": "sha256:6dc3e37c9357c9b61a876d4d1931f0812ae155144bb86ff3b10ef7012f29d4f1",
       "format": "typescript",
-      "size": 5303
+      "size": 10645
     },
     {
       "path": "src/hook.ts",
@@ -105,9 +105,9 @@
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:e6b8dc03b4a3306265b4d512b1e2efec4a32c1a5f288f3e645c480dc445e3c8e",
+      "revision": "sha256:d95743d227c8488e0eda5f9dae3cad5010dd08ec24449e944da4789aa2d3cc68",
       "format": "typescript",
-      "size": 14532
+      "size": 14561
     },
     {
       "path": "test/kankei.test.cjs",
@@ -125,9 +125,9 @@
       "label": "GitHub Action (PR Drift Comments & CI Gate)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b2f3a341de75769d72a0630bfb56528daed7429d7da057096d9021578da01b17",
-        "start": 3912,
-        "end": 3955,
+        "revision": "sha256:b7a90260d6e71a2fefc580c3a5a17745d7027754ebacc8f518045905c3fd4c10",
+        "start": 3943,
+        "end": 3986,
         "exact": "GitHub Action (PR Drift Comments & CI Gate)",
         "prefix": "` (Git canonical linkbase) and `.kankei/cache/index.json` (local cache) automatically.\n\n---\n\n## ",
         "suffix": "\n\nAdd `.github/workflows/kankei.yml` to your repository. On every pull request, Kankei reconcile"
@@ -141,9 +141,9 @@
       "label": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b2f3a341de75769d72a0630bfb56528daed7429d7da057096d9021578da01b17",
-        "start": 4743,
-        "end": 4798,
+        "revision": "sha256:b7a90260d6e71a2fefc580c3a5a17745d7027754ebacc8f518045905c3fd4c10",
+        "start": 4774,
+        "end": 4829,
         "exact": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
         "prefix": "ted and the drift is fixed, the existing comment is updated to **All Links Verified**.\n\n---\n\n## ",
         "suffix": "\n\nWire Kankei's MCP server, agent skill (`SKILL.md`), and automatic drift-check hooks into all d"
@@ -157,9 +157,9 @@
       "label": "Two-Layer Storage & Large Repo Sharding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b2f3a341de75769d72a0630bfb56528daed7429d7da057096d9021578da01b17",
-        "start": 8643,
-        "end": 8682,
+        "revision": "sha256:b7a90260d6e71a2fefc580c3a5a17745d7027754ebacc8f518045905c3fd4c10",
+        "start": 8674,
+        "end": 8713,
         "exact": "Two-Layer Storage & Large Repo Sharding",
         "prefix": "::amount` <- `guide.md` <- `checkout.png` region + `notes.txt` verification checklist.\n\n---\n\n## ",
         "suffix": "\n\n| Layer | Path | Git | Contents |\n| --- | --- | --- | --- |\n| Canonical linkbase | `.kankei/li"
@@ -189,7 +189,7 @@
       "label": "Automatic Extraction Coverage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1d439f05063a9f361655f8ebb609c59658cb5e13b21f8caedd72325b989b37dc",
+        "revision": "sha256:87970afe0910acecdbd5d70b6975dda8fe428b9cddacb0ef798a4198071fabd4",
         "start": 325,
         "end": 354,
         "exact": "Automatic Extraction Coverage",
@@ -205,7 +205,7 @@
       "label": "Methods",
       "binding": {
         "kind": "text",
-        "revision": "sha256:01a834cb1e6914b8a5079e07ccc3ebb1eab6e80f11cf365c08ea96813f2222b1",
+        "revision": "sha256:9c80fa5cc561443a5ea15891d453d93951f7a36eef7d07f75e4f8df1b26b989e",
         "start": 1024,
         "end": 1031,
         "exact": "Methods",
@@ -221,7 +221,7 @@
       "label": "1. What Is Exchanged",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a3adf04bbce8b1be27f6b6266fae7257a6668a8e058d91adc10eab44714e22ab",
+        "revision": "sha256:d76cedf6ff3f79266a52ce27560ea725d46e67c1b6b4f5f9329f27ad93522508",
         "start": 346,
         "end": 366,
         "exact": "1. What Is Exchanged",
@@ -237,9 +237,9 @@
       "label": "3. Anchors",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a3adf04bbce8b1be27f6b6266fae7257a6668a8e058d91adc10eab44714e22ab",
-        "start": 2716,
-        "end": 2726,
+        "revision": "sha256:d76cedf6ff3f79266a52ce27560ea725d46e67c1b6b4f5f9329f27ad93522508",
+        "start": 2732,
+        "end": 2742,
         "exact": "3. Anchors",
         "prefix": "isions verify span location validity; they do not establish authorship or provenance trust.\n\n## ",
         "suffix": "\n\n`id` is a persistent identifier within a workspace graph that is preserved across renames and "
@@ -253,9 +253,9 @@
       "label": "5. State Transitions and Consistency",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a3adf04bbce8b1be27f6b6266fae7257a6668a8e058d91adc10eab44714e22ab",
-        "start": 8279,
-        "end": 8315,
+        "revision": "sha256:d76cedf6ff3f79266a52ce27560ea725d46e67c1b6b4f5f9329f27ad93522508",
+        "start": 8333,
+        "end": 8369,
         "exact": "5. State Transitions and Consistency",
         "prefix": "tc.)\n\n`owner` and `reviewedBy` are informational labels, not cryptographic identity proofs.\n\n## ",
         "suffix": "\n\n1. Readers **MUST** limit normal navigation to `active` links whose endpoints are both `resolv"
@@ -352,14 +352,14 @@
       "label": "Document",
       "binding": {
         "kind": "text",
-        "revision": "sha256:dbc62a65206fc8745ee543c92e90cf5dcce7fa866da509ed9ae57599de3ab182",
-        "start": 971,
-        "end": 979,
+        "revision": "sha256:6dc3e37c9357c9b61a876d4d1931f0812ae155144bb86ff3b10ef7012f29d4f1",
+        "start": 6455,
+        "end": 6463,
         "exact": "Document",
         "prefix": " offsets are bytes in the original file. Tree-sitter JS and VS Code use UTF-16. */\nexport class ",
         "suffix": " {\n  readonly info: Resource\n  readonly text: string\n  readonly lines: number[] = [0]\n  private "
       },
-      "fingerprint": "sha256:a6e8a01ad7e33f675d3b9666dad8f521f7b8700b0b3eec99ccc2d80d0511866e"
+      "fingerprint": "sha256:d79ff0fb9351eb48bbc391f84b16d1c90745996c409f451184d2c7551d5820f9"
     },
     {
       "id": "a_2cd17e08-75d5-4a1b-b1bf-e43678076994",
@@ -505,14 +505,14 @@
       "label": "Workspace",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e6b8dc03b4a3306265b4d512b1e2efec4a32c1a5f288f3e645c480dc445e3c8e",
-        "start": 4086,
-        "end": 4095,
+        "revision": "sha256:d95743d227c8488e0eda5f9dae3cad5010dd08ec24449e944da4789aa2d3cc68",
+        "start": 4101,
+        "end": 4110,
         "exact": "Workspace",
         "prefix": "ON.parse(readFile(file, MAX_GRAPH).toString('utf8'))\n  checkGraph(g)\n  return g\n}\n\nexport class ",
         "suffix": " {\n  readonly root: string\n  readonly dir: string\n  readonly cacheDir: string\n  readonly file: s"
       },
-      "fingerprint": "sha256:8472f80a9663694ae8cc4110ced4c67c53d74ae60382bfa915189231444eb66a"
+      "fingerprint": "sha256:fa533d0b479a52a2b81ff44ea34daaf20dfe51d148a80f182a61931f376f12fd"
     },
     {
       "id": "a_749ba951-cb47-47e0-a5b8-fd8e9204f33f",
@@ -604,7 +604,7 @@
       "owner": "human",
       "rel": "specifies",
       "status": "active",
-      "note": "Spec section 3 defines UTF-8 byte-range anchor binding and validation",
+      "note": "Spec section 3 and Document.bind() both define and validate UTF-8 byte-range and PNG/JPEG/WebP rect bindings",
       "reviewedBy": "agent"
     },
     {
@@ -634,7 +634,7 @@
       "owner": "agent",
       "rel": "specifies",
       "status": "active",
-      "note": "Spec section 1 two-layer storage paths must match Workspace .kankei/cache/ layout",
+      "note": "Workspace .kankei/cache/ two-layer storage layout unchanged; scan() now includes JPEG and WebP alongside PNG",
       "reviewedBy": "agent"
     },
     {

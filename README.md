@@ -2,7 +2,7 @@
 
 **Keep code, specs, tests, and screenshots from drifting — without modifying source files or calling an LLM in CI.**
 
-Kankei is a Git-native CLI, MCP server, GitHub Action, and VS Code extension built around an open, schema-validated standoff link graph (`0.3`). Link exact spans across polyglot code, Markdown specs, tests, plain text, and PNG image regions in a clean, PR-reviewable `.kankei/links.json` file.
+Kankei is a Git-native CLI, MCP server, GitHub Action, and VS Code extension built around an open, schema-validated standoff link graph (`0.3`). Link exact spans across polyglot code, Markdown specs, tests, plain text, and image regions (PNG, JPEG, WebP) in a clean, PR-reviewable `.kankei/links.json` file.
 
 [日本語ガイド (Japanese)](README.ja.md) · [Kankei v0.3 Spec](docs/spec.md) · [Agent Skill](skills/kankei/SKILL.md) · [JSON Schema](schema/kankei.schema.json)
 
@@ -42,7 +42,7 @@ kankei link 'docs/billing.md::Total includes shipping.' explains 'src/pricing.py
 # Link a test or checklist item to the same function
 kankei link 'tests/checklist.txt::Verify total matches cart items.' verifies 'src/pricing.py::amount'
 
-# Link a PNG screenshot region to the spec sentence
+# Link a screenshot region (PNG, JPEG, or WebP) to the spec sentence
 kankei link 'docs/checkout.png::xywh=48,280,624,96' illustrates 'docs/billing.md::Total includes shipping.'
 
 # Reverse lookup: what specs, tests, and callers depend on pricing.py::amount?
@@ -199,7 +199,7 @@ For large monorepos, pass `--shard <name>` (CLI or MCP `create_link`) to store d
 
 ## VS Code Extension & Ecosystem Tools
 
-- **VS Code Extension** ([extension/README.md](extension/README.md)): Explorer backlinks view, Go to Definition / References integration, interactive PNG region overlay, and review UI. Automatically stays in sync with `.kankei/links.json`.
+- **VS Code Extension** ([extension/README.md](extension/README.md)): Explorer backlinks view, Go to Definition / References integration, interactive image region overlay (PNG/JPEG/WebP), and review UI. Automatically stays in sync with `.kankei/links.json`.
 - **Additional integrations**:
   - Read-only LSP server (`kankei lsp`) & external LSP reference capture (`kankei capture`)
   - Kankei JSON-RPC 2.0 server (`kankei serve`, see [docs/protocol.md](docs/protocol.md))
@@ -214,8 +214,8 @@ Kankei focuses on the **boundaries between code and non-code artifacts** — kee
 
 | Category / Tool | Primary Scope | Modifies Source/Docs? | Deterministic CI (No LLM) | How It Relates to Kankei |
 | --- | --- | --- | --- | --- |
-| **Kankei (v0.4.0)** | Code ↔ Specs ↔ Tests ↔ HTTP ↔ **PNG regions** | **No** (`.kankei/links.json`) | **Yes** (`--fast` < 5 ms on 5k files) | Standoff spans, separated location/meaning approval, 5-agent MCP + hooks |
-| **Deterministic Drift CLIs** (`fiberplane/drift`, `artgraph`, `ContextGit`) | Code ↔ Markdown / Requirement IDs | Yes (frontmatter or `// @impl` tags) | Yes | Closest peers; Kankei avoids source pollution, adds PNG rects, location/meaning split, and 5-agent hooks |
+| **Kankei (v0.4.0)** | Code ↔ Specs ↔ Tests ↔ HTTP ↔ **image regions (PNG/JPEG/WebP)** | **No** (`.kankei/links.json`) | **Yes** (`--fast` < 5 ms on 5k files) | Standoff spans, separated location/meaning approval, 5-agent MCP + hooks |
+| **Deterministic Drift CLIs** (`fiberplane/drift`, `artgraph`, `ContextGit`) | Code ↔ Markdown / Requirement IDs | Yes (frontmatter or `// @impl` tags) | Yes | Closest peers; Kankei avoids source pollution, adds image rects (PNG/JPEG/WebP), location/meaning split, and 5-agent hooks |
 | **Code-Graph MCPs** (`Google SpannerCG`, `SCIP`, `Serena`, `GitNexus`) | **Code ↔ Code** (up to 35+ langs, multi-repo) | Minimal / None | N/A (read-only code graph) | **Complementary**: use SpannerCG/SCIP for cross-repo call graphs, Kankei for zero-infra spec/test/UI drift gates |
 | **Spec-Driven Dev (SDD)** (`Spec Kit`, `Kiro`, `OpenSpec`, `Tessl`) | Spec → Plan → Tasks → Code (**front half**) | Spec templates | Mostly LLM prompts for drift | **Complementary**: Kankei provides the deterministic **back-half** drift gate after implementation |
 | **LLM Drift SaaS** (`DeepDocs`, `Moxie Docs`, `DocDrift`, `Dosu`) & **Post-Swimm** | Code ↔ Docs / External wikis | Opens doc PRs | No (LLM token/seat cost) | Kankei gives a free, MIT-licensed, reproducible CI gate while local agents update docs via MCP |

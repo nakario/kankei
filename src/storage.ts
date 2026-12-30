@@ -3,7 +3,7 @@ import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 import ignore from 'ignore'
 import { Config, Diagnostic, Graph, empty, fail, hash, isCoreBinding, pair, Binding } from './model'
-import { Document, formatOf, MAX_ASSET, MAX_TEXT } from './document'
+import { Document, formatOf, isImageFormat, MAX_ASSET, MAX_TEXT } from './document'
 
 // Generated from the distributed schema at build time, no dynamic compilation at runtime.
 const validate = require('./validate.cjs')
@@ -352,14 +352,14 @@ export class Workspace {
       const fmt = formatOf(p)
       const st = fs.lstatSync(this.absolute(p))
       const size = st.size
-      if (size > (['asset', 'png'].includes(fmt) ? MAX_ASSET : MAX_TEXT)) {
+      if (size > (fmt === 'asset' || isImageFormat(fmt) ? MAX_ASSET : MAX_TEXT)) {
         diagnostics.push({ path: p, message: 'Size limit exceeded' })
         return
       }
       if ((bytes += size) > limits.maxTotalBytes || docs.size >= limits.maxFiles)
         fail('tooLarge', `Index limit (${limits.maxFiles} files, ${Math.round(limits.maxTotalBytes / (1024 * 1024))} MiB). Use .kankeiignore or kankei.config.json limits`)
       const doc = this.read(p)
-      if (doc.data.length && !doc.text && !['asset', 'png'].includes(fmt)) {
+      if (doc.data.length && !doc.text && fmt !== 'asset' && !isImageFormat(fmt)) {
         diagnostics.push({ path: p, message: 'Expected UTF-8 text' })
         return
       }

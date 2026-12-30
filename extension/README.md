@@ -1,6 +1,6 @@
 # Kankei — Cross-File Links & Drift Detection
 
-Navigate and maintain external links across code, Markdown specs, tests, plain text, and PNG image regions without modifying source files.
+Navigate and maintain external links across code, Markdown specs, tests, plain text, and image regions (PNG, JPEG, WebP) without modifying source files.
 
 Links are persisted in `.kankei/links.json` (committed in Git) while the local Tree-sitter symbol index stays in `.kankei/cache/index.json` (gitignored via `.kankei/.gitignore`). Edits made in VS Code, CLI (`kankei`), or by AI coding agents via MCP (`kankei mcp`) automatically stay in sync.
 
@@ -21,7 +21,7 @@ Links are persisted in `.kankei/links.json` (committed in Git) while the local T
 
 ## 日本語クイックスタート
 
-信頼済みワークスペースで **Kankei: ショップのサンプルを作成** を実行し、`pricing.py` の `amount` から Explorer の **Kankei** ビューを開くと、呼び出し元・ガイド・確認メモ・PNG 画像領域を双方向にたどれます。手動リンクやレビュー結果は Git 管理用の `.kankei/links.json` と自動的に同期されます。
+信頼済みワークスペースで **Kankei: ショップのサンプルを作成** を実行し、`pricing.py` の `amount` から Explorer の **Kankei** ビューを開くと、呼び出し元・ガイド・確認メモ・画像領域（PNG / JPEG / WebP）を双方向にたどれます。手動リンクやレビュー結果は Git 管理用の `.kankei/links.json` と自動的に同期されます。
 
 ## License
 
