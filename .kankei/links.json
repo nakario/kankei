@@ -3,15 +3,15 @@
   "resources": [
     {
       "path": "README.md",
-      "revision": "sha256:9f60cd7fa844722ccab212f85e2c4975421d13e60bfe52b84eb010e9aaea73f8",
+      "revision": "sha256:b99c1aa786913205d88ba987d6291a95b288b79f17ea9071f1889d0249243674",
       "format": "markdown",
-      "size": 9713
+      "size": 9824
     },
     {
       "path": "docs/adapters.md",
-      "revision": "sha256:da523b310ba75b6eb595789f5c5ad73e5d657f3e76f2b43078aa4c2b3fd4c1af",
+      "revision": "sha256:5e3dfe03e68654c03173aa4b2b3a36fdf8124d81fcd84fa7df4820ed8c72b2fd",
       "format": "markdown",
-      "size": 5658
+      "size": 6501
     },
     {
       "path": "docs/protocol.md",
@@ -51,9 +51,9 @@
     },
     {
       "path": "src/hook.ts",
-      "revision": "sha256:9b9c4f6f16642c5b957d4212ba7715ecfc9420d9d11b3758c77fcd063bb6b9c9",
+      "revision": "sha256:cc6cf06a113b378c7651392954007f4d2df8a81d5cab0a61645d6ee85793d0a8",
       "format": "typescript",
-      "size": 10352
+      "size": 10368
     },
     {
       "path": "src/install.ts",
@@ -69,15 +69,15 @@
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:0b8eae758f5ca4b7d0f3352393f681a2f224623b108a3248393a12f0533e4cbb",
+      "revision": "sha256:2fe407c60e9d7be26ba04be5169890c305b8ab38ce3ba64d66c02125a0d5f138",
       "format": "typescript",
-      "size": 14728
+      "size": 15005
     },
     {
       "path": "src/relocate.ts",
-      "revision": "sha256:3fbb20d169349fb5e9db5a7b8614309a1ccd7df479a6fa6679016eab3726fc40",
+      "revision": "sha256:16b2a9f5ba6a456d22fc4e027be7636cde72208d96b2694c6e805dd64fe44739",
       "format": "typescript",
-      "size": 11574
+      "size": 15551
     },
     {
       "path": "src/rpc.ts",
@@ -87,9 +87,9 @@
     },
     {
       "path": "test/kankei.test.cjs",
-      "revision": "sha256:e2b1d16b56cd0bc9122f683e3a214d1eb9d59f7448ae919d4ad1169efa475e0d",
+      "revision": "sha256:81a8d85ef4ba8b370d663cefce828ad797e86479e089c21ed13c257964161faa",
       "format": "javascript",
-      "size": 38401
+      "size": 42277
     }
   ],
   "anchors": [
@@ -101,9 +101,9 @@
       "label": "GitHub Action (PR Drift Comments & CI Gate)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f60cd7fa844722ccab212f85e2c4975421d13e60bfe52b84eb010e9aaea73f8",
-        "start": 3772,
-        "end": 3815,
+        "revision": "sha256:b99c1aa786913205d88ba987d6291a95b288b79f17ea9071f1889d0249243674",
+        "start": 3883,
+        "end": 3926,
         "exact": "GitHub Action (PR Drift Comments & CI Gate)",
         "prefix": "s.json` (Git canonical linkbase) and `.kankei/index.json` (local cache) automatically.\n\n---\n\n## ",
         "suffix": "\n\nAdd `.github/workflows/kankei.yml` to your repository. On every pull request, Kankei reconcile"
@@ -117,9 +117,9 @@
       "label": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f60cd7fa844722ccab212f85e2c4975421d13e60bfe52b84eb010e9aaea73f8",
-        "start": 4603,
-        "end": 4658,
+        "revision": "sha256:b99c1aa786913205d88ba987d6291a95b288b79f17ea9071f1889d0249243674",
+        "start": 4714,
+        "end": 4769,
         "exact": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
         "prefix": "ted and the drift is fixed, the existing comment is updated to **All Links Verified**.\n\n---\n\n## ",
         "suffix": "\n\nWire Kankei's MCP server, agent skill (`SKILL.md`), and automatic drift-check hooks into all d"
@@ -133,7 +133,7 @@
       "label": "Automatic Extraction Coverage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:da523b310ba75b6eb595789f5c5ad73e5d657f3e76f2b43078aa4c2b3fd4c1af",
+        "revision": "sha256:5e3dfe03e68654c03173aa4b2b3a36fdf8124d81fcd84fa7df4820ed8c72b2fd",
         "start": 325,
         "end": 354,
         "exact": "Automatic Extraction Coverage",
@@ -280,14 +280,14 @@
       "label": "evaluateHook",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9b9c4f6f16642c5b957d4212ba7715ecfc9420d9d11b3758c77fcd063bb6b9c9",
+        "revision": "sha256:cc6cf06a113b378c7651392954007f4d2df8a81d5cab0a61645d6ee85793d0a8",
         "start": 6334,
         "end": 6346,
         "exact": "evaluateHook",
         "prefix": "stdout: string\n  stderr?: string\n  drifted: boolean\n  skipped?: string\n}\n\nexport async function ",
         "suffix": "(\n  payload: Record<string, any>,\n  opts?: { agent?: string; event?: string; root?: string; cwd?"
       },
-      "fingerprint": "sha256:75263a73d809d7771f1078213776015156ed5ce0c3e12e3b3e4fdeb0d52727ed"
+      "fingerprint": "sha256:f85b9f80f188d0577049850d40368d50229ce518a22f62b28896c03a057f6f65"
     },
     {
       "id": "a_5a063597-c552-4f9c-9007-f7afa5beff4e",
@@ -331,14 +331,14 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0b8eae758f5ca4b7d0f3352393f681a2f224623b108a3248393a12f0533e4cbb",
-        "start": 7551,
-        "end": 7562,
+        "revision": "sha256:2fe407c60e9d7be26ba04be5169890c305b8ab38ce3ba64d66c02125a0d5f138",
+        "start": 7769,
+        "end": 7780,
         "exact": "callMcpTool",
         "prefix": "> {\n  if (!ws.hasIndex()) return indexWorkspace(ws)\n  return ws.load()\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
       },
-      "fingerprint": "sha256:0ef6cf605a0bcc907dd8944d280b75c6fb095134aab7e0544e4f764e021bf701"
+      "fingerprint": "sha256:a11fe60068658fa2c35c8fef3da5ae7d7e0a633616ffeba26ccf285d88804a84"
     },
     {
       "id": "a_8f3f1d3d-33dd-478f-91ef-8dbfd3a8a8bd",
@@ -348,9 +348,9 @@
       "label": "handleMcpMessage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0b8eae758f5ca4b7d0f3352393f681a2f224623b108a3248393a12f0533e4cbb",
-        "start": 12098,
-        "end": 12114,
+        "revision": "sha256:2fe407c60e9d7be26ba04be5169890c305b8ab38ce3ba64d66c02125a0d5f138",
+        "start": 12375,
+        "end": 12391,
         "exact": "handleMcpMessage",
         "prefix": "default:\n      fail('methodNotFound', 'Unknown MCP tool: ' + name)\n  }\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, line: string) {\n  let msg: any\n  try {\n    msg = JSON.parse(line)\n  } catch {\n  "
@@ -365,14 +365,14 @@
       "label": "reconcileGraph",
       "binding": {
         "kind": "text",
-        "revision": "sha256:3fbb20d169349fb5e9db5a7b8614309a1ccd7df479a6fa6679016eab3726fc40",
+        "revision": "sha256:16b2a9f5ba6a456d22fc4e027be7636cde72208d96b2694c6e805dd64fe44739",
         "start": 7025,
         "end": 7039,
         "exact": "reconcileGraph",
         "prefix": "hanged.add(a.id)\n      }\n      result.push(updated)\n    }\n  }\n  return result\n}\n\nasync function ",
-        "suffix": "(ws: Workspace, g: Graph, writeCache = false): Promise<Graph> {\n  const policy = ws.policy()\n  c"
+        "suffix": "(ws: Workspace, g: Graph, writeCache = false): Promise<Graph> {\n  const cfg = ws.config()\n  cons"
       },
-      "fingerprint": "sha256:17818deae68b7c0bdb90b41d6c2b524849753cb1a2e0d68fce4d31d7c90dd74f"
+      "fingerprint": "sha256:4742edc6265107fb43733de9cb4135bc3833442d73390579404ea7b5eb59f198"
     },
     {
       "id": "a_f7199e9c-9f5e-4b07-b510-1f389831b265",
@@ -398,7 +398,7 @@
       "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:e2b1d16b56cd0bc9122f683e3a214d1eb9d59f7448ae919d4ad1169efa475e0d"
+        "revision": "sha256:81a8d85ef4ba8b370d663cefce828ad797e86479e089c21ed13c257964161faa"
       },
       "status": "resolved"
     }
@@ -421,7 +421,7 @@
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "README auto-check hook behavior must match hook runner contracts",
+      "note": "evaluateHook now uses linked-files fast path for sub-5ms checks while preserving all agent contracts",
       "reviewedBy": "agent"
     },
     {
@@ -481,7 +481,7 @@
       "owner": "human",
       "rel": "specifies",
       "status": "active",
-      "note": "Spec section 5 defines staleness propagation and relocation invariants",
+      "note": "reconcileGraph preserves spec section 5 state transitions while using mtime+size unchangedSince verification",
       "reviewedBy": "agent"
     },
     {
@@ -491,7 +491,7 @@
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "Agent skill drift resolution flow must match MCP tool behavior",
+      "note": "Added optional fast parameter to MCP check_drift while keeping default behavior compatible with SKILL.md",
       "reviewedBy": "agent"
     },
     {
@@ -501,7 +501,7 @@
       "owner": "human",
       "rel": "verifies",
       "status": "active",
-      "note": "Added multi-agent install/uninstall and lifecycle hook tests to test/kankei.test.cjs",
+      "note": "Added fast-path reconcile and configurable limits tests to test/kankei.test.cjs",
       "reviewedBy": "agent"
     }
   ],

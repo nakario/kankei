@@ -893,5 +893,88 @@ test('kankei hook stays silent outside Kankei repos, reports drift in each agent
   assert.deepEqual(JSON.parse(agyGuarded.stdout), {})
 })
 
+test('fast-path check (--fast and MCP check_drift) detects drift, auto-relocates renames, and falls back on file moves', async (t) => {
+  const { callMcpTool } = require('../dist/core.cjs')
+  const f = fixture(t, {
+    'src/calc.py': 'def total(items):\n    return sum(items)\n',
+    'docs/spec.md': '# Pricing\n\nTotal sums all item prices.\n',
+    'src/extra.ts': 'export function helper() { return 42 }\n',
+  })
+  assert.equal(runCli(f.root, ['init']).status, 0)
+  assert.equal(
+    runCli(f.root, [
+      'link',
+      'docs/spec.md::Total sums all item prices.',
+      'explains',
+      'src/calc.py::total',
+      '--owner',
+      'agent',
+      '--note',
+      'Keep total spec aligned',
+    ]).status,
+    0,
+  )
+
+  // 1. Fresh-clone zero-parse fast exit (no local index or parse-cache)
+  fs.rmSync(path.join(f.root, '.kankei', 'index.json'), { force: true })
+  fs.rmSync(path.join(f.root, '.kankei', 'parse-cache.json'), { force: true })
+  const cleanFast = runCli(f.root, ['check', '--fast', '--strict', '--json'])
+  assert.equal(cleanFast.status, 0, cleanFast.stderr)
+  const cleanJson = JSON.parse(cleanFast.stdout)
+  assert.equal(cleanJson.pendingAnchors, 0)
+  assert.equal(cleanJson.pendingLinks, 0)
+
+  // 2. Pure rename auto-relocates cleanly under --fast
+  f.write('src/calc.py', 'def order_total(items):\n    return sum(items)\n')
+  const renameFast = runCli(f.root, ['check', '--fast', '--strict', '--json'])
+  assert.equal(renameFast.status, 0, renameFast.stderr)
+  assert.equal(JSON.parse(renameFast.stdout).pendingLinks, 0)
+
+  // 3. Behavior change triggers drift under --fast (CLI and MCP)
+  f.write('src/calc.py', 'def order_total(items):\n    return sum(items) + 10\n')
+  const driftFast = runCli(f.root, ['check', '--fast', '--strict', '--json'])
+  assert.equal(driftFast.status, 2)
+  assert.equal(JSON.parse(driftFast.stdout).pendingLinks, 1)
+
+  const mcpDrift = await callMcpTool(f.ws, 'check_drift', { fast: true, format: 'json' })
+  assert.equal(mcpDrift.drifted, true)
+  assert.equal(mcpDrift.review.links.length, 1)
+
+  // Restore original body, then test unchanged file move -> automatic fallback to full scan
+  f.write('src/calc.py', 'def total(items):\n    return sum(items)\n')
+  await f.index()
+  fs.renameSync(path.join(f.root, 'src/calc.py'), path.join(f.root, 'src/calc_moved.py'))
+  const movedFast = runCli(f.root, ['check', '--fast', '--strict', '--json'])
+  assert.equal(movedFast.status, 0, movedFast.stderr)
+  assert.equal(JSON.parse(movedFast.stdout).pendingAnchors, 0)
+  assert.equal(JSON.parse(movedFast.stdout).pendingLinks, 0)
+})
+
+test('kankei.config.json limits validates bounds and enforces custom maxFiles / maxAnchors', async (t) => {
+  const f = fixture(t, {
+    'a.ts': 'export function fa() { return 1 }\n',
+    'b.ts': 'export function fb() { return 2 }\n',
+    'c.ts': 'export function fc() { return 3 }\n',
+    'kankei.config.json': JSON.stringify({ limits: { maxFiles: 2 } }),
+  })
+  await assert.rejects(() => f.index(), /Index limit \(2 files/)
+
+  // Raise maxFiles and verify indexing succeeds, then enforce tight maxAnchors
+  f.write('kankei.config.json', JSON.stringify({ limits: { maxFiles: 10 } }))
+  const g = await f.index()
+  assert.equal(g.resources.length, 3)
+
+  f.write('kankei.config.json', JSON.stringify({ limits: { maxFiles: 10, maxAnchors: 2 } }))
+  await assert.rejects(() => f.index(), /More than 2 anchors/)
+
+  // Invalid / out-of-range limits fail closed with badConfig
+  f.write('kankei.config.json', JSON.stringify({ limits: { maxFiles: 0 } }))
+  assert.throws(() => f.ws.config(), /limits\.maxFiles/)
+  f.write('kankei.config.json', JSON.stringify({ limits: { maxFiles: 999999 } }))
+  assert.throws(() => f.ws.config(), /limits\.maxFiles/)
+  f.write('kankei.config.json', JSON.stringify({ limits: { unknownKey: 10 } }))
+  assert.throws(() => f.ws.config(), /Invalid limits\.unknownKey/)
+})
+
 
 

@@ -55,9 +55,16 @@ export type Graph = {
   links: Link[]
   diagnostics: Diagnostic[]
 }
+export type ConfigLimits = {
+  maxFiles?: number
+  maxTotalBytes?: number
+  maxEntries?: number
+  maxAnchors?: number
+}
 export type Config = {
   mentions?: boolean
   services?: { name: string; clients: string[]; servers: string[] }[]
+  limits?: ConfigLimits
 }
 export type Endpoint = string | { path: string; revision: string; selector: Selector }
 export function empty(): Graph {

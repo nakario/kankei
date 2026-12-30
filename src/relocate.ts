@@ -202,13 +202,14 @@ function matchDocument(
 }
 
 async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Promise<Graph> {
+  const cfg = ws.config()
   const policy = ws.policy()
   const diagnostics: Graph['diagnostics'] = []
   const retained = new Set(g.links.filter(durable).flatMap((l) => [l.source, l.target]))
   const extra = new Set(g.anchors.filter((a) => retained.has(a.id)).map((a) => a.path))
-  const { docs, includeAsset } = ws.scan(extra, diagnostics)
+  const { docs, stamps, includeAsset } = ws.scan(extra, diagnostics, cfg)
   const cache = loadParseCache(ws.dir)
-  const { all, edges, nextCache } = await discover(docs, ws.config(), includeAsset, cache)
+  const { all, edges, nextCache } = await discover(docs, cfg, includeAsset, cache)
   const oldFiles = new Set(g.resources.map((d) => d.path))
   const freshFiles = group(
     [...docs.values()].filter((d) => !oldFiles.has(d.path)),
@@ -275,8 +276,12 @@ async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Prom
     known.add(k)
     links.push({ ...e, id: priorLinks.get(k) ?? fresh('l'), status: 'active', evidence })
   }
-  // Re-read before committing. Consumers also check the revision at navigation time.
-  for (const d of docs.values()) ws.current(d.path, d.info.revision)
+  // Verify files did not change concurrently during indexing without re-hashing unchanged files.
+  for (const d of docs.values()) {
+    const stamp = stamps.get(d.path)
+    if (stamp) ws.unchangedSince(d.path, stamp, d.info.revision)
+    else ws.current(d.path, d.info.revision)
+  }
   if (policy !== ws.policy()) fail('revisionMismatch', 'Configuration changed during indexing')
   if (writeCache) saveParseCache(ws.dir, nextCache)
   return {
@@ -289,12 +294,116 @@ async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Prom
   }
 }
 
-export async function reconcileWorkspace(ws: Workspace): Promise<Graph> {
+/**
+ * Fast reconciliation path for hooks and large-repo drift checks:
+ * inspects only files referenced by durable links. Automatically falls back
+ * to a full workspace scan (returns undefined) if any linked file is missing
+ * (so unchanged file moves are still detected cleanly).
+ */
+async function reconcileLinkedFast(ws: Workspace, base: Graph): Promise<Graph | undefined> {
+  const durableLinks = base.links.filter(durable)
+  if (!durableLinks.length) {
+    return { kankei: VERSION, resources: [], anchors: [], links: [], diagnostics: [] }
+  }
+  const pinned = new Set(durableLinks.flatMap((l) => [l.source, l.target]))
+  const oldAnchors = base.anchors.filter((a) => pinned.has(a.id))
+  const oldById = new Map(oldAnchors.map((a) => [a.id, a]))
+  const linkedPaths = [...new Set(oldAnchors.map((a) => a.path))].sort()
+
+  const docs = new Map<string, Document>()
+  for (const p of linkedPaths) {
+    let doc: Document
+    try {
+      doc = ws.read(p)
+    } catch {
+      // Missing or unreadable linked file -> fall back to full scan for move detection.
+      return undefined
+    }
+    docs.set(p, doc)
+  }
+
+  const before = group(oldAnchors, (a) => a.path)
+  const dirtyDocs = new Map<string, Document>()
+  for (const p of linkedPaths) {
+    const doc = docs.get(p)!
+    const prev = before.get(p) ?? []
+    if (prev.some((a) => a.status !== 'resolved' || a.binding.revision !== doc.info.revision)) {
+      dirtyDocs.set(p, doc)
+    }
+  }
+
+  // Zero-parse fast exit: every linked anchor is resolved at the file's current revision and no durable link needs review.
+  if (dirtyDocs.size === 0 && durableLinks.every((l) => l.status !== 'review')) {
+    return {
+      kankei: VERSION,
+      resources: linkedPaths.map((p) => docs.get(p)!.info),
+      anchors: oldAnchors,
+      links: durableLinks,
+      diagnostics: [],
+    }
+  }
+
+  // Partial parse: parse only the modified linked files without loading the full-repo parse cache.
+  const cfg = ws.config()
+  const { all } = dirtyDocs.size ? await discover(dirtyDocs, cfg, () => undefined) : { all: new Map() }
+  const diagnostics: Graph['diagnostics'] = []
+  for (const f of all.values()) diagnostics.push(...f.diagnostics)
+
+  const changed = new Set<string>()
+  const anchors: Anchor[] = []
+  for (const p of linkedPaths) {
+    const parsed = all.get(p)
+    if (parsed) {
+      anchors.push(...parsed.items, ...matchDocument(parsed.doc, before.get(p) ?? [], parsed.items, pinned, changed))
+    } else {
+      anchors.push(...(before.get(p) ?? []))
+    }
+  }
+  const current = new Map(anchors.map((a) => [a.id, a]))
+  const links: Link[] = durableLinks.map((l) => {
+    const stale = [l.source, l.target].some(
+      (id) =>
+        changed.has(id) ||
+        current.get(id)?.status !== 'resolved' ||
+        (l.owner === 'lsp' && oldById.get(id)?.binding.revision !== current.get(id)?.binding.revision),
+    )
+    if (l.status === 'retired') return l
+    return stale ? { ...l, status: 'review' } : l
+  })
+
+  // Keep only anchors referenced by durableLinks so the fast graph stays compact and valid.
+  const keptAnchors = anchors.filter((a) => pinned.has(a.id))
+  return {
+    kankei: VERSION,
+    resources: linkedPaths.map((p) => docs.get(p)!.info),
+    anchors: keptAnchors,
+    links,
+    diagnostics,
+  }
+}
+
+export async function reconcileWorkspace(ws: Workspace, options?: { fast?: boolean }): Promise<Graph> {
+  const digest = linkbaseDigest(ws)
+  if (options?.fast && digest) {
+    // Hydrate directly from committed .kankei/links.json without loading the full .kankei/index.json cache.
+    const fastBase = hydrateGraph(ws, empty(), true)
+    const fastGraph = await reconcileLinkedFast(ws, fastBase)
+    if (fastGraph) {
+      checkGraph(fastGraph)
+      return fastGraph
+    }
+  }
   const hasIndex = ws.hasIndex()
   const local = hasIndex ? ws.load() : empty()
-  const digest = linkbaseDigest(ws)
   const shouldHydrate = !!digest && (!hasIndex || readSyncMarker(ws) !== digest)
   const base = hydrateGraph(ws, local, shouldHydrate)
+  if (options?.fast && !digest) {
+    const fastGraph = await reconcileLinkedFast(ws, base)
+    if (fastGraph) {
+      checkGraph(fastGraph)
+      return fastGraph
+    }
+  }
   const next = await reconcileGraph(ws, base, false)
   checkGraph(next)
   return next

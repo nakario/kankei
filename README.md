@@ -53,6 +53,8 @@ kankei links 'src/pricing.py::amount' --in
 
 ```sh
 kankei check --strict
+# Large repos: inspect linked files first (falls back to full scan on file moves)
+kankei check --fast --strict
 ```
 
 - **Pure function rename** (`amount` -> `order_amount` with unchanged body): auto-relocates with **zero false positives**.

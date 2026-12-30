@@ -208,7 +208,7 @@ export async function evaluateHook(
     return { exitCode: 0, stdout: emptyOutput(agent), drifted: false, skipped: 'no-linkbase' }
   }
 
-  const g = await reconcileWorkspace(ws)
+  const g = await reconcileWorkspace(ws, { fast: true })
   const s = stats(g)
   const drifted = s.pendingAnchors > 0 || s.pendingLinks > 0 || s.diagnostics > 0
   if (!drifted) {
