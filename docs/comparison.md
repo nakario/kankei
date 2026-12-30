@@ -10,7 +10,7 @@ Rather than replacing code-intelligence graphs or spec-authoring workflows, Kank
 
 | Tool / Category | Primary Layer | Modifies Source / Docs? | Deterministic CI (No LLM)? | Location vs. Meaning Split | Multimodal (Span + Image `xywh`) | AI Agent Integration | Infra Required |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Kankei (v0.4.0)** | Code (6 langs) ↔ Specs ↔ Tests ↔ HTTP ↔ **image regions (PNG/JPEG/WebP)** | **No** (`.kankei/links.json`) | **Yes** (`--fast` < 5 ms on 5k files) | **Yes** (`accept` vs `confirm` + `note`) | **Yes** (UTF-8 spans, lines, headings, PNG/JPEG/WebP rects) | **MCP (10 tools) + 5-agent `install` + Stop/PostToolUse hooks + Plugin** | **None** (Git only) |
+| **Kankei (v0.4.0)** | Code (6 langs) ↔ Specs ↔ Tests ↔ HTTP ↔ **image regions (PNG/JPEG/WebP)** | **No** (`.kankei/links.json`) | **Yes** (`--fast` < 5 ms on 5k files) | **Yes** (`accept` vs `confirm` + `note`) | **Yes** (UTF-8 spans, lines, headings, PNG/JPEG/WebP rects) | **MCP (11 tools) + 5-agent `install` + `discover` + Stop/PostToolUse hooks + Plugin** | **None** (Git only) |
 | **fiberplane/drift** | Markdown ↔ Code (6 langs) | Yes (Markdown frontmatter / `@path#Symbol`) | **Yes** (Tree-sitter AST `drift.lock`) | No (re-link stamps provenance) | No (file / symbol only) | Agent Skill (Claude Code, Codex) | None (Zig binary) |
 | **artgraph** | Reqs ↔ Docs ↔ Code ↔ Tests (TS-focused) | Yes (`// @impl FR-001`, test name tags) | **Yes** (TS AST `.trace.lock`) | No (reconcile re-hashes) | No (ID / symbol / file) | Skills + Claude Stop Hook + Spec Kit/Kiro hooks | None (Node.js) |
 | **ContextGit** | Requirements ↔ Design ↔ Code ↔ Tests | Requirement IDs / metadata | **Yes** (hash staleness) | No | No | MCP Server + Watch Mode | None (Python) |

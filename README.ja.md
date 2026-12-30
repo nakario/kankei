@@ -92,6 +92,9 @@ kankei install --hook both --yes
 # 設定スニペットの確認のみ（ファイル未変更）
 kankei install --print-config claude
 
+# 有用な初期リンク候補（少数スターター／段階拡張）を提案（AI エージェント経由のレビュー推奨）
+kankei discover
+
 # ワークスペースの健全性・各エージェント設定・未リンクの docs/tests を診断
 kankei doctor
 

@@ -312,7 +312,7 @@ export async function runDoctor(args: RunDoctorArgs = {}): Promise<DoctorReport>
 
   const suggestions = findUnlinkedCandidates(root, linkedPaths)
   if (initialized && linksSummary.total === 0 && (suggestions.unlinkedDocs.length || suggestions.unlinkedTests.length)) {
-    nextSteps.push('Ask your AI agent to run the kankei-bootstrap skill or run `kankei link` on key specs/tests')
+    nextSteps.push('kankei discover                 # Propose a small starter set of high-signal links (or ask your AI agent to run kankei-bootstrap)')
   }
 
   return {

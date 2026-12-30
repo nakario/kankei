@@ -129,6 +129,9 @@ Supported targets: **Claude Code** (`claude`), **Codex CLI** (`codex`), **Cursor
   # Print config snippet without touching files
   kankei install --print-config claude
 
+  # Propose a small starter set (or next expansion batch) of high-signal doc↔code links
+  kankei discover
+
   # Diagnose workspace linkbase, agent configs, and unlinked docs/tests
   kankei doctor
 
@@ -159,6 +162,7 @@ If you prefer manual configuration, Kankei's stdio MCP server (`kankei mcp`) wor
 | --- | --- |
 | `index_workspace` | Re-index files and reconcile `.kankei/links.json` |
 | `check_drift` | Detect drifted anchors/relations (JSON or Markdown report) |
+| `discover_links` | Propose a small starter set or next expansion batch of high-signal doc↔code candidates |
 | `find_anchors` | Search definitions, headings, paragraphs, or byte spans |
 | `list_links` | Bidirectional impact analysis (`in` / `out` / `both`) |
 | `create_link` | Author a durable link (`owner: "agent"`, `note`, optional `shard`) |

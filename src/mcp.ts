@@ -14,6 +14,7 @@ import {
 import { indexWorkspace, reconcileWorkspace } from './relocate'
 import { writeLinkbase } from './linkbase'
 import { renderMarkdownReport } from './report'
+import { discoverLinkCandidates } from './discover'
 
 const DEFAULT_PROTOCOL_VERSION = '2025-03-26'
 
@@ -211,6 +212,40 @@ export const MCP_TOOLS = [
       additionalProperties: false,
     },
   },
+  {
+    name: 'discover_links',
+    description:
+      'Discover a concise, precision-ranked starter set (or next expansion batch) of high-signal doc-to-code link candidates using shared contract tokens, format-aware cross-references, and git co-change history. Always review candidates semantically before calling create_link.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        limit: {
+          type: 'integer',
+          minimum: 1,
+          maximum: 50,
+          description: 'Maximum candidates to return (default 8; keep initial onboarding small and reviewable).',
+        },
+        minScore: {
+          type: 'number',
+          minimum: 0,
+          description: 'Minimum confidence score threshold (default 3.0).',
+        },
+        pathPrefix: {
+          type: 'string',
+          description: 'Optional workspace-relative directory or file prefix to scope discovery when expanding coverage.',
+        },
+        useGit: {
+          type: 'boolean',
+          description: 'Whether to mine recent git co-change history (default true).',
+        },
+        includeExisting: {
+          type: 'boolean',
+          description: 'Include file pairs that already have durable links (default false, so repeated calls surface the next batch).',
+        },
+      },
+      additionalProperties: false,
+    },
+  },
 ] as const
 
 function requireStr(v: unknown, name: string) {
@@ -335,6 +370,21 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
     case 'sync_links': {
       const g = await indexWorkspace(ws, { syncLinkbase: true })
       return { synced: true, ...stats(g), diagnostics: g.diagnostics }
+    }
+    case 'discover_links': {
+      const limit = args.limit !== undefined ? Number(args.limit) : undefined
+      if (limit !== undefined && (!Number.isInteger(limit) || limit < 1 || limit > 50))
+        fail('badParams', 'limit must be an integer between 1 and 50')
+      const minScore = args.minScore !== undefined ? Number(args.minScore) : undefined
+      if (minScore !== undefined && (!Number.isFinite(minScore) || minScore < 0))
+        fail('badParams', 'minScore must be a non-negative number')
+      return discoverLinkCandidates(ws, {
+        limit,
+        minScore,
+        pathPrefix: typeof args.pathPrefix === 'string' ? args.pathPrefix : undefined,
+        useGit: args.useGit !== undefined ? !!args.useGit : true,
+        includeExisting: !!args.includeExisting,
+      })
     }
     default:
       fail('methodNotFound', 'Unknown MCP tool: ' + name)
