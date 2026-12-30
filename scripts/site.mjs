@@ -9,7 +9,8 @@ const out = 'artifacts/site'
 fs.mkdirSync(out, { recursive: true })
 for (const file of fs.readdirSync('site'))
   if (!file.endsWith('.tpl')) fs.copyFileSync('site/' + file, out + '/' + file)
-for (const file of ['iflp-0.2.0.vsix', 'iflp-0.2.0.zip', 'iflp-cli-0.2.0.tgz', 'SHA256SUMS'])
+const version = JSON.parse(fs.readFileSync('package.json', 'utf8')).version
+for (const file of [`stayline-${version}.vsix`, `stayline-${version}.zip`, `stayline-cli-${version}.tgz`, 'SHA256SUMS'])
   fs.copyFileSync('artifacts/' + file, out + '/' + file)
 for (const file of [
   'assets/mark.svg',
@@ -73,18 +74,26 @@ try {
 
 const md = new MarkdownIt({ html: false, linkify: false })
 const pages = [
-  ['spec', '交換形式'],
+  ['skill', 'MCP Agent Skill'],
+  ['spec', 'IFLP v0.3 Spec'],
   ['protocol', 'JSON-RPC'],
-  ['adapters', 'アダプター'],
-  ['lsp', 'LSP 連携'],
-  ['plan', 'プロジェクト計画'],
-  ['verification', '検証手順'],
-  ['security', 'データ管理'],
+  ['adapters', 'Adapters'],
+  ['lsp', 'LSP Bridge'],
+  ['plan', 'Roadmap & Plan'],
+  ['verification', 'Verification'],
+  ['security', 'Security'],
 ]
 for (const [page, name] of pages) {
-  const src = page === 'security' ? 'SECURITY.md' : 'docs/' + page + '.md'
+  const src =
+    page === 'security'
+      ? 'SECURITY.md'
+      : page === 'skill'
+        ? 'skills/stayline/SKILL.md'
+        : 'docs/' + page + '.md'
+  let raw = fs.readFileSync(src, 'utf8')
+  if (page === 'skill') raw = raw.replace(/^---[\s\S]*?---\r?\n/, '')
   const html = md
-    .render(fs.readFileSync(src, 'utf8'))
+    .render(raw)
     .replaceAll('<table>', '<div class="overflow"><table>')
     .replaceAll('</table>', '</table></div>')
   const nav = pages

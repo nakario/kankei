@@ -6,9 +6,9 @@
 
 | 形式 | 自動で扱う主な箇所 | 制約 |
 | --- | --- | --- |
-| Python `.py .pyi` | トップレベル関数、直接呼び出し、`from pricing import amount` など | 同一ルートの静的なモジュール、相対 import。型・実行時の名前解決は行わない |
-| JavaScript `.js .mjs .cjs .jsx` | 関数宣言、関数式・アロー関数の変数、相対名前付き import と別名 | 動的 import、CommonJS の require、デフォルト import は未対応 |
-| TypeScript `.ts .tsx .mts .cts` | JS と同じ直接参照、TSX 内の関数呼び出し | tsconfig のパス別名、型やオーバーロード解決は未対応 |
+| Python `.py .pyi` | トップレベル関数、クラスメソッド、`self.method()` 呼び出し、直接呼び出し、`from pricing import amount` など | 同一ルートの静的なモジュール、相対 import。型・実行時の名前解決は行わない |
+| JavaScript `.js .mjs .cjs .jsx` | 関数宣言、関数式・アロー関数の変数、クラスメソッド、`this.method()`、相対名前付き import・別名・default import/export | 動的 import、CommonJS の require は未対応 |
+| TypeScript `.ts .tsx .mts .cts` | JS と同じ直接参照、クラスメソッド、default import/export、TSX 内の関数呼び出し | tsconfig のパス別名、型やオーバーロード解決は未対応 |
 | Go `.go` | 同一ディレクトリ・パッケージ内の関数 | ビルドタグ、メソッド、他パッケージの網羅的な解決は未対応 |
 | Rust `.rs` | ファイル直下の関数と直接呼び出し | impl、マクロ展開、モジュール解決は未対応 |
 | Java `.java` | 同一クラス内のメソッドと修飾のない呼び出し | 同名オーバーロードは一意に決めない |
@@ -17,7 +17,7 @@
 | PNG | CLI で矩形指定、VS Code で枠を表示 | サイズ変更・画像差し替えは確認が必要 |
 | その他 | パスでファイル全体、UTF-8 なら明示的な範囲 | 手動リンクまたは Markdown のローカルリンク先として追加 |
 
-構文解析は Tree-sitter の WASM 文法を同梱する。静的な候補を生成するための実装で、コンパイラーと同等の精度は保証しない。特にスコープ、別名、動的な再代入に注意する。対応範囲外の参照は手動で作成するか、VS Code の言語プロバイダーから明示的に取り込める。
+テストファイル（`*.test.*`、`*.spec.*`、`test_*.py`、`*_test.py`、`*_test.go`、`*_test.rs`、`*Test.java`、および `test/`・`tests/`・`__tests__/` 配下）から非テストファイルの定義への呼び出しは自動で `verifies` 関係として抽出します。サブディレクトリ配下の `.gitignore` / `.iflpignore` も階層的に評価し、未変更ファイルの解析結果は `.iflp/parse-cache.json` で差分再利用します。構文解析は Tree-sitter の WASM 文法を同梱する。静的な候補を生成するための実装で、コンパイラーと同等の精度は保証しない。特にスコープ、別名、動的な再代入に注意する。対応範囲外の参照は手動で作成するか、VS Code の言語プロバイダーから明示的に取り込める。
 
 ## 設定例
 

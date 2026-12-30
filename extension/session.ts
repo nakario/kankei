@@ -12,13 +12,15 @@ import {
   findAnchor,
   stats,
   Document,
+  listLinkbaseFiles,
+  writeLinkbase,
 } from '../src/index'
 
 export const jp = vscode.env.language.startsWith('ja')
 export const tr = (ja: string, en: string) => (jp ? ja : en)
-export const message = (s: string) => vscode.window.showInformationMessage('IFLP · ' + s)
+export const message = (s: string) => vscode.window.showInformationMessage('Stayline (IFLP) · ' + s)
 export const error = (e: unknown) =>
-  vscode.window.showErrorMessage('IFLP · ' + (e instanceof Error ? e.message : String(e)))
+  vscode.window.showErrorMessage('Stayline (IFLP) · ' + (e instanceof Error ? e.message : String(e)))
 export const saved = tr('先にファイルを保存してください。', 'Save the file first.')
 function runWorker(root: string) {
   return new Promise<ReturnType<typeof stats>>((resolve, reject) => {
@@ -26,7 +28,7 @@ function runWorker(root: string) {
     worker.on('message', (m) => (m.error ? reject(new Error(m.error)) : resolve(m.summary)))
     worker.on('error', reject)
     worker.on('exit', (code) => {
-      if (code) reject(new Error('IFLP worker exited with ' + code))
+      if (code) reject(new Error('Stayline worker exited with ' + code))
     })
   })
 }
@@ -38,6 +40,7 @@ export class Session implements vscode.Disposable {
   private busy?: Promise<ReturnType<typeof stats>>
   private readonly watch: vscode.FileSystemWatcher
   private readonly indexWatch: vscode.FileSystemWatcher
+  private readonly linkbaseWatch: vscode.FileSystemWatcher
   constructor(
     readonly folder: vscode.WorkspaceFolder,
     private refresh: () => void,
@@ -69,7 +72,7 @@ export class Session implements vscode.Disposable {
             ) {
               const open = tr('変更を確認', 'Review Changes')
               const action = await vscode.window.showInformationMessage(
-                'IFLP · ' +
+                'Stayline · ' +
                   folder.name +
                   ' · ' +
                   summary.pendingLinks +
@@ -96,11 +99,33 @@ export class Session implements vscode.Disposable {
       this.indexWatch.onDidDelete,
     ])
       event(() => this.reload())
+
+    this.linkbaseWatch = vscode.workspace.createFileSystemWatcher(
+      new vscode.RelativePattern(folder, '.iflp/{links.json,links/*.json}'),
+    )
+    const onLinkbaseChange = () => {
+      if (this.busy) return
+      if (vscode.workspace.getConfiguration('iflp', folder.uri).get('autoIndex', true)) {
+        clearTimeout(this.timer)
+        this.timer = setTimeout(() => {
+          this.index().catch(error)
+        }, 400)
+      }
+    }
+    this.linkbaseWatch.onDidCreate(onLinkbaseChange)
+    this.linkbaseWatch.onDidChange(onLinkbaseChange)
+    this.linkbaseWatch.onDidDelete(onLinkbaseChange)
+
+    // On a fresh clone with committed .iflp/links.json and no local index yet, hydrate automatically.
+    if (!this.graph && listLinkbaseFiles(this.ws).length) {
+      this.index().catch(error)
+    }
   }
   dispose() {
     clearTimeout(this.timer)
     this.watch.dispose()
     this.indexWatch.dispose()
+    this.linkbaseWatch.dispose()
   }
   reload() {
     this.graph = undefined
@@ -132,6 +157,7 @@ export class Session implements vscode.Disposable {
   async edit<T>(change: (g: Graph) => T) {
     while (this.busy) await this.busy
     const value = await this.ws.update(change)
+    writeLinkbase(this.ws, this.ws.load())
     this.reload()
     return value
   }

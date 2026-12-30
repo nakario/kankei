@@ -149,6 +149,9 @@ export class Workspace {
       }
     if (!fs.lstatSync(this.dir).isDirectory()) fail('unsafePath', '.iflp must be a real directory')
   }
+  hasIndex() {
+    return fs.existsSync(this.file)
+  }
   load(optional = false) {
     try {
       this.meta()
@@ -156,7 +159,7 @@ export class Workspace {
     } catch (e) {
       if (!isMissing(e)) throw e
       if (optional) return empty()
-      return fail('notIndexed', 'Run iflp index first')
+      return fail('notIndexed', 'Run stayline index first')
     }
   }
   async update<T>(change: (g: Graph) => T | Promise<T>, init = false) {
@@ -187,6 +190,17 @@ export class Workspace {
       fs.unlinkSync(lock)
     }
   }
+  private optionalAt(rel: string) {
+    try {
+      const full = path.join(this.root, ...rel.split('/'))
+      const st = fs.lstatSync(full)
+      if (!st.isFile() || st.isSymbolicLink() || st.size > 65536) return undefined
+      return fs.readFileSync(full, 'utf8')
+    } catch (e) {
+      if (isMissing(e)) return undefined
+      throw e
+    }
+  }
   private optional(name: string) {
     try {
       return readFile(this.absolute(name), 65536).toString('utf8')
@@ -195,10 +209,54 @@ export class Workspace {
       throw e
     }
   }
+  private collectIgnoreChain(dir: string, chain: { prefix: string; rules: ReturnType<typeof ignore> }[]) {
+    const gi = this.optionalAt(dir + '.gitignore')
+    const ii = this.optionalAt(dir + '.iflpignore')
+    if (!gi && !ii) return chain
+    const rules = ignore()
+    if (gi) rules.add(gi)
+    if (ii) rules.add(ii)
+    return [...chain, { prefix: dir, rules }]
+  }
+  private isIgnored(p: string, isDir: boolean, chain: { prefix: string; rules: ReturnType<typeof ignore> }[]) {
+    for (const { prefix, rules } of chain) {
+      const rel = p.slice(prefix.length)
+      if (rel && rules.ignores(rel + (isDir ? '/' : ''))) return true
+    }
+    return false
+  }
   policy() {
-    return hash(
-      JSON.stringify(['.gitignore', '.iflpignore', 'iflp.config.json'].map((p) => this.optional(p) ?? null)),
-    )
+    const items: [string, string | null][] = [['iflp.config.json', this.optional('iflp.config.json') ?? null]]
+    let entries = 0
+    const walk = (dir: string, chain: { prefix: string; rules: ReturnType<typeof ignore> }[]) => {
+      const nextChain = this.collectIgnoreChain(dir, chain)
+      for (const name of ['.gitignore', '.iflpignore']) {
+        const content = this.optionalAt(dir + name)
+        if (content !== undefined) items.push([dir + name, content])
+      }
+      for (const entry of fs
+        .readdirSync(path.join(this.root, dir), { withFileTypes: true })
+        .sort((a, b) => (a.name < b.name ? -1 : 1))) {
+        if (++entries > 50000) fail('tooLarge', 'Too many entries. Use .iflpignore')
+        const p = dir + entry.name
+        if (
+          entry.name.startsWith('.') ||
+          excluded.has(entry.name) ||
+          entry.isSymbolicLink() ||
+          !entry.isDirectory() ||
+          this.isIgnored(p, true, nextChain)
+        )
+          continue
+        try {
+          assertPath(p)
+        } catch {
+          continue
+        }
+        walk(p + '/', nextChain)
+      }
+    }
+    walk('', [])
+    return hash(JSON.stringify(items))
   }
   config(): Config {
     const raw = this.optional('iflp.config.json')
@@ -230,14 +288,11 @@ export class Workspace {
     return obj
   }
   scan(extra: Set<string>, diagnostics: Diagnostic[]) {
-    const rules = ignore()
-      .add(this.optional('.gitignore') ?? '')
-      .add(this.optional('.iflpignore') ?? '')
     const docs = new Map<string, Document>()
     let bytes = 0,
       entries = 0
-    // Ignore rules are evaluated once during traversal. A document may request
-    // a non-code target only if its path was admitted by this traversal.
+    // Ignore rules are evaluated once during traversal (supporting nested .gitignore and .iflpignore).
+    // A document may request a non-code target only if its path was admitted by this traversal.
     const assets = new Set<string>()
     const include = (p: string) => {
       const fmt = formatOf(p)
@@ -256,7 +311,8 @@ export class Workspace {
       docs.set(p, doc)
       return doc
     }
-    const visit = (dir: string) => {
+    const visit = (dir: string, chain: { prefix: string; rules: ReturnType<typeof ignore> }[]) => {
+      const nextChain = this.collectIgnoreChain(dir, chain)
       for (const entry of fs
         .readdirSync(path.join(this.root, dir), { withFileTypes: true })
         .sort((a, b) => (a.name < b.name ? -1 : 1))) {
@@ -266,7 +322,7 @@ export class Workspace {
           entry.name.startsWith('.') ||
           excluded.has(entry.name) ||
           entry.isSymbolicLink() ||
-          rules.ignores(p + (entry.isDirectory() ? '/' : ''))
+          this.isIgnored(p, entry.isDirectory(), nextChain)
         )
           continue
         try {
@@ -276,7 +332,7 @@ export class Workspace {
           continue
         }
         if (entry.isDirectory()) {
-          visit(p + '/')
+          visit(p + '/', nextChain)
           continue
         }
         if (!entry.isFile()) continue
@@ -284,7 +340,7 @@ export class Workspace {
         else include(p)
       }
     }
-    visit('')
+    visit('', [])
     return { docs, includeAsset: (p: string) => (assets.delete(p) ? include(p) : undefined) }
   }
 }

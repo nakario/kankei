@@ -1,0 +1,422 @@
+import readline from 'node:readline'
+import { Workspace } from './storage'
+import { DurableOwner, Graph, TOOL_VERSION, VERSION, anchorAt, fail, stats } from './model'
+import {
+  accept,
+  createLink,
+  decide,
+  locate,
+  related,
+  remove,
+  resolveLocator,
+  review,
+} from './actions'
+import { indexWorkspace } from './relocate'
+import { writeLinkbase } from './linkbase'
+import { renderMarkdownReport } from './report'
+
+const DEFAULT_PROTOCOL_VERSION = '2025-03-26'
+
+export const MCP_TOOLS = [
+  {
+    name: 'index_workspace',
+    description:
+      'Re-index the workspace, reconcile committed .iflp/links.json against current files, and return graph statistics.',
+    inputSchema: {
+      type: 'object',
+      properties: {},
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'check_drift',
+    description:
+      'Reconcile committed links against current workspace files and report any drifted anchors or relations requiring review.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        format: {
+          type: 'string',
+          enum: ['json', 'markdown'],
+          description: 'Optional report format. Defaults to structured JSON.',
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'find_anchors',
+    description:
+      'Search indexed anchors by label query, workspace-relative file path, anchor kind, or UTF-8 byte offset.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'Case-insensitive substring match against anchor label.' },
+        path: { type: 'string', description: 'Workspace-relative file path (forward slashes).' },
+        kind: {
+          type: 'string',
+          enum: [
+            'definition',
+            'use',
+            'heading',
+            'paragraph',
+            'mention',
+            'url',
+            'request',
+            'selection',
+            'file',
+            'region',
+          ],
+        },
+        byte: { type: 'integer', minimum: 0, description: 'UTF-8 byte offset inside path.' },
+        limit: { type: 'integer', minimum: 1, maximum: 200, description: 'Maximum anchors to return (default 50).' },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'list_links',
+    description:
+      'List links connected to a specific anchor locator (or all links in the workspace) for impact analysis and reverse lookup.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        locator: {
+          type: 'string',
+          description:
+            'Anchor ID, path, path::unique quote, path::bytes=start,end, or image.png::xywh=x,y,w,h. Omit to list all links.',
+        },
+        direction: {
+          type: 'string',
+          enum: ['in', 'out', 'both'],
+          description: 'Direction relative to locator (default both).',
+        },
+        rel: { type: 'string', description: 'Filter by relation name (e.g. explains, verifies, illustrates, calls).' },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'create_link',
+    description:
+      'Create a durable external link between two spans across files without modifying source files, and persist to .iflp/links.json.',
+    inputSchema: {
+      type: 'object',
+      required: ['from', 'rel', 'to'],
+      properties: {
+        from: {
+          type: 'string',
+          description: 'Source locator (anchor ID, path, path::unique quote, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
+        },
+        rel: {
+          type: 'string',
+          description: 'Lowercase relation name (e.g. explains, specifies, verifies, illustrates, references, calls).',
+        },
+        to: {
+          type: 'string',
+          description: 'Target locator (anchor ID, path, path::unique quote, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
+        },
+        owner: {
+          type: 'string',
+          enum: ['agent', 'human'],
+          description: 'Link owner recorded in .iflp/links.json (default agent).',
+        },
+        note: {
+          type: 'string',
+          description: 'Human-readable rationale shown in Git PR diffs.',
+        },
+        evidence: { type: 'string', description: 'Optional technical provenance or evidence.' },
+        reviewedBy: { type: 'string', description: 'Optional reviewer identifier (e.g. agent or username).' },
+        shard: {
+          type: 'string',
+          description: 'Optional shard filename stem under .iflp/links/<shard>.json for large repositories.',
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'remove_link',
+    description: 'Delete a durable link by ID and update .iflp/links.json.',
+    inputSchema: {
+      type: 'object',
+      required: ['id'],
+      properties: {
+        id: { type: 'string', description: 'Link ID (e.g. l_...).' },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'list_reviews',
+    description:
+      'List all drifted anchors (with relocation candidates and tokens) and pending relations awaiting confirmation or retirement.',
+    inputSchema: {
+      type: 'object',
+      properties: {},
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'accept_anchor',
+    description:
+      'Resolve a drifted anchor by accepting a candidate index (0-based) or providing an explicit replacement locator, and persist to .iflp/links.json.',
+    inputSchema: {
+      type: 'object',
+      required: ['id', 'token'],
+      properties: {
+        id: { type: 'string', description: 'Anchor ID from list_reviews.' },
+        token: { type: 'string', description: 'Review token from list_reviews.' },
+        candidateIndex: {
+          type: 'integer',
+          minimum: 0,
+          description: '0-based candidate index from list_reviews.',
+        },
+        locator: {
+          type: 'string',
+          description: 'Explicit replacement locator (path, path::quote, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'decide_link',
+    description:
+      'Confirm or retire a pending relation after verifying both endpoints, recording an optional review note in .iflp/links.json for PR diff review.',
+    inputSchema: {
+      type: 'object',
+      required: ['id', 'token', 'decision'],
+      properties: {
+        id: { type: 'string', description: 'Link ID from list_reviews.' },
+        token: { type: 'string', description: 'Review token from list_reviews (reload after accept_anchor).' },
+        decision: { type: 'string', enum: ['confirm', 'retire'] },
+        note: { type: 'string', description: 'Why this relation was confirmed or retired (visible in Git PR diff).' },
+        reviewedBy: { type: 'string', description: 'Reviewer identifier (default agent).' },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'sync_links',
+    description:
+      'Re-index the workspace and write cleanly relocated durable links back to .iflp/links.json.',
+    inputSchema: {
+      type: 'object',
+      properties: {},
+      additionalProperties: false,
+    },
+  },
+] as const
+
+function requireStr(v: unknown, name: string) {
+  if (typeof v !== 'string' || !v) fail('badParams', 'Expected non-empty string for ' + name)
+  return v
+}
+
+async function ensureIndexed(ws: Workspace): Promise<Graph> {
+  if (!ws.hasIndex()) return indexWorkspace(ws)
+  return ws.load()
+}
+
+export async function callMcpTool(ws: Workspace, name: string, args: Record<string, any>) {
+  switch (name) {
+    case 'index_workspace': {
+      const g = await indexWorkspace(ws)
+      return { ...stats(g), diagnostics: g.diagnostics }
+    }
+    case 'check_drift': {
+      const g = await indexWorkspace(ws)
+      const s = stats(g)
+      const q = review(g)
+      const drifted = s.pendingAnchors > 0 || s.pendingLinks > 0 || s.diagnostics > 0
+      if (args.format === 'markdown') {
+        return { drifted, summary: s, markdown: renderMarkdownReport(g) }
+      }
+      return { drifted, summary: s, review: q, diagnostics: g.diagnostics }
+    }
+    case 'find_anchors': {
+      const g = await ensureIndexed(ws)
+      if (args.byte !== undefined) {
+        if (!Number.isSafeInteger(args.byte) || args.byte < 0) fail('badParams', 'Invalid byte offset')
+        const p = requireStr(args.path, 'path')
+        const r = g.resources.find((x) => x.path === p)
+        if (!r) fail('notFound', 'Unknown path: ' + p)
+        ws.current(p, r.revision)
+        return anchorAt(g, p, args.byte)
+      }
+      const query = typeof args.query === 'string' ? args.query.toLowerCase() : undefined
+      const limit = Number.isInteger(args.limit) && args.limit > 0 ? Math.min(args.limit, 200) : 50
+      return g.anchors
+        .filter(
+          (a) =>
+            (!args.path || a.path === args.path) &&
+            (!args.kind || a.kind === args.kind) &&
+            (!query || a.label.toLowerCase().includes(query)),
+        )
+        .slice(0, limit)
+    }
+    case 'list_links': {
+      const g = await ensureIndexed(ws)
+      if (args.locator) {
+        const id = resolveLocator(ws, g, requireStr(args.locator, 'locator'))
+        return related(ws, g, id, args.direction ?? 'both', args.rel)
+      }
+      const byId = new Map(g.anchors.map((a) => [a.id, a]))
+      return g.links
+        .filter((l) => !args.rel || l.rel === args.rel)
+        .map((link) => ({
+          link,
+          source: byId.get(link.source),
+          target: byId.get(link.target),
+        }))
+    }
+    case 'create_link': {
+      await ensureIndexed(ws)
+      const owner: DurableOwner = args.owner === 'human' ? 'human' : 'agent'
+      let createdId = ''
+      const link = await ws.update((g) => {
+        const from = locate(ws, g, requireStr(args.from, 'from'))
+        const to = locate(ws, g, requireStr(args.to, 'to'))
+        const l = createLink(ws, g, from, to, requireStr(args.rel, 'rel'), owner, {
+          note: args.note,
+          evidence: args.evidence,
+          reviewedBy: args.reviewedBy ?? owner,
+        })
+        createdId = l.id
+        return l
+      })
+      writeLinkbase(ws, ws.load(), { shard: args.shard, linkId: createdId })
+      return link
+    }
+    case 'remove_link': {
+      await ensureIndexed(ws)
+      const removed = await ws.update((g) => remove(g, requireStr(args.id, 'id')))
+      writeLinkbase(ws, ws.load())
+      return removed
+    }
+    case 'list_reviews': {
+      const g = await indexWorkspace(ws)
+      return review(g)
+    }
+    case 'accept_anchor': {
+      const id = requireStr(args.id, 'id')
+      const token = requireStr(args.token, 'token')
+      const hasIdx = args.candidateIndex !== undefined
+      const hasLoc = args.locator !== undefined
+      if (hasIdx === hasLoc) fail('badParams', 'Provide exactly one of candidateIndex or locator')
+      const updated = await ws.update((g) => {
+        const choice = hasIdx ? Number(args.candidateIndex) : locate(ws, g, requireStr(args.locator, 'locator'))
+        if (typeof choice === 'string') fail('badParams', 'Provide a file locator, not an anchor ID')
+        return accept(ws, g, id, token, choice)
+      })
+      writeLinkbase(ws, ws.load())
+      return updated
+    }
+    case 'decide_link': {
+      const id = requireStr(args.id, 'id')
+      const token = requireStr(args.token, 'token')
+      const decision = args.decision
+      if (decision !== 'confirm' && decision !== 'retire')
+        fail('badParams', 'decision must be confirm or retire')
+      const updated = await ws.update((g) =>
+        decide(ws, g, id, token, decision, {
+          note: args.note,
+          reviewedBy: args.reviewedBy ?? 'agent',
+        }),
+      )
+      writeLinkbase(ws, ws.load())
+      return updated
+    }
+    case 'sync_links': {
+      const g = await indexWorkspace(ws, { syncLinkbase: true })
+      return { synced: true, ...stats(g), diagnostics: g.diagnostics }
+    }
+    default:
+      fail('methodNotFound', 'Unknown MCP tool: ' + name)
+  }
+}
+
+export async function handleMcpMessage(ws: Workspace, line: string) {
+  let msg: any
+  try {
+    msg = JSON.parse(line)
+  } catch {
+    return { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }
+  }
+  if (!msg || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') {
+    return { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request' } }
+  }
+  // Notifications have no id and expect no response.
+  if (msg.id === undefined) return undefined
+
+  const base = { jsonrpc: '2.0', id: msg.id }
+  try {
+    switch (msg.method) {
+      case 'initialize': {
+        const requested = typeof msg.params?.protocolVersion === 'string' ? msg.params.protocolVersion : undefined
+        return {
+          ...base,
+          result: {
+            protocolVersion: requested || DEFAULT_PROTOCOL_VERSION,
+            capabilities: { tools: {} },
+            serverInfo: { name: 'stayline', version: TOOL_VERSION, iflp: VERSION },
+          },
+        }
+      }
+      case 'ping':
+        return { ...base, result: {} }
+      case 'tools/list':
+        return { ...base, result: { tools: MCP_TOOLS } }
+      case 'tools/call': {
+        const params = msg.params ?? {}
+        const toolName = requireStr(params.name, 'name')
+        const toolArgs = params.arguments && typeof params.arguments === 'object' ? params.arguments : {}
+        try {
+          const data = await callMcpTool(ws, toolName, toolArgs)
+          return {
+            ...base,
+            result: {
+              content: [{ type: 'text', text: JSON.stringify(data, null, 2) }],
+            },
+          }
+        } catch (err: any) {
+          return {
+            ...base,
+            result: {
+              isError: true,
+              content: [
+                {
+                  type: 'text',
+                  text: JSON.stringify({ code: err.code ?? 'error', message: err.message }, null, 2),
+                },
+              ],
+            },
+          }
+        }
+      }
+      default:
+        return {
+          ...base,
+          error: { code: -32601, message: 'Method not found: ' + msg.method },
+        }
+    }
+  } catch (e: any) {
+    return {
+      ...base,
+      error: {
+        code: e.code === 'badParams' ? -32602 : -32603,
+        message: e.message ?? 'Internal error',
+      },
+    }
+  }
+}
+
+export async function serveMcp(ws: Workspace) {
+  const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity })
+  for await (const line of rl) {
+    if (!line.trim()) continue
+    const result = await handleMcpMessage(ws, line)
+    if (result) process.stdout.write(JSON.stringify(result) + '\n')
+  }
+}

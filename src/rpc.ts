@@ -1,8 +1,9 @@
 import readline from 'node:readline'
 import { Workspace } from './storage'
-import { VERSION, fail, stats, anchorAt, findAnchor } from './model'
+import { DurableOwner, VERSION, fail, stats, anchorAt, findAnchor } from './model'
 import { accept, createLink, decide, related, remove, review, validateWorkspace, verify } from './actions'
 import { indexWorkspace } from './relocate'
+import { listLinkbaseFiles, writeLinkbase } from './linkbase'
 
 export const methods = [
   'initialize',
@@ -21,6 +22,9 @@ export const methods = [
 function string(x: unknown) {
   if (typeof x !== 'string' || !x) fail('badParams', 'Expected a non-empty string')
   return x
+}
+function syncIfLinkbase(ws: Workspace) {
+  if (listLinkbaseFiles(ws).length) writeLinkbase(ws, ws.load())
 }
 export async function dispatch(ws: Workspace, method: string, p: Record<string, any>) {
   switch (method) {
@@ -57,26 +61,52 @@ export async function dispatch(ws: Workspace, method: string, p: Record<string, 
     }
     case 'link/list':
       return related(ws, ws.load(), string(p.id), p.direction, p.rel)
-    case 'link/create':
-      return ws.update((g) => createLink(ws, g, p.source, p.target, string(p.rel)))
-    case 'link/remove':
-      return ws.update((g) => remove(g, string(p.id)))
+    case 'link/create': {
+      const owner: DurableOwner = p.owner === 'agent' ? 'agent' : 'human'
+      const res = await ws.update((g) =>
+        createLink(ws, g, p.source, p.target, string(p.rel), owner, {
+          note: p.note,
+          evidence: p.evidence,
+          reviewedBy: p.reviewedBy,
+        }),
+      )
+      syncIfLinkbase(ws)
+      return res
+    }
+    case 'link/remove': {
+      const res = await ws.update((g) => remove(g, string(p.id)))
+      syncIfLinkbase(ws)
+      return res
+    }
     case 'adapter/references': {
       if (!Array.isArray(p.references) || p.references.length > 500)
         fail('badParams', 'Expected up to 500 references')
-      return ws.update((g) =>
+      const res = await ws.update((g) =>
         p.references.map((r: any) => {
           if (!r) fail('badParams', 'Expected source and target')
           return createLink(ws, g, r.source, r.target, 'references', 'lsp')
         }),
       )
+      syncIfLinkbase(ws)
+      return res
     }
     case 'review/list':
       return review(ws.load())
-    case 'review/accept':
-      return ws.update((g) => accept(ws, g, string(p.id), string(p.token), p.choice))
-    case 'review/decide':
-      return ws.update((g) => decide(ws, g, string(p.id), string(p.token), p.decision))
+    case 'review/accept': {
+      const res = await ws.update((g) => accept(ws, g, string(p.id), string(p.token), p.choice))
+      syncIfLinkbase(ws)
+      return res
+    }
+    case 'review/decide': {
+      const res = await ws.update((g) =>
+        decide(ws, g, string(p.id), string(p.token), p.decision, {
+          note: p.note,
+          reviewedBy: p.reviewedBy,
+        }),
+      )
+      syncIfLinkbase(ws)
+      return res
+    }
     default:
       fail('methodNotFound', 'Unknown IFLP method')
   }

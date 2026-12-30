@@ -5,15 +5,24 @@ import {
   Graph,
   Link,
   TextBinding,
+  VERSION,
   durable,
+  empty,
   fresh,
   pair,
   shape,
   fail,
 } from './model'
 import { Document } from './document'
-import { Workspace } from './storage'
-import { discover } from './adapters'
+import { Workspace, checkGraph } from './storage'
+import { discover, loadParseCache, saveParseCache } from './adapters'
+import {
+  hydrateGraph,
+  linkbaseDigest,
+  readSyncMarker,
+  writeLinkbase,
+  writeSyncMarker,
+} from './linkbase'
 
 function group<T>(items: T[], key: (x: T) => string) {
   const m = new Map<string, T[]>()
@@ -192,90 +201,122 @@ function matchDocument(
   return result
 }
 
-export async function indexWorkspace(ws: Workspace) {
-  return ws.update(async (g) => {
-    const policy = ws.policy()
-    const diagnostics: Graph['diagnostics'] = []
-    const retained = new Set(g.links.filter(durable).flatMap((l) => [l.source, l.target]))
-    const extra = new Set(g.anchors.filter((a) => retained.has(a.id)).map((a) => a.path))
-    const { docs, includeAsset } = ws.scan(extra, diagnostics)
-    const { all, edges } = await discover(docs, ws.config(), includeAsset)
-    const oldFiles = new Set(g.resources.map((d) => d.path))
-    const freshFiles = group(
-      [...docs.values()].filter((d) => !oldFiles.has(d.path)),
-      (d) => d.info.revision,
-    )
-    const gone = group(
-      g.resources.filter((d) => !docs.has(d.path)),
-      (d) => d.revision,
-    )
-    const moved = new Map<string, string>()
-    for (const [rev, prev] of gone) {
-      const possible = freshFiles.get(rev)
-      if (prev.length === 1 && possible?.length === 1 && possible[0].info.format === prev[0].format)
-        moved.set(prev[0].path, possible[0].path)
+async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Promise<Graph> {
+  const policy = ws.policy()
+  const diagnostics: Graph['diagnostics'] = []
+  const retained = new Set(g.links.filter(durable).flatMap((l) => [l.source, l.target]))
+  const extra = new Set(g.anchors.filter((a) => retained.has(a.id)).map((a) => a.path))
+  const { docs, includeAsset } = ws.scan(extra, diagnostics)
+  const cache = loadParseCache(ws.dir)
+  const { all, edges, nextCache } = await discover(docs, ws.config(), includeAsset, cache)
+  const oldFiles = new Set(g.resources.map((d) => d.path))
+  const freshFiles = group(
+    [...docs.values()].filter((d) => !oldFiles.has(d.path)),
+    (d) => d.info.revision,
+  )
+  const gone = group(
+    g.resources.filter((d) => !docs.has(d.path)),
+    (d) => d.revision,
+  )
+  const moved = new Map<string, string>()
+  for (const [rev, prev] of gone) {
+    const possible = freshFiles.get(rev)
+    if (prev.length === 1 && possible?.length === 1 && possible[0].info.format === prev[0].format)
+      moved.set(prev[0].path, possible[0].path)
+  }
+  const before = group(
+    g.anchors.map((a) => ({
+      ...a,
+      path: moved.get(a.path) ?? a.path,
+      label: a.kind === 'file' ? (moved.get(a.path) ?? a.label) : a.label,
+    })),
+    (a) => a.path,
+  )
+  const oldById = new Map(g.anchors.map((a) => [a.id, a]))
+  const failed = new Set<string>()
+  for (const f of all.values()) {
+    diagnostics.push(...f.diagnostics)
+    if (f.diagnostics.some((d) => d.message.startsWith('Syntax error'))) failed.add(f.path)
+  }
+  const preserved = g.links.filter(
+    (l) => durable(l) || [l.source, l.target].some((id) => failed.has(oldById.get(id)!.path)),
+  )
+  const pinned = new Set(preserved.flatMap((l) => [l.source, l.target]))
+  const changed = new Set<string>()
+  const anchors: Anchor[] = []
+  for (const [p, f] of all) {
+    anchors.push(...f.items, ...matchDocument(f.doc, before.get(p) ?? [], f.items, pinned, changed))
+  }
+  for (const [p, old] of before)
+    if (!docs.has(p)) {
+      for (const a of old)
+        if (pinned.has(a.id)) {
+          anchors.push(pending(a, 'File missing, ignored or unavailable'))
+          changed.add(a.id)
+        }
     }
-    const before = group(
-      g.anchors.map((a) => ({
-        ...a,
-        path: moved.get(a.path) ?? a.path,
-        label: a.kind === 'file' ? (moved.get(a.path) ?? a.label) : a.label,
-      })),
-      (a) => a.path,
+  const current = new Map(anchors.map((a) => [a.id, a]))
+  const links: Link[] = preserved.map((l) => {
+    const stale = [l.source, l.target].some(
+      (id) =>
+        changed.has(id) ||
+        current.get(id)?.status !== 'resolved' ||
+        (l.owner === 'lsp' && oldById.get(id)?.binding.revision !== current.get(id)?.binding.revision),
     )
-    const oldById = new Map(g.anchors.map((a) => [a.id, a]))
-    const failed = new Set<string>()
-    for (const f of all.values()) {
-      diagnostics.push(...f.diagnostics)
-      if (f.diagnostics.some((d) => d.message.startsWith('Syntax error'))) failed.add(f.path)
-    }
-    const preserved = g.links.filter(
-      (l) => durable(l) || [l.source, l.target].some((id) => failed.has(oldById.get(id)!.path)),
-    )
-    const pinned = new Set(preserved.flatMap((l) => [l.source, l.target]))
-    const changed = new Set<string>()
-    const anchors: Anchor[] = []
-    for (const [p, f] of all) {
-      anchors.push(...f.items, ...matchDocument(f.doc, before.get(p) ?? [], f.items, pinned, changed))
-    }
-    for (const [p, old] of before)
-      if (!docs.has(p)) {
-        for (const a of old)
-          if (pinned.has(a.id)) {
-            anchors.push(pending(a, 'File missing, ignored or unavailable'))
-            changed.add(a.id)
-          }
-      }
-    const current = new Map(anchors.map((a) => [a.id, a]))
-    const links: Link[] = preserved.map((l) => {
-      const stale = [l.source, l.target].some(
-        (id) =>
-          changed.has(id) ||
-          current.get(id)?.status !== 'resolved' ||
-          (l.owner === 'lsp' && oldById.get(id)?.binding.revision !== current.get(id)?.binding.revision),
-      )
-      if (l.status === 'retired') return l
-      return stale || !durable(l) ? { ...l, status: 'review' } : l
-    })
-    const known = new Set(links.map(pair))
-    const priorLinks = new Map(g.links.map((l) => [pair(l), l.id]))
-    for (const { source, target, owner, rel, evidence } of edges) {
-      const e = { source: source.id, target: target.id, owner, rel }
-      const k = pair(e)
-      if (known.has(k) || e.source === e.target) continue
-      known.add(k)
-      links.push({ ...e, id: priorLinks.get(k) ?? fresh('l'), status: 'active', evidence })
-    }
-    // Re-read before committing. Consumers also check the revision at navigation time.
-    for (const d of docs.values()) ws.current(d.path, d.info.revision)
-    if (policy !== ws.policy()) fail('revisionMismatch', 'Configuration changed during indexing')
-    Object.assign(g, {
-      policy,
-      resources: [...docs.values()].map((d) => d.info),
-      anchors,
-      links,
-      diagnostics,
-    })
+    if (l.status === 'retired') return l
+    return stale || !durable(l) ? { ...l, status: 'review' } : l
+  })
+  const known = new Set(links.map(pair))
+  const priorLinks = new Map(g.links.map((l) => [pair(l), l.id]))
+  for (const { source, target, owner, rel, evidence } of edges) {
+    const e = { source: source.id, target: target.id, owner, rel }
+    const k = pair(e)
+    if (known.has(k) || e.source === e.target) continue
+    known.add(k)
+    links.push({ ...e, id: priorLinks.get(k) ?? fresh('l'), status: 'active', evidence })
+  }
+  // Re-read before committing. Consumers also check the revision at navigation time.
+  for (const d of docs.values()) ws.current(d.path, d.info.revision)
+  if (policy !== ws.policy()) fail('revisionMismatch', 'Configuration changed during indexing')
+  if (writeCache) saveParseCache(ws.dir, nextCache)
+  return {
+    iflp: VERSION,
+    policy,
+    resources: [...docs.values()].map((d) => d.info),
+    anchors,
+    links,
+    diagnostics,
+  }
+}
+
+export async function reconcileWorkspace(ws: Workspace): Promise<Graph> {
+  const hasIndex = ws.hasIndex()
+  const local = hasIndex ? ws.load() : empty()
+  const digest = linkbaseDigest(ws)
+  const shouldHydrate = !!digest && (!hasIndex || readSyncMarker(ws) !== digest)
+  const base = hydrateGraph(ws, local, shouldHydrate)
+  const next = await reconcileGraph(ws, base, false)
+  checkGraph(next)
+  return next
+}
+
+export async function indexWorkspace(
+  ws: Workspace,
+  options?: { syncLinkbase?: boolean },
+): Promise<Graph> {
+  const hasIndex = ws.hasIndex()
+  const digest = linkbaseDigest(ws)
+  const shouldHydrate = !!digest && (!hasIndex || readSyncMarker(ws) !== digest)
+  const graph = await ws.update(async (g) => {
+    const base = hydrateGraph(ws, g, shouldHydrate)
+    const next = await reconcileGraph(ws, base, true)
+    Object.assign(g, next)
     return g
   }, true)
+  if (options?.syncLinkbase) {
+    writeLinkbase(ws, graph)
+  } else if (digest) {
+    writeSyncMarker(ws, digest)
+  }
+  return graph
 }

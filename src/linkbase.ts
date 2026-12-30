@@ -1,0 +1,297 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { randomUUID } from 'node:crypto'
+import { Anchor, Graph, Link, Resource, VERSION, durable, empty, fail, hash, pair } from './model'
+import { Workspace, checkGraph, readGraph } from './storage'
+
+export const LINKS_FILE = 'links.json'
+export const LINKS_DIR = 'links'
+const SYNC_MARKER = '.linkbase-sync'
+const SHARD_NAME = /^[a-z0-9][a-z0-9._-]{0,63}$/
+
+function anchorSortKey(a: Anchor) {
+  const start = a.binding.kind === 'text' ? a.binding.start : -1
+  return [a.path, String(start).padStart(12, '0'), a.id].join('\0')
+}
+
+function compareText(a: string, b: string) {
+  return a < b ? -1 : a > b ? 1 : 0
+}
+
+export function canonicalize(g: Graph, filter?: (l: Link) => boolean): Graph {
+  const links = g.links.filter((l) => durable(l) && (!filter || filter(l)))
+  const ids = new Set(links.flatMap((l) => [l.source, l.target]))
+  const anchors = g.anchors.filter((a) => ids.has(a.id)).sort((a, b) => compareText(anchorSortKey(a), anchorSortKey(b)))
+  const byId = new Map(anchors.map((a) => [a.id, a]))
+  const paths = new Set(anchors.map((a) => a.path))
+  const resources = g.resources
+    .filter((r) => paths.has(r.path))
+    .sort((a, b) => compareText(a.path, b.path))
+  const sortedLinks = [...links].sort((a, b) => {
+    const sa = byId.get(a.source)?.path ?? ''
+    const sb = byId.get(b.source)?.path ?? ''
+    const ta = byId.get(a.target)?.path ?? ''
+    const tb = byId.get(b.target)?.path ?? ''
+    return (
+      compareText(sa, sb) ||
+      compareText(a.rel, b.rel) ||
+      compareText(ta, tb) ||
+      compareText(a.id, b.id)
+    )
+  })
+  return {
+    iflp: VERSION,
+    resources,
+    anchors,
+    links: sortedLinks,
+    diagnostics: [],
+  }
+}
+
+export function listLinkbaseFiles(ws: Workspace): string[] {
+  const files: string[] = []
+  const mainFile = path.join(ws.dir, LINKS_FILE)
+  if (fs.existsSync(mainFile)) {
+    const st = fs.lstatSync(mainFile)
+    if (st.isSymbolicLink() || !st.isFile()) fail('unsafePath', '.iflp/links.json must be a regular file')
+    files.push(mainFile)
+  }
+  const shardDir = path.join(ws.dir, LINKS_DIR)
+  if (fs.existsSync(shardDir)) {
+    const st = fs.lstatSync(shardDir)
+    if (st.isSymbolicLink() || !st.isDirectory()) fail('unsafePath', '.iflp/links must be a directory')
+    for (const entry of fs.readdirSync(shardDir, { withFileTypes: true }).sort((a, b) => compareText(a.name, b.name))) {
+      if (entry.name.startsWith('.')) continue
+      if (!entry.name.endsWith('.json') && !entry.name.endsWith('.iflp')) continue
+      if (entry.isSymbolicLink() || !entry.isFile())
+        fail('unsafePath', 'Shard must be a regular file: ' + entry.name)
+      files.push(path.join(shardDir, entry.name))
+    }
+  }
+  return files
+}
+
+export function linkbaseDigest(ws: Workspace): string | undefined {
+  const files = listLinkbaseFiles(ws)
+  if (!files.length) return undefined
+  const parts = files.map((file) => path.relative(ws.dir, file) + '\0' + hash(fs.readFileSync(file)))
+  return hash(parts.join('\n'))
+}
+
+export function readSyncMarker(ws: Workspace): string | undefined {
+  const marker = path.join(ws.dir, SYNC_MARKER)
+  try {
+    if (fs.lstatSync(marker).isSymbolicLink()) return undefined
+    return fs.readFileSync(marker, 'utf8').trim() || undefined
+  } catch {
+    return undefined
+  }
+}
+
+export function writeSyncMarker(ws: Workspace, digest: string) {
+  fs.mkdirSync(ws.dir, { recursive: true })
+  fs.writeFileSync(path.join(ws.dir, SYNC_MARKER), digest + '\n', { mode: 0o600 })
+}
+
+export type LoadedLinkbase = {
+  present: boolean
+  files: string[]
+  resources: Resource[]
+  anchors: Anchor[]
+  links: Link[]
+  shardByLinkId: Map<string, string>
+}
+
+export function loadLinkbase(ws: Workspace): LoadedLinkbase {
+  const files = listLinkbaseFiles(ws)
+  if (!files.length) {
+    return { present: false, files: [], resources: [], anchors: [], links: [], shardByLinkId: new Map() }
+  }
+  const resources = new Map<string, Resource>()
+  const anchors = new Map<string, Anchor>()
+  const links: Link[] = []
+  const linkIds = new Set<string>()
+  const linkPairs = new Set<string>()
+  const shardByLinkId = new Map<string, string>()
+
+  for (const file of files) {
+    const g = readGraph(file)
+    if (g.links.some((l) => !durable(l))) {
+      fail('invalidGraph', 'Linkbase file must contain only durable links: ' + path.basename(file))
+    }
+    const relFile = path.relative(ws.dir, file)
+    const idMap = new Map<string, string>()
+    for (const r of g.resources) {
+      if (!resources.has(r.path)) resources.set(r.path, r)
+    }
+    for (const a of g.anchors) {
+      if (anchors.has(a.id)) {
+        idMap.set(a.id, a.id)
+      } else {
+        anchors.set(a.id, a)
+        idMap.set(a.id, a.id)
+      }
+    }
+    for (const l of g.links) {
+      const mapped: Link = { ...l, source: idMap.get(l.source) ?? l.source, target: idMap.get(l.target) ?? l.target }
+      if (linkIds.has(mapped.id) || linkPairs.has(pair(mapped))) continue
+      linkIds.add(mapped.id)
+      linkPairs.add(pair(mapped))
+      links.push(mapped)
+      shardByLinkId.set(mapped.id, relFile)
+    }
+  }
+  return {
+    present: true,
+    files,
+    resources: [...resources.values()],
+    anchors: [...anchors.values()],
+    links,
+    shardByLinkId,
+  }
+}
+
+/**
+ * Hydrate committed linkbase entries into a pre-reconciliation workspace graph.
+ * When replaceDurable is true (fresh clone, CI, or external git pull/checkout),
+ * durable links in the local cache are replaced with the committed linkbase.
+ */
+export function hydrateGraph(ws: Workspace, local: Graph, replaceDurable: boolean): Graph {
+  const lb = loadLinkbase(ws)
+  if (!lb.present) return local
+  if (!replaceDurable) return local
+
+  const generatedLinks = local.links.filter((l) => !durable(l))
+  const generatedIds = new Set(generatedLinks.flatMap((l) => [l.source, l.target]))
+  const resourceMap = new Map<string, Resource>()
+  for (const r of local.resources) resourceMap.set(r.path, r)
+  for (const r of lb.resources) {
+    if (!resourceMap.has(r.path)) resourceMap.set(r.path, r)
+  }
+
+  const anchorMap = new Map<string, Anchor>()
+  for (const a of local.anchors) {
+    if (generatedIds.has(a.id) || !['selection', 'region', 'file'].includes(a.kind)) {
+      anchorMap.set(a.id, a)
+    }
+  }
+  for (const a of lb.anchors) {
+    anchorMap.set(a.id, a)
+  }
+
+  const links: Link[] = [...lb.links]
+  const seenPairs = new Set(links.map(pair))
+  for (const l of generatedLinks) {
+    if (!seenPairs.has(pair(l)) && anchorMap.has(l.source) && anchorMap.has(l.target)) {
+      seenPairs.add(pair(l))
+      links.push(l)
+    }
+  }
+
+  return {
+    iflp: VERSION,
+    policy: local.policy,
+    resources: [...resourceMap.values()],
+    anchors: [...anchorMap.values()],
+    links,
+    diagnostics: local.diagnostics,
+  }
+}
+
+function writeJsonAtomic(filePath: string, data: Graph) {
+  checkGraph(data)
+  const dir = path.dirname(filePath)
+  fs.mkdirSync(dir, { recursive: true })
+  const tmp = path.join(dir, '.' + randomUUID() + '.tmp')
+  try {
+    fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\n', { mode: 0o644, flag: 'wx' })
+    fs.renameSync(tmp, filePath)
+  } finally {
+    try {
+      fs.unlinkSync(tmp)
+    } catch {}
+  }
+}
+
+export function writeLinkbase(ws: Workspace, g: Graph, options?: { shard?: string; linkId?: string; force?: boolean }) {
+  const existingFiles = listLinkbaseFiles(ws)
+  const hasDurable = g.links.some(durable)
+  if (!hasDurable && !existingFiles.length && !options?.force && !options?.shard) return
+
+  if (options?.shard !== undefined) {
+    if (!SHARD_NAME.test(options.shard))
+      fail('unsafePath', 'Shard name must match ^[a-z0-9][a-z0-9._-]{0,63}$')
+  }
+
+  const loaded = loadLinkbase(ws)
+  const shardMap = new Map(loaded.shardByLinkId)
+  if (options?.shard && options.linkId) {
+    shardMap.set(options.linkId, path.join(LINKS_DIR, options.shard + '.json'))
+  }
+
+  const shardDir = path.join(ws.dir, LINKS_DIR)
+  const hasShardFiles = existingFiles.some((f) => path.dirname(f) === shardDir) || !!options?.shard
+  if (!hasShardFiles) {
+    const out = canonicalize(g)
+    writeJsonAtomic(path.join(ws.dir, LINKS_FILE), out)
+  } else {
+    // Group durable links by target file; unassigned links default to links.json.
+    const groups = new Map<string, Set<string>>()
+    for (const f of existingFiles) {
+      groups.set(path.relative(ws.dir, f), new Set())
+    }
+    for (const l of g.links.filter(durable)) {
+      const target = shardMap.get(l.id) ?? LINKS_FILE
+      if (!groups.has(target)) groups.set(target, new Set())
+      groups.get(target)!.add(l.id)
+    }
+    if (options?.force && !groups.has(LINKS_FILE)) {
+      groups.set(LINKS_FILE, new Set())
+    }
+    for (const [relFile, ids] of groups) {
+      const out = canonicalize(g, (l) => ids.has(l.id))
+      writeJsonAtomic(path.join(ws.dir, relFile), out)
+    }
+  }
+
+  const digest = linkbaseDigest(ws)
+  if (digest) writeSyncMarker(ws, digest)
+}
+
+export function initLinkbase(ws: Workspace): { createdLinksFile: boolean; gitignoreUpdated: boolean } {
+  fs.mkdirSync(ws.dir, { recursive: true })
+  let createdLinksFile = false
+  const mainFile = path.join(ws.dir, LINKS_FILE)
+  if (!listLinkbaseFiles(ws).length) {
+    writeJsonAtomic(mainFile, empty())
+    createdLinksFile = true
+  }
+  const digest = linkbaseDigest(ws)
+  if (digest) writeSyncMarker(ws, digest)
+
+  // Ensure local cache files in .iflp/ are gitignored while keeping .iflp/links.json tracked.
+  const gitignorePath = path.join(ws.root, '.gitignore')
+  const entries = [
+    '.iflp/index.json',
+    '.iflp/parse-cache.json',
+    '.iflp/write.lock',
+    '.iflp/.linkbase-sync',
+    '.iflp/.*.tmp',
+    '.iflp/*.tmp',
+  ]
+  let existing = ''
+  let gitignoreUpdated = false
+  if (fs.existsSync(gitignorePath) && !fs.lstatSync(gitignorePath).isSymbolicLink()) {
+    existing = fs.readFileSync(gitignorePath, 'utf8')
+  }
+  const lines = new Set(existing.split(/\r?\n/).map((l) => l.trim()))
+  // Only add specific cache entries if the repo doesn't already ignore all of .iflp/
+  const missing = entries.filter((e) => !lines.has(e))
+  if (missing.length && !lines.has('.iflp/') && !lines.has('.iflp')) {
+    const prefix = existing && !existing.endsWith('\n') ? '\n' : ''
+    const block = (existing ? prefix + '\n' : '') + '# Stayline / IFLP local cache (keep .iflp/links.json in Git)\n' + missing.join('\n') + '\n'
+    fs.writeFileSync(gitignorePath, existing + block, 'utf8')
+    gitignoreUpdated = true
+  }
+  return { createdLinksFile, gitignoreUpdated }
+}

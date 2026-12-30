@@ -13,10 +13,10 @@ root = Path(__file__).resolve().parents[1]
 artifacts = root / "artifacts"
 artifacts.mkdir(exist_ok=True)
 version = json.loads((root / "package.json").read_text())["version"]
-name = "iflp-" + version
+name = "stayline-" + version
 vsix = artifacts / (name + ".vsix")
 full = artifacts / (name + ".zip")
-npm = artifacts / ("iflp-cli-" + version + ".tgz")
+npm = artifacts / ("stayline-cli-" + version + ".tgz")
 
 with zipfile.ZipFile(vsix) as z:
     assert z.testzip() is None
@@ -31,11 +31,11 @@ with zipfile.ZipFile(vsix) as z:
     assert json.loads(z.read("extension/package.json"))["version"] == version
 
 manifest = {
-    "name": "iflp-cli", "version": version, "private": True,
-    "description": "IFLP local reference CLI",
-    "license": "SEE LICENSE IN LICENSE.txt",
+    "name": "stayline", "version": version,
+    "description": "Keep code, specs, tests, and screenshots from drifting — powered by IFLP",
+    "license": "MIT",
     "engines": {"node": ">=20.19"},
-    "bin": {"iflp": "./dist/cli.cjs"},
+    "bin": {"stayline": "./dist/cli.cjs", "iflp": "./dist/cli.cjs"},
     "main": "dist/core.cjs",
 }
 with tarfile.open(npm, "w:gz", format=tarfile.PAX_FORMAT) as tar:
@@ -49,16 +49,16 @@ with tarfile.open(npm, "w:gz", format=tarfile.PAX_FORMAT) as tar:
     for file in sorted((root / "dist").rglob("*")):
         if file.is_file():
             add(file.relative_to(root).as_posix(), file.read_bytes())
-    for filename in ["README.md", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt", "schema/iflp.schema.json"]:
+    for filename in ["README.md", "README.ja.md", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt", "schema/iflp.schema.json", "action.yml", "scripts/action.mjs", "skills/stayline/SKILL.md"]:
         add(filename, (root / filename).read_bytes())
 
 paths = [root / s for s in [
     ".gitattributes", ".gitignore", ".prettierrc", "package.json", "package-lock.json",
     "tsconfig.json", "scenario.json", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt",
-    "CONTRIBUTING.md", "README.md", "CHANGELOG.md", "IFLP.md", "SECURITY.md",
+    "CONTRIBUTING.md", "README.md", "README.ja.md", "CHANGELOG.md", "IFLP.md", "SECURITY.md", "action.yml",
 ]]
 for folder in ["src", "docs", "dist", "examples", "assets", "schema", "licenses", "test",
-               "tools", "extension", "site", "scripts", ".vscode"]:
+               "tools", "extension", "site", "scripts", "skills", ".vscode"]:
     for p in sorted((root / folder).rglob("*")):
         rel = p.relative_to(root)
         if any(q in rel.parts for q in (".iflp", "__pycache__", "node_modules", ".git", ".env")):

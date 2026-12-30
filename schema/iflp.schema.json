@@ -1,11 +1,11 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "IFLP 0.2 workspace graph",
+  "title": "IFLP 0.3 workspace graph",
   "type": "object",
   "additionalProperties": false,
   "required": ["iflp", "resources", "anchors", "links", "diagnostics"],
   "properties": {
-    "iflp": { "const": "0.2" },
+    "iflp": { "enum": ["0.2", "0.3"] },
     "policy": { "$ref": "#/definitions/revision" },
     "resources": { "type": "array", "items": { "$ref": "#/definitions/resource" } },
     "anchors": { "type": "array", "items": { "$ref": "#/definitions/anchor" } },
@@ -121,10 +121,12 @@
         "id": { "$ref": "#/definitions/id" },
         "source": { "$ref": "#/definitions/id" },
         "target": { "$ref": "#/definitions/id" },
-        "owner": { "enum": ["human", "syntax", "http", "markdown", "mentions", "lsp"] },
+        "owner": { "enum": ["human", "agent", "syntax", "http", "markdown", "mentions", "lsp"] },
         "rel": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{0,63}$" },
         "status": { "enum": ["active", "review", "retired"] },
-        "evidence": { "type": "string" }
+        "evidence": { "type": "string", "maxLength": 2000 },
+        "note": { "type": "string", "maxLength": 2000 },
+        "reviewedBy": { "type": "string", "maxLength": 120 }
       }
     }
   }

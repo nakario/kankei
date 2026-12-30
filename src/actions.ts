@@ -2,6 +2,7 @@ import { isDeepStrictEqual } from 'node:util'
 import {
   Anchor,
   Binding,
+  DurableOwner,
   Endpoint,
   Graph,
   Link,
@@ -18,6 +19,21 @@ import {
 } from './model'
 import { Workspace, reviewKey, checkGraph } from './storage'
 import { Document } from './document'
+import { canonicalize } from './linkbase'
+
+export type LinkMeta = {
+  evidence?: string
+  note?: string
+  reviewedBy?: string
+}
+
+function cleanMeta(value: string | undefined, max: number, field: string) {
+  if (value === undefined) return undefined
+  const trimmed = value.trim()
+  if (!trimmed) return undefined
+  if (trimmed.length > max) fail('badParams', field + ' exceeds ' + max + ' characters')
+  return trimmed
+}
 
 export function verify(ws: Workspace, a: Anchor) {
   if (a.status !== 'resolved') fail('needsReview', 'Confirm the anchor location first: ' + a.id)
@@ -62,18 +78,37 @@ export function createLink(
   from: Endpoint,
   to: Endpoint,
   rel: string,
-  owner: 'human' | 'lsp' = 'human',
+  owner: DurableOwner = 'human',
+  meta?: LinkMeta,
 ) {
+  if (!['human', 'agent', 'lsp'].includes(owner))
+    fail('badParams', 'Owner must be human, agent, or lsp')
   if (typeof rel !== 'string' || !/^[a-z][a-z0-9._-]{0,63}$/.test(rel))
     fail('badRelation', 'Use a lowercase relation, e.g. explains')
   const source = endpoint(ws, g, from),
     target = endpoint(ws, g, to)
   if (source.id === target.id) fail('badLink', 'Use different endpoints')
-  const link: Link = { id: fresh('l'), source: source.id, target: target.id, owner, rel, status: 'active' }
+  const evidence = cleanMeta(meta?.evidence, 2000, 'evidence')
+  const note = cleanMeta(meta?.note, 2000, 'note')
+  const reviewedBy = cleanMeta(meta?.reviewedBy, 120, 'reviewedBy')
+  const link: Link = {
+    id: fresh('l'),
+    source: source.id,
+    target: target.id,
+    owner,
+    rel,
+    status: 'active',
+    ...(evidence ? { evidence } : {}),
+    ...(note ? { note } : {}),
+    ...(reviewedBy ? { reviewedBy } : {}),
+  }
   const exists = g.links.find((l) => pair(l) === pair(link))
   if (exists) {
     if (exists.status !== 'active')
       fail('needsReview', 'Link exists with status ' + exists.status + ': ' + exists.id)
+    if (evidence) exists.evidence = evidence
+    if (note) exists.note = note
+    if (reviewedBy) exists.reviewedBy = reviewedBy
     return exists
   }
   g.links.push(link)
@@ -156,18 +191,29 @@ export function accept(
   // Location approval deliberately does not approve any relation.
   return a
 }
-export function decide(ws: Workspace, g: Graph, id: string, token: string, decision: 'confirm' | 'retire') {
+export function decide(
+  ws: Workspace,
+  g: Graph,
+  id: string,
+  token: string,
+  decision: 'confirm' | 'retire',
+  meta?: { note?: string; reviewedBy?: string },
+) {
   const l = findLink(g, id),
     source = findAnchor(g, l.source),
     target = findAnchor(g, l.target)
   expectToken(reviewKey([l, source, target]), token)
   if (!durable(l) || l.status !== 'review') fail('badState', 'Only pending durable relations can be reviewed')
+  const note = cleanMeta(meta?.note, 2000, 'note')
+  const reviewedBy = cleanMeta(meta?.reviewedBy, 120, 'reviewedBy')
   if (decision === 'confirm') {
     verify(ws, source)
     verify(ws, target)
     l.status = 'active'
   } else if (decision === 'retire') l.status = 'retired'
   else fail('badChoice', 'Use confirm or retire')
+  if (note) l.note = note
+  if (reviewedBy) l.reviewedBy = reviewedBy
   return l
 }
 export function remove(g: Graph, id: string) {
@@ -226,17 +272,7 @@ export function validateWorkspace(ws: Workspace, g: Graph) {
   return true
 }
 export function portable(g: Graph): Graph {
-  const links = g.links.filter(durable)
-  const ids = new Set(links.flatMap((l) => [l.source, l.target]))
-  const anchors = g.anchors.filter((a) => ids.has(a.id))
-  const paths = new Set(anchors.map((a) => a.path))
-  return {
-    iflp: g.iflp,
-    resources: g.resources.filter((d) => paths.has(d.path)),
-    anchors,
-    links,
-    diagnostics: [],
-  }
+  return canonicalize(g)
 }
 export function merge(ws: Workspace, g: Graph, input: Graph) {
   checkGraph(input)

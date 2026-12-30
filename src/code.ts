@@ -29,6 +29,8 @@ const children = (n: SyntaxNode) =>
 const descendants = (n: SyntaxNode, types: string[]) =>
   n.descendantsOfType(types).filter((x): x is SyntaxNode => !!x)
 const leafName = (n: SyntaxNode | null) => (n?.type === 'identifier' ? n : null)
+const methodName = (n: SyntaxNode | null) =>
+  n && (n.type === 'identifier' || n.type === 'property_identifier') ? n : null
 function literal(n: SyntaxNode | undefined | null) {
   if (!n) return undefined
   return n.text.match(/^["'](\/[a-zA-Z0-9_.~/-]*)["']$/)?.[1]
@@ -46,6 +48,11 @@ function imports(f: Facts, n: SyntaxNode) {
   if (n.type === 'import_statement') {
     const source = field(n, 'source')?.text.slice(1, -1)
     if (!source?.startsWith('.')) return
+    const clause = children(n).find((c) => c.type === 'import_clause')
+    if (clause) {
+      const defId = children(clause).find((c) => c.type === 'identifier')
+      if (defId) f.imports.push({ name: 'default', local: defId.text, module: source, isDefault: true })
+    }
     for (const child of descendants(n, ['import_specifier'])) {
       const name = field(child, 'name')?.text
       if (name) f.imports.push({ name, local: field(child, 'alias')?.text ?? name, module: source })
@@ -99,6 +106,7 @@ const defTypes = [
   'function_definition',
   'function_item',
   'method_declaration',
+  'method_definition',
   'variable_declarator',
 ]
 const scopeTypes = new Set([
@@ -116,22 +124,38 @@ const scopeTypes = new Set([
   'closure_expression',
 ])
 const top = new Set(['module', 'program', 'source_file', 'class_body'])
+const jsLike = (lang: string) => ['javascript', 'typescript', 'tsx'].includes(lang)
+
 function scopeOf(n: SyntaxNode, lang: string): string | undefined {
-  // Only file-level functions, and unqualified calls inside one Java class.
   let p = n.parent
   while (p) {
     if (lang === 'java' && p.type === 'class_declaration') return field(p, 'name')?.text
+    if (jsLike(lang) && p.type === 'class_declaration') {
+      const cname = field(p, 'name')?.text
+      return cname ? 'class:' + cname : undefined
+    }
+    if (lang === 'python' && p.type === 'class_definition') {
+      const cname = field(p, 'name')?.text
+      return cname ? 'class:' + cname : undefined
+    }
     if (['impl_item', 'mod_item'].includes(p.type)) return
     p = p.parent
   }
   return ''
 }
+
 function directName(n: SyntaxNode, lang: string): SyntaxNode | null {
   if (lang === 'java' && n.type !== 'method_declaration') return null
+  if (n.type === 'method_definition') {
+    if (!jsLike(lang) || n.parent?.type !== 'class_body') return null
+    const id = methodName(field(n, 'name'))
+    if (!id || id.text === 'constructor') return null
+    return id
+  }
   let parent = n.parent
   if (n.type === 'variable_declarator') {
     if (
-      !['javascript', 'typescript', 'tsx'].includes(lang) ||
+      !jsLike(lang) ||
       !['arrow_function', 'function_expression'].includes(field(n, 'value')?.type ?? '')
     )
       return null
@@ -139,9 +163,30 @@ function directName(n: SyntaxNode, lang: string): SyntaxNode | null {
   }
   if (['export_statement', 'decorated_definition'].includes(parent?.type ?? ''))
     parent = parent?.parent ?? null
+  if (
+    lang === 'python' &&
+    n.type === 'function_definition' &&
+    parent?.type === 'block' &&
+    parent.parent?.type === 'class_definition'
+  ) {
+    return leafName(field(n, 'name'))
+  }
   if (!parent || !top.has(parent.type)) return null
   return leafName(field(n, 'name'))
 }
+
+function exportInfo(n: SyntaxNode) {
+  const exp =
+    n.parent?.type === 'export_statement'
+      ? n.parent
+      : n.parent?.parent?.type === 'export_statement'
+        ? n.parent.parent
+        : null
+  if (!exp) return { exported: false, defaultExport: false }
+  const defaultExport = exp.children.some((c) => c?.type === 'default')
+  return { exported: true, defaultExport }
+}
+
 function isShadowed(call: SyntaxNode, name: string) {
   let p = call.parent
   while (p) {
@@ -159,6 +204,7 @@ function isShadowed(call: SyntaxNode, name: string) {
   }
   return false
 }
+
 export async function parseCode(f: Facts) {
   const { text, info } = f.doc,
     lang = info.format
@@ -190,25 +236,62 @@ export async function parseCode(f: Facts) {
         continue
       }
       const a = f.add('definition', f.doc.range(id.startIndex, id.endIndex), id.text, signature(n, id))
-      const exported = n.parent?.type === 'export_statement' || n.parent?.parent?.type === 'export_statement'
-      f.definitions.push({ a, scope, exported })
-      if (lang === 'python') pythonRoutes(f, n, a)
+      const { exported, defaultExport } = exportInfo(n)
+      f.definitions.push({
+        a,
+        scope,
+        exported: exported || undefined,
+        defaultExport: defaultExport || undefined,
+      })
+      if (lang === 'python' && scope === '') pythonRoutes(f, n, a)
     }
     for (const n of descendants(root, ['call', 'call_expression', 'method_invocation'])) {
       if (n.type === 'method_invocation' && field(n, 'object')) continue
-      const id = leafName(field(n, n.type === 'method_invocation' ? 'name' : 'function'))
-      if (!id || shadow.has(id.text) || isShadowed(n, id.text)) continue
+      const fnNode = field(n, n.type === 'method_invocation' ? 'name' : 'function')
       const scope = scopeOf(n, lang)
       if (scope === undefined) continue
+
+      // Handle explicit intra-class self.method() (Python) and this.method() (JS/TS).
+      if (
+        jsLike(lang) &&
+        fnNode?.type === 'member_expression' &&
+        field(fnNode, 'object')?.type === 'this' &&
+        scope.startsWith('class:')
+      ) {
+        const prop = methodName(field(fnNode, 'property'))
+        if (prop) {
+          const a = f.add('use', f.doc.range(prop.startIndex, prop.endIndex), prop.text, signature(n, prop))
+          f.uses.push({ a, scope })
+        }
+        continue
+      }
+      if (
+        lang === 'python' &&
+        fnNode?.type === 'attribute' &&
+        field(fnNode, 'object')?.text === 'self' &&
+        scope.startsWith('class:')
+      ) {
+        const attr = leafName(field(fnNode, 'attribute'))
+        if (attr) {
+          const a = f.add('use', f.doc.range(attr.startIndex, attr.endIndex), attr.text, signature(n, attr))
+          f.uses.push({ a, scope })
+        }
+        continue
+      }
+
+      const id = leafName(fnNode)
+      if (!id || shadow.has(id.text) || isShadowed(n, id.text)) continue
       if (
         id.text === 'fetch' &&
-        ['typescript', 'tsx', 'javascript'].includes(lang) &&
+        jsLike(lang) &&
         !f.definitions.some((d) => d.a.label === 'fetch') &&
         !f.imports.some((i) => i.local === 'fetch')
       )
         request(f, n)
       const a = f.add('use', f.doc.range(id.startIndex, id.endIndex), id.text, signature(n, id))
-      f.uses.push({ a, scope })
+      // Unqualified calls inside JS/TS/Python class methods resolve against module scope (not class methods).
+      const callScope = (jsLike(lang) || lang === 'python') && scope.startsWith('class:') ? '' : scope
+      f.uses.push({ a, scope: callScope })
     }
   } finally {
     tree.delete()
