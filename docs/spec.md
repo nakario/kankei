@@ -1,57 +1,61 @@
-# IFLP 0.3 交換形式
+# IFLP 0.3 Exchange Format
 
-オープン規格ドラフト。キーワード「必須」「禁止」はこの版の相互運用要件を示す。特定のエディター、データベース、言語モデルへの依存はない。機械可読な構造定義は同梱の `schema/iflp.schema.json`（JSON Schema draft-07）を参照する。0.3 準拠の読み手は 0.2 のスナップショットも読み込み可能とする。
+Open protocol draft. The keywords **MUST** and **MUST NOT** describe interoperability requirements for this version. IFLP has no dependency on any specific editor, database, or language model. See the machine-readable schema in [`schema/iflp.schema.json`](../schema/iflp.schema.json) (JSON Schema draft-07). Conformant 0.3 readers **MUST** also accept valid `0.2` snapshots.
 
-## 1. 何を交換するか
+## 1. What Is Exchanged
 
-一つのワークスペースを基準とする UTF-8 JSON オブジェクトを交換する。最小の有効例は次のとおり。
+IFLP exchanges a UTF-8 JSON object scoped to a single workspace. The minimal valid document is:
 
 ```json
 {"iflp":"0.3","resources":[],"anchors":[],"links":[],"diagnostics":[]}
 ```
 
-| キー | 役割 |
+| Key | Purpose |
 | --- | --- |
-| `iflp` | 形式の版（`0.3`。読み手は `0.2` も受理する）。未知の版を無断で上書きしない |
-| `resources` | パス、版、形式とバイト数。パスごとに一つ |
-| `anchors` | 同一性と各版での所在 |
-| `links` | 二つのアンカー間の有向関係 |
-| `diagnostics` | 解析範囲の制限や未解決 URL などの警告 |
-| `policy` | 任意。参照実装では索引構築に使った除外規則と設定の識別子 |
+| `iflp` | Format version (`"0.3"`; readers also accept `"0.2"`). Unknown versions **MUST NOT** be silently overwritten |
+| `resources` | Workspace-relative path, revision digest, format, and byte size (one entry per path) |
+| `anchors` | Persistent span identity and last confirmed binding per revision |
+| `links` | Directed typed relations between two anchors |
+| `diagnostics` | Warnings such as parse limits, syntax failures, or unresolved local URLs |
+| `policy` | Optional digest of ignore rules and configuration used to build the workspace index |
 
-参照実装（Stayline）は 2 層保存を採用する。Git 管理する正本リンクベースは `.iflp/links.json`（大規模リポ向けの分割ファイル `.iflp/links/*.json` を含む）に整形・決定論ソート済みの同形式 JSON として保存し、自動解析を含む完全なローカル索引キャッシュは `.iflp/index.json`（`.gitignore` 対象）に保存する。`export` は永続リンク（`human`・`agent`・`lsp`）と参照先アンカー・リソースだけを抽出した同形式の JSON を出力する。推奨拡張子は `.iflp` または `.json`。
+The reference implementation (**Stayline**) uses two-layer storage:
+- **Canonical Git-tracked linkbase**: `.iflp/links.json` (plus optional sharded `.iflp/links/*.json` files) stored as deterministically sorted, pretty-printed IFLP JSON containing only durable links (`human`, `agent`, `lsp`) and their referenced anchors and resources.
+- **Local index cache (gitignored)**: `.iflp/index.json` containing both durable and auto-generated anchors/links for fast local navigation.
 
-## 2. リソースと版
+`stayline export` emits a portable subset of durable links and their endpoints in the same JSON format (recommended extension `.iflp` or `.json`).
 
-`path` はワークスペースルートからの相対パスで区切りは `/`。絶対パス、空の要素、`.`、`..`、バックスラッシュ、制御文字、コロンは使用禁止。参照実装ではシンボリックリンク、管理フォルダー、Windows 予約名も許可しない。受信した文字列をそのまま OS コマンドや URI として実行しない。
+## 2. Resources and Revisions
 
-`revision` は元バイト列の SHA-256 の小文字 64 桁の十六進表記に `sha256:` を付けた値。改行、Unicode、BOM を変換しない。`size` は元のバイト数。`format` には `python`、`typescript`、`markdown`、`text`、`png`、`asset` などの解析上の区分を使う。版は場所の検証に使う。ファイルの出所や信頼性を証明するものではない。
+`path` **MUST** be relative to the workspace root using `/` separators. Absolute paths, empty segments, `.`, `..`, backslashes, control characters, and colons are **MUST NOT** be used. The reference implementation also rejects symlinks, `.git`/`.iflp` directories, and Windows reserved filenames. Consumers **MUST NOT** pass received paths directly to shell commands or execute them as URIs.
 
-## 3. アンカー
+`revision` is `"sha256:"` followed by the 64-character lowercase hexadecimal SHA-256 digest of the raw file bytes without newline, Unicode, or BOM normalization. `size` is the exact byte length. `format` identifies the parser category (`python`, `typescript`, `tsx`, `javascript`, `go`, `rust`, `java`, `markdown`, `text`, `png`, `asset`). Revisions verify span location validity; they do not establish authorship or provenance trust.
 
-`id` は同一索引内の永続識別子で、ラベルが変更されても同じ対象と確認できれば維持する。実装は `a_` と UUID を使う。`kind` は `definition`、`use`、`heading`、`paragraph`、`mention`、`url`、`request`、`selection`、`file`、`region` のいずれか。`label` は表示用。定義と各使用箇所は別々の ID を持つ。
+## 3. Anchors
 
-`binding` は最後に確認できた対象を示す。全種類に `kind` と `revision` が必要。対象を含むファイルはアンカーの `path` に置く。
+`id` is a persistent identifier within a workspace graph that is preserved across renames and moves when identity is confirmed (the reference implementation uses `a_` + UUID). `kind` is one of `definition`, `use`, `heading`, `paragraph`, `mention`, `url`, `request`, `selection`, `file`, or `region`. `label` is display text. A definition and each of its call sites have distinct anchor IDs.
 
-| binding.kind | 必須の追加フィールド | 解釈 |
+`binding` records the last confirmed location. All binding kinds require `kind` and `revision`. The containing file path is stored on the anchor's `path`.
+
+| `binding.kind` | Required fields | Semantics |
 | --- | --- | --- |
-| `text` | `start, end, exact, prefix, suffix` | UTF-8 の 0 起点半開バイト区間。両端は文字境界。1〜16,384 バイト |
-| `rect` | `x, y, width, height` | PNG の画素配列の左上が原点、右・下が正。正の幅と高さ、画像内に収まる整数 |
-| `file` | なし | ファイル全体。内容の解釈は不要 |
+| `text` | `start, end, exact, prefix, suffix` | 0-based half-open UTF-8 byte span `[start, end)` on character boundaries, 1–16,384 bytes |
+| `rect` | `x, y, width, height` | Integer pixel rectangle from top-left origin of a PNG image (`width >= 1`, `height >= 1`, within bounds) |
+| `file` | *(none)* | Entire file, format-agnostic |
 
-`exact` の UTF-8 バイト列は元ファイルの `[start,end)` に一致することが必須。`prefix` と `suffix` は直前・直後の最大 96 バイトを文字境界内に切り詰めたもの。文頭・文末では空文字を許可する。`😀x` の `x` はバイト範囲 `[4,5)`。LSP の UTF-16 座標では `[2,3)` になる。
+The UTF-8 bytes of `exact` **MUST** equal the source file's bytes in `[start, end)`. `prefix` and `suffix` hold up to 96 UTF-8 bytes immediately before/after `exact`, truncated on UTF-8 character boundaries (empty string allowed at file boundaries). For example, in `😀x`, `x` is byte span `[4, 5)` (whereas UTF-16 LSP coordinates are `[2, 3)`).
 
-`fingerprint` は任意。参照実装では構文ノードの種別と、名前を除いた宣言または呼び出しの内容から計算する。単独で恒久 ID として扱うことは禁止。
+`fingerprint` is optional. The reference implementation hashes the AST node type and declaration/call body with the declared identifier omitted. A fingerprint **MUST NOT** be treated as a globally unique permanent ID.
 
-| 状態 | 読み手の扱い |
+| `status` | Reader behavior |
 | --- | --- |
-| `resolved` | 現行リソースと版が一致し、位置が妥当なら移動可能 |
-| `review` | 候補の確認待ち。`candidates` の各項目は新版の `binding` と `reason` を含む |
-| `unresolved` | 対象が見つからない。最後の位置は保管し、新たな場所を指定できるようにする |
+| `resolved` | Navigable if current file revision and binding still match |
+| `review` | Awaiting location confirmation; `candidates` contains proposed bindings and `reason` strings |
+| `unresolved` | Target not found; retains last binding so users or agents can rebind explicitly |
 
-位置が未確認の場合は `issue` に経緯を残せる。過去のバインディングを現行版の位置として表示しない。ファイル消失時にはそのパスが `resources` に存在しなくてもよい。
+`issue` optionally describes why an anchor is pending. Readers **MUST NOT** display a stale binding as a current file location. When a file disappears, its path may be absent from `resources`.
 
-## 4. リンク
+## 4. Links
 
 ```json
 {
@@ -59,40 +63,47 @@
   "source": "a_rule",
   "target": "a_amount",
   "rel": "explains",
-  "owner": "human",
-  "status": "active"
+  "owner": "agent",
+  "status": "active",
+  "note": "Billing guide paragraph must stay aligned with amount()",
+  "reviewedBy": "agent"
 }
 ```
 
-上はリンク一件の抜粋。`source` と `target` は異なる既存アンカーの ID。逆向き探索には同じレコードを使う。`id` はリンク集合内で一意。`(source,target,rel,owner)` の重複を禁止する。
+`source` and `target` **MUST** be distinct existing anchor IDs. Reverse traversal uses the same record without duplicating edges. `id` is unique within `links`, and duplicate `(source, target, rel, owner)` tuples are **MUST NOT** be stored.
 
-| rel | 方向 |
+| `rel` | Direction |
 | --- | --- |
-| `references` | 参照箇所から定義、または文書内リンクから参照先 |
-| `calls` | API リクエストから処理関数 |
-| `mentions` | 文中の識別子から言及対象 |
-| `explains` / `specifies` | 説明・仕様から対象 |
-| `illustrates` / `verifies` | 図・検証方法から対象 |
+| `references` | Use site to definition, or document link to target |
+| `calls` | API request to server handler |
+| `mentions` | Backtick identifier in prose to definition |
+| `explains` / `specifies` | Explanation or specification to implementation |
+| `illustrates` / `verifies` | Diagram/screenshot or test/checklist to target |
 
-独自の関係は `^[a-z][a-z0-9._-]{0,63}$` を満たす名前で追加できる。`owner` は手動の `human`、AI コーディングエージェント由来の `agent`、言語プロバイダーから明示的に取り込んだ `lsp`（以上 3 種が永続リンク）、および再生成可能な `syntax`、`markdown`、`mentions`、`http` を区別する。任意フィールドとして `evidence`（技術的根拠）、`note`（PR レビュー等で人間が読む作成・承認理由）、`reviewedBy`（確認者識別子）を持てる。所有者は認証済みの本人情報を意味しない。
+Custom relations matching `^[a-z][a-z0-9._-]{0,63}$` are allowed. `owner` distinguishes durable links (`human`, `agent`, `lsp`) from regenerable adapter links (`syntax`, `markdown`, `mentions`, `http`). Optional metadata fields:
+- `evidence` (up to 2,000 chars): technical generation rationale
+- `note` (up to 2,000 chars): human-readable rationale shown in Git PR diffs
+- `reviewedBy` (up to 120 chars): reviewer identifier (`human`, `agent`, username, etc.)
 
-## 5. 状態遷移と整合性
+`owner` and `reviewedBy` are informational labels, not cryptographic identity proofs.
 
-1. 読み手は通常のジャンプを `active` かつ両端 `resolved` に限定する。実ファイルの版と選択範囲を検証し、不一致時は更新を促す。
-2. 更新側は移動、同じ引用と文脈、構文の特徴などから候補を作る。複数の有力な候補を区別できない場合は人へ引き継ぐ。探索アルゴリズムは互換性要件の外にある。
-3. 未確定のアンカーに接続する有効な手動リンクは `review` にする。位置の承認と関係の承認は別操作とする。関係を `active` に戻す際は両端の現在位置を再検証する。
-4. `retired` は終了した関係で、ジャンプ・要確認一覧から除く。手動の削除は別途行う。再索引では手動・取り込み済みのリンクを勝手に消さない。
-5. 参照実装は変更時に単一書き手のロックを取得し、検証後に同じディレクトリ内でファイルを置き換える。古い確認トークンの使用は拒否する。共有ファイルシステムでの分散トランザクションは保証しない。
+## 5. State Transitions and Consistency
 
-## 6. 相互運用性
+1. Readers **MUST** limit normal navigation to `active` links whose endpoints are both `resolved` and match the current file bytes on disk.
+2. Updaters compute candidates from unchanged file moves, unique quotes, surrounding context, and unique AST fingerprints. Ambiguous matches **MUST** be handed to explicit review. Matching heuristics are outside interoperability requirements.
+3. Active durable links attached to a modified, relocated-with-change, or unconfirmed anchor transition to `review`. Confirming a relocated anchor position and confirming whether the relation still holds **MUST** be separate steps. Returning a link to `active` re-verifies both current endpoints.
+4. `retired` marks an ended relation excluded from navigation and pending review queues (deletion is a separate `unlink` operation). Re-indexing **MUST NOT** silently delete durable links.
+5. The reference implementation uses a single-writer lockfile and atomic temp-file rename in `.iflp/`. Stale review tokens **MUST** be rejected with `revisionMismatch`.
 
-`examples/shop/shop.iflp` は有効な交換例。新しい索引に取り込むと既存の同一バインディングにはその索引での ID を使い、リンクの両端を対応付ける。同じ ID で内容が食い違う場合は変更を中止する。プロジェクトをまたぐ大域的な ID の同一性は保証しない。
+## 6. Interoperability
 
-旧 `0.1` の `scenario.json` は試験用の出来事と元ファイルをまとめた資料で、交換用の索引そのものとは形式が異なる。`test/invariants.test.cjs` はこの資料を使って新版の位置と更新結果を検証する。
+`examples/shop/shop.iflp` is a valid portable linkbase example. Importing it into an existing index maps matching bindings to existing anchor IDs and links endpoints consistently. Conflicting IDs abort the import atomically. Global cross-repository ID uniqueness is not guaranteed.
 
-## 関連規格
+The historical `0.1` test vector file (`scenario.json`) stores step-by-step fixtures rather than a workspace graph; `test/invariants.test.cjs` verifies `0.3` behavior against those vectors.
 
-- [XLink 1.1](https://www.w3.org/TR/xlink11/) の third-party link と linkbase は外部リンク集合の先例。
-- [Web Annotation Data Model](https://www.w3.org/TR/annotation-model/) の Selector と State は引用・位置・版を分ける設計の参考。位置の単位が異なるため無変換では交換できない。
-- [LSIF](https://microsoft.github.io/language-server-protocol/overviews/lsif/overview/) と [SCIP](https://github.com/sourcegraph/scip/blob/main/scip.proto) は事前計算した参照グラフと出現箇所の先例。
-- [Language Server Protocol](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/) の rename は変更の提案を返す。IFLP での確定には実際に保存された内容を使う。
+## Related Standards
+
+- [XLink 1.1](https://www.w3.org/TR/xlink11/) — third-party links and external linkbases.
+- [Web Annotation Data Model](https://www.w3.org/TR/annotation-model/) — separating selectors, quotes, and state/revisions.
+- [LSIF](https://microsoft.github.io/language-server-protocol/overviews/lsif/overview/) & [SCIP](https://github.com/sourcegraph/scip/blob/main/scip.proto) — precomputed code reference graphs.
+- [Language Server Protocol 3.17](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/) — rename edits vs. saved content confirmation.

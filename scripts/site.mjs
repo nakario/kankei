@@ -55,12 +55,12 @@ try {
     temp + '/guide.md',
     fs
       .readFileSync(temp + '/guide.md', 'utf8')
-      .replace('合計額には送料を含みます。', '送料は別途ご請求します。'),
+      .replace('The total includes shipping.', 'Shipping is billed separately.'),
   )
   await api.indexWorkspace(ws)
   const changed = snapshot('changed')
   const r = api.review(changed).anchors[0]
-  assert.equal(r.anchor.candidates[0].binding.exact, '送料は別途ご請求します。')
+  assert.equal(r.anchor.candidates[0].binding.exact, 'Shipping is billed separately.')
   await ws.update((g) => api.accept(ws, g, r.anchor.id, r.token, 0))
   const accepted = snapshot('accepted')
   const decision = api.review(accepted).links.find((x) => x.link.rel === 'explains')
@@ -96,6 +96,8 @@ for (const [page, name] of pages) {
     .render(raw)
     .replaceAll('<table>', '<div class="overflow"><table>')
     .replaceAll('</table>', '</table></div>')
+    .replace(/href="(spec|protocol|adapters|lsp|plan|verification)\.md(#[^"]*)?"/g, 'href="$1.html$2"')
+    .replace(/href="\.\.\/schema\/iflp\.schema\.json"/g, 'href="iflp.schema.json"')
   const nav = pages
     .map(([p, n]) => `<a href="${p}.html" ${p === page ? 'aria-current="page"' : ''}>${n}</a>`)
     .join('')

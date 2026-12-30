@@ -8,7 +8,7 @@ Links are persisted in `.iflp/links.json` (committed in Git) while the local Tre
 
 1. Open a trusted local workspace folder and run **IFLP: Create Shop Example** from the Command Palette.
 2. Put the cursor on `amount` in `pricing.py` and expand **IFLP** in Explorer to see incoming links from `server.py`, `guide.md`, and `notes.txt`.
-3. Open `guide.md`, select `"合計額には送料を含みます。"`, and follow the incoming link to `checkout.png` to view the highlighted total region.
+3. Open `guide.md`, select `"The total includes shipping."`, and follow the incoming link to `checkout.png` to view the highlighted total region.
 4. Edit the sentence in `guide.md` and save. Run **IFLP: Review Changes** to confirm the relocated span first, then separately confirm or retire the relation.
 
 ## Use in Your Own Repository

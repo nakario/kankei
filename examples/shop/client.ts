@@ -5,5 +5,5 @@ export async function fetchTotal() {
 }
 
 export async function summary() {
-  return "¥" + (await fetchTotal()).toLocaleString("ja-JP");
+  return "$" + ((await fetchTotal()) / 100).toFixed(2);
 }

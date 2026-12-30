@@ -1,46 +1,42 @@
-# IFLP の企画と検証計画
+# Stayline & IFLP — Vision, Design Principles & Roadmap
 
-**元ファイルの形式や編集権限に依存せず、読んでいる箇所と、その根拠・実装・利用箇所を行き来できるようにする。**
+**Keep code, specifications, tests, and screenshots from drifting — without polluting source files or running an LLM in CI.**
 
-既存の文書やコードに後から意味のある関係を追加し、更新で対応が崩れた箇所を見つけて直す。リンクの作成者、保守担当者、閲覧者が別のツールを使えることを重視する。IFLP は Inter-File Link Protocol の仮称。0.2 は相互運用性を試すドラフトである。
+Stayline is a Git-native tool suite (CLI, MCP server, GitHub Action, and VS Code extension) backed by the open **Inter-File Link Protocol (IFLP v0.3)**. Links live outside source files in `.iflp/links.json` so authors, reviewers, editors, CI pipelines, and AI coding agents can all operate on the same verified graph.
 
-## 最初の利用者
+## Primary Workflows
 
-| 場面 | 調べたいこと | 最初の操作 |
-|---|---|---|
-| 開発者が計算ロジックを変更する | どの画面、説明、検証手順に影響するか | 定義から被リンクを開く |
-| 執筆者が仕様を改訂する | 以前の記述はどの実装を説明していたか | 旧引用、候補、関係を確認する |
-| レビュアーが変更を検証する | ファイルを移動してもリンクが残るか | 索引を更新して要確認一覧を開く |
-| ツール作者が別のエディターを対応させる | 独自の構文解析を実装せずに移動できるか | JSON-RPC で位置からリンクを取得する |
+| Role / Moment | Question to Answer | First Action |
+| --- | --- | --- |
+| Developer or AI agent editing logic | Which specs, tests, callers, or screenshots depend on this function? | `stayline links <locator> --in` (or MCP `list_links`) |
+| Pull request CI check | Did this PR change behavior without updating linked specs or tests? | GitHub Action (`stayline check --format markdown`) |
+| Spec writer updating documentation | Does this edited rule still match the implementation? | `stayline review` → accept location → confirm/retire relation |
+| AI coding agent resolving drift | How do I update docs & record rationale for human PR review? | MCP `check_drift` → edit docs → `accept_anchor` + `decide_link(note)` |
+| Tool author integrating another editor | Can I query links without re-implementing parsers? | `stayline mcp`, `stayline serve` (JSON-RPC), or `stayline lsp` |
 
-## 0.2 で試せること
+## Core Design Principles
 
-1. **書き込む場所を分ける。** 原稿・ソース・画像を変更せず、外部索引に手動の関係を保存する。再生成できる関係の所有者を区別する。
-2. **利用箇所から定義へ、定義から利用箇所へ。** 同じ有向リンクを逆引きにも使う。閲覧時には言語サーバーの起動を必須にしない。
-3. **確信のない更新を見えるようにする。** 名前や位置を ID として使わない。候補の選択、関係の確認、保留、終了を区別する。
-4. **実装をまたいで同じ結果を得る。** Node.js の CLI と VS Code が索引を共有する。別実装の Python リーダーで SQLite に投影できる。
+1. **Zero source-file pollution**: Never embed magic comment tags or brittle link IDs inside code, Markdown, or images. Store durable links externally in `.iflp/links.json` (or sharded `.iflp/links/*.json`) and keep generated symbol caches in gitignored `.iflp/index.json`.
+2. **Deterministic, zero-API-key drift detection**: Use raw file SHA-256 revisions, UTF-8 byte spans, surrounding context, and Tree-sitter AST fingerprints so CI checks are fast, reproducible, and free of LLM token costs.
+3. **Separate location from meaning**: Pure function renames and unchanged file moves auto-relocate without CI noise. Behavior changes (AST fingerprint changes) and wording changes require explicit location relocation and separate semantic confirmation.
+4. **MCP-native & PR-diff auditable**: Coding agents have full MCP tooling to query impact, author links, and resolve drift with a human-readable `note` and `reviewedBy`; humans review code, docs, and `.iflp/links.json` together in the Git PR diff.
+5. **Open & portable**: Backed by [IFLP v0.3](spec.md) JSON Schema and an independent Python SQLite reader (`tools/iflp_sqlite.py`).
 
-## レビューの手順と合格条件
+## Current Status (v0.3.0)
 
-ショップのサンプルで一つずつ試す。各操作後の「予想・実際・再現手順」を残す。実測前の利用者満足度や復旧率を公開値として扱わない。
+- **Shipped**:
+  - IFLP v0.3 schema (with `0.2` read compatibility), `owner: "agent"`, `note`, and `reviewedBy`
+  - Two-layer Git linkbase (`.iflp/links.json` + `.iflp/links/*.json`) with transparent auto-sync and fresh-clone CI checks
+  - Zero-dependency MCP stdio server (`stayline mcp`, 10 tools) & reusable agent skill (`skills/stayline/SKILL.md`)
+  - Composite GitHub Action (`action.yml`) with single-comment PR upsert and Warn/Fail mode
+  - Tree-sitter adapters for Python, JS/TS/TSX (classes, interfaces, types, methods, default imports, barrel re-exports, CommonJS), Go (functions & receiver methods), Rust (functions & `impl` methods), Java, Markdown, plain text, PNG regions, HTTP routes, and automatic test `verifies` links
+  - Nested `.gitignore` / `.iflpignore` evaluation and incremental `.iflp/parse-cache.json`
+  - Human-friendly locators (`path::symbol`, `path::L10-L20`, `path::#heading`, `path::bytes=s,e`, `image.png::xywh=x,y,w,h`)
+  - VS Code extension auto-sync, read-only LSP bridge, JSON-RPC server, SQLite projector, and interactive static site
 
-| 試験 | 0.2 の合格条件 |
-|---|---|
-| 初回導入 | 同梱デモで追加の言語処理系を入れず、`amount` の被リンクが 3 件出る |
-| リネーム | `pricing.py` と `server.py` の `amount` をそろえて `order_amount` に変更。両ファイルを保存して索引を更新し、定義と被リンクの ID を保つ |
-| 反対の意味への変更 | 送料込みから送料別へ変更すると位置と関係を再確認でき、位置だけ承認しても有効リンクに戻らない |
-| 古い承認の拒否 | 別の編集を挟んで古いトークンを使うと `revisionMismatch` になり、索引を変更しない |
-| 復元 | 同じ版のファイルを別の場所にコピーし、索引を新規作成して `shop.iflp` を読み込むと手動の関係 3 件を復元できる |
-| 外部ツール | JSON-RPC と SQLite のどちらでも、同じ定義から同じリンク元を列挙できる |
+## Next Milestones
 
-## 先に解決したい問題
-
-**次の小規模リリース**では、解析が重いリポジトリでの差分更新、複数の編集をまたぐリネーム履歴、.gitignore の階層対応に取り組む。処理速度と誤対応率を別々に計測する。推測による誤ジャンプは、候補が見つからない場合より気付きにくい。
-
-**次の仕様レビュー**では、(1) Git のブランチ間で同じ手動リンクをどう統合するか、(2) サーバーをまたいでアンカーを識別する名前空間、(3) PDF のページ領域・音声時間範囲の座標系、(4) 外部アダプターの所有権と更新範囲を検討する。異なる二つ以上の実装による読み書きの往復試験を仕様凍結の条件にする。
-
-**公開前**に名称と配布先の重複、利用許諾、第三者ライセンス、リリース署名、外部モデルの通信設定を確認する。コードレジストリ・Marketplace への登録、公開リポジトリ化、分析ログの収集はこの段階では行わない。
-
-## 範囲外
-
-全言語の完全な型解決、原稿やソースの自動書き換え、LLM による無確認の関係承認、複数人の同時編集、リモートワークスペース間の同期は 0.2 の対象外。リンクが見つからない場合も、未解析・解析失敗・適用範囲外を考慮する。
+1. **Monorepo scale optimization**: Avoid double file hashing during warm `index`, add a fast CI mode that inspects linked files first (falling back to full scan only on missing files), and raise/configure workspace limits for 5,000–10,000+ file repos.
+2. **VS Code v0.3 UX polish**: Surface link `note` / `reviewedBy` / `owner` directly in Explorer tooltips and add quick note input when creating or confirming links in VS Code.
+3. **Public registry & ecosystem launch**: Publish `stayline` to npm, publish the VS Code extension to VS Code Marketplace / Open VSX, and enable GitHub Pages for the interactive documentation site.
+4. **Future protocol review (IFLP v0.4+)**: Cross-repository / external URL namespaces, PDF page regions and audio/video time ranges, and multi-implementation round-trip conformance suites.

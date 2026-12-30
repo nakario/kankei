@@ -59,13 +59,13 @@ test('live sample: definition, guide, PNG, rename, rewrite, separate review, res
   click('[data-path="checkout.png"]')
   assert.equal($('#code img').getAttribute('src'), 'checkout.png')
   click('#links button')
-  assert.match($('#code .current').textContent, /合計額/)
+  assert.match($('#code .current').textContent, /includes shipping/)
   click('[data-mode="renamed"]')
   assert.equal($('#code .current').textContent, 'order_amount')
   assert.equal($('#location').textContent.split(' ·')[0], id)
   for (const name of ['changed', 'accepted', 'retired']) {
     click(name === 'changed' ? '[data-mode="changed"]' : '#stage button')
-    assert.match($('#code .current').textContent, /別途/)
+    assert.match($('#code .current').textContent, /separately/)
     assert.equal($('#num').textContent, name === 'retired' ? '1' : '2')
   }
   click('#reset')

@@ -1,5 +1,5 @@
-# 配送について
+# Shipping
 
-## 送料
+## Shipping Fee
 
-全国一律 600 円です。
+Flat rate of $6.00 nationwide.

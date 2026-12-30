@@ -1,7 +1,7 @@
-# 注文ガイド
+# Order Guide
 
-## お支払い
+## Payment
 
-合計額には送料を含みます。
+The total includes shipping.
 
-[配送について](shipping.md#送料)もご確認ください。
+See [Shipping](shipping.md#shipping-fee) for details.

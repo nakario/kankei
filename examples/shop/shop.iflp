@@ -1,23 +1,23 @@
 {
-  "iflp": "0.2",
+  "iflp": "0.3",
   "resources": [
     {
       "path": "checkout.png",
-      "revision": "sha256:9dfc9a4389e939521dad0a4e6d620ec72a7aaba9737c700ee414ce79a7073fdd",
+      "revision": "sha256:2e501d22ac0921b5ce83d02707ce0b398e77f7ef96245edc20560a016f9f8ec8",
       "format": "png",
-      "size": 27802
+      "size": 24310
     },
     {
       "path": "guide.md",
-      "revision": "sha256:e02b8925cec0728645a4ed9ab3e8199468ec4635917ab030e3733b309cb8a69d",
+      "revision": "sha256:97e4a838917c0a721d0ae36733dc992be9cc14a12938f0f184140cc01c3a6123",
       "format": "markdown",
-      "size": 145
+      "size": 111
     },
     {
       "path": "notes.txt",
-      "revision": "sha256:36303de9104cca604b10ced099832ee4cb8b8bf2e8ee8d826bd5f80a0d65bd8a",
+      "revision": "sha256:a70c067e2bc9e32ed1aadb1981957ebc1494234f82c0ac402ce2fef97e3169cc",
       "format": "text",
-      "size": 159
+      "size": 127
     },
     {
       "path": "pricing.py",
@@ -28,39 +28,54 @@
   ],
   "anchors": [
     {
-      "id": "a_471a1bc5-52b0-4060-8df3-fe85c61b500f",
+      "id": "a_ad73dc53-b40e-44d2-8dd1-f5635510dad3",
+      "path": "checkout.png",
+      "kind": "region",
+      "label": "r48,280,624,96",
+      "binding": {
+        "kind": "rect",
+        "revision": "sha256:2e501d22ac0921b5ce83d02707ce0b398e77f7ef96245edc20560a016f9f8ec8",
+        "x": 48,
+        "y": 280,
+        "width": 624,
+        "height": 96
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_54d55db2-e087-437b-a5fa-a8b578a3e0fb",
       "path": "guide.md",
       "kind": "paragraph",
       "status": "resolved",
-      "label": "合計額には送料を含みます。",
+      "label": "The total includes shipping.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e02b8925cec0728645a4ed9ab3e8199468ec4635917ab030e3733b309cb8a69d",
-        "start": 36,
-        "end": 75,
-        "exact": "合計額には送料を含みます。",
-        "prefix": "# 注文ガイド\n\n## お支払い\n\n",
-        "suffix": "\n\n[配送について](shipping.md#送料)もご確認ください。\n"
+        "revision": "sha256:97e4a838917c0a721d0ae36733dc992be9cc14a12938f0f184140cc01c3a6123",
+        "start": 27,
+        "end": 55,
+        "exact": "The total includes shipping.",
+        "prefix": "# Order Guide\n\n## Payment\n\n",
+        "suffix": "\n\nSee [Shipping](shipping.md#shipping-fee) for details.\n"
       }
     },
     {
-      "id": "a_33460c9f-9d51-4575-8063-59e44395d16d",
+      "id": "a_24e44b03-b9e0-4f39-8c79-5b3d22599dc0",
       "path": "notes.txt",
       "kind": "paragraph",
       "status": "resolved",
-      "label": "注文の合計金額をカートの明細と照合する。",
+      "label": "Verify the order total matches the cart line items.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:36303de9104cca604b10ced099832ee4cb8b8bf2e8ee8d826bd5f80a0d65bd8a",
-        "start": 31,
-        "end": 91,
-        "exact": "注文の合計金額をカートの明細と照合する。",
-        "prefix": "リリース前の確認事項\n",
-        "suffix": "\nAPI の `get_total` が 5,400 円を返すことを確認する。\n"
+        "revision": "sha256:a70c067e2bc9e32ed1aadb1981957ebc1494234f82c0ac402ce2fef97e3169cc",
+        "start": 22,
+        "end": 73,
+        "exact": "Verify the order total matches the cart line items.",
+        "prefix": "Pre-release Checklist\n",
+        "suffix": "\nConfirm API `get_total` returns 5400 cents ($54.00).\n"
       }
     },
     {
-      "id": "a_ee26cdd8-1eca-4c74-ba02-349f543cafb9",
+      "id": "a_97f6b48a-a388-45d9-abb0-4f008d640d83",
       "path": "pricing.py",
       "kind": "definition",
       "status": "resolved",
@@ -75,44 +90,29 @@
         "suffix": "(subtotal: int, shipping: int) -> int:\n    return subtotal + shipping\n"
       },
       "fingerprint": "sha256:90494b3f109002148624de9f1c383d7cc0f0a5ac33fee600dce0288c9df18a86"
-    },
-    {
-      "id": "a_4b8e2064-6187-44b1-ae35-2a6c2f2df5b9",
-      "path": "checkout.png",
-      "kind": "region",
-      "label": "r48,280,624,96",
-      "binding": {
-        "kind": "rect",
-        "revision": "sha256:9dfc9a4389e939521dad0a4e6d620ec72a7aaba9737c700ee414ce79a7073fdd",
-        "x": 48,
-        "y": 280,
-        "width": 624,
-        "height": 96
-      },
-      "status": "resolved"
     }
   ],
   "links": [
     {
-      "id": "l_2e2b0426-0749-4cda-9d04-26aeb54a009a",
-      "source": "a_471a1bc5-52b0-4060-8df3-fe85c61b500f",
-      "target": "a_ee26cdd8-1eca-4c74-ba02-349f543cafb9",
-      "owner": "human",
-      "rel": "explains",
-      "status": "active"
-    },
-    {
-      "id": "l_c1c8822f-68a4-411d-8de7-ff2fe7163b34",
-      "source": "a_4b8e2064-6187-44b1-ae35-2a6c2f2df5b9",
-      "target": "a_471a1bc5-52b0-4060-8df3-fe85c61b500f",
+      "id": "l_8863102d-7182-4450-b20f-89348ef121d6",
+      "source": "a_ad73dc53-b40e-44d2-8dd1-f5635510dad3",
+      "target": "a_54d55db2-e087-437b-a5fa-a8b578a3e0fb",
       "owner": "human",
       "rel": "illustrates",
       "status": "active"
     },
     {
-      "id": "l_ebbe36b3-19a3-4b07-8133-6d5cedc76790",
-      "source": "a_33460c9f-9d51-4575-8063-59e44395d16d",
-      "target": "a_ee26cdd8-1eca-4c74-ba02-349f543cafb9",
+      "id": "l_a6d5d0d2-38bc-4bf9-bbe5-c58c4840d88a",
+      "source": "a_54d55db2-e087-437b-a5fa-a8b578a3e0fb",
+      "target": "a_97f6b48a-a388-45d9-abb0-4f008d640d83",
+      "owner": "human",
+      "rel": "explains",
+      "status": "active"
+    },
+    {
+      "id": "l_98e2b85f-5fa8-4472-a6be-2f55e4b87889",
+      "source": "a_24e44b03-b9e0-4f39-8c79-5b3d22599dc0",
+      "target": "a_97f6b48a-a388-45d9-abb0-4f008d640d83",
       "owner": "human",
       "rel": "verifies",
       "status": "active"

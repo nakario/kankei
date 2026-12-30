@@ -1,12 +1,16 @@
-# IFLP 0.2 JSON-RPC
+# IFLP 0.3 JSON-RPC & Locators
 
-`node dist/cli.cjs serve --root examples/shop` で起動する。対象ルートは起動時に固定する。ローカルの信頼できるクライアントを対象とした、JSON-RPC 2.0 の限定プロファイルである。
+Start the IFLP JSON-RPC 2.0 server with:
 
-## フレームと初期化
+```sh
+stayline serve --root examples/shop
+```
 
-標準入力と標準出力に UTF-8、1 行 1 オブジェクト。改行を含む文字列は JSON でエスケープする。`Content-Length` ヘッダーは使わない。名前付き引数のみ、バッチなし、受信順に逐次処理。通知には応答しない。ストリームを閉じると終了する。認証・ネットワーク公開・未保存バッファ同期は提供しない。
+The workspace root is fixed at startup. This is a constrained local JSON-RPC 2.0 profile for trusted local clients (for AI coding agents, use the standard MCP server via `stayline mcp` instead).
 
-次の各行を順に渡すと、サンプルの関数名を含むアンカーを取得できる。
+## Framing and Initialization
+
+Newline-delimited UTF-8 JSON (ndjson): one JSON object per line on stdin and stdout, no `Content-Length` headers, named parameters only, no batching, sequential processing. Notifications receive no response. Closing stdin terminates the server. Authentication, network exposure, and unsaved buffer sync are out of scope.
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"initialize"}
@@ -14,32 +18,32 @@
 {"jsonrpc":"2.0","id":3,"method":"anchor/list","params":{"path":"pricing.py","byte":4}}
 ```
 
-返ってきたアンカーの `id` を次の `ANCHOR_ID` と置き換える。手動リンクを含めて試す場合はあらかじめ `shop.iflp` を CLI でインポートする。
+Pass the returned anchor `id` to `link/list`:
 
 ```json
 {"jsonrpc":"2.0","id":4,"method":"link/list","params":{"id":"ANCHOR_ID","direction":"in"}}
 ```
 
-## メソッド
+## Methods
 
-| method | params | result |
+| Method | Params | Result |
 | --- | --- | --- |
-| `initialize` | 省略可能 | `iflp, methods, positionEncoding, framing` |
-| `workspace/index` | 省略可能 | 更新後のファイル・アンカー・有効リンク・未解決件数 |
-| `workspace/check` | 省略可能 | 検証後の統計と警告配列 |
-| `anchor/list` | 任意の `path, kind, query` または `path, byte` | 条件に合う配列。byte 指定は現行版の位置を含む確定アンカーを狭い順に返す |
-| `anchor/resolve` | `id` | 検証済みアンカー |
-| `link/list` | `id`、任意の `direction`（in/out/both）、`rel` | `direction, link, other` からなる配列。両端が有効な関係に限定 |
-| `link/create` | `source, target, rel` | 作成した手動リンク。同じ関係が有効なら既存のもの |
-| `link/remove` | `id` | 削除した手動または取り込み済みリンク |
-| `adapter/references` | `references` に `source, target` の組を最大 500 件 | 取り込んだ `references` リンク配列。一件でも不正なら全件中止 |
-| `review/list` | 省略可能 | `anchors` と `links`。各項目に `token` が付く |
-| `review/accept` | `id, token, choice` | 位置が確定したアンカー |
-| `review/decide` | `id, token, decision` | `confirm` または `retire` を反映したリンク |
+| `initialize` | optional | `iflp, methods, positionEncoding, framing` |
+| `workspace/index` | optional | Summary stats after re-indexing (hydrating `.iflp/links.json`) |
+| `workspace/check` | optional | Validation stats and `diagnostics` |
+| `anchor/list` | optional `path, kind, query` or `path, byte` | Matching anchors (`byte` returns resolved anchors containing that offset, narrowest first) |
+| `anchor/resolve` | `id` | Verified current anchor |
+| `link/list` | `id`, optional `direction` (`in`/`out`/`both`), `rel` | Array of `{ direction, link, other }` for active verified links |
+| `link/create` | `source, target, rel`, optional `owner`, `note`, `evidence`, `reviewedBy` | Created or existing active durable link (auto-syncs `.iflp/links.json` if present) |
+| `link/remove` | `id` | Removed durable link (auto-syncs `.iflp/links.json` if present) |
+| `adapter/references` | `references`: up to 500 `{ source, target }` pairs | Captured `lsp` links (all-or-nothing) |
+| `review/list` | optional | `{ anchors, links }`, each paired with a conflict-detection `token` |
+| `review/accept` | `id, token, choice` | Relocated resolved anchor |
+| `review/decide` | `id, token, decision` (`confirm`/`retire`), optional `note`, `reviewedBy` | Updated durable link |
 
-## エンドポイント
+## Wire Endpoints & Human Locators
 
-`source` と `target` はアンカー ID の文字列、または `path, revision, selector` からなるオブジェクト。`revision` にはクライアントが見た元バイト列の版を入れる。次は形を示す抜粋。`DIGEST` は実際のハッシュ値に置き換える。
+On the wire, `source` and `target` accept either an anchor ID string or `{ path, revision, selector }`:
 
 ```json
 {
@@ -49,23 +53,31 @@
 }
 ```
 
-`selector` は `{"kind":"file"}` または `{"kind":"rect","x":48,"y":280,"width":624,"height":96}` でもよい。引用はホストがファイルから取得する。LSP 由来の位置はクライアントがエンコーディングと改行を確認してバイト位置に変換する。VS Code 拡張がその一例。
+`selector` may also be `{"kind":"file"}` or `{"kind":"rect","x":48,"y":280,"width":624,"height":96}`.
 
-## 確認の手順
+In the CLI (`stayline`) and MCP (`stayline mcp`), human-readable locators are resolved to wire selectors automatically:
+- `ANCHOR_ID` — existing anchor ID
+- `path` — whole file
+- `path::symbol` — unique quote or unique `definition` anchor in `path`
+- `path::L10` or `path::L10-L20` — 1-based inclusive line or line range
+- `path::#heading-slug` — Markdown heading by slug
+- `path::bytes=START,END` — exact UTF-8 half-open byte range
+- `image.png::xywh=X,Y,W,H` — PNG pixel rectangle
+- `path::literal=...` — literal text escape for quotes starting with `#` or `L`
 
-1. `review/list` からアンカーとトークンを取得し、候補、旧引用、変更内容を人に示す。
-2. `review/accept` の `choice` に候補の **0 始まり** の番号、または新規エンドポイントオブジェクトを渡す。CLI の番号は 1 始まり。
-3. 再度 `review/list` を実行する。位置確定前のリンクトークンはもう使えない。
-4. 両端を確認し、`review/decide` の `decision` に `confirm` か `retire` を渡す。判断を保留するには操作しない。
+## Review Flow
 
-トークンは競合検出用であり、アクセス権の証明には使えない。
+1. Call `review/list` to fetch pending anchors, candidates, and tokens.
+2. Call `review/accept` with `choice` as a **0-based** candidate index (CLI `accept` is 1-based) or an explicit replacement endpoint.
+3. Call `review/list` again — link tokens generated before location confirmation are invalidated.
+4. Call `review/decide` with `decision: "confirm"` or `"retire"` (plus optional `note` and `reviewedBy`).
 
-## エラー
+## Errors
 
-構文エラー `-32700`、要求形式 `-32600`、未知メソッド `-32601`、パラメーター形式 `-32602`。実装固有の失敗は `-32000` と `error.data.reason` で識別する。`revisionMismatch` が返った場合は再索引と再確認を行う。`busy` は別の書き手の終了を待ってから再試行する。
+Standard JSON-RPC codes `-32700` (parse), `-32600` (invalid request), `-32601` (unknown method), `-32602` (invalid params). Application errors use `-32000` with `error.data.reason` (e.g., `revisionMismatch`, `busy`, `needsReview`, `notFound`).
 
 ```json
 {"jsonrpc":"2.0","id":4,"error":{"code":-32000,"message":"File changed. Index again: pricing.py","data":{"reason":"revisionMismatch"}}}
 ```
 
-完全なプロセス往復は `test/interop.test.cjs` を参照する。
+See `test/interop.test.cjs` for full subprocess round-trip tests.

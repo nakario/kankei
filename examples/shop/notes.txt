@@ -1,3 +1,3 @@
-リリース前の確認事項
-注文の合計金額をカートの明細と照合する。
-API の `get_total` が 5,400 円を返すことを確認する。
+Pre-release Checklist
+Verify the order total matches the cart line items.
+Confirm API `get_total` returns 5400 cents ($54.00).
