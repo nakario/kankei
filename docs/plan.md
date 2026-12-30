@@ -30,13 +30,13 @@ Kankei is a Git-native tool suite (CLI, MCP server, GitHub Action, and VS Code e
   - Zero-dependency MCP stdio server (`kankei mcp`, 10 tools), reusable agent skill (`skills/kankei/SKILL.md`), one-command multi-agent installer (`kankei install` / `uninstall`), and automatic end-of-turn / post-tool drift-check hooks (`kankei hook`)
   - Composite GitHub Action (`action.yml`) with single-comment PR upsert and Warn/Fail mode
   - Tree-sitter adapters for Python, JS/TS/TSX (classes, interfaces, types, methods, default imports, barrel re-exports, CommonJS), Go (functions & receiver methods), Rust (functions & `impl` methods), Java, Markdown, plain text, PNG regions, HTTP routes, and automatic test `verifies` links
-  - Nested `.gitignore` / `.kankeiignore` evaluation and incremental `.kankei/parse-cache.json`
+  - Nested `.gitignore` / `.kankeiignore` evaluation, incremental `.kankei/parse-cache.json`, linked-files fast path (`kankei check --fast`, `kankei hook`, MCP `check_drift({ fast: true })`), and configurable workspace `limits` in `kankei.config.json`
   - Human-friendly locators (`path::symbol`, `path::L10-L20`, `path::#heading`, `path::bytes=s,e`, `image.png::xywh=x,y,w,h`)
   - VS Code extension auto-sync, read-only LSP bridge, JSON-RPC server, SQLite projector, and interactive static site
 
 ## Next Milestones
 
-1. **Monorepo scale optimization**: Avoid double file hashing during warm `index`, add a fast CI mode that inspects linked files first (falling back to full scan only on missing files), and raise/configure workspace limits for 5,000–10,000+ file repos.
+1. **Onboarding & multi-agent plugin bundle**: Add `kankei doctor` diagnostics + unlinked doc/test discovery and native multi-agent plugin manifests (`plugin/` + interactive bootstrap skill).
 2. **VS Code v0.3 UX polish**: Surface link `note` / `reviewedBy` / `owner` directly in Explorer tooltips and add quick note input when creating or confirming links in VS Code.
 3. **Public registry & ecosystem launch**: Publish `kankei` to npm, publish the VS Code extension to VS Code Marketplace / Open VSX, and enable GitHub Pages for the interactive documentation site.
 4. **Future format review (v0.4+)**: Cross-repository / external URL namespaces, PDF page regions and audio/video time ranges, and multi-implementation round-trip conformance suites.

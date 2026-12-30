@@ -35,8 +35,9 @@ kankei link 'checkout.png::xywh=48,280,624,96' illustrates 'guide.md::The total 
 # 3. 関数定義から影響箇所を逆引き
 kankei links 'pricing.py::amount' --in
 
-# 4. ドリフト検知（CI・ローカル共通）
+# 4. ドリフト検知（CI・ローカル共通、大規模レポは --fast でリンク対象ファイル優先）
 kankei check --strict
+kankei check --fast --strict
 kankei check --format markdown
 ```
 

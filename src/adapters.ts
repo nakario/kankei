@@ -134,7 +134,9 @@ export async function discover(
       cacheMisses++
     }
     all.set(p, f)
-    if ((count += f.items.length) > 80000) fail('tooLarge', 'More than 80000 anchors. Use .kankeiignore')
+    const maxAnchors = config.limits?.maxAnchors ?? 80000
+    if ((count += f.items.length) > maxAnchors)
+      fail('tooLarge', `More than ${maxAnchors} anchors. Use .kankeiignore or kankei.config.json limits`)
     for (const { a, scope } of f.definitions) {
       add(defs, key(p, scope, a.label), a)
       add(names, a.label, a)

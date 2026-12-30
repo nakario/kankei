@@ -11,7 +11,7 @@ import {
   resolveLocator,
   review,
 } from './actions'
-import { indexWorkspace } from './relocate'
+import { indexWorkspace, reconcileWorkspace } from './relocate'
 import { writeLinkbase } from './linkbase'
 import { renderMarkdownReport } from './report'
 
@@ -39,6 +39,10 @@ export const MCP_TOOLS = [
           type: 'string',
           enum: ['json', 'markdown'],
           description: 'Optional report format. Defaults to structured JSON.',
+        },
+        fast: {
+          type: 'boolean',
+          description: 'When true, inspect only files referenced by durable links first (falling back to full scan if any linked file moved).',
         },
       },
       additionalProperties: false,
@@ -226,7 +230,7 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
       return { ...stats(g), diagnostics: g.diagnostics }
     }
     case 'check_drift': {
-      const g = await indexWorkspace(ws)
+      const g = args.fast ? await reconcileWorkspace(ws, { fast: true }) : await indexWorkspace(ws)
       const s = stats(g)
       const q = review(g)
       const drifted = s.pendingAnchors > 0 || s.pendingLinks > 0 || s.diagnostics > 0

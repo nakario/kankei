@@ -32,7 +32,7 @@ Core workflow:
                                        Configure MCP, skill, and auto-check hooks for AI coding agents
   kankei uninstall [--target LIST] [--scope global|local] [--git-hook]
                                        Remove Kankei MCP, skill, and hook entries from agents
-  kankei check [--strict] [--format text|json|markdown] [--no-sync]
+  kankei check [--strict] [--fast] [--format text|json|markdown] [--no-sync]
                                        Detect link/spec drift against current files
   kankei sync                          Flush cleanly relocated durable links to .kankei/links.json
   kankei mcp                           Start MCP stdio server for AI coding agents
@@ -108,6 +108,7 @@ async function main() {
       out: { type: 'boolean' },
       rel: { type: 'string' },
       strict: { type: 'boolean' },
+      fast: { type: 'boolean' },
       all: { type: 'boolean' },
       model: { type: 'string' },
       format: { type: 'string' },
@@ -258,7 +259,7 @@ async function main() {
         validateWorkspace(ws, g)
         return summarize(g)
       }
-      const g = await reconcileWorkspace(ws)
+      const g = await reconcileWorkspace(ws, { fast: !!v.fast })
       return summarize(g)
     }
     case 'status': {

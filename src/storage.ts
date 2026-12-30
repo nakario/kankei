@@ -225,7 +225,18 @@ export class Workspace {
     }
     return false
   }
+  resolvedLimits(cfg?: Config) {
+    const l = (cfg ?? this.config()).limits ?? {}
+    return {
+      maxFiles: l.maxFiles ?? 5000,
+      maxTotalBytes: l.maxTotalBytes ?? 64 * 1024 * 1024,
+      maxEntries: l.maxEntries ?? 50000,
+      maxAnchors: l.maxAnchors ?? 80000,
+    }
+  }
   policy() {
+    const cfg = this.config()
+    const limits = this.resolvedLimits(cfg)
     const items: [string, string | null][] = [['kankei.config.json', this.optional('kankei.config.json') ?? null]]
     let entries = 0
     const walk = (dir: string, chain: { prefix: string; rules: ReturnType<typeof ignore> }[]) => {
@@ -237,7 +248,7 @@ export class Workspace {
       for (const entry of fs
         .readdirSync(path.join(this.root, dir), { withFileTypes: true })
         .sort((a, b) => (a.name < b.name ? -1 : 1))) {
-        if (++entries > 50000) fail('tooLarge', 'Too many entries. Use .kankeiignore')
+        if (++entries > limits.maxEntries) fail('tooLarge', 'Too many entries. Use .kankeiignore')
         const p = dir + entry.name
         if (
           entry.name.startsWith('.') ||
@@ -266,11 +277,26 @@ export class Workspace {
       !obj ||
       Array.isArray(obj) ||
       typeof obj !== 'object' ||
-      Object.keys(obj).some((k) => !['mentions', 'services'].includes(k)) ||
+      Object.keys(obj).some((k) => !['mentions', 'services', 'limits'].includes(k)) ||
       ('mentions' in obj && typeof obj.mentions !== 'boolean') ||
-      ('services' in obj && !Array.isArray(obj.services))
+      ('services' in obj && !Array.isArray(obj.services)) ||
+      ('limits' in obj && (!obj.limits || Array.isArray(obj.limits) || typeof obj.limits !== 'object'))
     )
       fail('badConfig', 'Invalid kankei.config.json')
+    if (obj.limits) {
+      const bounds: Record<string, [number, number]> = {
+        maxFiles: [1, 50000],
+        maxTotalBytes: [1024, 512 * 1024 * 1024],
+        maxEntries: [1, 500000],
+        maxAnchors: [1, 500000],
+      }
+      for (const [k, v] of Object.entries(obj.limits)) {
+        const range = bounds[k]
+        if (!range || typeof v !== 'number' || !Number.isInteger(v) || v < range[0] || v > range[1]) {
+          fail('badConfig', `Invalid limits.${k} in kankei.config.json`)
+        }
+      }
+    }
     const names = new Set()
     for (const s of obj.services ?? []) {
       if (
@@ -287,8 +313,19 @@ export class Workspace {
     }
     return obj
   }
-  scan(extra: Set<string>, diagnostics: Diagnostic[]) {
+  unchangedSince(rel: string, prev: { mtimeMs: number; size: number }, revision: string) {
+    try {
+      const st = fs.lstatSync(this.absolute(rel))
+      if (st.isFile() && st.mtimeMs === prev.mtimeMs && st.size === prev.size) return
+    } catch {
+      // Fall through to strict revision check.
+    }
+    this.current(rel, revision)
+  }
+  scan(extra: Set<string>, diagnostics: Diagnostic[], cfg?: Config) {
+    const limits = this.resolvedLimits(cfg)
     const docs = new Map<string, Document>()
+    const stamps = new Map<string, { mtimeMs: number; size: number }>()
     let bytes = 0,
       entries = 0
     // Ignore rules are evaluated once during traversal (supporting nested .gitignore and .kankeiignore).
@@ -296,19 +333,21 @@ export class Workspace {
     const assets = new Set<string>()
     const include = (p: string) => {
       const fmt = formatOf(p)
-      const size = fs.lstatSync(this.absolute(p)).size
+      const st = fs.lstatSync(this.absolute(p))
+      const size = st.size
       if (size > (['asset', 'png'].includes(fmt) ? MAX_ASSET : MAX_TEXT)) {
         diagnostics.push({ path: p, message: 'Size limit exceeded' })
         return
       }
-      if ((bytes += size) > 64 * 1024 * 1024 || docs.size >= 5000)
-        fail('tooLarge', 'Index limit (5000 files, 64 MiB). Use .kankeiignore')
+      if ((bytes += size) > limits.maxTotalBytes || docs.size >= limits.maxFiles)
+        fail('tooLarge', `Index limit (${limits.maxFiles} files, ${Math.round(limits.maxTotalBytes / (1024 * 1024))} MiB). Use .kankeiignore or kankei.config.json limits`)
       const doc = this.read(p)
       if (doc.data.length && !doc.text && !['asset', 'png'].includes(fmt)) {
         diagnostics.push({ path: p, message: 'Expected UTF-8 text' })
         return
       }
       docs.set(p, doc)
+      stamps.set(p, { mtimeMs: st.mtimeMs, size: st.size })
       return doc
     }
     const visit = (dir: string, chain: { prefix: string; rules: ReturnType<typeof ignore> }[]) => {
@@ -316,7 +355,7 @@ export class Workspace {
       for (const entry of fs
         .readdirSync(path.join(this.root, dir), { withFileTypes: true })
         .sort((a, b) => (a.name < b.name ? -1 : 1))) {
-        if (++entries > 50000) fail('tooLarge', 'Too many entries. Use .kankeiignore')
+        if (++entries > limits.maxEntries) fail('tooLarge', 'Too many entries. Use .kankeiignore')
         const p = dir + entry.name
         if (
           entry.name.startsWith('.') ||
@@ -341,7 +380,7 @@ export class Workspace {
       }
     }
     visit('', [])
-    return { docs, includeAsset: (p: string) => (assets.delete(p) ? include(p) : undefined) }
+    return { docs, stamps, includeAsset: (p: string) => (assets.delete(p) ? include(p) : undefined) }
   }
 }
 export function reviewKey(item: unknown) {

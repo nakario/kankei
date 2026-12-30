@@ -25,25 +25,34 @@ Bundled Tree-sitter WASM grammars provide fast, deterministic static extraction 
 
 ## Optional Configuration (`kankei.config.json`)
 
-Place `kankei.config.json` at the workspace root (both features are opt-in and disabled by default):
+Place `kankei.config.json` at the workspace root (features are opt-in and disabled by default):
 
 ```json
 {
   "mentions": true,
   "services": [
     {"name": "shop", "clients": ["client.ts"], "servers": ["server.py"]}
-  ]
+  ],
+  "limits": {
+    "maxFiles": 10000,
+    "maxTotalBytes": 134217728,
+    "maxEntries": 100000,
+    "maxAnchors": 200000
+  }
 }
 ```
 
 - `mentions`: Creates a `mentions` link when a standalone backticked identifier in Markdown/text matches a unique definition in the workspace.
 - `services`: Maps exact workspace-relative client and server file paths (not globs). Matches static root-relative `fetch("/path", { method })` calls in JS/TS against Python `@app.<method>("/path")` or `@router.<method>("/path")` handlers for `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, and `HEAD`.
+- `limits`: Optional workspace scale limits for larger monorepos (defaults: `maxFiles: 2000`, `maxTotalBytes: 67108864` [64 MiB], `maxEntries: 20000`, `maxAnchors: 80000`; upper bounds: `maxFiles <= 50000`, `maxTotalBytes <= 536870912` [512 MiB], `maxEntries <= 500000`, `maxAnchors <= 500000`).
 - A `calls` link is emitted only when `(service, method, route)` resolves to a unique handler. Dynamic routes, router prefixes, path parameters, and proxy rewrites are not guessed.
 - Markdown heading slugs lowercase the heading text, strip punctuation outside letters/numbers/combining marks/spaces/hyphens/underscores, and replace whitespace runs with `-` (duplicates receive `-1`, `-2`, ...).
 
 ## Behavior on Edits
 
 Re-indexing tracks anchors in order: identical revision/range, unique quote match, unique surrounding context match, and unique AST `fingerprint` match (allowing pure function renames to auto-relocate with zero false positives). Unchanged file moves of the same format preserve path and IDs automatically.
+
+For large repositories and agent hooks, `kankei check --fast` (also used by `kankei hook` and MCP `check_drift({ fast: true })`) inspects only files referenced by durable links first—taking a zero-parse fast exit when linked file revisions are unchanged, parsing only modified linked files, and automatically falling back to a full workspace scan whenever a linked file is missing so unchanged file moves are still tracked.
 
 When a linked definition's body changes (AST fingerprint changes) or a linked prose span/line context changes, attached durable links transition to `review`. Captured `lsp` links require reconfirmation whenever an endpoint file revision changes. Syntax errors suspend generated edges for that file while preserving durable links for review.
 
