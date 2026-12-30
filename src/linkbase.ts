@@ -79,7 +79,7 @@ export function linkbaseDigest(ws: Workspace): string | undefined {
 }
 
 export function readSyncMarker(ws: Workspace): string | undefined {
-  const marker = path.join(ws.dir, SYNC_MARKER)
+  const marker = path.join(ws.cacheDir, SYNC_MARKER)
   try {
     if (fs.lstatSync(marker).isSymbolicLink()) return undefined
     return fs.readFileSync(marker, 'utf8').trim() || undefined
@@ -89,8 +89,18 @@ export function readSyncMarker(ws: Workspace): string | undefined {
 }
 
 export function writeSyncMarker(ws: Workspace, digest: string) {
-  fs.mkdirSync(ws.dir, { recursive: true })
-  fs.writeFileSync(path.join(ws.dir, SYNC_MARKER), digest + '\n', { mode: 0o600 })
+  const cacheDir = ws.ensureCacheDir()
+  fs.writeFileSync(path.join(cacheDir, SYNC_MARKER), digest + '\n', { mode: 0o600 })
+}
+
+export function cleanupLegacyCache(ws: Workspace) {
+  for (const name of ['index.json', 'parse-cache.json', SYNC_MARKER]) {
+    const legacy = path.join(ws.dir, name)
+    try {
+      const st = fs.lstatSync(legacy)
+      if (st.isFile() && !st.isSymbolicLink()) fs.unlinkSync(legacy)
+    } catch {}
+  }
 }
 
 export type LoadedLinkbase = {
@@ -198,11 +208,12 @@ export function hydrateGraph(ws: Workspace, local: Graph, replaceDurable: boolea
   }
 }
 
-function writeJsonAtomic(filePath: string, data: Graph) {
+function writeJsonAtomic(filePath: string, data: Graph, tmpDir: string) {
   checkGraph(data)
   const dir = path.dirname(filePath)
   fs.mkdirSync(dir, { recursive: true })
-  const tmp = path.join(dir, '.' + randomUUID() + '.tmp')
+  fs.mkdirSync(tmpDir, { recursive: true, mode: 0o700 })
+  const tmp = path.join(tmpDir, '.' + randomUUID() + '.tmp')
   try {
     fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\n', { mode: 0o644, flag: 'wx' })
     fs.renameSync(tmp, filePath)
@@ -229,11 +240,12 @@ export function writeLinkbase(ws: Workspace, g: Graph, options?: { shard?: strin
     shardMap.set(options.linkId, path.join(LINKS_DIR, options.shard + '.json'))
   }
 
+  const cacheDir = ws.ensureCacheDir()
   const shardDir = path.join(ws.dir, LINKS_DIR)
   const hasShardFiles = existingFiles.some((f) => path.dirname(f) === shardDir) || !!options?.shard
   if (!hasShardFiles) {
     const out = canonicalize(g)
-    writeJsonAtomic(path.join(ws.dir, LINKS_FILE), out)
+    writeJsonAtomic(path.join(ws.dir, LINKS_FILE), out, cacheDir)
   } else {
     // Group durable links by target file; unassigned links default to links.json.
     const groups = new Map<string, Set<string>>()
@@ -250,7 +262,7 @@ export function writeLinkbase(ws: Workspace, g: Graph, options?: { shard?: strin
     }
     for (const [relFile, ids] of groups) {
       const out = canonicalize(g, (l) => ids.has(l.id))
-      writeJsonAtomic(path.join(ws.dir, relFile), out)
+      writeJsonAtomic(path.join(ws.dir, relFile), out, cacheDir)
     }
   }
 
@@ -259,39 +271,47 @@ export function writeLinkbase(ws: Workspace, g: Graph, options?: { shard?: strin
 }
 
 export function initLinkbase(ws: Workspace): { createdLinksFile: boolean; gitignoreUpdated: boolean } {
-  fs.mkdirSync(ws.dir, { recursive: true })
+  const cacheDir = ws.ensureCacheDir()
   let createdLinksFile = false
   const mainFile = path.join(ws.dir, LINKS_FILE)
   if (!listLinkbaseFiles(ws).length) {
-    writeJsonAtomic(mainFile, empty())
+    writeJsonAtomic(mainFile, empty(), cacheDir)
     createdLinksFile = true
   }
   const digest = linkbaseDigest(ws)
   if (digest) writeSyncMarker(ws, digest)
 
-  // Ensure local cache files in .kankei/ are gitignored while keeping .kankei/links.json tracked.
-  const gitignorePath = path.join(ws.root, '.gitignore')
-  const entries = [
-    '.kankei/index.json',
-    '.kankei/parse-cache.json',
-    '.kankei/write.lock',
-    '.kankei/.linkbase-sync',
-    '.kankei/.*.tmp',
-    '.kankei/*.tmp',
-  ]
+  // Keep local ephemeral cache files under .kankei/cache/ gitignored via a self-contained .kankei/.gitignore
+  // so repository root .gitignore stays untouched while .kankei/links.json and .kankei/links/ remain tracked.
+  const gitignorePath = path.join(ws.dir, '.gitignore')
   let existing = ''
   let gitignoreUpdated = false
-  if (fs.existsSync(gitignorePath) && !fs.lstatSync(gitignorePath).isSymbolicLink()) {
+  if (fs.existsSync(gitignorePath)) {
+    const st = fs.lstatSync(gitignorePath)
+    if (st.isSymbolicLink() || !st.isFile()) fail('unsafePath', '.kankei/.gitignore must be a regular file')
     existing = fs.readFileSync(gitignorePath, 'utf8')
   }
-  const lines = new Set(existing.split(/\r?\n/).map((l) => l.trim()))
-  // Only add specific cache entries if the repo doesn't already ignore all of .kankei/
-  const missing = entries.filter((e) => !lines.has(e))
-  if (missing.length && !lines.has('.kankei/') && !lines.has('.kankei')) {
+  const lines = new Set(
+    existing
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter((l) => l && !l.startsWith('#')),
+  )
+  const ignoresCache =
+    lines.has('cache/') ||
+    lines.has('/cache/') ||
+    lines.has('cache') ||
+    lines.has('/cache') ||
+    ((lines.has('*') || lines.has('/*')) && (lines.has('!links.json') || lines.has('!/links.json')))
+  if (!ignoresCache) {
     const prefix = existing && !existing.endsWith('\n') ? '\n' : ''
-    const block = (existing ? prefix + '\n' : '') + '# Kankei local cache (keep .kankei/links.json in Git)\n' + missing.join('\n') + '\n'
+    const block =
+      (existing ? prefix + '\n' : '') +
+      '# Kankei local cache (keep links.json and links/ in Git)\n' +
+      'cache/\n'
     fs.writeFileSync(gitignorePath, existing + block, 'utf8')
     gitignoreUpdated = true
   }
+  cleanupLegacyCache(ws)
   return { createdLinksFile, gitignoreUpdated }
 }

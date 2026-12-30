@@ -91,7 +91,7 @@ export class Session implements vscode.Disposable {
     this.watch.onDidCreate(schedule)
     this.watch.onDidDelete(schedule)
     this.indexWatch = vscode.workspace.createFileSystemWatcher(
-      new vscode.RelativePattern(folder, '.kankei/index.json'),
+      new vscode.RelativePattern(folder, '.kankei/cache/index.json'),
     )
     for (const event of [
       this.indexWatch.onDidCreate,

@@ -23,7 +23,7 @@
   ],
   "activationEvents": [
     "workspaceContains:.kankei/links.json",
-    "workspaceContains:.kankei/index.json"
+    "workspaceContains:.kankei/cache/index.json"
   ],
   "main": "./dist/main.cjs",
   "extensionKind": [

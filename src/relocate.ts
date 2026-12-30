@@ -17,6 +17,7 @@ import { Document } from './document'
 import { Workspace, checkGraph } from './storage'
 import { discover, loadParseCache, saveParseCache } from './adapters'
 import {
+  cleanupLegacyCache,
   hydrateGraph,
   linkbaseDigest,
   readSyncMarker,
@@ -211,7 +212,7 @@ async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Prom
   const retained = new Set(g.links.filter(durable).flatMap((l) => [l.source, l.target]))
   const extra = new Set(g.anchors.filter((a) => retained.has(a.id)).map((a) => a.path))
   const { docs, stamps, includeAsset } = ws.scan(extra, diagnostics, cfg)
-  const cache = loadParseCache(ws.dir)
+  const cache = loadParseCache(ws.cacheDir)
   const { all, edges, nextCache } = await discover(docs, cfg, includeAsset, cache)
   const oldFiles = new Set(g.resources.map((d) => d.path))
   const freshFiles = group(
@@ -286,7 +287,7 @@ async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Prom
     else ws.current(d.path, d.info.revision)
   }
   if (policy !== ws.policy()) fail('revisionMismatch', 'Configuration changed during indexing')
-  if (writeCache) saveParseCache(ws.dir, nextCache)
+  if (writeCache) saveParseCache(ws.cacheDir, nextCache)
   return {
     kankei: VERSION,
     policy,
@@ -392,7 +393,7 @@ async function reconcileLinkedFast(ws: Workspace, base: Graph): Promise<Graph | 
 export async function reconcileWorkspace(ws: Workspace, options?: { fast?: boolean }): Promise<Graph> {
   const digest = linkbaseDigest(ws)
   if (options?.fast && digest) {
-    // Hydrate directly from committed .kankei/links.json without loading the full .kankei/index.json cache.
+    // Hydrate directly from committed .kankei/links.json without loading the full .kankei/cache/index.json cache.
     const fastBase = hydrateGraph(ws, empty(), true)
     const fastGraph = await reconcileLinkedFast(ws, fastBase)
     if (fastGraph) {
@@ -434,5 +435,6 @@ export async function indexWorkspace(
   } else if (digest) {
     writeSyncMarker(ws, digest)
   }
+  cleanupLegacyCache(ws)
   return graph
 }

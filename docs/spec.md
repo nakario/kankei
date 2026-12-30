@@ -20,8 +20,8 @@ Kankei exchanges a UTF-8 JSON object scoped to a single workspace. The minimal v
 | `policy` | Optional digest of ignore rules and configuration used to build the workspace index |
 
 Kankei uses two-layer storage:
-- **Canonical Git-tracked linkbase**: `.kankei/links.json` (plus optional sharded `.kankei/links/*.json` files) stored as deterministically sorted, pretty-printed Kankei JSON containing only durable links (`human`, `agent`, `lsp`) and their referenced anchors and resources.
-- **Local index cache (gitignored)**: `.kankei/index.json` containing both durable and auto-generated anchors/links for fast local navigation.
+- **Canonical Git-tracked linkbase**: `.kankei/links.json` (plus optional sharded `.kankei/links/*.json` files and `.kankei/.gitignore`) stored as deterministically sorted, pretty-printed Kankei JSON containing only durable links (`human`, `agent`, `lsp`) and their referenced anchors and resources.
+- **Local cache directory (gitignored via `.kankei/.gitignore`)**: `.kankei/cache/` containing `.kankei/cache/index.json` (both durable and auto-generated anchors/links for fast local navigation), incremental parse cache, lockfile, and atomic temp files.
 
 `kankei export` emits a portable subset of durable links and their endpoints in the same JSON format (recommended extension `.kankei` or `.json`).
 
@@ -105,7 +105,7 @@ Custom relations matching `^[a-z][a-z0-9._-]{0,63}$` are allowed. `owner` distin
 2. Updaters compute candidates from unchanged file moves, unique quotes, surrounding context, and unique AST fingerprints. Ambiguous matches **MUST** be handed to explicit review. Matching heuristics are outside interoperability requirements.
 3. Active durable links attached to a modified, relocated-with-change, or unconfirmed anchor transition to `review`. Confirming a relocated anchor position and confirming whether the relation still holds **MUST** be separate steps. Returning a link to `active` re-verifies both current endpoints.
 4. `retired` marks an ended relation excluded from navigation and pending review queues (deletion is a separate `unlink` operation). Re-indexing **MUST NOT** silently delete durable links.
-5. The reference implementation uses a single-writer lockfile and atomic temp-file rename in `.kankei/`. Stale review tokens **MUST** be rejected with `revisionMismatch`.
+5. The reference implementation uses a single-writer lockfile and atomic temp-file rename in `.kankei/cache/`. Stale review tokens **MUST** be rejected with `revisionMismatch`.
 
 ## 6. Interoperability
 

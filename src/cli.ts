@@ -28,7 +28,7 @@ import { renderMarkdownReport } from './report'
 const help = `Kankei ${TOOL_VERSION} (format ${VERSION}) — Keep code, specs, and tests from drifting
 
 Core workflow:
-  kankei init                          Initialize .kankei/links.json, .gitignore & index
+  kankei init                          Initialize .kankei/ (links.json, .gitignore & index)
   kankei install [--target LIST] [--scope global|local] [--hook stop|post-tool|both|none] [--git-hook] [--yes]
                                        Configure MCP, skill, and auto-check hooks for AI coding agents
   kankei uninstall [--target LIST] [--scope global|local] [--git-hook]
@@ -41,7 +41,7 @@ Core workflow:
   kankei mcp                           Start MCP stdio server for AI coding agents
   kankei hook [--agent NAME] [--event stop|post-tool]
                                        Agent lifecycle hook runner (reads event JSON on stdin)
-  kankei index [--strict]              Build or refresh local .kankei/index.json cache
+  kankei index [--strict]              Build or refresh local .kankei/cache/index.json
   kankei status                        Summarize the saved graph
 
 Link & review workflow:
@@ -224,8 +224,8 @@ async function main() {
             ? '  + Created .kankei/links.json (commit this file to Git)'
             : '  · Using existing linkbase in .kankei/',
           initResult.gitignoreUpdated
-            ? '  + Updated .gitignore to ignore local cache (.kankei/index.json)'
-            : '  · .gitignore unchanged',
+            ? '  + Updated .kankei/.gitignore to ignore local cache (.kankei/cache/)'
+            : '  · .kankei/.gitignore unchanged',
           '  · Indexed ' + s.files + ' files, ' + s.anchors + ' anchors, ' + s.links + ' active links',
           '',
           'Next steps:',

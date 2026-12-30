@@ -115,9 +115,9 @@ test('invalid snapshots, path traversal, symlinks and concurrent writers fail cl
     change(invalid)
     assert.throws(() => api.checkGraph(invalid), { code: 'invalidGraph' })
   }
-  write('.kankei/write.lock', '9999')
+  write('.kankei/cache/write.lock', '9999')
   await assert.rejects(index(), { code: 'busy' })
-  fs.unlinkSync(path.join(root, '.kankei/write.lock'))
+  fs.unlinkSync(path.join(root, '.kankei/cache/write.lock'))
   assert.deepEqual(ws.load(), g)
   await assert.rejects(
     ws.update((o) => {

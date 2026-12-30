@@ -19,7 +19,7 @@ Kankei separates per-file fact extraction from cross-file relation resolution. S
 
 Calls from test files (`*.test.*`, `*.spec.*`, `test_*.py`, `*_test.py`, `*_test.go`, `*_test.rs`, `*Test.java`, or files under `test/`, `tests/`, `__tests__/`) to definitions in non-test files are automatically emitted with relation `verifies` (`owner: "syntax"`).
 
-Subdirectory `.gitignore` and `.kankeiignore` files are evaluated hierarchically during workspace traversal, and unchanged file parse results are reused incrementally via `.kankei/parse-cache.json`.
+Subdirectory `.gitignore` and `.kankeiignore` files are evaluated hierarchically during workspace traversal, and unchanged file parse results are reused incrementally via `.kankei/cache/parse-cache.json`.
 
 Bundled Tree-sitter WASM grammars provide fast, deterministic static extraction without requiring external compilers or language servers. For full type-checked references outside static coverage, use `kankei capture` or VS Code's language-provider capture commands.
 

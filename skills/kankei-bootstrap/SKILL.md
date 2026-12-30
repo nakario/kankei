@@ -10,7 +10,7 @@ Use this skill when setting up Kankei in a repository for the first time or expa
 ## 1. Diagnose the Repository
 
 1. Run `kankei doctor --json` (or `kankei doctor`).
-2. If `workspace.initialized` is `false`, run `kankei init` to create `.kankei/links.json` and update `.gitignore` (keeping `.kankei/index.json` ignored and `.kankei/links.json` tracked).
+2. If `workspace.initialized` is `false`, run `kankei init` to create `.kankei/links.json` and `.kankei/.gitignore` (keeping `.kankei/cache/` ignored and `.kankei/links.json` tracked without editing the root `.gitignore`).
 3. Review `suggestions.unlinkedDocs` and `suggestions.unlinkedTests` from the doctor report.
 
 ## 2. Discover High-Value Invariants
@@ -38,4 +38,4 @@ For monorepos with multiple teams/domains, suggest `--shard <domain>` so links l
 1. Call MCP `create_link` (or `kankei link ... --owner agent --note "..."`) for each approved link.
 2. Always include a concise, PR-reviewable `note` explaining what contract must stay aligned.
 3. Run MCP `check_drift` (`fast: true`) or `kankei check --strict` and verify 0 pending anchors and 0 pending relations.
-4. Remind the user to commit `.kankei/links.json` (and `.kankei/links/*.json` if sharded) and optionally add the Kankei GitHub Action workflow.
+4. Remind the user to commit `.kankei/links.json` (and `.kankei/links/*.json` if sharded) plus `.kankei/.gitignore`, and optionally add the Kankei GitHub Action workflow.

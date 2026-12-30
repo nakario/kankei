@@ -3,15 +3,21 @@
   "resources": [
     {
       "path": "README.md",
-      "revision": "sha256:cce65a0dbf45a21dcb4549028087c0f88f8ca5e8dde1136c677a5b0582536401",
+      "revision": "sha256:b2f3a341de75769d72a0630bfb56528daed7429d7da057096d9021578da01b17",
       "format": "markdown",
-      "size": 12464
+      "size": 12606
+    },
+    {
+      "path": "SECURITY.md",
+      "revision": "sha256:190cfdf88ef6957972a8faba05f8ecfaf438738db46c90d8a383c9f53b56119e",
+      "format": "markdown",
+      "size": 2978
     },
     {
       "path": "docs/adapters.md",
-      "revision": "sha256:5e3dfe03e68654c03173aa4b2b3a36fdf8124d81fcd84fa7df4820ed8c72b2fd",
+      "revision": "sha256:1d439f05063a9f361655f8ebb609c59658cb5e13b21f8caedd72325b989b37dc",
       "format": "markdown",
-      "size": 6501
+      "size": 6507
     },
     {
       "path": "docs/protocol.md",
@@ -21,9 +27,9 @@
     },
     {
       "path": "docs/spec.md",
-      "revision": "sha256:9a866654de9b73d841ea32078ba43290a042d3e4ec3e82369d5f5766363467d5",
+      "revision": "sha256:a3adf04bbce8b1be27f6b6266fae7257a6668a8e058d91adc10eab44714e22ab",
       "format": "markdown",
-      "size": 8236
+      "size": 12829
     },
     {
       "path": "scripts/action.mjs",
@@ -33,9 +39,9 @@
     },
     {
       "path": "skills/kankei-bootstrap/SKILL.md",
-      "revision": "sha256:46317d5e408f2afb892cd64577f7f413dcaf4a71acad72054576f83f9cae34cb",
+      "revision": "sha256:86c06ad5d353b1fe85eb222ddaf9bc0ad86099c6b38360bb8da9d42e5d656400",
       "format": "markdown",
-      "size": 2513
+      "size": 2575
     },
     {
       "path": "skills/kankei/SKILL.md",
@@ -51,9 +57,9 @@
     },
     {
       "path": "src/doctor.ts",
-      "revision": "sha256:e5e9fb8baa86aa376bae9dce538ff0aafeff7c5b333276422b45bc6cc1a91354",
+      "revision": "sha256:c5f60aa46d70f6f744343a999cf869d4bce66ccbdbc04fbbd2e2fd8cf6837a55",
       "format": "typescript",
-      "size": 11680
+      "size": 12942
     },
     {
       "path": "src/document.ts",
@@ -75,9 +81,9 @@
     },
     {
       "path": "src/linkbase.ts",
-      "revision": "sha256:5c8a0abba4c68296cb1e8cb1d2e13a73987d4be9c15d7e3aff6cc730c00c5873",
+      "revision": "sha256:ea9017d9d04dc9c3e963b25dd506c420081115ea82efc7396a781d5f647f2744",
       "format": "typescript",
-      "size": 10535
+      "size": 11163
     },
     {
       "path": "src/mcp.ts",
@@ -87,9 +93,9 @@
     },
     {
       "path": "src/relocate.ts",
-      "revision": "sha256:af91759a80e6d647a4dadab12e37385a836b061639d9d1a6b42edb984c8a968d",
+      "revision": "sha256:492b4f3ecc379c8d8b1d90a9936de612123a202f142c81417dfcd4a9f34d986e",
       "format": "typescript",
-      "size": 15633
+      "size": 15845
     },
     {
       "path": "src/rpc.ts",
@@ -98,10 +104,16 @@
       "size": 5102
     },
     {
+      "path": "src/storage.ts",
+      "revision": "sha256:e6b8dc03b4a3306265b4d512b1e2efec4a32c1a5f288f3e645c480dc445e3c8e",
+      "format": "typescript",
+      "size": 14532
+    },
+    {
       "path": "test/kankei.test.cjs",
-      "revision": "sha256:038d45a1043883b00baf1ecccff082801bd907958a0d0feb1f76a35e61a66c1e",
+      "revision": "sha256:4420a8671c23f3440de6c0d0069290feac3157c73946f6dc9175513737192f24",
       "format": "javascript",
-      "size": 47339
+      "size": 49020
     }
   ],
   "anchors": [
@@ -113,11 +125,11 @@
       "label": "GitHub Action (PR Drift Comments & CI Gate)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:cce65a0dbf45a21dcb4549028087c0f88f8ca5e8dde1136c677a5b0582536401",
-        "start": 3883,
-        "end": 3926,
+        "revision": "sha256:b2f3a341de75769d72a0630bfb56528daed7429d7da057096d9021578da01b17",
+        "start": 3912,
+        "end": 3955,
         "exact": "GitHub Action (PR Drift Comments & CI Gate)",
-        "prefix": "s.json` (Git canonical linkbase) and `.kankei/index.json` (local cache) automatically.\n\n---\n\n## ",
+        "prefix": "` (Git canonical linkbase) and `.kankei/cache/index.json` (local cache) automatically.\n\n---\n\n## ",
         "suffix": "\n\nAdd `.github/workflows/kankei.yml` to your repository. On every pull request, Kankei reconcile"
       }
     },
@@ -129,13 +141,45 @@
       "label": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:cce65a0dbf45a21dcb4549028087c0f88f8ca5e8dde1136c677a5b0582536401",
-        "start": 4714,
-        "end": 4769,
+        "revision": "sha256:b2f3a341de75769d72a0630bfb56528daed7429d7da057096d9021578da01b17",
+        "start": 4743,
+        "end": 4798,
         "exact": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
         "prefix": "ted and the drift is fixed, the existing comment is updated to **All Links Verified**.\n\n---\n\n## ",
         "suffix": "\n\nWire Kankei's MCP server, agent skill (`SKILL.md`), and automatic drift-check hooks into all d"
       }
+    },
+    {
+      "id": "a_71639d46-2f96-4686-b590-bc7bccd05e8f",
+      "path": "README.md",
+      "kind": "heading",
+      "status": "resolved",
+      "label": "Two-Layer Storage & Large Repo Sharding",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b2f3a341de75769d72a0630bfb56528daed7429d7da057096d9021578da01b17",
+        "start": 8643,
+        "end": 8682,
+        "exact": "Two-Layer Storage & Large Repo Sharding",
+        "prefix": "::amount` <- `guide.md` <- `checkout.png` region + `notes.txt` verification checklist.\n\n---\n\n## ",
+        "suffix": "\n\n| Layer | Path | Git | Contents |\n| --- | --- | --- | --- |\n| Canonical linkbase | `.kankei/li"
+      }
+    },
+    {
+      "id": "a_e57c64e6-2456-4b52-a3ef-0e83539b2e68",
+      "path": "SECURITY.md",
+      "kind": "selection",
+      "label": "Two-layer Git hygiene",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:190cfdf88ef6957972a8faba05f8ecfaf438738db46c90d8a383c9f53b56119e",
+        "start": 438,
+        "end": 459,
+        "exact": "Two-layer Git hygiene",
+        "prefix": ". Treat linkbases and indexes with the same sensitivity as the source files they reference.\n- **",
+        "suffix": "**: Commit `.kankei/links.json` (and optional `.kankei/links/*.json`) plus `.kankei/.gitignore` "
+      },
+      "status": "resolved"
     },
     {
       "id": "a_9efb9359-43ca-49cf-bdf2-667488a06ab3",
@@ -145,7 +189,7 @@
       "label": "Automatic Extraction Coverage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5e3dfe03e68654c03173aa4b2b3a36fdf8124d81fcd84fa7df4820ed8c72b2fd",
+        "revision": "sha256:1d439f05063a9f361655f8ebb609c59658cb5e13b21f8caedd72325b989b37dc",
         "start": 325,
         "end": 354,
         "exact": "Automatic Extraction Coverage",
@@ -177,7 +221,7 @@
       "label": "1. What Is Exchanged",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9a866654de9b73d841ea32078ba43290a042d3e4ec3e82369d5f5766363467d5",
+        "revision": "sha256:a3adf04bbce8b1be27f6b6266fae7257a6668a8e058d91adc10eab44714e22ab",
         "start": 346,
         "end": 366,
         "exact": "1. What Is Exchanged",
@@ -193,9 +237,9 @@
       "label": "3. Anchors",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9a866654de9b73d841ea32078ba43290a042d3e4ec3e82369d5f5766363467d5",
-        "start": 2579,
-        "end": 2589,
+        "revision": "sha256:a3adf04bbce8b1be27f6b6266fae7257a6668a8e058d91adc10eab44714e22ab",
+        "start": 2716,
+        "end": 2726,
         "exact": "3. Anchors",
         "prefix": "isions verify span location validity; they do not establish authorship or provenance trust.\n\n## ",
         "suffix": "\n\n`id` is a persistent identifier within a workspace graph that is preserved across renames and "
@@ -209,9 +253,9 @@
       "label": "5. State Transitions and Consistency",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9a866654de9b73d841ea32078ba43290a042d3e4ec3e82369d5f5766363467d5",
-        "start": 6047,
-        "end": 6083,
+        "revision": "sha256:a3adf04bbce8b1be27f6b6266fae7257a6668a8e058d91adc10eab44714e22ab",
+        "start": 8279,
+        "end": 8315,
         "exact": "5. State Transitions and Consistency",
         "prefix": "tc.)\n\n`owner` and `reviewedBy` are informational labels, not cryptographic identity proofs.\n\n## ",
         "suffix": "\n\n1. Readers **MUST** limit normal navigation to `active` links whose endpoints are both `resolv"
@@ -242,7 +286,7 @@
       "label": "1. Diagnose the Repository",
       "binding": {
         "kind": "text",
-        "revision": "sha256:46317d5e408f2afb892cd64577f7f413dcaf4a71acad72054576f83f9cae34cb",
+        "revision": "sha256:86c06ad5d353b1fe85eb222ddaf9bc0ad86099c6b38360bb8da9d42e5d656400",
         "start": 413,
         "end": 439,
         "exact": "1. Diagnose the Repository",
@@ -291,14 +335,14 @@
       "label": "runDoctor",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e5e9fb8baa86aa376bae9dce538ff0aafeff7c5b333276422b45bc6cc1a91354",
-        "start": 4796,
-        "end": 4805,
+        "revision": "sha256:c5f60aa46d70f6f744343a999cf869d4bce66ccbdbc04fbbd2e2fd8cf6837a55",
+        "start": 5975,
+        "end": 5984,
         "exact": "runDoctor",
         "prefix": "s: docs.slice(0, limit),\n    unlinkedTests: tests.slice(0, limit),\n  }\n}\n\nexport async function ",
         "suffix": "(args: RunDoctorArgs = {}): Promise<DoctorReport> {\n  const scopeRaw = args.scope ?? 'global'\n  "
       },
-      "fingerprint": "sha256:da5a532d6514e6a9b99d221feb25056c2e44fac675aa75bb701232497b7f17e5"
+      "fingerprint": "sha256:1815d8cce0c9b7c1c431a2913d5e52c762f55914f95b09afe2b411957b2a25e1"
     },
     {
       "id": "a_a1d58f5f-6446-463a-8e8d-d564ec51ff3d",
@@ -359,7 +403,7 @@
       "label": "canonicalize",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8a0abba4c68296cb1e8cb1d2e13a73987d4be9c15d7e3aff6cc730c00c5873",
+        "revision": "sha256:ea9017d9d04dc9c3e963b25dd506c420081115ea82efc7396a781d5f647f2744",
         "start": 687,
         "end": 699,
         "exact": "canonicalize",
@@ -367,6 +411,23 @@
         "suffix": "(g: Graph, filter?: (l: Link) => boolean): Graph {\n  const links = g.links.filter((l) => durable"
       },
       "fingerprint": "sha256:d778de5e41d8ebb2821f398852f1ccc0ad486736ad128511b676bd8621fb27b6"
+    },
+    {
+      "id": "a_b7a9d861-9935-46e3-888d-41dd46bb9ffe",
+      "path": "src/linkbase.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "initLinkbase",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:ea9017d9d04dc9c3e963b25dd506c420081115ea82efc7396a781d5f647f2744",
+        "start": 9406,
+        "end": 9418,
+        "exact": "initLinkbase",
+        "prefix": " const digest = linkbaseDigest(ws)\n  if (digest) writeSyncMarker(ws, digest)\n}\n\nexport function ",
+        "suffix": "(ws: Workspace): { createdLinksFile: boolean; gitignoreUpdated: boolean } {\n  const cacheDir = w"
+      },
+      "fingerprint": "sha256:1706a9f95aec5e6a649b20333e85f1df1684707538c1f8e7e2301fbf2f54c10f"
     },
     {
       "id": "a_ab477660-fc3e-4bcc-a15e-2f1f6a833dbd",
@@ -410,14 +471,14 @@
       "label": "reconcileGraph",
       "binding": {
         "kind": "text",
-        "revision": "sha256:af91759a80e6d647a4dadab12e37385a836b061639d9d1a6b42edb984c8a968d",
-        "start": 7025,
-        "end": 7039,
+        "revision": "sha256:492b4f3ecc379c8d8b1d90a9936de612123a202f142c81417dfcd4a9f34d986e",
+        "start": 7196,
+        "end": 7210,
         "exact": "reconcileGraph",
         "prefix": "hanged.add(a.id)\n      }\n      result.push(updated)\n    }\n  }\n  return result\n}\n\nasync function ",
         "suffix": "(ws: Workspace, g: Graph, writeCache = false): Promise<Graph> {\n  const cfg = ws.config()\n  cons"
       },
-      "fingerprint": "sha256:4742edc6265107fb43733de9cb4135bc3833442d73390579404ea7b5eb59f198"
+      "fingerprint": "sha256:da1bde2dedb2ae05fad6ecd9e1671b512bad1e43104614f33c63444f61d91f52"
     },
     {
       "id": "a_f7199e9c-9f5e-4b07-b510-1f389831b265",
@@ -437,13 +498,30 @@
       "fingerprint": "sha256:1ddb99431705a8c248db9bcc237af4814c52e9eda6fdc0a506a830099feda439"
     },
     {
+      "id": "a_a56c27c8-70a8-4869-8ced-f7a5a39561b3",
+      "path": "src/storage.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "Workspace",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:e6b8dc03b4a3306265b4d512b1e2efec4a32c1a5f288f3e645c480dc445e3c8e",
+        "start": 4086,
+        "end": 4095,
+        "exact": "Workspace",
+        "prefix": "ON.parse(readFile(file, MAX_GRAPH).toString('utf8'))\n  checkGraph(g)\n  return g\n}\n\nexport class ",
+        "suffix": " {\n  readonly root: string\n  readonly dir: string\n  readonly cacheDir: string\n  readonly file: s"
+      },
+      "fingerprint": "sha256:8472f80a9663694ae8cc4110ced4c67c53d74ae60382bfa915189231444eb66a"
+    },
+    {
       "id": "a_749ba951-cb47-47e0-a5b8-fd8e9204f33f",
       "path": "test/kankei.test.cjs",
       "kind": "file",
       "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:038d45a1043883b00baf1ecccff082801bd907958a0d0feb1f76a35e61a66c1e"
+        "revision": "sha256:4420a8671c23f3440de6c0d0069290feac3157c73946f6dc9175513737192f24"
       },
       "status": "resolved"
     }
@@ -477,6 +555,26 @@
       "rel": "explains",
       "status": "active",
       "note": "README agent setup section must match multi-agent installer targets",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_c19ebb36-49ea-42fb-9f63-26b7cfb0b397",
+      "source": "a_71639d46-2f96-4686-b590-bc7bccd05e8f",
+      "target": "a_b7a9d861-9935-46e3-888d-41dd46bb9ffe",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README two-layer storage table must match .kankei/.gitignore and .kankei/cache/ layout initialized by initLinkbase",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_1f69221b-9d50-4a02-b5ff-bbcd2b09d32e",
+      "source": "a_e57c64e6-2456-4b52-a3ef-0e83539b2e68",
+      "target": "a_b7a9d861-9935-46e3-888d-41dd46bb9ffe",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "SECURITY.md Git hygiene policy must match initLinkbase .kankei/.gitignore behavior",
       "reviewedBy": "agent"
     },
     {
@@ -526,7 +624,17 @@
       "owner": "human",
       "rel": "specifies",
       "status": "active",
-      "note": "reconcileGraph preserves spec section 5 state transitions while using mtime+size unchangedSince verification",
+      "note": "Moved parse cache, lockfile, and temp files under .kankei/cache/ and updated docs/spec.md section 5 accordingly",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_2d879aaa-2267-4907-ba79-ed7cb5f41d97",
+      "source": "a_742733fe-f729-46c2-9b6c-9c7f6fa04dab",
+      "target": "a_a56c27c8-70a8-4869-8ced-f7a5a39561b3",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "Spec section 1 two-layer storage paths must match Workspace .kankei/cache/ layout",
       "reviewedBy": "agent"
     },
     {
@@ -536,7 +644,8 @@
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "Bootstrap skill relies on kankei doctor --json workspace and unlinked suggestion fields"
+      "note": "Updated runDoctor gitignore diagnostics and bootstrap skill for .kankei/.gitignore and .kankei/cache/",
+      "reviewedBy": "agent"
     },
     {
       "id": "l_92271dc5-63d1-4f86-8c5a-4ec19cafb466",
@@ -555,7 +664,7 @@
       "owner": "human",
       "rel": "verifies",
       "status": "active",
-      "note": "Updated mock release tag to v0.4.0 in test/kankei.test.cjs",
+      "note": "Updated init, cache, and doctor tests in test/kankei.test.cjs for .kankei/cache/ and .kankei/.gitignore; MCP tests unchanged and passing",
       "reviewedBy": "agent"
     }
   ],
