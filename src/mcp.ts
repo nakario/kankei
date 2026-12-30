@@ -233,7 +233,7 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
       const g = args.fast ? await reconcileWorkspace(ws, { fast: true }) : await indexWorkspace(ws)
       const s = stats(g)
       const q = review(g)
-      const drifted = s.pendingAnchors > 0 || s.pendingLinks > 0 || s.diagnostics > 0
+      const drifted = s.pendingAnchors > 0 || s.pendingLinks > 0
       if (args.format === 'markdown') {
         return { drifted, summary: s, markdown: renderMarkdownReport(g) }
       }

@@ -349,7 +349,8 @@ export function locate(ws: Workspace, g: Graph, input: string): Endpoint {
     if (endOffset <= startOffset) fail('badRange', 'Line range is empty in ' + p + ': ' + value)
     selector = { kind: 'text', start: doc.byte(startOffset), end: doc.byte(endOffset) }
   } else if (value.startsWith('#') && value.length > 1) {
-    if (doc.info.format !== 'markdown') fail('badSelector', 'Heading locator (#...) requires a Markdown file')
+    if (doc.info.format !== 'markdown' && !/\.(rst|adoc)$/i.test(doc.path))
+      fail('badSelector', 'Heading locator (#...) requires a Markdown, reStructuredText, or AsciiDoc file')
     let fragment = value.slice(1)
     try {
       fragment = decodeURIComponent(fragment)

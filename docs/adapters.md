@@ -6,14 +6,15 @@ Kankei separates per-file fact extraction from cross-file relation resolution. S
 
 | Format | Extracted Automatically | Limitations |
 | --- | --- | --- |
-| Python (`.py`, `.pyi`) | Top-level functions, class methods, `self.method()` intra-class calls, direct calls, static & relative `from ... import ...`, FastAPI `@app`/`@router` routes | No dynamic dispatch or runtime type resolution |
-| JavaScript (`.js`, `.mjs`, `.cjs`, `.jsx`) | Functions, function expressions/arrows, classes & methods, `this.method()`, relative imports (named, aliased, default), barrel re-exports (`export { ... } from`, `export * from`), CommonJS `require` / `module.exports` | No dynamic `import()` |
-| TypeScript (`.ts`, `.tsx`, `.mts`, `.cts`) | Everything in JS plus `interface` and `type` definitions, TSX calls | No `tsconfig` path aliases or type-level overload resolution |
-| Go (`.go`) | Package-level functions and receiver methods (`func (r *T) Method()`) within the same package | No build tags or cross-package module resolution |
-| Rust (`.rs`) | File-level functions, `impl` block methods, and `self.method()` intra-impl calls | No macro expansion or cross-crate resolution |
-| Java (`.java`) | Methods within a class and unqualified intra-class calls | Ambiguous overloads are not guessed |
-| Markdown (`.md`, `.markdown`, `.mdx`) | Headings, paragraphs, relative inline links, heading fragments | MDX parsed as Markdown; reference-style links and custom heading IDs excluded |
-| Plain text (`.txt`, `.text`, `.rst`, `.adoc`) | Non-empty lines; opt-in backtick symbol mentions | RST/AsciiDoc-specific syntax not parsed |
+| Python (`.py`, `.pyi`) | Top-level functions, classes, module-level assignments, class methods, `self.method()` intra-class calls, direct calls, static & relative `from ... import ...`, FastAPI `@app`/`@router` routes | No dynamic dispatch or runtime type resolution |
+| JavaScript (`.js`, `.mjs`, `.cjs`, `.jsx`) | Functions, function expressions/arrows, top-level `const`/`let`/`var` declarations, classes & methods, `this.method()`, relative imports (named, aliased, default), barrel re-exports (`export { ... } from`, `export * from`), CommonJS `require` / `module.exports` | No dynamic `import()` |
+| TypeScript (`.ts`, `.tsx`, `.mts`, `.cts`) | Everything in JS plus `interface`, `type`, and `enum` definitions, TSX calls | No `tsconfig` path aliases or type-level overload resolution |
+| Go (`.go`) | Package-level functions, receiver methods (`func (r *T) Method()`), and top-level `var`, `const`, and `type` declarations within the same package | No build tags or cross-package module resolution |
+| Rust (`.rs`) | File-level functions, `impl` block methods, `self.method()` intra-impl calls, and top-level `struct`, `enum`, `trait`, `type`, `const`, and `static` items | No macro expansion or cross-crate resolution |
+| Java (`.java`) | Classes, interfaces, enums, `static final` constant fields, methods within a class, and unqualified intra-class calls | Ambiguous overloads are not guessed |
+| Markdown (`.md`, `.markdown`, `.mdx`) | Headings (with section-body fingerprints), paragraphs, relative inline links, heading fragments | MDX parsed as Markdown; reference-style links and custom heading IDs excluded |
+| reStructuredText / AsciiDoc (`.rst`, `.adoc`) | Section headings (with `#heading` locators & section-body fingerprints) and blank-line-delimited paragraphs; opt-in backtick symbol mentions | Directive/role syntax not expanded into code calls |
+| Plain text (`.txt`, `.text`) | Non-empty lines; opt-in backtick symbol mentions | Line-oriented |
 | Images (`.png`, `.jpg`, `.jpeg`, `.webp`) | Pixel rectangle regions (`xywh=x,y,w,h`, EXIF-orientation aware) via CLI/MCP, rendered with overlay in VS Code | Image replacement or resize requires review |
 | Other formats | Whole-file anchors (`path`), or explicit UTF-8 spans if valid UTF-8 text | Linked manually or via local Markdown links |
 
@@ -52,9 +53,9 @@ Place `kankei.config.json` at the workspace root (features are opt-in and disabl
 
 Re-indexing tracks anchors in order: identical revision/range, unique quote match, unique surrounding context match, and unique AST `fingerprint` match (allowing pure function renames to auto-relocate with zero false positives). Unchanged file moves of the same format preserve path and IDs automatically.
 
-For large repositories and agent hooks, `kankei check --fast` (also used by `kankei hook` and MCP `check_drift({ fast: true })`) inspects only files referenced by durable links first—taking a zero-parse fast exit when linked file revisions are unchanged, parsing only modified linked files, and automatically falling back to a full workspace scan whenever a linked file is missing so unchanged file moves are still tracked.
+For large repositories and agent hooks, `kankei check --fast` (also used by `kankei hook`, the GitHub Action by default, and MCP `check_drift({ fast: true })`) inspects only files referenced by durable links first—taking a zero-parse fast exit when linked file revisions are unchanged, parsing only modified linked files, and automatically falling back to a full workspace scan whenever a linked file is missing so unchanged file moves are still tracked.
 
-When a linked definition's body changes (AST fingerprint changes) or a linked prose span/line context changes, attached durable links transition to `review`. Captured `lsp` links require reconfirmation whenever an endpoint file revision changes. Syntax errors suspend generated edges for that file while preserving durable links for review.
+When a linked definition's body changes (AST fingerprint changes), a linked heading's section body changes (section fingerprint changes), or a linked prose span/adjacent block context changes, attached durable links transition to `review`. Captured `lsp` links require reconfirmation whenever an endpoint file revision changes. Syntax errors suspend generated edges for that file while preserving durable links for review. Advisory workspace diagnostics on unlinked files are still reported without failing `kankei check --strict`.
 
 ## Optional Local Ollama Candidate Suggestions
 

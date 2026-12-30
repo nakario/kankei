@@ -188,13 +188,14 @@ async function main() {
   const [first, second, third] = args
   const summarize = (g: Graph) => {
     const s = stats(g)
-    if (v.strict && (s.pendingAnchors || s.pendingLinks || s.diagnostics)) process.exitCode = 2
+    const drifted = !!(s.pendingAnchors || s.pendingLinks)
+    if (v.strict && drifted) process.exitCode = 2
     if (v.format === 'markdown') {
       process.stdout.write(renderMarkdownReport(g))
       return
     }
     const asJson = v.json || v.format === 'json'
-    const payload = { ...s, drifted: !!(s.pendingAnchors || s.pendingLinks || s.diagnostics), issues: g.diagnostics }
+    const payload = { ...s, drifted, issues: g.diagnostics }
     if (asJson) return console.log(JSON.stringify(payload, null, 2))
     console.log(
       s.files +

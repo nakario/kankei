@@ -18,7 +18,7 @@ function quoteOf(a: Anchor) {
 export function renderMarkdownReport(g: Graph): string {
   const s = stats(g)
   const q = review(g)
-  const drifted = s.pendingAnchors > 0 || s.pendingLinks > 0 || s.diagnostics > 0
+  const drifted = s.pendingAnchors > 0 || s.pendingLinks > 0
   const lines: string[] = [
     PR_COMMENT_MARKER,
     drifted

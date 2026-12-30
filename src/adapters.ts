@@ -8,7 +8,7 @@ import { Facts, Edge, Imported, SerializedFacts, deserializeFacts, serializeFact
 import { parseCode } from './code'
 import { parseProse, slug } from './prose'
 
-const CACHE_VERSION = 2
+const CACHE_VERSION = 3
 const CACHE_FILE = 'parse-cache.json'
 const MAX_CACHE_BYTES = 32 * 1024 * 1024
 
