@@ -1,0 +1,7 @@
+# Exclude sample fixtures, static site bundle, and third-party license dumps from root dogfooding index
+examples/
+licenses/
+site/
+THIRD-PARTY-NOTICES.txt
+extension/THIRD-PARTY-NOTICES.txt
+package-lock.json

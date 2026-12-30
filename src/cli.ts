@@ -52,8 +52,8 @@ Exchange & integrations:
   stayline capture FILE LINE:COL -- SERVER [ARGS...]
   stayline serve                         IFLP JSON-RPC 2.0 over stdio (ndjson)
 
-LOCATOR = anchor ID, path, path::unique quote, path::bytes=START,END
-          or image.png::xywh=X,Y,W,H. Quote arguments in your shell.
+LOCATOR = anchor ID, path, path::unique quote, path::L10-L20, path::#heading,
+          path::bytes=START,END, or image.png::xywh=X,Y,W,H. Quote arguments in your shell.
 Options: --root DIR   --json   --help   --version
 `
 

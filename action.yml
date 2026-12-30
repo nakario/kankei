@@ -18,9 +18,13 @@ inputs:
     required: false
     default: 'true'
   github-token:
-    description: GitHub token used to post or update PR comments
+    description: GitHub token used to post or update PR comments and fetch release assets
     required: false
     default: ${{ github.token }}
+  version:
+    description: Optional Stayline release tag (e.g. v0.3.0) when running from a tagged release without bundled dist/
+    required: false
+    default: ''
 
 outputs:
   drifted:
@@ -45,5 +49,6 @@ runs:
         INPUT_ROOT: ${{ inputs.root }}
         INPUT_FAIL_ON_DRIFT: ${{ inputs.fail-on-drift }}
         INPUT_COMMENT: ${{ inputs.comment }}
+        INPUT_VERSION: ${{ inputs.version }}
         GITHUB_TOKEN: ${{ inputs.github-token }}
       run: node "${{ github.action_path }}/scripts/action.mjs"

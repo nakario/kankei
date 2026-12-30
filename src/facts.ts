@@ -5,6 +5,7 @@ export type Edge = { source: Anchor; target: Anchor; rel: string; owner: Link['o
 export type SymbolFact = { a: Anchor; scope: string; exported?: boolean; defaultExport?: boolean }
 export type HttpFact = { a: Anchor; method: string; route: string }
 export type Imported = { name: string; local: string; module: string; isDefault?: boolean }
+export type Reexported = { name: string; exportedAs: string; module: string; star?: boolean }
 
 export type SerializedAnchor = {
   kind: AnchorKind
@@ -18,6 +19,7 @@ export type SerializedFacts = {
   definitions: { idx: number; scope: string; exported?: boolean; defaultExport?: boolean }[]
   uses: { idx: number; scope: string }[]
   imports: Imported[]
+  reexports?: Reexported[]
   requests: { idx: number; method: string; route: string }[]
   handlers: { idx: number; method: string; route: string }[]
   headings: [string, number][]
@@ -33,6 +35,7 @@ export class Facts {
   definitions: SymbolFact[] = []
   uses: SymbolFact[] = []
   imports: Imported[] = []
+  reexports: Reexported[] = []
   requests: HttpFact[] = []
   handlers: HttpFact[] = []
   headings = new Map<string, Anchor>()
@@ -88,6 +91,7 @@ export function serializeFacts(f: Facts): SerializedFacts {
     })),
     uses: f.uses.map((u) => ({ idx: index.get(u.a)!, scope: u.scope })),
     imports: f.imports,
+    ...(f.reexports.length ? { reexports: f.reexports } : {}),
     requests: f.requests.map((r) => ({ idx: index.get(r.a)!, method: r.method, route: r.route })),
     handlers: f.handlers.map((h) => ({ idx: index.get(h.a)!, method: h.method, route: h.route })),
     headings: [...f.headings.entries()].map(([k, a]) => [k, index.get(a)!]),
@@ -114,6 +118,7 @@ export function deserializeFacts(doc: Document, data: SerializedFacts): Facts {
   }
   for (const u of data.uses) f.uses.push({ a: f.items[u.idx], scope: u.scope })
   f.imports = data.imports.map((i) => ({ ...i }))
+  f.reexports = (data.reexports ?? []).map((r) => ({ ...r }))
   for (const r of data.requests) f.requests.push({ a: f.items[r.idx], method: r.method, route: r.route })
   for (const h of data.handlers) f.handlers.push({ a: f.items[h.idx], method: h.method, route: h.route })
   for (const [k, idx] of data.headings) f.headings.set(k, f.items[idx])

@@ -4,7 +4,12 @@ dist/
 .vscode-test/
 *.vsix
 *.tgz
-.iflp/
+.iflp/index.json
+.iflp/parse-cache.json
+.iflp/write.lock
+.iflp/.linkbase-sync
+.iflp/*.tmp
+.iflp/.*.tmp
 *.log
 .DS_Store
 extension/shop/

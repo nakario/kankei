@@ -1,17 +1,109 @@
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
-import { spawnSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const MARKER = '<!-- stayline-drift-report -->'
 const actionRoot = fileURLToPath(new URL('..', import.meta.url))
 const bundledCli = path.join(actionRoot, 'dist', 'cli.cjs')
 
-function runCli(args) {
-  const useBundled = fs.existsSync(bundledCli)
-  const cmd = useBundled ? process.execPath : 'npx'
-  const fullArgs = useBundled ? [bundledCli, ...args] : ['--yes', 'stayline', ...args]
-  const res = spawnSync(cmd, fullArgs, { encoding: 'utf8' })
+function githubHeaders(token, accept = 'application/vnd.github+json') {
+  const headers = {
+    Accept: accept,
+    'User-Agent': 'stayline-action',
+    'X-GitHub-Api-Version': '2022-11-28',
+  }
+  if (token) headers.Authorization = 'Bearer ' + token
+  return headers
+}
+
+export async function downloadReleaseCli({
+  apiBase,
+  repo,
+  tag,
+  token,
+  cacheDir,
+  fetchImpl = fetch,
+  extractTar = (tgzPath, destDir) => execFileSync('tar', ['-xzf', tgzPath, '-C', destDir]),
+}) {
+  const targetDir = path.join(cacheDir, 'stayline-' + tag.replace(/[^a-zA-Z0-9._-]/g, '_'))
+  const cliPath = path.join(targetDir, 'package', 'dist', 'cli.cjs')
+  if (fs.existsSync(cliPath)) return cliPath
+
+  const relRes = await fetchImpl(`${apiBase}/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`, {
+    headers: githubHeaders(token),
+  })
+  if (!relRes.ok) {
+    throw new Error(`Release ${repo}@${tag} not found (${relRes.status})`)
+  }
+  const release = await relRes.json()
+  const asset = (release.assets ?? []).find((a) => /^stayline-cli-.*\.tgz$/.test(a.name ?? ''))
+  if (!asset) throw new Error(`No stayline-cli-*.tgz asset attached to ${repo}@${tag}`)
+
+  const assetRes = await fetchImpl(asset.url, {
+    headers: githubHeaders(token, 'application/octet-stream'),
+  })
+  if (!assetRes.ok) {
+    throw new Error(`Failed to download ${asset.name} (${assetRes.status})`)
+  }
+  fs.mkdirSync(targetDir, { recursive: true })
+  const tgzPath = path.join(targetDir, asset.name)
+  fs.writeFileSync(tgzPath, Buffer.from(await assetRes.arrayBuffer()))
+  extractTar(tgzPath, targetDir)
+  if (!fs.existsSync(cliPath)) throw new Error('Extracted tarball did not contain package/dist/cli.cjs')
+  return cliPath
+}
+
+export async function resolveCliInvocation({
+  cliPath = bundledCli,
+  repoRoot = actionRoot,
+  apiBase = (process.env.GITHUB_API_URL || 'https://api.github.com').replace(/\/$/, ''),
+  actionRepo = process.env.GITHUB_ACTION_REPOSITORY || '',
+  actionRef = process.env.INPUT_VERSION || process.env.GITHUB_ACTION_REF || '',
+  token = process.env.GITHUB_TOKEN || '',
+  cacheDir = process.env.RUNNER_TEMP || os.tmpdir(),
+  fetchImpl = fetch,
+} = {}) {
+  // 1. Pre-built CLI inside the action directory (e.g. local repo checkout after npm run build).
+  if (fs.existsSync(cliPath)) {
+    return { cmd: process.execPath, prefixArgs: [cliPath] }
+  }
+
+  // 2. Tagged GitHub Action release -> fetch verified stayline-cli-*.tgz from GitHub Releases.
+  if (actionRepo && /^v\d+\.\d+\.\d+/.test(actionRef)) {
+    try {
+      const downloaded = await downloadReleaseCli({
+        apiBase,
+        repo: actionRepo,
+        tag: actionRef,
+        token,
+        cacheDir,
+        fetchImpl,
+      })
+      return { cmd: process.execPath, prefixArgs: [downloaded] }
+    } catch (err) {
+      console.error(`Note: could not fetch release CLI (${err.message}); falling back.`)
+    }
+  }
+
+  // 3. Local source checkout (uses: ./) without dist/ built yet -> build once in place.
+  if (fs.existsSync(path.join(repoRoot, 'scripts', 'build.mjs')) && fs.existsSync(path.join(repoRoot, 'package.json'))) {
+    const install = spawnSync('npm', ['ci', '--no-audit', '--no-fund'], { cwd: repoRoot, stdio: 'inherit' })
+    if (install.status === 0) {
+      const built = spawnSync('npm', ['run', 'build'], { cwd: repoRoot, stdio: 'inherit' })
+      if (built.status === 0 && fs.existsSync(cliPath)) {
+        return { cmd: process.execPath, prefixArgs: [cliPath] }
+      }
+    }
+  }
+
+  // 4. Published npm fallback.
+  return { cmd: 'npx', prefixArgs: ['--yes', 'stayline'] }
+}
+
+function runCli(invocation, args) {
+  const res = spawnSync(invocation.cmd, [...invocation.prefixArgs, ...args], { encoding: 'utf8' })
   if (res.error) throw res.error
   if (res.status !== 0 && res.status !== 2) {
     throw new Error((res.stderr || res.stdout || 'stayline check failed').trim())
@@ -25,12 +117,7 @@ function appendOutput(file, lines) {
 }
 
 export async function upsertPrComment({ apiBase, repo, prNumber, token, body, drifted, fetchImpl = fetch }) {
-  const headers = {
-    Accept: 'application/vnd.github+json',
-    Authorization: 'Bearer ' + token,
-    'User-Agent': 'stayline-action',
-    'X-GitHub-Api-Version': '2022-11-28',
-  }
+  const headers = githubHeaders(token)
   const listUrl = `${apiBase}/repos/${repo}/issues/${prNumber}/comments?per_page=100`
   const listRes = await fetchImpl(listUrl, { headers })
   if (!listRes.ok) {
@@ -71,10 +158,11 @@ async function main() {
   const root = process.env.INPUT_ROOT || '.'
   const failOnDrift = (process.env.INPUT_FAIL_ON_DRIFT || 'false').toLowerCase() === 'true'
   const shouldComment = (process.env.INPUT_COMMENT || 'true').toLowerCase() === 'true'
+  const invocation = await resolveCliInvocation()
 
-  const jsonRes = runCli(['check', '--root', root, '--format', 'json'])
+  const jsonRes = runCli(invocation, ['check', '--root', root, '--format', 'json'])
   const summary = JSON.parse(jsonRes.stdout)
-  const mdRes = runCli(['check', '--root', root, '--format', 'markdown'])
+  const mdRes = runCli(invocation, ['check', '--root', root, '--format', 'markdown'])
   const markdown = mdRes.stdout
 
   appendOutput(process.env.GITHUB_OUTPUT, [

@@ -435,3 +435,120 @@ test('JS/TS class methods, default exports/imports, this. calls, Python class me
   assert.equal(api.validateWorkspace(ws, after), true)
 })
 
+test('locators support L10, L10-L20 line ranges, #heading slugs, and unique definition disambiguation', async (t) => {
+  const { ws, index, link } = fixture(t, {
+    'spec.md': '# Pricing Rules\n\n## Shipping Fee\n\nLine five.\nLine six.\n',
+    'pricing.ts': 'export function amount(x: number) {\n  // amount helper\n  return x + 1\n}\n',
+  })
+  const api = require('../dist/core.cjs')
+  await index()
+
+  // Link via #heading slug to a function name that also appears in a comment (unique definition disambiguation).
+  const l1 = await link('spec.md::#shipping-fee', 'explains', 'pricing.ts::amount')
+  // Link via L5-L6 line range to L1-L4 line range.
+  const l2 = await link('spec.md::L5-L6', 'specifies', 'pricing.ts::L1-L4')
+  const g = ws.load()
+  assert.equal(api.findAnchor(g, l1.source).binding.exact, 'Shipping Fee')
+  assert.equal(api.findAnchor(g, l1.target).kind, 'definition')
+  assert.equal(api.findAnchor(g, l1.target).label, 'amount')
+  assert.equal(api.findAnchor(g, l2.source).binding.exact, 'Line five.\nLine six.')
+  assert(api.findAnchor(g, l2.target).binding.exact.startsWith('export function amount'))
+  assert.equal(api.validateWorkspace(ws, g), true)
+})
+
+test('TS/JS types/classes, barrel re-exports, CommonJS require, Go receiver methods, and Rust impl methods', async (t) => {
+  const { ws, index, link, write } = fixture(t, {
+    'src/math.ts': 'export interface Rate { pct: number }\nexport type Money = number\nexport function addTax(n: Money) { return n * 1.1 }\n',
+    'src/index.ts': "export * from './math'\n",
+    'src/use.ts': "import { addTax } from './index'\nexport function run() { return addTax(100) }\n",
+    'cjs/lib.cjs': 'function discount(n) { return n - 5 }\nmodule.exports = { discount }\n',
+    'cjs/app.cjs': "const { discount } = require('./lib.cjs')\nfunction apply() { return discount(50) }\n",
+    'svc.go': 'package svc\ntype Cart struct{}\nfunc (c *Cart) Total(n int) int { return n + 1 }\n',
+    'lib.rs': 'struct Cart;\nimpl Cart {\n    fn tax(&self) -> i32 { 10 }\n    fn total(&self) -> i32 { self.tax() + 1 }\n}\n',
+    'docs.md': 'Rate contract.\n\nGo total rule.\n\nRust tax rule.\n',
+  })
+  const api = require('../dist/core.cjs')
+  const g = await index()
+
+  // Barrel re-export resolves src/use.ts -> src/math.ts::addTax.
+  const barrel = g.links.find(
+    (l) => api.findAnchor(g, l.source).path === 'src/use.ts' && api.findAnchor(g, l.target).path === 'src/math.ts',
+  )
+  assert(barrel)
+  assert.equal(api.findAnchor(g, barrel.target).label, 'addTax')
+
+  // CommonJS require resolves cjs/app.cjs -> cjs/lib.cjs::discount.
+  const cjs = g.links.find(
+    (l) => api.findAnchor(g, l.source).path === 'cjs/app.cjs' && api.findAnchor(g, l.target).path === 'cjs/lib.cjs',
+  )
+  assert(cjs)
+  assert.equal(api.findAnchor(g, cjs.target).label, 'discount')
+
+  // TS interface & type definitions extracted.
+  assert(g.anchors.some((a) => a.path === 'src/math.ts' && a.kind === 'definition' && a.label === 'Rate'))
+  assert(g.anchors.some((a) => a.path === 'src/math.ts' && a.kind === 'definition' && a.label === 'Money'))
+
+  // Go receiver method extracted.
+  const goTotal = g.anchors.find((a) => a.path === 'svc.go' && a.kind === 'definition' && a.label === 'Total')
+  assert(goTotal)
+
+  // Rust impl methods + self.tax() call extracted.
+  const rustTax = g.anchors.find((a) => a.path === 'lib.rs' && a.kind === 'definition' && a.label === 'tax')
+  assert(rustTax)
+  assert(
+    g.links.some(
+      (l) => api.findAnchor(g, l.source).path === 'lib.rs' && l.target === rustTax.id,
+    ),
+  )
+
+  // Drift detection on TS interface, Go method, and Rust impl method.
+  const lRate = await link('docs.md::Rate contract.', 'specifies', 'src/math.ts::Rate')
+  const lGo = await link('docs.md::Go total rule.', 'explains', goTotal.id)
+  const lRust = await link('docs.md::Rust tax rule.', 'explains', rustTax.id)
+  write('src/math.ts', 'export interface Rate { pct: number; currency: string }\nexport type Money = number\nexport function addTax(n: Money) { return n * 1.1 }\n')
+  write('svc.go', 'package svc\ntype Cart struct{}\nfunc (c *Cart) Total(n int) int { return n + 2 }\n')
+  write('lib.rs', 'struct Cart;\nimpl Cart {\n    fn tax(&self) -> i32 { 20 }\n    fn total(&self) -> i32 { self.tax() + 1 }\n}\n')
+  const after = await index()
+  assert.equal(api.findLink(after, lRate.id).status, 'review')
+  assert.equal(api.findLink(after, lGo.id).status, 'review')
+  assert.equal(api.findLink(after, lRust.id).status, 'review')
+  assert.equal(api.validateWorkspace(ws, after), true)
+})
+
+test('GitHub Action downloadReleaseCli fetches and extracts stayline-cli tarball cleanly', async (t) => {
+  const { downloadReleaseCli } = await import('../scripts/action.mjs')
+  const tmp = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'stayline-action-'))
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }))
+
+  const fakeFetch = async (url) => {
+    if (url.includes('/releases/tags/v0.3.0')) {
+      return {
+        ok: true,
+        json: async () => ({
+          assets: [{ name: 'stayline-cli-0.3.0.tgz', url: 'https://api.github.com/assets/99' }],
+        }),
+      }
+    }
+    if (url === 'https://api.github.com/assets/99') {
+      return { ok: true, arrayBuffer: async () => Buffer.from('fake-tgz') }
+    }
+    throw new Error('Unexpected url: ' + url)
+  }
+
+  const cliPath = await downloadReleaseCli({
+    apiBase: 'https://api.github.com',
+    repo: 'nakario/iflp',
+    tag: 'v0.3.0',
+    token: 'tok',
+    cacheDir: tmp,
+    fetchImpl: fakeFetch,
+    extractTar: (_tgz, destDir) => {
+      fs.mkdirSync(path.join(destDir, 'package', 'dist'), { recursive: true })
+      fs.writeFileSync(path.join(destDir, 'package', 'dist', 'cli.cjs'), '#!/usr/bin/env node\n')
+    },
+  })
+  assert(cliPath.endsWith(path.join('package', 'dist', 'cli.cjs')))
+  assert(fs.existsSync(cliPath))
+})
+
+
