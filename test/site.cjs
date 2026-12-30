@@ -9,7 +9,7 @@ const html = (file) =>
   new JSDOM(read(file), { runScripts: 'outside-only', url: 'https://example.test/' + file })
 test('all local navigation, assets, fragments and downloads resolve', () => {
   const pages = fs.readdirSync(base).filter((p) => p.endsWith('.html'))
-  assert.equal(pages.length, 8)
+  assert.equal(pages.length, 9)
   for (const p of pages) {
     const doc = html(p).window.document
     assert(doc.querySelector('h1'))
@@ -70,10 +70,10 @@ test('live sample: definition, guide, PNG, rename, rewrite, separate review, res
   }
   click('#reset')
   assert.equal($('#code .current').textContent, 'amount')
-  click('[data-tool="cli"]')
-  assert(!$('#cli').hidden && $('#vscode').hidden)
-  click('[data-tool="data"]')
-  assert(!$('#data').hidden)
+  for (const tab of ['mcp', 'action', 'vscode', 'data', 'cli']) {
+    click('[data-tool="' + tab + '"]')
+    assert(!$('#' + tab).hidden)
+  }
   assert.equal(w.IFLP.base.links.length, 8)
 })
 test('each file is interactive in each scenario', () => {

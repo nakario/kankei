@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IFLP — コードと文書を外からつなぐ</title>
-<meta name="description" content="Inter-File Link Protocol のレビュー版。コード、Markdown、テキスト、画像の間を行き来できる外部リンク規格と参照実装。">
+<title>Stayline — Keep code, specs, and tests from drifting</title>
+<meta name="description" content="Git-native cross-file link graph, deterministic CI drift detection, MCP server for AI coding agents, and VS Code extension — powered by IFLP v0.3.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script src="snapshots.js" defer></script>
@@ -21,9 +21,9 @@
 </svg>
 <header id="top">
 <div class="shell nav">
-<a class="brand" href="#top"><img src="mark.svg" alt="" width="38" height="38">IFLP</a>
-<nav aria-label="メイン"><a href="#demo">デモ</a><a href="#start">導入</a><a href="spec.html">仕様書</a><a href="plan.html">開発計画</a></nav>
-<a class="btn dark compact" href="iflp-0.2.0.zip" download><svg><use href="#download"/></svg>一式を入手</a>
+<a class="brand" href="#top"><img src="mark.svg" alt="" width="38" height="38">Stayline</a>
+<nav aria-label="Primary"><a href="#demo">Demo</a><a href="#start">Get Started</a><a href="skill.html">MCP Skill</a><a href="spec.html">IFLP Spec</a></nav>
+<a class="btn dark compact" href="stayline-0.3.0.zip" download><svg><use href="#download"/></svg>Download Bundle</a>
 </div>
 </header>
 
@@ -31,15 +31,15 @@
 <section class="mast">
 <div class="shell hero">
 <div class="heroText">
-<div class="eyebrow"><span class="release">v0.2.0</span> INTER-FILE LINK PROTOCOL</div>
-<h1>コードと文書を、<br><span>外から</span>つなぐ。</h1>
-<p>元のファイルに手を加えず、関数と仕様書、メモ、画像の一部分をリンク。どちらからでもたどれて、編集後のずれも確認できます。</p>
+<div class="eyebrow"><span class="release">v0.3.0</span> STAYLINE · POWERED BY IFLP</div>
+<h1>Keep code and specs<br>from <span>drifting</span>.</h1>
+<p>Link exact spans across polyglot code, Markdown specs, tests, and PNG regions in <code>.iflp/links.json</code> — zero source-file pollution, no LLM API keys in CI, and MCP-native for AI coding agents.</p>
 <div class="actions">
-<a class="btn accent" href="#demo"><svg><use href="#play"/></svg>デモを試す</a>
-<a class="btn outline" href="spec.html"><svg><use href="#book"/></svg>仕様書を読む</a>
+<a class="btn accent" href="#demo"><svg><use href="#play"/></svg>Try Interactive Demo</a>
+<a class="btn outline" href="#start"><svg><use href="#book"/></svg>5-Minute Setup</a>
 </div>
 </div>
-<div class="art" role="group" aria-label="料金計算と説明文や検証メモのリンク例。ファイルを選ぶとデモが開きます。">
+<div class="art" role="group" aria-label="Interactive example linking pricing logic to spec prose and verification notes. Click any file card to inspect in the demo.">
 <div class="artInner">
 <svg class="wires" viewBox="0 0 600 440" fill="none" aria-hidden="true">
 <path d="M279 76H426Q452 76 452 102V164" stroke="#159985"/>
@@ -71,62 +71,96 @@
 </section>
 
 <section class="shell demo" id="demo">
-<div class="sectionHeader"><div><div class="overline">PLAYGROUND</div><h2>リンクをたどる</h2></div>
-<div class="switches" id="modes" role="group" aria-label="編集シナリオ">
-<button data-mode="base" aria-pressed="true">元の状態</button><button data-mode="renamed" aria-pressed="false">関数を改名</button><button data-mode="changed" aria-pressed="false">説明を書き換え</button>
+<div class="sectionHeader"><div><div class="overline">PLAYGROUND</div><h2>Explore live drift detection</h2></div>
+<div class="switches" id="modes" role="group" aria-label="Edit scenario">
+<button data-mode="base" aria-pressed="true">Original</button><button data-mode="renamed" aria-pressed="false">Rename Function</button><button data-mode="changed" aria-pressed="false">Edit Spec Wording</button>
 </div></div>
-<p class="intro">関数名を変えたときと、説明の意味が変わったとき。リンクがどう動くか、ショップの例で比べられます。</p>
+<p class="intro">Compare how Stayline handles a clean function rename (auto-relocates, zero CI noise) versus a semantic wording edit (separates location approval from meaning review).</p>
 <div class="workbench">
-<div class="bar"><span class="folder"><svg viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v10H2Z"/></svg>shop</span><span class="meta" id="counts"></span><button class="reset" id="reset"><svg><use href="#restart"/></svg>リセット</button></div>
+<div class="bar"><span class="folder"><svg viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v10H2Z"/></svg>shop</span><span class="meta" id="counts"></span><button class="reset" id="reset"><svg><use href="#restart"/></svg>Reset</button></div>
 <div class="workspace">
-<div id="files" role="group" aria-label="ファイルを選択"></div>
+<div id="files" role="group" aria-label="Select file"></div>
 <div class="editor"><div class="fileHead" id="fileHead"></div>
-<div class="content" id="code" tabindex="0" aria-label="ファイル内容"></div>
+<div class="content" id="code" tabindex="0" aria-label="File contents"></div>
 <div class="anchorInfo" id="location"></div></div>
-<div class="relations"><h3><svg><use href="#link"/></svg>関連リンク <span id="num"></span></h3><div id="links"></div></div>
+<div class="relations"><h3><svg><use href="#link"/></svg>Linked Items <span id="num"></span></h3><div id="links"></div></div>
 </div>
 <div class="stage" id="stage" aria-live="polite"></div>
 </div>
-<p class="caption">参照実装で作成した索引をブラウザー上で切り替えるデモです。操作はサンプル内に限られます。</p>
+<p class="caption">Powered by real IFLP v0.3 snapshots built from the bundled shop workspace.</p>
 </section>
+
 <section class="overview">
 <div class="shell">
-<div class="overline">HOW IT WORKS</div><h2>リンクは、ファイルの外に。</h2>
+<div class="overline">HOW IT WORKS</div><h2>Links live outside your files — and stay honest in CI.</h2>
 <div class="explain">
-<div><div class="illustration"><span class="mini">guide.md</span><svg><use href="#link"/></svg><span class="mini mono">a_471a</span></div><h3>場所に ID を付ける</h3><p>関数名や段落、画像の領域をアンカーとして保存。ファイル名や位置が変わっても、同じ対象だと分かれば ID を引き継ぎます。</p><a href="spec.html">交換形式を読む</a></div>
-<div><div class="illustration"><span class="mini">TS</span><span class="inlineCode">GET /total</span><span class="mini">Py</span></div><h3>異なる言語をつなぐ</h3><p>構文解析でコードの参照を抽出。設定したサービスでは HTTP のメソッドと経路から、クライアントと処理関数も対応付けます。</p><a href="adapters.html">対応範囲を確認する</a></div>
-<div><div class="illustration"><span class="mini ok">位置を確定</span><span class="mini pending">関係を確認</span></div><h3>変わった意味を見直す</h3><p>文章が変わったら、新しい位置を選びます。その文が今も実装を説明しているかは、別の手順で人が確認します。</p><a href="protocol.html">確認の手順を読む</a></div>
+<div><div class="illustration"><span class="mini">guide.md</span><svg><use href="#link"/></svg><span class="mini mono">.iflp/links.json</span></div><h3>Zero source-file pollution</h3><p>Durable links live in a sorted, PR-reviewable <code>.iflp/links.json</code> (or sharded <code>.iflp/links/*.json</code>). Source files stay untouched, and anchors survive renames and unchanged file moves.</p><a href="spec.html">Read the IFLP v0.3 spec</a></div>
+<div><div class="illustration"><span class="mini">CI</span><span class="inlineCode">AST + SHA-256</span><span class="mini">PR</span></div><h3>Deterministic CI — no LLM keys</h3><p>Tree-sitter AST fingerprints and UTF-8 byte spans catch body edits and wording changes with zero token cost. The GitHub Action posts one clean PR comment and supports warn or fail mode.</p><a href="adapters.html">See language adapters</a></div>
+<div><div class="illustration"><span class="mini ok">MCP Agent</span><span class="mini pending">PR Diff Review</span></div><h3>MCP-native for AI agents</h3><p>Coding agents query impact, author links, and resolve drift via <code>stayline mcp</code> with an explicit <code>note</code>. Humans review code, docs, and link rationale together in the Git PR diff.</p><a href="skill.html">View agent skill template</a></div>
 </div>
 </div>
 </section>
+
 <section id="start">
 <div class="shell install">
-<div><div class="overline">GET STARTED</div><h2>手元で試す</h2>
-<p>レビュー版 0.2.0。同梱のショップで始められます。通常の索引作成はローカルで完結します。</p>
-<a class="btn light" href="iflp-0.2.0.zip" download><svg><use href="#download"/></svg>一式をダウンロード<span>ZIP</span></a>
-<p class="small">ソース、ビルド済み CLI、VSIX、仕様書、サンプル</p></div>
+<div><div class="overline">GET STARTED</div><h2>Try Stayline in 5 minutes</h2>
+<p>MIT licensed. Works locally and in CI with Node.js 20.19+ and zero external runtime services.</p>
+<a class="btn light" href="stayline-0.3.0.zip" download><svg><use href="#download"/></svg>Download Release<span>ZIP</span></a>
+<p class="small">Source, bundled CLI, MCP server, GitHub Action, VSIX, and IFLP v0.3 schema</p></div>
 <div class="instructions">
-<div class="toolTabs" role="group" aria-label="導入方法"><button data-tool="vscode" aria-pressed="true">VS Code</button><button data-tool="cli" aria-pressed="false">CLI</button><button data-tool="data" aria-pressed="false">交換データ</button></div>
-<div id="vscode" class="tool">
-<ol><li>VSIX を保存し、拡張機能ビューの「…」から「VSIX からのインストール」を選択。</li><li>信頼できるローカルフォルダーで <strong>IFLP: ショップのサンプルを作成</strong> を実行。</li><li><code>pricing.py</code> の <code>amount</code> にカーソルを置き、Explorer の IFLP を開きます。</li></ol>
-<a href="iflp-0.2.0.vsix" download><svg><use href="#download"/></svg>VSIX を入手</a>
-<small>署名なしのテスト用拡張です。VS Code 1.151.1 で動作確認済み。</small>
+<div class="toolTabs" role="group" aria-label="Setup method">
+<button data-tool="cli" aria-pressed="true">CLI &amp; CI</button>
+<button data-tool="mcp" aria-pressed="false">MCP</button>
+<button data-tool="action" aria-pressed="false">GitHub Action</button>
+<button data-tool="vscode" aria-pressed="false">VS Code</button>
+<button data-tool="data" aria-pressed="false">IFLP Data</button>
 </div>
-<div id="cli" class="tool" hidden><p>Node.js 20.19 以降が必要です。一式を展開し、ルートで実行します。</p>
-<div class="terminal"><pre id="commands">cd examples/shop
-node ../../dist/cli.cjs index
-node ../../dist/cli.cjs import shop.iflp
-node ../../dist/cli.cjs links pricing.py::amount --in</pre><button id="copyBtn" aria-label="コマンドをコピー"><svg><use href="#copy"/></svg></button></div>
-<a href="iflp-cli-0.2.0.tgz" download><svg><use href="#download"/></svg>CLI 単体を入手（tgz）</a><small id="copyStatus" aria-live="polite">サンプルは一式の ZIP に含まれます。</small>
+<div id="cli" class="tool">
+<p>Initialize <code>.iflp/links.json</code>, link specs/tests to code, and check drift deterministically.</p>
+<div class="terminal"><pre id="commands">stayline init
+stayline link 'docs/billing.md::Total includes shipping.' explains 'src/pricing.py::amount' --note 'Keep billing guide aligned'
+stayline links 'src/pricing.py::amount' --in
+stayline check --strict --format markdown</pre><button id="copyBtn" aria-label="Copy commands"><svg><use href="#copy"/></svg></button></div>
+<a href="stayline-cli-0.3.0.tgz" download><svg><use href="#download"/></svg>Download CLI package (.tgz)</a>
+<small id="copyStatus" aria-live="polite">Both <code>stayline</code> and <code>iflp</code> commands are installed.</small>
 </div>
-<div id="data" class="tool" hidden><p>手動で作成した 3 件の関係と、書き出し形式を検証するスキーマです。インポートには ZIP 内の同じ版のファイルを使います。</p>
+<div id="mcp" class="tool" hidden>
+<p>Connect Claude Code, Cursor, Codex, or Antigravity to Stayline's zero-dependency stdio MCP server:</p>
+<div class="terminal"><pre>{
+  "mcpServers": {
+    "stayline": {
+      "command": "npx",
+      "args": ["-y", "stayline", "mcp"]
+    }
+  }
+}</pre></div>
+<a href="skill.html"><svg><use href="#book"/></svg>Read bundled SKILL.md</a>
+<small>Exposes 10 tools for impact analysis, link authoring, and drift review.</small>
+</div>
+<div id="action" class="tool" hidden>
+<p>Post or update one clean PR drift report on every pull request — no LLM API keys required:</p>
+<div class="terminal"><pre>- uses: actions/checkout@v4
+- uses: nakario/iflp@v0.3.0
+  with:
+    fail-on-drift: 'false' # set 'true' to gate merges
+    comment: 'true'</pre></div>
+<small>Clean PRs get no comment spam; fixed PRs automatically update to All Links Verified.</small>
+</div>
+<div id="vscode" class="tool" hidden>
+<ol><li>Download the VSIX and choose <strong>Install from VSIX...</strong> in the VS Code Extensions view.</li><li>Open a trusted local workspace and run <strong>IFLP: Create Shop Example</strong> (or <strong>Index Workspace</strong>).</li><li>Place the cursor on <code>amount</code> in <code>pricing.py</code> and open <strong>IFLP</strong> in Explorer.</li></ol>
+<a href="stayline-0.3.0.vsix" download><svg><use href="#download"/></svg>Download VSIX (v0.3.0)</a>
+<small>MIT licensed. Automatically syncs with <code>.iflp/links.json</code>. Requires VS Code 1.99+.</small>
+</div>
+<div id="data" class="tool" hidden>
+<p>Curated links and JSON Schema for the open IFLP v0.3 exchange format (backwards-compatible with 0.2):</p>
 <a href="shop.iflp" download><svg><use href="#download"/></svg>shop.iflp</a>
-<a href="iflp.schema.json" download><svg><use href="#download"/></svg>JSON Schema</a>
-<small>索引には原文とパスが含まれます。共有前に内容を確認してください。</small></div>
+<a href="iflp.schema.json" download><svg><use href="#download"/></svg>iflp.schema.json</a>
+<small>Links contain source excerpts and relative paths — review before sharing publicly.</small>
+</div>
 </div>
 </div>
 </section>
 </main>
-<footer><div class="shell"><a class="brand" href="#top"><img src="mark.svg" alt="" width="32" height="32">IFLP</a>
-<span>Inter-File Link Protocol</span><nav><a href="verification.html">検証手順</a><a href="security.html">データ管理</a><a href="SHA256SUMS" download>SHA-256</a></nav></div></footer>
+<footer><div class="shell"><a class="brand" href="#top"><img src="mark.svg" alt="" width="32" height="32">Stayline</a>
+<span>Powered by IFLP v0.3 · MIT License</span><nav><a href="spec.html">Spec</a><a href="protocol.html">JSON-RPC</a><a href="security.html">Security</a><a href="SHA256SUMS" download>SHA-256</a></nav></div></footer>
 </body></html>

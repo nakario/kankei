@@ -1,6 +1,6 @@
 import { parseArgs } from 'node:util'
 import { Workspace, readGraph } from './storage'
-import { Graph, Anchor, fail, stats, Link } from './model'
+import { DurableOwner, Graph, Anchor, Link, TOOL_VERSION, VERSION, fail, stats } from './model'
 import {
   accept,
   createLink,
@@ -16,39 +16,53 @@ import {
 } from './actions'
 import { capture, serveLsp } from './lsp'
 import { serve } from './rpc'
+import { serveMcp } from './mcp'
 import { suggest } from './suggest'
-import { indexWorkspace } from './relocate'
-const help = `IFLP 0.2.0   Inter-File Link Protocol
+import { indexWorkspace, reconcileWorkspace } from './relocate'
+import { initLinkbase, writeLinkbase } from './linkbase'
+import { renderMarkdownReport } from './report'
 
-  iflp index                       Build or refresh .iflp/index.json
-  iflp status                      Summarize the saved graph
-  iflp check [--strict]            Check schema, revisions, selections, endpoints
-  iflp anchors [query] [--kind K] [--path FILE]
-  iflp links [ID|LOCATOR] [--in|--out] [--rel RELATION]
-  iflp link FROM RELATION TO        Create an external link (idempotent)
-  iflp unlink LINK_ID               Remove a manual or captured LSP link
-  iflp review                      List pending anchors and relations
-  iflp accept ID TOKEN NUMBER       Accept candidate 1, 2, ...
-  iflp rebind ID TOKEN LOCATOR      Select a replacement explicitly
-  iflp confirm LINK_ID TOKEN        Confirm a pending relation
-  iflp retire LINK_ID TOKEN         Retire a pending relation
-  iflp suggest ID --model NAME      Send quote + current document to local Ollama
-  iflp export [--all]              JSON to stdout (default: curated links)
-  iflp import FILE                 Merge curated JSON for the same revisions
-  iflp lsp                         Read-only LSP over stdio (Content-Length)
-  iflp capture FILE LINE:COL -- SERVER [ARGS...]
-                                   Import references from a trusted LSP server
-  iflp serve                       JSON-RPC 2.0, one request per line on stdio
+const help = `Stayline ${TOOL_VERSION} (IFLP ${VERSION}) — Keep code, specs, and tests from drifting
+
+Core workflow:
+  stayline init                          Initialize .iflp/links.json, .gitignore & index
+  stayline check [--strict] [--format text|json|markdown] [--no-sync]
+                                         Detect link/spec drift against current files
+  stayline sync                          Flush cleanly relocated durable links to .iflp/links.json
+  stayline mcp                           Start MCP stdio server for AI coding agents
+  stayline index [--strict]              Build or refresh local .iflp/index.json cache
+  stayline status                        Summarize the saved graph
+
+Link & review workflow:
+  stayline anchors [query] [--kind K] [--path FILE]
+  stayline links [ID|LOCATOR] [--in|--out] [--rel RELATION]
+  stayline link FROM RELATION TO [--owner human|agent] [--note TEXT] [--evidence TEXT] [--by NAME] [--shard NAME]
+  stayline unlink LINK_ID                Remove a durable link
+  stayline review                        List pending anchors and relations
+  stayline accept ID TOKEN NUMBER        Accept candidate 1, 2, ...
+  stayline rebind ID TOKEN LOCATOR       Select a replacement span explicitly
+  stayline confirm LINK_ID TOKEN [--note TEXT] [--by NAME]
+  stayline retire LINK_ID TOKEN [--note TEXT] [--by NAME]
+
+Exchange & integrations:
+  stayline export [--all]                Output portable IFLP JSON to stdout
+  stayline import FILE                   Import curated IFLP JSON and sync .iflp/links.json
+  stayline suggest ID --model NAME       Ask local Ollama for relocation candidates
+  stayline lsp                           Read-only LSP over stdio (Content-Length)
+  stayline capture FILE LINE:COL -- SERVER [ARGS...]
+  stayline serve                         IFLP JSON-RPC 2.0 over stdio (ndjson)
 
 LOCATOR = anchor ID, path, path::unique quote, path::bytes=START,END
           or image.png::xywh=X,Y,W,H. Quote arguments in your shell.
 Options: --root DIR   --json   --help   --version
 `
+
 const desc = (a: Anchor) =>
   a.path +
   (a.binding.kind === 'text' ? ' [' + a.binding.start + ',' + a.binding.end + ')' : '') +
   ' ' +
   a.label
+
 const renderLink = (link: Link, byId: Map<string, Anchor>) =>
   link.id +
   ' ' +
@@ -61,7 +75,10 @@ const renderLink = (link: Link, byId: Map<string, Anchor>) =>
   link.owner +
   ', ' +
   link.status +
-  ')'
+  (link.reviewedBy ? ', by ' + link.reviewedBy : '') +
+  ')' +
+  (link.note ? ' — ' + link.note : '')
+
 async function main() {
   const {
     values: v,
@@ -81,24 +98,36 @@ async function main() {
       strict: { type: 'boolean' },
       all: { type: 'boolean' },
       model: { type: 'string' },
+      format: { type: 'string' },
+      'no-sync': { type: 'boolean' },
+      owner: { type: 'string' },
+      note: { type: 'string' },
+      evidence: { type: 'string' },
+      by: { type: 'string' },
+      shard: { type: 'string' },
     },
   })
-  if (v.version) return console.log('0.2.0')
+  if (v.version) return console.log(TOOL_VERSION)
   if (!cmd || cmd === 'help' || v.help) return console.log(help)
   const ws = new Workspace(v.root ?? '.')
   const show = (data: unknown, plain?: () => string) =>
     console.log(v.json || !plain ? JSON.stringify(data, null, 2) : plain())
   const arity = (n: number, max = n) => {
-    if (args.length < n || args.length > max) fail('usage', 'See iflp --help for ' + cmd)
+    if (args.length < n || args.length > max) fail('usage', 'See stayline --help for ' + cmd)
   }
   const [first, second, third] = args
   const summarize = (g: Graph) => {
     const s = stats(g)
     if (v.strict && (s.pendingAnchors || s.pendingLinks || s.diagnostics)) process.exitCode = 2
-    show(
-      { ...s, issues: g.diagnostics },
-      () =>
-        s.files +
+    if (v.format === 'markdown') {
+      process.stdout.write(renderMarkdownReport(g))
+      return
+    }
+    const asJson = v.json || v.format === 'json'
+    const payload = { ...s, drifted: !!(s.pendingAnchors || s.pendingLinks || s.diagnostics), issues: g.diagnostics }
+    if (asJson) return console.log(JSON.stringify(payload, null, 2))
+    console.log(
+      s.files +
         ' files · ' +
         s.anchors +
         ' anchors · ' +
@@ -111,7 +140,37 @@ async function main() {
         g.diagnostics.map((d) => '\n! ' + d.path + ' ' + d.message).join(''),
     )
   }
+
   switch (cmd) {
+    case 'init': {
+      arity(0)
+      const initResult = initLinkbase(ws)
+      const g = await indexWorkspace(ws)
+      const s = stats(g)
+      return show({ ...initResult, ...s }, () =>
+        [
+          'Initialized Stayline (IFLP ' + VERSION + ') in ' + ws.root,
+          initResult.createdLinksFile
+            ? '  + Created .iflp/links.json (commit this file to Git)'
+            : '  · Using existing linkbase in .iflp/',
+          initResult.gitignoreUpdated
+            ? '  + Updated .gitignore to ignore local cache (.iflp/index.json)'
+            : '  · .gitignore unchanged',
+          '  · Indexed ' + s.files + ' files, ' + s.anchors + ' anchors, ' + s.links + ' active links',
+          '',
+          'Next steps:',
+          '  stayline link "docs/spec.md::unique quote" explains "src/app.ts::fnName" --note "why"',
+          '  stayline check --strict',
+          '  stayline mcp   # Connect to Claude Code, Cursor, Codex, or Antigravity via MCP',
+        ].join('\n'),
+      )
+    }
+    case 'mcp':
+      arity(0)
+      return serveMcp(ws)
+    case 'sync':
+      arity(0)
+      return summarize(await indexWorkspace(ws, { syncLinkbase: true }))
     case 'lsp':
       arity(0)
       return serveLsp(ws)
@@ -119,7 +178,9 @@ async function main() {
       const delimiter = process.argv.indexOf('--')
       if (delimiter < 0 || args.length < 3 || process.argv.length - delimiter - 1 !== args.length - 2)
         fail('usage', 'Specify a trusted executable after --')
-      return show(await capture(ws, first, second, args.slice(2)))
+      const captured = await capture(ws, first, second, args.slice(2))
+      writeLinkbase(ws, ws.load())
+      return show(captured)
     }
     case 'serve':
       arity(0)
@@ -127,12 +188,21 @@ async function main() {
     case 'index':
       arity(0)
       return summarize(await indexWorkspace(ws))
-    case 'check':
+    case 'check': {
+      arity(0)
+      if (v.format && !['text', 'json', 'markdown'].includes(v.format))
+        fail('usage', 'Expected --format text, json, or markdown')
+      if (v['no-sync']) {
+        const g = ws.load()
+        validateWorkspace(ws, g)
+        return summarize(g)
+      }
+      const g = await reconcileWorkspace(ws)
+      return summarize(g)
+    }
     case 'status': {
       arity(0)
-      const g = ws.load()
-      if (cmd === 'check') validateWorkspace(ws, g)
-      return summarize(g)
+      return summarize(ws.load())
     }
     case 'anchors': {
       arity(0, 1)
@@ -160,12 +230,24 @@ async function main() {
     }
     case 'link': {
       arity(3)
-      const l = await ws.update((g) => createLink(ws, g, locate(ws, g, first), locate(ws, g, third), second))
+      if (!ws.hasIndex()) await indexWorkspace(ws)
+      const owner: DurableOwner = (v.owner as DurableOwner) ?? 'human'
+      const l = await ws.update((g) =>
+        createLink(ws, g, locate(ws, g, first), locate(ws, g, third), second, owner, {
+          note: v.note,
+          evidence: v.evidence,
+          reviewedBy: v.by,
+        }),
+      )
+      writeLinkbase(ws, ws.load(), { shard: v.shard, linkId: l.id })
       return show(l, () => l.id + ' ' + l.rel + ' ' + l.source + ' ' + l.target)
     }
-    case 'unlink':
+    case 'unlink': {
       arity(1)
-      return show(await ws.update((g) => remove(g, first)))
+      const removed = await ws.update((g) => remove(g, first))
+      writeLinkbase(ws, ws.load())
+      return show(removed)
+    }
     case 'review': {
       arity(0)
       const g = ws.load(),
@@ -204,18 +286,23 @@ async function main() {
     case 'accept':
     case 'rebind': {
       arity(3)
-      return show(
-        await ws.update((g) => {
-          const to = cmd === 'accept' ? Number(third) - 1 : locate(ws, g, third)
-          if (typeof to === 'string') fail('usage', 'Use a file locator for rebind')
-          return accept(ws, g, first, second, to)
-        }),
-      )
+      const updated = await ws.update((g) => {
+        const to = cmd === 'accept' ? Number(third) - 1 : locate(ws, g, third)
+        if (typeof to === 'string') fail('usage', 'Use a file locator for rebind')
+        return accept(ws, g, first, second, to)
+      })
+      writeLinkbase(ws, ws.load())
+      return show(updated)
     }
     case 'confirm':
-    case 'retire':
+    case 'retire': {
       arity(2)
-      return show(await ws.update((g) => decide(ws, g, first, second, cmd)))
+      const updated = await ws.update((g) =>
+        decide(ws, g, first, second, cmd, { note: v.note, reviewedBy: v.by }),
+      )
+      writeLinkbase(ws, ws.load())
+      return show(updated)
+    }
     case 'suggest':
       arity(1)
       return show(await suggest(ws, first, v.model ?? ''))
@@ -224,13 +311,18 @@ async function main() {
       const g = ws.load()
       return show(v.all ? g : portable(g))
     }
-    case 'import':
+    case 'import': {
       arity(1)
-      return show(await ws.update((g) => merge(ws, g, readGraph(first))))
+      if (!ws.hasIndex()) await indexWorkspace(ws)
+      const result = await ws.update((g) => merge(ws, g, readGraph(first)))
+      writeLinkbase(ws, ws.load())
+      return show(result)
+    }
     default:
-      fail('usage', 'Unknown command. See iflp --help.')
+      fail('usage', 'Unknown command. See stayline --help.')
   }
 }
+
 main().catch((e) => {
   const error = { code: e.code ?? 'error', message: e.message }
   console.error(process.argv.includes('--json') ? JSON.stringify(error) : error.code + ': ' + error.message)

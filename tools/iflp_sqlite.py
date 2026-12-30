@@ -39,8 +39,8 @@ CREATE VIEW neighbors AS
 
 
 def load(conn: sqlite3.Connection, graph: dict) -> None:
-    if graph["iflp"] != "0.2":
-        raise ValueError("Expected IFLP 0.2")
+    if graph["iflp"] not in ("0.2", "0.3"):
+        raise ValueError("Expected IFLP 0.2 or 0.3")
     conn.executescript(SCHEMA)
     with conn:
         for a in graph["anchors"]:

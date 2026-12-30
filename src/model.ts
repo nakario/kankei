@@ -1,6 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto'
 
-export const VERSION = '0.2'
+export const VERSION = '0.3'
+export const TOOL_VERSION = '0.3.0'
+export type SupportedVersion = '0.2' | '0.3'
 export type AnchorKind =
   | 'definition'
   | 'use'
@@ -30,19 +32,23 @@ export type Anchor = {
   issue?: string
   candidates?: Candidate[]
 }
+export type DurableOwner = 'human' | 'agent' | 'lsp'
+export type LinkOwner = DurableOwner | 'syntax' | 'http' | 'markdown' | 'mentions'
 export type Link = {
   id: string
   source: string
   target: string
   rel: string
-  owner: 'human' | 'syntax' | 'http' | 'markdown' | 'mentions' | 'lsp'
+  owner: LinkOwner
   status: 'active' | 'review' | 'retired'
   evidence?: string
+  note?: string
+  reviewedBy?: string
 }
 export type Resource = { path: string; revision: string; format: string; size: number }
 export type Diagnostic = { path: string; message: string }
 export type Graph = {
-  iflp: typeof VERSION
+  iflp: SupportedVersion
   policy?: string
   resources: Resource[]
   anchors: Anchor[]
@@ -75,7 +81,7 @@ export function shape(b: Selector): string {
 }
 export const pair = (l: Pick<Link, 'source' | 'target' | 'rel' | 'owner'>) =>
   JSON.stringify([l.source, l.target, l.rel, l.owner])
-export const durable = (l: Link) => l.owner === 'human' || l.owner === 'lsp'
+export const durable = (l: Link) => l.owner === 'human' || l.owner === 'agent' || l.owner === 'lsp'
 export const findAnchor = (g: Graph, id: string) =>
   requireValue(
     g.anchors.find((a) => a.id === id),

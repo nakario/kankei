@@ -1,90 +1,204 @@
-# IFLP · Inter-File Link Protocol
+# Stayline
 
-**コード、文章、画像の一部分を、元ファイルに印を付けずにつなぐ。**
+**Keep code, specs, tests, and screenshots from drifting — without modifying source files or calling an LLM in CI.**
 
-0.2.0 は仕様を評価するためのローカル実装です。関数の定義から呼び出し元と仕様書を逆引きでき、文章を変更したら人がリンクを修復できます。VS Code 拡張、CLI、JSON-RPC サーバーが同じ `.iflp/index.json` を使います。実験的なドラフトで、規格団体による標準化やマーケットプレイス公開は行っていません。
+Stayline is a Git-native CLI, MCP server, GitHub Action, and VS Code extension powered by the open **Inter-File Link Protocol (IFLP v0.3)**. Link exact spans across polyglot code, Markdown specs, tests, plain text, and PNG image regions in a clean, PR-reviewable `.iflp/links.json` file.
 
-## まず試す
+[日本語ガイド (Japanese)](README.ja.md) · [IFLP v0.3 Spec](docs/spec.md) · [Agent Skill](skills/stayline/SKILL.md) · [JSON Schema](schema/iflp.schema.json)
 
-### VS Code
+---
 
-1. 拡張機能ビューの「…」から **VSIX からのインストール** を選び、`artifacts/iflp-0.2.0.vsix` を指定します。署名のないローカル用レビュー版です。配布元と内容を確認してから使ってください。
-2. 信頼できるローカルフォルダーでコマンドパレットを開き、**IFLP: ショップのサンプルを作成**（Create Shop Example）を実行します。選択した場所の下に新しいフォルダーを作り、初期リンクを読み込んで別ウィンドウで開きます。
-3. `pricing.py` の `amount` にカーソルを置き、Explorer の **IFLP** を展開します。被リンクは 3 件です。`guide.md` に移り、合計欄を示す PNG を開いてください。
-4. `guide.md` の「合計額には送料を含みます。」を「送料は別途ご請求します。」に変えて保存します。**IFLP: 変更を確認** を開き、位置と関係の判断が分かれていることを確かめます。
+## Why Stayline?
 
-詳しい操作は [拡張ガイド](extension/README.md) にあります。VSIX に実行環境と文法を同梱しており、別途 CLI や Python を起動する必要はありません。
+- **Deterministic & zero LLM API keys in CI**: Detects spec, test, and doc drift using SHA-256 file revisions, UTF-8 byte spans, surrounding context, and Tree-sitter AST fingerprints. Fast, reproducible, zero token cost on every PR.
+- **Zero source-file pollution**: Never embed fragile magic comments or link IDs in your code or docs. Links live outside source files in `.iflp/links.json`, survive function renames and unchanged file moves, and support bidirectional lookup (`--in` / `--out`).
+- **Location vs. meaning separation**: Moving or rewording a paragraph never silently auto-approves its meaning. Stayline separates relocating a span from confirming whether the relation still holds.
+- **MCP-native for AI coding agents**: Coding agents (Claude Code, Cursor, Codex, Antigravity) query impact, author links, update docs, and resolve drift via `stayline mcp`. Humans review code, docs, and the `.iflp/links.json` rationale (`note`, `owner`, `reviewedBy`) together in the Git PR diff.
+- **Open protocol underneath**: Built on [IFLP v0.3](docs/spec.md) — an editor- and vendor-neutral JSON format backed by JSON Schema.
 
-### CLI
+---
 
-配布 ZIP を展開し、ルートで実行します。必要なのは Node.js 20.19 以降です。ソースのみのチェックアウトでは先に `npm ci` と `npm run build` を実行します。開発時は Node.js 22.22 以降または 24 を推奨します。
+## 5-Minute Quick Start
+
+Requires Node.js 20.19+. From a source checkout, run `npm ci && npm run build` first (or use `npx stayline` once published).
+
+### 1. Initialize a repository
 
 ```sh
+stayline init
+```
+
+This creates:
+- `.iflp/links.json` — **commit this to Git** (sorted, pretty-printed canonical linkbase; large teams can also split files into `.iflp/links/*.json`)
+- `.gitignore` entries for local ephemeral cache (`.iflp/index.json`, `.iflp/write.lock`, `.iflp/.linkbase-sync`)
+
+### 2. Link specs, tests, and screenshots to code
+
+```sh
+# Link a spec sentence to a function definition
+stayline link 'docs/billing.md::Total includes shipping.' explains 'src/pricing.py::amount' \
+  --note 'Payment guide must match amount() calculation'
+
+# Link a test or checklist item to the same function
+stayline link 'tests/checklist.txt::Verify total matches cart items.' verifies 'src/pricing.py::amount'
+
+# Link a PNG screenshot region to the spec sentence
+stayline link 'docs/checkout.png::xywh=48,280,624,96' illustrates 'docs/billing.md::Total includes shipping.'
+
+# Reverse lookup: what specs, tests, and callers depend on pricing.py::amount?
+stayline links 'src/pricing.py::amount' --in
+```
+
+### 3. Detect drift on every edit and PR
+
+```sh
+stayline check --strict
+```
+
+- **Pure function rename** (`amount` -> `order_amount` with unchanged body): auto-relocates with **zero false positives**.
+- **Behavior change** (editing the body of `amount`) or **spec wording change**: flags affected links for review and prints the exact impacted spans.
+- **PR-ready Markdown summary**:
+
+```sh
+stayline check --format markdown
+```
+
+### 4. Resolve drift (human CLI or AI agent via MCP)
+
+```sh
+stayline review
+stayline accept <ANCHOR_ID> <ANCHOR_TOKEN> 1
+stayline review
+stayline confirm <LINK_ID> <NEW_LINK_TOKEN> --note "Updated billing.md for separate shipping fee"
+```
+
+Every curation command updates both `.iflp/links.json` (Git canonical linkbase) and `.iflp/index.json` (local cache) automatically.
+
+---
+
+## GitHub Action (PR Drift Comments & CI Gate)
+
+Add `.github/workflows/stayline.yml` to your repository. On every pull request, Stayline reconciles `.iflp/links.json` against the PR files, posts (or updates) a single PR comment listing affected specs/tests/docs, and optionally blocks merge on unreviewed drift:
+
+```yaml
+name: Stayline Drift Check
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: nakario/iflp@v0.3.0
+        with:
+          fail-on-drift: 'false' # Start in warn mode; set to 'true' to gate merges
+          comment: 'true'
+```
+
+Clean PRs receive no comment spam; if a previous drift comment existed and the drift is fixed, the existing comment is updated to **All Links Verified**.
+
+---
+
+## AI Coding Agents (MCP Server)
+
+Stayline ships a zero-dependency standard MCP stdio server (`stayline mcp`). Add it to your agent's MCP configuration (`.mcp.json`, Claude Code, Cursor, Codex, Antigravity, etc.):
+
+```json
+{
+  "mcpServers": {
+    "stayline": {
+      "command": "npx",
+      "args": ["-y", "stayline", "mcp"]
+    }
+  }
+}
+```
+
+Or from a local checkout:
+
+```json
+{
+  "mcpServers": {
+    "stayline": {
+      "command": "node",
+      "args": ["/path/to/iflp/dist/cli.cjs", "mcp", "--root", "."]
+    }
+  }
+}
+```
+
+### Exposed MCP Tools
+
+| Tool | Purpose |
+| --- | --- |
+| `index_workspace` | Re-index files and reconcile `.iflp/links.json` |
+| `check_drift` | Detect drifted anchors/relations (JSON or Markdown report) |
+| `find_anchors` | Search definitions, headings, paragraphs, or byte spans |
+| `list_links` | Bidirectional impact analysis (`in` / `out` / `both`) |
+| `create_link` | Author a durable link (`owner: "agent"`, `note`, optional `shard`) |
+| `remove_link` | Delete a durable link |
+| `list_reviews` | List pending anchors, candidates, relations, and fresh tokens |
+| `accept_anchor` | Accept a relocation candidate or rebind to a new span |
+| `decide_link` | `confirm` or `retire` a relation with a PR-reviewable `note` |
+| `sync_links` | Flush cleanly relocated durable links to `.iflp/links.json` |
+
+Drop [skills/stayline/SKILL.md](skills/stayline/SKILL.md) into your agent skills directory (or link it from `AGENTS.md` / `CLAUDE.md`) so agents automatically check impact before editing and keep specs, tests, and `.iflp/links.json` in sync.
+
+---
+
+## Try the Bundled Shop Example
+
+```sh
+npm ci && npm run build
 node dist/cli.cjs index --root examples/shop
 node dist/cli.cjs import examples/shop/shop.iflp --root examples/shop
 node dist/cli.cjs links 'pricing.py::amount' --in --root examples/shop
 node dist/cli.cjs check --strict --root examples/shop
 ```
 
-初回の索引作成で 5 本の自動リンク、インポートで 3 本の手動リンクが得られます。最後に 7 ファイル、22 アンカー、8 有効リンク、要確認・警告ともに 0 件なら成功です。サンプルは解析用の断片で、ショッピングサービスや FastAPI の起動は不要です。
+This connects TypeScript `fetch("/total")` -> Python `get_total` -> `pricing.py::amount` <- `guide.md` <- `checkout.png` region + `notes.txt` verification checklist.
 
-| 出発点 | 関係 | 相手 |
-| --- | --- | --- |
-| `client.ts` の `fetch("/total")` | calls | `server.py` の `get_total` |
-| `server.py` の `amount` | references | `pricing.py` の定義 |
-| `guide.md` の支払い条件 | explains | 同じ定義 |
-| `notes.txt` の照合手順 | verifies | 同じ定義 |
-| `checkout.png` の合計欄 | illustrates | 支払い条件 |
+---
 
-別の例を試すには `node dist/cli.cjs index --root examples/polyglot` と `node dist/cli.cjs links --root examples/polyglot` を実行します。JavaScript の別名インポート、Go のパッケージ内参照、Rust と Java の関数、メモの記述を解決します。
+## Two-Layer Storage & Large Repo Sharding
 
-## 自分のファイルにリンクする
+| Layer | Path | Git | Contents |
+| --- | --- | --- | --- |
+| Canonical linkbase | `.iflp/links.json` (and optional `.iflp/links/*.json`) | **Committed** | Durable links (`human`, `agent`, `lsp`), pinned anchors, review notes, sorted pretty JSON |
+| Local index cache | `.iflp/index.json` | **Gitignored** | Auto-extracted Tree-sitter symbols, calls, Markdown links, HTTP routes |
 
-最初に `.iflp/` をルートの `.gitignore` に追加し、機密ファイルを `.iflpignore` で除外してください。CLI 名は以下で `iflp` と略記します。配布物内の `node /path/to/dist/cli.cjs` に読み替えるか、付属のローカル npm パッケージを使えます。
+For large monorepos, pass `--shard <name>` (CLI or MCP `create_link`) to store domain links in `.iflp/links/<name>.json` and avoid cross-team merge conflicts. Stayline automatically loads and reconciles `.iflp/links.json` plus all `.iflp/links/*.json` files.
 
-```sh
-iflp index
-iflp anchors amount --kind definition
-iflp link 'guide.md::合計額には送料を含みます。' explains 'pricing.py::amount'
-iflp link 'checkout.png::xywh=48,280,624,96' illustrates 'guide.md::合計額には送料を含みます。'
-iflp links 'pricing.py::amount' --in
-iflp export > curated.iflp
-```
+---
 
-同じ関係の作成は冪等です。引用が複数回出現する場合は `iflp anchors` で得た ID または `path::bytes=4,10` を指定します。ファイル全体はパスだけで指定できます。`--root` は対象ワークスペースを指定し、`import` に渡すファイルはコマンドの実行場所を基準に解決します。
+## VS Code Extension & Ecosystem Tools
 
-編集やリネーム後に `iflp index` を再実行します。位置が曖昧なら `iflp review` を開きます。以下の大文字の引数はその出力で置き換えてください。候補番号は CLI では 1 始まりです。
+- **VS Code Extension** ([extension/README.md](extension/README.md)): Explorer backlinks view, Go to Definition / References integration, interactive PNG region overlay, and review UI. Automatically stays in sync with `.iflp/links.json`.
+- **CLI compatibility**: Both `stayline` and `iflp` commands are installed.
+- **Additional integrations**:
+  - Read-only LSP server (`stayline lsp`) & external LSP reference capture (`stayline capture`)
+  - IFLP JSON-RPC 2.0 server (`stayline serve`, see [docs/protocol.md](docs/protocol.md))
+  - Python stdlib SQLite projector ([tools/iflp_sqlite.py](tools/iflp_sqlite.py))
+  - Optional local Ollama relocation candidates (`stayline suggest`)
 
-```sh
-iflp accept ANCHOR_ID ANCHOR_TOKEN 1
-iflp review
-iflp confirm LINK_ID NEW_LINK_TOKEN
-```
+---
 
-候補が外れていたら `iflp rebind ANCHOR_ID ANCHOR_TOKEN 'notes.txt::新しい箇所'` で指定します。関係が失われた場合は `iflp retire LINK_ID TOKEN`、手動リンクを消す場合は `iflp unlink LINK_ID` を使います。実装と説明の矛盾を自動判定する機能はありません。
+## Documentation
 
-## 開発・他のツールとの接続
+- [IFLP v0.3 Specification](docs/spec.md) & [JSON Schema](schema/iflp.schema.json)
+- [AI Agent Skill Template](skills/stayline/SKILL.md)
+- [Supported Languages & Adapters](docs/adapters.md)
+- [JSON-RPC & Locators](docs/protocol.md)
+- [LSP Integration](docs/lsp.md)
+- [Security & Data Handling](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
+- [Japanese Guide (日本語)](README.ja.md)
 
-- [企画・成功条件・次のマイルストーン](docs/plan.md)
-- [IFLP 0.2 交換形式](docs/spec.md) ／ [JSON Schema](schema/iflp.schema.json)
-- [アダプターの対応範囲](docs/adapters.md) ／ [JSON-RPC と位置指定](docs/protocol.md)
-- [LSP サーバーと参照の取り込み](docs/lsp.md) ／ [検証手順](docs/verification.md) ／ [開発ガイド](CONTRIBUTING.md)
-- [データの取り扱い](SECURITY.md) ／ [変更履歴](CHANGELOG.md)
+## License
 
-```sh
-node dist/cli.cjs serve --root examples/shop
-```
-
-標準入力に `{"jsonrpc":"2.0","id":1,"method":"initialize"}` を 1 行で渡すと利用可能なメソッドを返します。サーバーはポートを開きません。
-
-Python 3.10 以降の標準ライブラリで、索引から SQLite の読み取り用データベースも作れます。
-
-```sh
-python3 tools/iflp_sqlite.py examples/shop/.iflp/index.json --at pricing.py --label amount --direction in --db shop.sqlite
-```
-
-`--db` を省くとメモリ内で実行します。既存の DB を上書きしません。SQLite は出力時点のスナップショットです。
-
-## English quick start
-
-Install the bundled VSIX in a trusted local VS Code workspace and run **IFLP: Create Shop Example**. Put the cursor on `amount` in `pricing.py` and expand **IFLP** in Explorer. Alternatively, run the four CLI commands above using Node.js. File selectors use UTF-8 byte ranges, end exclusive. Review a changed location before separately approving its meaning. The index contains source excerpts and must be treated as sensitive. No registry publication or public license is implied.
+[MIT](LICENSE.txt)

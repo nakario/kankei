@@ -73,7 +73,7 @@ function codePanel(g, a) {
   if (b.kind === 'rect') {
     const preview = element('figure', 'preview')
     const img = element('img')
-    img.alt = '注文の確認画面。合計 5,400 円の欄を選択中。'
+    img.alt = 'Checkout confirmation screenshot with the total region highlighted.'
     img.src = file
     const overlay = element('span')
     Object.assign(overlay.style, {
@@ -105,7 +105,7 @@ function codePanel(g, a) {
         show(anchor.id)
         $('#code .current')?.focus({ preventScroll: true })
       })
-      token.title = 'この箇所のリンクを表示'
+      token.title = 'Inspect links for this span'
       token.setAttribute('aria-pressed', String(anchor.id === a.id))
       if (anchor.id === a.id) {
         el.classList.add('selected')
@@ -133,7 +133,7 @@ function render() {
   const active = g.links.filter((l) => l.status === 'active').length
   const pending = g.links.filter((l) => l.status === 'review').length
   $('#counts').textContent =
-    '7 ファイル · ' + active + ' リンク' + (pending ? ' · ' + pending + ' 件要確認' : '')
+    '7 files · ' + active + ' active links' + (pending ? ' · ' + pending + ' pending review' : '')
   $$('#modes button').forEach((el) =>
     el.setAttribute('aria-pressed', String(el.dataset.mode === graphMode(mode))),
   )
@@ -155,38 +155,38 @@ function render() {
     })
     const head = element('span', 'rel')
     head.append(badge(other.path), other.path)
-    if (edge.status === 'review') head.append(element('span', 'state', '要確認'))
+    if (edge.status === 'review') head.append(element('span', 'state', 'review'))
     const detail = element('span', 'relation')
-    detail.append(out ? 'リンク先' : 'リンク元', element('code', '', edge.rel))
+    detail.append(out ? 'outgoing' : 'incoming', element('code', '', edge.rel))
     item.append(head, detail)
     item.title = other.label
     list.append(item)
   }
-  if (!rows.length) list.append(element('p', '', 'この関係は終了しました。'))
-  if (visible(g, a.path).length > 1) list.append(element('p', 'others', '下線のある別の箇所も選べます。'))
+  if (!rows.length) list.append(element('p', '', 'This relation has been retired.'))
+  if (visible(g, a.path).length > 1) list.append(element('p', 'others', 'Select any underlined span to jump.'))
   const stage = $('#stage')
   const notes = {
     base: [
-      '定義から根拠へ',
-      '関数 amount には 3 件の被リンクがあります。ファイル名や下線の箇所を選ぶと、対応する位置と関連リンクを表示します。',
+      'From code definition to specs, tests, and callers',
+      'amount has 3 incoming links (server.py, guide.md, notes.txt). Click any file or underlined span to traverse the graph.',
     ],
     renamed: [
-      '改名後も、同じ 3 件の被リンク',
-      'amount を order_amount に変更しました。定義の ID は ' +
+      'Zero drift after renaming amount → order_amount',
+      'Anchor ID ' +
         g.definition.slice(0, 10) +
-        ' のままです。呼び出しと説明文の両方を引き続き参照できます。',
+        ' stayed intact via AST fingerprint matching. All 3 incoming links remain active with zero CI false positives.',
     ],
     changed: [
-      '位置を確認してください',
-      '「合計額には送料を含みます。」が見つかりません。上の候補「送料は別途ご請求します。」を新しい位置として扱いますか？',
+      'Drift detected — confirm the new span first',
+      'The original sentence in guide.md changed. Review the proposed span ("送料は別途ご請求します。") before deciding whether the relation still holds.',
     ],
     accepted: [
-      '位置は確定。説明は正しいですか？',
-      '実装は送料を加算しています。送料別という説明との関係を終了するか、リセットして元の状態に戻せます。',
+      'Span relocated — does the meaning still match?',
+      'pricing.py still adds shipping, while the edited guide says shipping is billed separately. Retire this obsolete relation or update the code/spec.',
     ],
     retired: [
-      '説明と関数の関係を終了しました',
-      '画像と説明の関係は独立しており、まだ要確認です。ファイル本文や他のリンクは変更されません。',
+      'Relation retired without touching source files',
+      'The screenshot link remains independent and pending review. Neither guide.md nor pricing.py was mutated.',
     ],
   }
   const [title, detail] = notes[mode],
@@ -195,12 +195,12 @@ function render() {
   stage.replaceChildren(wrap)
   stage.classList.toggle('review', ['changed', 'accepted'].includes(mode))
   if (mode === 'changed') {
-    if (a.id !== g.rule) stage.append(button('btn dark', '候補を表示', () => show(g.rule)))
-    else stage.append(button('btn dark', '位置を確定', () => setMode('accepted')))
+    if (a.id !== g.rule) stage.append(button('btn dark', 'Show Candidate', () => show(g.rule)))
+    else stage.append(button('btn dark', 'Accept Location', () => setMode('accepted')))
   } else if (mode === 'accepted') {
-    stage.append(button('btn dark', '関係を終了', () => setMode('retired')))
+    stage.append(button('btn dark', 'Retire Relation', () => setMode('retired')))
   } else if (mode === 'retired') {
-    stage.append(button('btn dark', '最初に戻る', () => setMode('base')))
+    stage.append(button('btn dark', 'Start Over', () => setMode('base')))
   }
 }
 function setMode(next) {
@@ -231,13 +231,13 @@ $$('[data-tool]').forEach((btn) =>
 $('#copyBtn').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText($('#commands').textContent)
-    $('#copyStatus').textContent = 'コピーしました。'
+    $('#copyStatus').textContent = 'Copied to clipboard.'
   } catch {
     const r = document.createRange()
     r.selectNodeContents($('#commands'))
     window.getSelection().removeAllRanges()
     window.getSelection().addRange(r)
-    $('#copyStatus').textContent = '選択したコマンドをコピーしてください。'
+    $('#copyStatus').textContent = 'Press Ctrl/Cmd+C to copy the selected commands.'
   }
 })
 if (db) setMode('base')

@@ -1,10 +1,10 @@
 {
   "name": "iflp",
-  "displayName": "IFLP — Inter-File Links",
-  "description": "Navigate code, Markdown, text and PNG regions through an external link index. Includes a local sample project.",
-  "version": "0.2.0",
+  "displayName": "Stayline (IFLP) — Inter-File Links",
+  "description": "Keep code, specs, tests, and PNG regions linked and drift-free through an external IFLP link graph.",
+  "version": "0.3.0",
   "publisher": "iflp-lab",
-  "license": "SEE LICENSE IN LICENSE.txt",
+  "license": "MIT",
   "icon": "icon.png",
   "engines": {
     "vscode": "^1.99.0"
@@ -15,13 +15,15 @@
     "Other"
   ],
   "keywords": [
+    "stayline",
+    "iflp",
     "links",
-    "references",
+    "drift",
     "documentation",
-    "IFLP",
-    "graph"
+    "traceability"
   ],
   "activationEvents": [
+    "workspaceContains:.iflp/links.json",
     "workspaceContains:.iflp/index.json"
   ],
   "main": "./dist/main.cjs",

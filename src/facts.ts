@@ -1,9 +1,33 @@
 import { Anchor, AnchorKind, Binding, Diagnostic, Link, fresh, shortLabel, fail } from './model'
 import { Document } from './document'
+
 export type Edge = { source: Anchor; target: Anchor; rel: string; owner: Link['owner']; evidence: string }
-export type SymbolFact = { a: Anchor; scope: string; exported?: boolean }
+export type SymbolFact = { a: Anchor; scope: string; exported?: boolean; defaultExport?: boolean }
 export type HttpFact = { a: Anchor; method: string; route: string }
-export type Imported = { name: string; local: string; module: string }
+export type Imported = { name: string; local: string; module: string; isDefault?: boolean }
+
+export type SerializedAnchor = {
+  kind: AnchorKind
+  label: string
+  binding: Binding
+  fingerprint?: string
+}
+
+export type SerializedFacts = {
+  items: SerializedAnchor[]
+  definitions: { idx: number; scope: string; exported?: boolean; defaultExport?: boolean }[]
+  uses: { idx: number; scope: string }[]
+  imports: Imported[]
+  requests: { idx: number; method: string; route: string }[]
+  handlers: { idx: number; method: string; route: string }[]
+  headings: [string, number][]
+  urls: { idx: number; url: string }[]
+  mentions: number[]
+  fileIdx?: number
+  diagnostics: string[]
+  packageName?: string
+}
+
 export class Facts {
   items: Anchor[] = []
   definitions: SymbolFact[] = []
@@ -41,4 +65,62 @@ export class Facts {
   whole(): Anchor {
     return (this.file ??= this.add('file', this.doc.bind({ kind: 'file' })))
   }
+}
+
+export function serializeFacts(f: Facts): SerializedFacts {
+  const index = new Map<Anchor, number>()
+  const items: SerializedAnchor[] = f.items.map((a, i) => {
+    index.set(a, i)
+    return {
+      kind: a.kind,
+      label: a.label,
+      binding: a.binding,
+      ...(a.fingerprint ? { fingerprint: a.fingerprint } : {}),
+    }
+  })
+  return {
+    items,
+    definitions: f.definitions.map((d) => ({
+      idx: index.get(d.a)!,
+      scope: d.scope,
+      ...(d.exported ? { exported: true } : {}),
+      ...(d.defaultExport ? { defaultExport: true } : {}),
+    })),
+    uses: f.uses.map((u) => ({ idx: index.get(u.a)!, scope: u.scope })),
+    imports: f.imports,
+    requests: f.requests.map((r) => ({ idx: index.get(r.a)!, method: r.method, route: r.route })),
+    handlers: f.handlers.map((h) => ({ idx: index.get(h.a)!, method: h.method, route: h.route })),
+    headings: [...f.headings.entries()].map(([k, a]) => [k, index.get(a)!]),
+    urls: f.urls.map((u) => ({ idx: index.get(u.a)!, url: u.url })),
+    mentions: f.mentions.map((a) => index.get(a)!),
+    ...(f.file ? { fileIdx: index.get(f.file)! } : {}),
+    diagnostics: f.diagnostics.map((d) => d.message),
+    ...(f.packageName ? { packageName: f.packageName } : {}),
+  }
+}
+
+export function deserializeFacts(doc: Document, data: SerializedFacts): Facts {
+  const f = new Facts(doc)
+  for (const item of data.items) {
+    f.add(item.kind, structuredClone(item.binding), item.label, item.fingerprint)
+  }
+  for (const d of data.definitions) {
+    f.definitions.push({
+      a: f.items[d.idx],
+      scope: d.scope,
+      ...(d.exported ? { exported: true } : {}),
+      ...(d.defaultExport ? { defaultExport: true } : {}),
+    })
+  }
+  for (const u of data.uses) f.uses.push({ a: f.items[u.idx], scope: u.scope })
+  f.imports = data.imports.map((i) => ({ ...i }))
+  for (const r of data.requests) f.requests.push({ a: f.items[r.idx], method: r.method, route: r.route })
+  for (const h of data.handlers) f.handlers.push({ a: f.items[h.idx], method: h.method, route: h.route })
+  for (const [k, idx] of data.headings) f.headings.set(k, f.items[idx])
+  for (const u of data.urls) f.urls.push({ a: f.items[u.idx], url: u.url })
+  for (const idx of data.mentions) f.mentions.push(f.items[idx])
+  if (data.fileIdx !== undefined) f.file = f.items[data.fileIdx]
+  for (const msg of data.diagnostics) f.warn(msg)
+  if (data.packageName) f.packageName = data.packageName
+  return f
 }

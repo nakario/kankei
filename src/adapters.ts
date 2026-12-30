@@ -1,9 +1,66 @@
+import fs from 'node:fs'
+import osPath from 'node:path'
+import { randomUUID } from 'node:crypto'
 import { posix as path } from 'node:path'
 import { Anchor, Config, fail } from './model'
 import { Document } from './document'
-import { Facts, Edge, Imported } from './facts'
+import { Facts, Edge, Imported, SerializedFacts, deserializeFacts, serializeFacts } from './facts'
 import { parseCode } from './code'
 import { parseProse, slug } from './prose'
+
+const CACHE_VERSION = 1
+const CACHE_FILE = 'parse-cache.json'
+const MAX_CACHE_BYTES = 32 * 1024 * 1024
+
+export type ParseCache = Map<string, SerializedFacts>
+
+export function loadParseCache(metaDir: string): ParseCache {
+  const file = osPath.join(metaDir, CACHE_FILE)
+  const cache: ParseCache = new Map()
+  try {
+    const st = fs.lstatSync(file)
+    if (!st.isFile() || st.isSymbolicLink() || st.size > MAX_CACHE_BYTES) return cache
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'))
+    if (!parsed || parsed.version !== CACHE_VERSION || typeof parsed.entries !== 'object') return cache
+    for (const [k, v] of Object.entries(parsed.entries)) {
+      if (v && typeof v === 'object' && Array.isArray((v as SerializedFacts).items)) {
+        cache.set(k, v as SerializedFacts)
+      }
+    }
+  } catch {
+    // Ignore corrupt or missing parse cache and re-parse cleanly.
+  }
+  return cache
+}
+
+export function saveParseCache(metaDir: string, cache: ParseCache) {
+  try {
+    fs.mkdirSync(metaDir, { recursive: true })
+    const payload = JSON.stringify({ version: CACHE_VERSION, entries: Object.fromEntries(cache) })
+    if (Buffer.byteLength(payload) > MAX_CACHE_BYTES) return
+    const tmp = osPath.join(metaDir, '.' + randomUUID() + '.tmp')
+    try {
+      fs.writeFileSync(tmp, payload, { mode: 0o600, flag: 'wx' })
+      fs.renameSync(tmp, osPath.join(metaDir, CACHE_FILE))
+    } finally {
+      try {
+        fs.unlinkSync(tmp)
+      } catch {}
+    }
+  } catch {
+    // Cache persistence is best-effort and must never fail indexing.
+  }
+}
+
+export function isTestFile(p: string) {
+  return (
+    /(?:^|\/)(?:__tests__|tests?)\//.test(p) ||
+    /\.(?:test|spec)\.[a-z0-9]+$/i.test(p) ||
+    /(?:^|\/)test_[^/]+\.py$/.test(p) ||
+    /_test\.(?:py|go|rs)$/.test(p) ||
+    /Test\.java$/.test(p)
+  )
+}
 
 function importedPaths(f: Facts, s: Imported) {
   const dir = path.dirname(f.path)
@@ -34,13 +91,18 @@ function add<K, V>(map: Map<K, V[]>, key: K, val: V) {
   bucket.push(val)
 }
 const key = (...fields: string[]) => JSON.stringify(fields)
+
 export async function discover(
   docs: Map<string, Document>,
   config: Config,
   includeAsset: (p: string) => Document | undefined,
+  cache?: ParseCache,
 ) {
   const all = new Map<string, Facts>(),
     edges: Edge[] = []
+  const nextCache: ParseCache = new Map()
+  let cacheHits = 0
+  let cacheMisses = 0
   const defs = new Map<string, Anchor[]>(),
     names = new Map<string, Anchor[]>(),
     go = new Map<string, Anchor[]>(),
@@ -48,19 +110,30 @@ export async function discover(
   const goKey = (f: Facts, name: string) => key(path.dirname(f.path), f.packageName ?? '', name)
   let count = 0
   for (const [p, doc] of docs) {
-    const f = new Facts(doc)
-    all.set(p, f)
-    switch (doc.info.format) {
-      case 'markdown':
-      case 'text':
-        parseProse(f, !!config.mentions)
-        break
-      case 'png':
-      case 'asset':
-        break
-      default:
-        await parseCode(f)
+    const cacheKey = [p, doc.info.revision, doc.info.format, config.mentions ? '1' : '0'].join('\0')
+    let f: Facts
+    const cached = cache?.get(cacheKey)
+    if (cached) {
+      f = deserializeFacts(doc, cached)
+      nextCache.set(cacheKey, cached)
+      cacheHits++
+    } else {
+      f = new Facts(doc)
+      switch (doc.info.format) {
+        case 'markdown':
+        case 'text':
+          parseProse(f, !!config.mentions)
+          break
+        case 'png':
+        case 'asset':
+          break
+        default:
+          await parseCode(f)
+      }
+      nextCache.set(cacheKey, serializeFacts(f))
+      cacheMisses++
     }
+    all.set(p, f)
     if ((count += f.items.length) > 80000) fail('tooLarge', 'More than 80000 anchors. Use .iflpignore')
     for (const { a, scope } of f.definitions) {
       add(defs, key(p, scope, a.label), a)
@@ -75,26 +148,42 @@ export async function discover(
   for (const [p, f] of all) {
     const alias = new Map<string, Anchor[]>()
     for (const imp of f.imports) {
-      const modules = importedPaths(f, imp).filter((p) => all.has(p))
+      const modules = importedPaths(f, imp).filter((m) => all.has(m))
       if (modules.length !== 1) continue
       const from = all.get(modules[0])!
-      for (const d of from.definitions)
-        if (d.a.label === imp.name && (d.exported || from.doc.info.format === 'python'))
+      for (const d of from.definitions) {
+        if (d.scope !== '') continue
+        if (imp.isDefault) {
+          if (d.defaultExport) add(alias, imp.local, d.a)
+        } else if (d.a.label === imp.name && (d.exported || from.doc.info.format === 'python')) {
           add(alias, imp.local, d.a)
+        }
+      }
     }
+    const callerIsTest = isTestFile(p)
     for (const { a, scope } of f.uses) {
       const local = f.packageName ? go.get(goKey(f, a.label)) : defs.get(key(p, scope, a.label))
-      const imported = alias.get(a.label)
+      const imported = scope === '' ? alias.get(a.label) : undefined
       const options = [...(local ?? []), ...(imported ?? [])]
-      if (options.length === 1)
+      if (options.length === 1) {
+        const target = options[0]
+        const verifies = callerIsTest && !isTestFile(target.path)
         edges.push({
           source: a,
-          target: options[0],
+          target,
           owner: 'syntax',
-          rel: 'references',
-          evidence: imported ? 'named import' : f.packageName ? 'Go package' : 'unqualified call',
+          rel: verifies ? 'verifies' : 'references',
+          evidence: verifies
+            ? 'test call'
+            : imported
+              ? 'import'
+              : f.packageName
+                ? 'Go package'
+                : scope.startsWith('class:')
+                  ? 'class method call'
+                  : 'unqualified call',
         })
-      else if (options.length > 1) f.warn('Ambiguous call: ' + a.label)
+      } else if (options.length > 1) f.warn('Ambiguous call: ' + a.label)
     }
     for (const source of f.mentions) {
       const matches = names.get(source.label) ?? []
@@ -146,5 +235,5 @@ export async function discover(
       else f.warn('Missing document or heading: ' + url)
     }
   }
-  return { all, edges }
+  return { all, edges, nextCache, cacheStats: { cacheHits, cacheMisses } }
 }

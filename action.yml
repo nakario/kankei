@@ -1,0 +1,49 @@
+name: Stayline Drift Check
+description: Detect code, spec, test, and screenshot drift using Stayline (IFLP v0.3) without LLM API keys in CI.
+branding:
+  icon: link-2
+  color: green
+
+inputs:
+  root:
+    description: Workspace root directory to check
+    required: false
+    default: '.'
+  fail-on-drift:
+    description: Fail the workflow (exit code 2) when link or specification drift is detected
+    required: false
+    default: 'false'
+  comment:
+    description: Post or update a PR comment summarizing affected specs, docs, and tests
+    required: false
+    default: 'true'
+  github-token:
+    description: GitHub token used to post or update PR comments
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  drifted:
+    description: "'true' if any pending anchors, pending relations, or diagnostics were found"
+    value: ${{ steps.check.outputs.drifted }}
+  pending-anchors:
+    description: Number of anchors requiring location review
+    value: ${{ steps.check.outputs.pending-anchors }}
+  pending-links:
+    description: Number of durable relations requiring semantic review
+    value: ${{ steps.check.outputs.pending-links }}
+  diagnostics:
+    description: Number of workspace diagnostics
+    value: ${{ steps.check.outputs.diagnostics }}
+
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        INPUT_ROOT: ${{ inputs.root }}
+        INPUT_FAIL_ON_DRIFT: ${{ inputs.fail-on-drift }}
+        INPUT_COMMENT: ${{ inputs.comment }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: node "${{ github.action_path }}/scripts/action.mjs"
