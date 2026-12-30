@@ -3,7 +3,7 @@
   "resources": [
     {
       "path": "README.md",
-      "revision": "sha256:b1ae03fdd0c906e93c4723010d758d2b8d8435d87cdd7a5b5d5296beb061658c",
+      "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
       "format": "markdown",
       "size": 10402
     },
@@ -99,7 +99,7 @@
     },
     {
       "path": "test/kankei.test.cjs",
-      "revision": "sha256:5d7afc3e833f8023f60eeebbb4bb938e6bcf777c89822a7e17da6cbb12794c3b",
+      "revision": "sha256:038d45a1043883b00baf1ecccff082801bd907958a0d0feb1f76a35e61a66c1e",
       "format": "javascript",
       "size": 47339
     }
@@ -113,7 +113,7 @@
       "label": "GitHub Action (PR Drift Comments & CI Gate)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b1ae03fdd0c906e93c4723010d758d2b8d8435d87cdd7a5b5d5296beb061658c",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
         "start": 3883,
         "end": 3926,
         "exact": "GitHub Action (PR Drift Comments & CI Gate)",
@@ -129,7 +129,7 @@
       "label": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b1ae03fdd0c906e93c4723010d758d2b8d8435d87cdd7a5b5d5296beb061658c",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
         "start": 4714,
         "end": 4769,
         "exact": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
@@ -443,7 +443,7 @@
       "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:5d7afc3e833f8023f60eeebbb4bb938e6bcf777c89822a7e17da6cbb12794c3b"
+        "revision": "sha256:038d45a1043883b00baf1ecccff082801bd907958a0d0feb1f76a35e61a66c1e"
       },
       "status": "resolved"
     }
@@ -555,7 +555,7 @@
       "owner": "human",
       "rel": "verifies",
       "status": "active",
-      "note": "Added kankei doctor and multi-agent plugin bundle tests to test/kankei.test.cjs",
+      "note": "Updated mock release tag to v0.4.0 in test/kankei.test.cjs",
       "reviewedBy": "agent"
     }
   ],

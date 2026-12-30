@@ -22,7 +22,7 @@ Kankei is a Git-native tool suite (CLI, MCP server, GitHub Action, and VS Code e
 4. **MCP-native & PR-diff auditable**: Coding agents have full MCP tooling to query impact, author links, and resolve drift with a human-readable `note` and `reviewedBy`; humans review code, docs, and `.kankei/links.json` together in the Git PR diff.
 5. **Open & portable**: Backed by [Kankei v0.3](spec.md) JSON Schema and an independent Python SQLite reader (`tools/kankei_sqlite.py`).
 
-## Current Status (v0.3.0)
+## Current Status (v0.4.0)
 
 - **Shipped**:
   - Kankei v0.3 schema with `owner: "agent"`, `note`, and `reviewedBy`
@@ -32,10 +32,9 @@ Kankei is a Git-native tool suite (CLI, MCP server, GitHub Action, and VS Code e
   - Tree-sitter adapters for Python, JS/TS/TSX (classes, interfaces, types, methods, default imports, barrel re-exports, CommonJS), Go (functions & receiver methods), Rust (functions & `impl` methods), Java, Markdown, plain text, PNG regions, HTTP routes, and automatic test `verifies` links
   - Nested `.gitignore` / `.kankeiignore` evaluation, incremental `.kankei/parse-cache.json`, linked-files fast path (`kankei check --fast`, `kankei hook`, MCP `check_drift({ fast: true })`), and configurable workspace `limits` in `kankei.config.json`
   - Human-friendly locators (`path::symbol`, `path::L10-L20`, `path::#heading`, `path::bytes=s,e`, `image.png::xywh=x,y,w,h`)
-  - VS Code extension auto-sync, read-only LSP bridge, JSON-RPC server, SQLite projector, and interactive static site
+  - VS Code extension auto-sync with v0.3 metadata (`owner`, `note`, `reviewedBy`), agent-link review/unlink, interactive note prompts, read-only LSP bridge, JSON-RPC server, SQLite projector, and interactive static site
 
 ## Next Milestones
 
-1. **VS Code v0.3 UX polish**: Surface link `note` / `reviewedBy` / `owner` directly in Explorer tooltips and add quick note input when creating or confirming links in VS Code.
-2. **Public registry & ecosystem launch**: Publish `kankei` to npm, publish the VS Code extension to VS Code Marketplace / Open VSX, and enable GitHub Pages for the interactive documentation site.
-3. **Future format review (v0.4+)**: Cross-repository / external URL namespaces, PDF page regions and audio/video time ranges, and multi-implementation round-trip conformance suites.
+1. **Public registry & ecosystem launch**: Publish `kankei` to npm, publish the VS Code extension to VS Code Marketplace / Open VSX, and enable GitHub Pages for the interactive documentation site.
+2. **Future format review (v0.4+)**: Cross-repository / external URL namespaces, PDF page regions and audio/video time ranges, and multi-implementation round-trip conformance suites.

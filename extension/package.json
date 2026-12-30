@@ -2,7 +2,7 @@
   "name": "kankei",
   "displayName": "Kankei — Inter-File Links",
   "description": "Keep code, specs, tests, and PNG regions linked and drift-free through an external Kankei link graph.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "kankei-lab",
   "license": "MIT",
   "icon": "icon.png",

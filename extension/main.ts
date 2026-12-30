@@ -8,6 +8,7 @@ import {
   accept,
   createLink,
   decide,
+  durable,
   findAnchor,
   merge,
   portable,
@@ -34,13 +35,24 @@ const editor = () => {
   return e
 }
 const label = (l: Link, from: boolean) =>
-  l.rel + ' · ' + (from ? tr('リンク先', 'outgoing') : tr('リンク元', 'incoming')) + ' · ' + l.owner
-function row(text: string, icon: string, command: v.Command, detail?: string) {
+  l.rel +
+  ' · ' +
+  (from ? tr('リンク先', 'outgoing') : tr('リンク元', 'incoming')) +
+  ' · ' +
+  l.owner +
+  (l.reviewedBy ? ' (' + tr('確認: ', 'by ') + l.reviewedBy + ')' : '')
+function linkTooltip(l: Link, target: Anchor, out: boolean) {
+  const lines = [title(target), label(l, out)]
+  if (l.note) lines.push('', l.note)
+  if (l.evidence) lines.push(tr('根拠: ', 'Evidence: ') + l.evidence)
+  return lines.join('\n')
+}
+function row(text: string, icon: string, command: v.Command, detail?: string, tooltip?: string) {
   const x = new v.TreeItem(text)
   x.iconPath = new v.ThemeIcon(icon)
   x.command = command
   x.description = detail
-  x.tooltip = [text, detail].filter(Boolean).join('\n')
+  x.tooltip = tooltip ?? [text, detail].filter(Boolean).join('\n')
   return x
 }
 function neighbors(s: Session, anchors: Anchor[]) {
@@ -51,7 +63,15 @@ function neighbors(s: Session, anchors: Anchor[]) {
     if (link.status !== 'active' || (!ids.has(link.source) && !ids.has(link.target))) continue
     const out = ids.has(link.source),
       a = findAnchor(g, out ? link.target : link.source)
-    items.push({ label: title(a), description: label(link, out), a, link, out })
+    items.push({
+      label: title(a),
+      description: label(link, out),
+      detail: link.note,
+      tooltip: linkTooltip(link, a, out),
+      a,
+      link,
+      out,
+    })
   }
   return items
 }
@@ -153,7 +173,7 @@ export function activate(context: v.ExtensionContext) {
     )
     return source.endpoint
   })
-  command('target', async (relation?: string) => {
+  command('target', async (relation?: string, noteArg?: string) => {
     const e = editor(),
       s = active()!,
       saved = source
@@ -162,24 +182,36 @@ export function activate(context: v.ExtensionContext) {
         tr('同じフォルダーで先にリンク元を選んでください。', 'Select a source in the same folder first.'),
       )
     const to = s.selection(e.document, e.selection)
-    const rel =
-      typeof relation === 'string'
-        ? relation
-        : await v.window.showQuickPick(
-            [
-              'explains',
-              'specifies',
-              'references',
-              'illustrates',
-              'verifies',
-              'calls',
-              'mentions',
-              'related',
-            ],
-            { placeHolder: tr('リンクの関係を選択', 'Choose a relation') },
-          )
+    const interactive = typeof relation !== 'string'
+    const rel = interactive
+      ? await v.window.showQuickPick(
+          [
+            'explains',
+            'specifies',
+            'references',
+            'illustrates',
+            'verifies',
+            'calls',
+            'mentions',
+            'related',
+          ],
+          { placeHolder: tr('リンクの関係を選択', 'Choose a relation') },
+        )
+      : relation
     if (!rel) return
-    const link = await s.edit((g) => createLink(s.ws, g, saved.endpoint, to, rel))
+    let note = typeof noteArg === 'string' ? noteArg.trim() : undefined
+    if (interactive) {
+      const entered = await v.window.showInputBox({
+        title: tr('リンクのメモ（任意・PR レビュー用）', 'Link note (optional, visible in PR diffs)'),
+        placeHolder: tr('例: 支払い仕様と金額計算を一致させる（空欄でスキップ）', 'e.g. Keep billing rule aligned with amount() (leave blank to skip)'),
+        ignoreFocusOut: true,
+      })
+      if (entered === undefined) return
+      note = entered.trim() || undefined
+    }
+    const link = await s.edit((g) =>
+      createLink(s.ws, g, saved.endpoint, to, rel, 'human', note ? { note } : undefined),
+    )
     source = undefined
     message(tr('リンクを保存しました。', 'Link saved.'))
     return link
@@ -187,14 +219,12 @@ export function activate(context: v.ExtensionContext) {
   command('unlink', async () => {
     const e = editor(),
       s = active()!
-    const options = neighbors(s, s.at(e.document, e.selection.active)).filter((o) =>
-      ['human', 'lsp'].includes(o.link.owner),
-    )
+    const options = neighbors(s, s.at(e.document, e.selection.active)).filter((o) => durable(o.link))
     if (!options.length) {
       message(tr('削除できるリンクはありません。', 'No removable links here.'))
       return
     }
-    const picked = await v.window.showQuickPick(options)
+    const picked = await v.window.showQuickPick(options, { matchOnDescription: true, matchOnDetail: true })
     if (!picked) return
     const yes = tr('削除', 'Remove')
     if ((await v.window.showWarningMessage(picked.label, { modal: true }, yes)) === yes)
@@ -207,14 +237,20 @@ export function activate(context: v.ExtensionContext) {
       ...pending.anchors.map((x) => ({
         label: title(x.anchor),
         description: x.anchor.issue,
+        detail: undefined as string | undefined,
         anchor: x,
         link: undefined,
       })),
       ...pending.links
-        .filter((x) => ['human', 'lsp'].includes(x.link.owner))
+        .filter((x) => durable(x.link))
         .map((x) => ({
           label: title(x.source) + '  [' + x.link.rel + ']  ' + title(x.target),
-          description: tr('関係を確認', 'Review relation'),
+          description:
+            tr('関係を確認', 'Review relation') +
+            ' · ' +
+            x.link.owner +
+            (x.link.reviewedBy ? ' (' + x.link.reviewedBy + ')' : ''),
+          detail: x.link.note,
           anchor: undefined,
           link: x,
         })),
@@ -224,6 +260,8 @@ export function activate(context: v.ExtensionContext) {
       return
     }
     const selected = await v.window.showQuickPick(list, {
+      matchOnDescription: true,
+      matchOnDetail: true,
       placeHolder: tr(
         '位置の確定後に関係も確認してください。',
         'Confirm locations first, then review relations.',
@@ -314,13 +352,31 @@ export function activate(context: v.ExtensionContext) {
       const { source, target, link, token } = selected.link
       const ok = tr('関係を確認', 'Confirm'),
         retire = tr('終了', 'Retire')
+      const metaLine =
+        'owner: ' + link.owner + (link.reviewedBy ? ' · reviewedBy: ' + link.reviewedBy : '')
+      const detailLines = [title(source), '  --' + link.rel + '-->', title(target), '', metaLine]
+      if (link.note) detailLines.push(tr('メモ: ', 'Note: ') + link.note)
       const decision = await v.window.showInformationMessage(
         link.rel,
-        { modal: true, detail: title(source) + '\n\n' + title(target) },
+        { modal: true, detail: detailLines.join('\n') },
         ...(source.status === 'resolved' && target.status === 'resolved' ? [ok, retire] : [retire]),
       )
-      if (decision)
-        await s.edit((g) => decide(s.ws, g, link.id, token, decision === ok ? 'confirm' : 'retire'))
+      if (decision) {
+        const noteInput = await v.window.showInputBox({
+          title: tr('レビューのメモ（任意）', 'Review note (optional)'),
+          value: link.note ?? '',
+          placeHolder: tr('変更理由を記録（空欄で元のメモを維持）', 'Record why this link was confirmed or retired (blank keeps existing)'),
+          ignoreFocusOut: true,
+        })
+        if (noteInput === undefined) return
+        const note = noteInput.trim() || undefined
+        await s.edit((g) =>
+          decide(s.ws, g, link.id, token, decision === ok ? 'confirm' : 'retire', {
+            ...(note ? { note } : {}),
+            reviewedBy: 'human',
+          }),
+        )
+      }
     }
   })
   command('import', async () => {
@@ -473,7 +529,8 @@ export function activate(context: v.ExtensionContext) {
                   x.a.label,
                   x.out ? 'arrow-right' : 'arrow-left',
                   cmd('open', 'Open', x.a.id),
-                  x.description + ' · ' + x.a.path,
+                  x.description + ' · ' + x.a.path + (x.link.note ? ' — ' + x.link.note : ''),
+                  x.tooltip,
                 ),
               )
           } catch {}

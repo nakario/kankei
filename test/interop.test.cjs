@@ -66,7 +66,7 @@ test('RPC provides adapter batch import with all-or-nothing revision checks', as
 test('CLI handles portable JSON, stale revisions, strict review status and version', (t) => {
   const f = fixture(t, 'shop')
   const cli = (...args) => invoke(f, [...args, '--json'])
-  assert.equal(cli('--version').stdout.trim(), '0.3.0')
+  assert.equal(cli('--version').stdout.trim(), '0.4.0')
   assert.equal(JSON.parse(cli('index').stdout).files, 7)
   assert.equal(JSON.parse(cli('import', 'shop.kankei').stdout).added, 3)
   assert.equal(JSON.parse(cli('links', 'pricing.py::amount', '--in').stdout).length, 3)

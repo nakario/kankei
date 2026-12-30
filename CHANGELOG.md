@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 · Multi-Agent Automation, Fast-Path Scale & VS Code v0.3 UX
+
+- Added `kankei install` / `kankei uninstall` one-command setup for Claude Code, Codex CLI, Cursor, Gemini CLI, Antigravity, and optional Git `pre-commit` hooks (global default, `--scope local`, `--hook stop|post-tool|both|none`, `--print-config`, idempotent & sibling-preserving).
+- Added `kankei hook` lifecycle drift checker supporting Stop/AfterAgent and PostToolUse/AfterTool/afterFileEdit JSON contracts across all 5 coding agents with infinite-loop guards and silent exit outside Kankei repos.
+- Added linked-files fast-path reconciliation (`kankei check --fast`, `kankei hook`, MCP `check_drift({ fast: true })`) delivering sub-5 ms in-process checks on 5,000-file repos, warm-index `mtime+size` verification (`unchangedSince`), and configurable monorepo `limits` in `kankei.config.json`.
+- Added `kankei doctor` diagnostics for workspace health, `.gitignore` safety, all 5 agent setups, and unlinked high-signal docs/tests.
+- Added multi-agent native plugin bundle (`plugin/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `plugin/gemini-extension.json`) and interactive `kankei-bootstrap` onboarding skill.
+- Polished VS Code extension for Kankei v0.3: fixed `owner: "agent"` link unlink/review support, surfaced `owner`, `reviewedBy`, and `note` in Explorer tooltips and QuickPicks, and added optional note prompts when creating or reviewing links.
+
 ## 0.3.0 · Kankei
 
 - Named the tool suite **Kankei** (`kankei` CLI, `.kankei/` linkbase, `kankei.config.json`, `schema/kankei.schema.json`) under the **MIT License**.
