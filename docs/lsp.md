@@ -1,12 +1,15 @@
-# LSP を使った連携
+# LSP Integration
 
-IFLP には、既存の言語サーバーから参照を取り込むクライアントと、保存した索引を他のエディターに提供する読み取り専用サーバーがある。どちらも LSP の `Content-Length` フレーミングを使う。IFLP 独自の `serve` とは別に起動する。
+Stayline provides both an LSP capture client (importing type-checked references from any existing language server) and a read-only LSP server (exposing the saved IFLP graph to editors such as Neovim or Helix). Both use standard LSP `Content-Length` framing over stdio, independent of `stayline serve` and `stayline mcp`.
 
-## 実際の言語サーバーから取り込む
+## Capturing References from an External Language Server
 
-`iflp capture FILE LINE:COLUMN -- SERVER ARG...` は明示的に指定したローカルサーバーを 1 回起動し、カーソル位置について `textDocument/definition` と `textDocument/references` を問い合わせる。FILE はワークスペース相対、行と列は **1 始まり**、列は UTF-16 コード単位。コマンドの実行場所は対象ルート。シェルを挟まず、信頼できる実行ファイルと引数だけを指定する。
+`stayline capture FILE LINE:COLUMN -- SERVER ARG...` launches a trusted local language server once and queries `textDocument/definition` and `textDocument/references` at the specified cursor location:
+- `FILE` is workspace-relative
+- `LINE` and `COLUMN` are **1-based** (column in UTF-16 code units)
+- The server runs with the workspace root as `cwd` without invoking a shell
 
-以下はリポジトリのルートで `npm ci` と `npm run build` を実行した後の例。TypeScript 言語サーバーは開発依存に含まれる。
+Example using the bundled `typescript-language-server` devDependency after `npm ci && npm run build`:
 
 ```sh
 node dist/cli.cjs index --root examples/lsp
@@ -14,33 +17,33 @@ node dist/cli.cjs capture cart.ts 3:7 --root examples/lsp -- node ../../node_mod
 node dist/cli.cjs links --root examples/lsp
 ```
 
-`cart.total()` はメンバー呼び出しなので、内蔵の構文アダプター単独では型を特定しない。取り込み後に `owner: lsp` の参照が 1 件できる。呼び出し元と定義のファイルが保存済みで、どちらも索引に含まれている必要がある。異なる候補を一つに絞れない場合は拒否する。対象ファイルが変われば再確認する。
+Because `cart.total()` is a member call on an arbitrary variable, static syntax extraction alone does not guess its receiver type. Capturing from TypeScript's language server records a durable `owner: "lsp"` reference (and syncs `.iflp/links.json` if present). Both endpoints must be saved and indexed, ambiguous definitions are rejected, and changing either file flags the captured link for reconfirmation.
 
-サーバーの設定によっては索引だけで扱えないワークスペース設定、初期化オプション、プロジェクト全体の読み込みが必要になる。0.2 は UTF-16、標準入出力、1 つのローカル定義、最大 500 箇所、30 秒の問い合わせを対象とする。実際に開く通知を送るのは指定ファイルのみ。型サーバーはインポート先やプラグインを独自に読み得る。
+Limits: UTF-16 positions, stdio transport, 1 local definition, up to 500 references, 30-second timeout.
 
-## エディターに提供する
+## Serving IFLP Links to Any LSP-Capable Editor
 
-編集対象のルートを作業ディレクトリにし、`iflp index` で索引を作成した後、エディターの LSP 設定で次のプロセスを起動する。
+After indexing a workspace (`stayline index`), configure your editor to start Stayline's read-only LSP server:
 
 ```sh
-node /absolute/path/to/dist/cli.cjs lsp --root /absolute/path/to/project
+stayline lsp --root /absolute/path/to/project
 ```
 
-- `initialize` で UTF-16、全文同期、定義・参照の機能を通知する。
-- `textDocument/definition` はその箇所から出る有効リンクのテキスト位置を返す。
-- `textDocument/references` はリンク元を返す。利用箇所から呼び出したときはその参照先を使う他の箇所も調べる。
-- 未保存の変更で手元のテキストがディスクと異なる場合や、索引と実ファイルの版が一致しない場合は、古い位置を表示しない。
-- `shutdown`、`exit` に対応する。インデックス更新は別途 `iflp index` を実行する。新しい索引は次の問い合わせから反映する。
+- Advertises UTF-16 encoding, full text sync, `definitionProvider`, and `referencesProvider`.
+- `textDocument/definition` returns outgoing active text link targets from the cursor span.
+- `textDocument/references` returns incoming links (and when invoked on a use site, also sibling references to its target).
+- Never jumps to stale positions when the open buffer differs from disk or when the index revision is outdated.
+- Supports `shutdown` and `exit`. Re-run `stayline index` (or let an editor/watcher refresh it) to pick up edits.
 
-Neovim 0.11 以降の設定例。プロジェクトルートで開いた現在のバッファに接続する。設定例自体は未検証。プロトコルの往復は `test/lsp.test.cjs` で検証する。
+Example Neovim 0.11+ configuration:
 
 ```lua
 local root = vim.fn.getcwd()
 vim.lsp.start({
-  name = "iflp",
+  name = "stayline",
   cmd = { "node", "/absolute/path/to/dist/cli.cjs", "lsp", "--root", root },
   root_dir = root,
 })
 ```
 
-通常の言語サーバーとの併用が可能。ネイティブな定義と索引の結果が重なるときの重複排除はクライアント側で行う。PNG 領域は LSP のテキスト位置に変換できないため、専用拡張または IFLP JSON-RPC を使う。
+Stayline's read-only LSP server runs cleanly alongside native language servers. PNG pixel regions cannot be represented as LSP text locations; use the VS Code extension, CLI, MCP, or JSON-RPC for image regions.

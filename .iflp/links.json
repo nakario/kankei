@@ -9,21 +9,21 @@
     },
     {
       "path": "docs/adapters.md",
-      "revision": "sha256:528978cd8c11aebebb6706df4542934b0b95892ec24e5884832d8794c6ef366c",
+      "revision": "sha256:db09f96239087fd88c4836e7f4885bdb65982a06a23c9e0f16e1ca1402cfbc0c",
       "format": "markdown",
-      "size": 6957
+      "size": 5662
     },
     {
       "path": "docs/protocol.md",
-      "revision": "sha256:6cdf84377f4b02561e9a955b3b830a154e830f0469f19f11248df6f563a61ad4",
+      "revision": "sha256:f2ebda0ceb44eb0237de9b8d9eca9d9e3794590746db25c9d8ed77507728ab0a",
       "format": "markdown",
-      "size": 4626
+      "size": 4195
     },
     {
       "path": "docs/spec.md",
-      "revision": "sha256:c154949fe94bc3aaa8d6280b09e0ea41dabd415b26c7e52d280faf30b843f5d1",
+      "revision": "sha256:f29e8492cda2aceb58d7733512fcf2a238c10bed4d2dd26eb179d01c01acb313",
       "format": "markdown",
-      "size": 8723
+      "size": 8343
     },
     {
       "path": "scripts/action.mjs",
@@ -102,15 +102,15 @@
       "path": "docs/adapters.md",
       "kind": "heading",
       "status": "resolved",
-      "label": "何が自動でつながるか",
+      "label": "Automatic Extraction Coverage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:528978cd8c11aebebb6706df4542934b0b95892ec24e5884832d8794c6ef366c",
-        "start": 321,
-        "end": 351,
-        "exact": "何が自動でつながるか",
-        "prefix": "文書解析は `src/prose.ts`、ファイル間の照合は `src/adapters.ts` を参照。\n\n## ",
-        "suffix": "\n\n| 形式 | 自動で扱う主な箇所 | 制約 |\n| --- | --- | --- |\n| Python `.py .pyi` | "
+        "revision": "sha256:db09f96239087fd88c4836e7f4885bdb65982a06a23c9e0f16e1ca1402cfbc0c",
+        "start": 327,
+        "end": 356,
+        "exact": "Automatic Extraction Coverage",
+        "prefix": "in `src/prose.ts`, and cross-file linking + incremental parse caching in `src/adapters.ts`.\n\n## ",
+        "suffix": "\n\n| Format | Extracted Automatically | Limitations |\n| --- | --- | --- |\n| Python (`.py`, `.pyi`"
       }
     },
     {
@@ -118,15 +118,15 @@
       "path": "docs/protocol.md",
       "kind": "heading",
       "status": "resolved",
-      "label": "メソッド",
+      "label": "Methods",
       "binding": {
         "kind": "text",
-        "revision": "sha256:6cdf84377f4b02561e9a955b3b830a154e830f0469f19f11248df6f563a61ad4",
-        "start": 1285,
-        "end": 1297,
-        "exact": "メソッド",
+        "revision": "sha256:f2ebda0ceb44eb0237de9b8d9eca9d9e3794590746db25c9d8ed77507728ab0a",
+        "start": 1024,
+        "end": 1031,
+        "exact": "Methods",
         "prefix": "sonrpc\":\"2.0\",\"id\":4,\"method\":\"link/list\",\"params\":{\"id\":\"ANCHOR_ID\",\"direction\":\"in\"}}\n```\n\n## ",
-        "suffix": "\n\n| method | params | result |\n| --- | --- | --- |\n| `initialize` | 省略可能 | `iflp, method"
+        "suffix": "\n\n| Method | Params | Result |\n| --- | --- | --- |\n| `initialize` | optional | `iflp, methods, p"
       }
     },
     {
@@ -134,15 +134,15 @@
       "path": "docs/spec.md",
       "kind": "heading",
       "status": "resolved",
-      "label": "1. 何を交換するか",
+      "label": "1. What Is Exchanged",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c154949fe94bc3aaa8d6280b09e0ea41dabd415b26c7e52d280faf30b843f5d1",
-        "start": 433,
-        "end": 457,
-        "exact": "1. 何を交換するか",
-        "prefix": "0.3 準拠の読み手は 0.2 のスナップショットも読み込み可能とする。\n\n## ",
-        "suffix": "\n\n一つのワークスペースを基準とする UTF-8 JSON オブジェクトを交換する"
+        "revision": "sha256:f29e8492cda2aceb58d7733512fcf2a238c10bed4d2dd26eb179d01c01acb313",
+        "start": 407,
+        "end": 427,
+        "exact": "1. What Is Exchanged",
+        "prefix": " (JSON Schema draft-07). Conformant 0.3 readers **MUST** also accept valid `0.2` snapshots.\n\n## ",
+        "suffix": "\n\nIFLP exchanges a UTF-8 JSON object scoped to a single workspace. The minimal valid document is"
       }
     },
     {
@@ -150,15 +150,15 @@
       "path": "docs/spec.md",
       "kind": "heading",
       "status": "resolved",
-      "label": "3. アンカー",
+      "label": "3. Anchors",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c154949fe94bc3aaa8d6280b09e0ea41dabd415b26c7e52d280faf30b843f5d1",
-        "start": 2625,
-        "end": 2640,
-        "exact": "3. アンカー",
-        "prefix": "の検証に使う。ファイルの出所や信頼性を証明するものではない。\n\n## ",
-        "suffix": "\n\n`id` は同一索引内の永続識別子で、ラベルが変更されても同じ対象と"
+        "revision": "sha256:f29e8492cda2aceb58d7733512fcf2a238c10bed4d2dd26eb179d01c01acb313",
+        "start": 2690,
+        "end": 2700,
+        "exact": "3. Anchors",
+        "prefix": "isions verify span location validity; they do not establish authorship or provenance trust.\n\n## ",
+        "suffix": "\n\n`id` is a persistent identifier within a workspace graph that is preserved across renames and "
       }
     },
     {
@@ -166,15 +166,15 @@
       "path": "docs/spec.md",
       "kind": "heading",
       "status": "resolved",
-      "label": "5. 状態遷移と整合性",
+      "label": "5. State Transitions and Consistency",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c154949fe94bc3aaa8d6280b09e0ea41dabd415b26c7e52d280faf30b843f5d1",
-        "start": 6146,
-        "end": 6173,
-        "exact": "5. 状態遷移と整合性",
-        "prefix": "者識別子）を持てる。所有者は認証済みの本人情報を意味しない。\n\n## ",
-        "suffix": "\n\n1. 読み手は通常のジャンプを `active` かつ両端 `resolved` に限定する。実"
+        "revision": "sha256:f29e8492cda2aceb58d7733512fcf2a238c10bed4d2dd26eb179d01c01acb313",
+        "start": 6158,
+        "end": 6194,
+        "exact": "5. State Transitions and Consistency",
+        "prefix": "tc.)\n\n`owner` and `reviewedBy` are informational labels, not cryptographic identity proofs.\n\n## ",
+        "suffix": "\n\n1. Readers **MUST** limit normal navigation to `active` links whose endpoints are both `resolv"
       }
     },
     {
@@ -358,7 +358,8 @@
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "Adapter docs must stay aligned with Tree-sitter extraction coverage"
+      "note": "Adapter docs must stay aligned with Tree-sitter extraction coverage (translated to English)",
+      "reviewedBy": "agent"
     },
     {
       "id": "l_6603338d-972d-48b6-8bca-23cad44d6652",
@@ -367,7 +368,8 @@
       "owner": "human",
       "rel": "specifies",
       "status": "active",
-      "note": "JSON-RPC 2.0 method dispatch table must match protocol spec"
+      "note": "JSON-RPC 2.0 method dispatch table must match protocol spec (translated to English)",
+      "reviewedBy": "agent"
     },
     {
       "id": "l_a1e25612-dc47-4e2a-9d8c-97c1119f17e8",
@@ -376,7 +378,8 @@
       "owner": "human",
       "rel": "specifies",
       "status": "active",
-      "note": "Spec section 3 defines UTF-8 byte-range anchor binding and validation"
+      "note": "Spec section 3 defines UTF-8 byte-range anchor binding and validation (translated to English)",
+      "reviewedBy": "agent"
     },
     {
       "id": "l_f5f6946d-99c4-4a05-9745-cf894d904803",
@@ -385,7 +388,8 @@
       "owner": "human",
       "rel": "specifies",
       "status": "active",
-      "note": "Spec section 1 defines two-layer .iflp/links.json canonical format"
+      "note": "Spec section 1 defines two-layer .iflp/links.json canonical format (translated to English)",
+      "reviewedBy": "agent"
     },
     {
       "id": "l_353ef20d-7a90-4ff7-82b1-a7c84b601cd7",
@@ -394,7 +398,8 @@
       "owner": "human",
       "rel": "specifies",
       "status": "active",
-      "note": "Spec section 5 defines staleness propagation and relocation invariants"
+      "note": "Spec section 5 defines staleness propagation and relocation invariants (translated to English)",
+      "reviewedBy": "agent"
     },
     {
       "id": "l_da7581c5-0231-47dc-9c20-50d2c304c5a4",

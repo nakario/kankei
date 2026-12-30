@@ -41,7 +41,7 @@ test('shop: transportable links merge into freshly generated IDs, idempotent ind
   )
   assert.equal(api.related(ws, next, id, 'out').length, 0)
   assert(next.links.some((l) => l.owner === 'http' && l.evidence === 'shop GET /total'))
-  assert(next.links.some((l) => l.owner === 'markdown' && api.findAnchor(next, l.target).label === '送料'))
+  assert(next.links.some((l) => l.owner === 'markdown' && api.findAnchor(next, l.target).label === 'Shipping Fee'))
   assert.equal(api.portable(next).links.length, 3)
   assert.equal(read('guide.md'), fs.readFileSync('examples/shop/guide.md', 'utf8'))
 })
@@ -74,12 +74,12 @@ test('content changes require separate location and meaning approval, with stale
   const before = ws.load(),
     link = before.links.find((l) => l.rel === 'explains')
   const old = read('guide.md')
-  write('guide.md', old.replace('合計額には送料を含みます。', '表示額は配送料込みです。'))
+  write('guide.md', old.replace('The total includes shipping.', 'Displayed total includes shipping.'))
   const pending = api.review(await index())
   const item = pending.anchors.find((x) => x.anchor.id === link.source)
   assert.equal(item.anchor.status, 'review')
-  assert.equal(item.anchor.candidates[0].binding.exact, '表示額は配送料込みです。')
-  write('guide.md', old.replace('合計額には送料を含みます。', '表示額に配送料は含まれません。'))
+  assert.equal(item.anchor.candidates[0].binding.exact, 'Displayed total includes shipping.')
+  write('guide.md', old.replace('The total includes shipping.', 'Displayed total excludes shipping.'))
   await assert.rejects(
     ws.update((g) => api.accept(ws, g, link.source, item.token, 0)),
     { code: 'revisionMismatch' },
@@ -87,7 +87,7 @@ test('content changes require separate location and meaning approval, with stale
   const current = api.review(await index())
   const changed = current.anchors.find((x) => x.anchor.id === link.source)
   assert.notEqual(changed.token, item.token)
-  assert.equal(changed.anchor.candidates[0].binding.exact, '表示額に配送料は含まれません。')
+  assert.equal(changed.anchor.candidates[0].binding.exact, 'Displayed total excludes shipping.')
   await assert.rejects(
     ws.update((g) => api.accept(ws, g, link.source, item.token, 0)),
     { code: 'revisionMismatch' },

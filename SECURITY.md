@@ -1,10 +1,14 @@
-# データと信頼境界
+# Security & Data Handling
 
-- 索引、エクスポート、SQLite にはファイル名、選択箇所、前後の原文が残ります。削除したファイルの旧引用も要確認のため保持します。手動リンクだけの出力にも引用が含まれます。機密ファイルと同等に扱ってください。
-- `.iflp/` は Git の除外対象にします。ルートの `.gitignore` と `.iflpignore` だけを読みます。入れ子の ignore、Git のグローバル設定、LFS は解釈しません。ドットで始まる名前、`node_modules`、`target`、`vendor`、`dist`、`build`、`coverage`、`out`、`__pycache__`、`venv` は自動走査から除外します。
-- 除外規則はアクセス制御ではありません。明示的なリンク作成やインポートは指定したパスを読みます。自動走査対象外の場所は後の再索引で未解決となり得ます。シンボリックリンク、ルート外パス、管理ディレクトリを使った指定は拒否します。
-- ローカルの信頼できるワークスペース用です。共有ディレクトリの同時差し替えに対する隔離、悪意ある巨大入力への完全な耐性、複数マシンの排他制御は保証しません。第三者からの JSON は内容と対象ファイルを確認したうえで扱ってください。自動索引は外部 URL を辿ったり、解析対象のコードを実行したりしません。
-- 自動走査は合計 64 MiB、5,000 ファイル、50,000 エントリー、文書単位 2 MiB、PNG などの資産単位 32 MiB が目安です。索引は最大 96 MiB。大きなリポジトリでは対象フォルダーを絞ります。
-- 既定でモデルやクラウドサービスへの送信はありません。`capture` は指定されたプログラムをユーザー権限で実行し、対象ファイルの内容を渡します。信頼できるサーバーとプロジェクトに限定してください。`suggest`  と VS Code で個別に許可した候補依頼だけがローカル Ollama に旧引用と現在の文書を送ります。モデルの実行先と記録設定を確認してください。VS Code の他の言語拡張には個別の通信設定が適用されます。
-- 標準入出力サーバーは認証を持ちません。ネットワークへ直接公開しないでください。作業ディレクトリに対して読み取りと索引変更の権限を持つクライアントに限定します。
-- `busy` が続く場合は、CLI と拡張の索引作成が終了していることを確認します。強制終了によるロックが残っていると確認できた場合に限り、`.iflp/index.json` を退避して `.iflp/write.lock` を取り除いてください。索引には未エクスポートの手動リンクも含まれ、再生成だけでは復元できません。
+- **Excerpts in graphs and linkbases**: `.iflp/links.json`, `.iflp/index.json`, exports, and SQLite snapshots store workspace-relative paths, quoted spans, and up to 96 UTF-8 bytes of surrounding `prefix`/`suffix` context (including previous quotes retained for review after a file changes or is deleted). Treat linkbases and indexes with the same sensitivity as the source files they reference.
+- **Two-layer Git hygiene**: Commit `.iflp/links.json` (and optional `.iflp/links/*.json`) only for repositories where those excerpts belong in Git history. Keep local cache files (`.iflp/index.json`, `.iflp/parse-cache.json`, `.iflp/write.lock`, `.iflp/.linkbase-sync`, `.iflp/*.tmp`) gitignored (`stayline init` configures this automatically).
+- **Ignore rules & path safety**: Stayline evaluates root and nested `.gitignore` and `.iflpignore` files and skips dot-prefixed entries plus `node_modules`, `target`, `vendor`, `dist`, `build`, `coverage`, `out`, `__pycache__`, and `venv`. Ignore rules are not an access-control boundary: explicit `link` or `import` paths are read directly. Symlinks, path traversal (`..`), absolute paths, `.git`/`.iflp` paths, and Windows reserved filenames are rejected.
+- **Local trusted workspaces**: Stayline is designed for trusted local workspaces and CI checkouts. Automatic indexing never fetches external URLs and never executes workspace code. Validate untrusted `.iflp` JSON files before importing.
+- **Resource bounds**: Automatic traversal is bounded at 64 MiB total, 5,000 files, 50,000 directory entries, 2 MiB per text file, 32 MiB per asset, 80,000 anchors, and 96 MiB graph size. Narrow large repositories with `.iflpignore`.
+- **Network & external process boundaries**:
+  - Core commands (`init`, `index`, `check`, `link`, `review`, `mcp`, `serve`, `lsp`) make **zero outbound network requests** and require **no LLM API keys**.
+  - `stayline capture` executes the user-specified local LSP binary directly (without a shell) under user permissions; use only trusted servers and workspaces.
+  - `stayline suggest` (and explicit Ollama requests in VS Code) sends the old quote and current file text (<= 16 KiB) to loopback `127.0.0.1:11434/api/generate`. Verify your local Ollama model configuration and logging policy.
+  - `scripts/action.mjs` contacts the GitHub API (`GITHUB_API_URL`) only when running inside GitHub Actions to post/update PR comments or download a tagged `stayline-cli-*.tgz` release asset.
+- **Stdio servers (`mcp`, `serve`, `lsp`)**: Stdio servers have no authentication and must not be exposed over a network. Restrict access to local clients authorized to read and update the workspace.
+- **Stale lock recovery**: If `busy` persists after confirming no CLI or VS Code worker process is running, back up `.iflp/index.json` and remove `.iflp/write.lock`.

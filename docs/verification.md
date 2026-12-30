@@ -1,29 +1,34 @@
-# 検証と再現手順
+# Testing & Verification
 
-## テストの構成
+## Test Suites
 
-| 実行方法 | 確認内容 |
+| Command | What It Verifies |
 | --- | --- |
-| `npm test` | 型検査、WebAssembly 文法、6 言語の直接参照、HTTP・Markdown、UTF-8 と UTF-16、レビュー競合、CLI、JSON-RPC、LSP の実プロセス |
-| `npm run test:python` | SQLite の被リンク、参照整合性、文字範囲 |
-| `npm run test:vscode` | 隔離したプロファイルで拡張を読み込み、索引作成、手動リンク、定義と参照、HTTP、保存後の自動確認を検証 |
-| `npm run release` | 配布物を作成し、VSIX 内の文法とサンプル、ZIP の CRC、同梱 CLI からの再構築を検査 |
+| `npm test` | TypeScript typecheck (`tsc --noEmit`), `esbuild` bundles + WASM grammars, 6 language adapters, nested ignore files, incremental parse cache, UTF-8/UTF-16 round-trips, review conflict tokens, two-layer `.iflp/links.json` & shard sync, CLI, JSON-RPC, MCP stdio server, GitHub Action helpers, and live TypeScript LSP capture |
+| `npm run test:python` | Independent Python stdlib SQLite projection (`tools/iflp_sqlite.py`): backlinks, foreign-key integrity, and UTF-8 byte-range validation |
+| `npm run test:vscode` | Isolated VS Code host running the extension: indexing, manual links, definitions/references, HTTP links, and review flow |
+| `npm run release` | Runs `npm test` + `npm run test:python`, packages VSIX, CLI `.tgz`, full source ZIP, and `SHA256SUMS`, and smoke-tests CLI execution from an extracted archive |
+| `npm run test:site` | Builds the interactive static demo site (`artifacts/site/`) and validates all HTML pages, internal links, SHA-256 download checksums, setup tabs, and interactive JSDOM playback |
 
-拡張の統合試験では VS Code 自身のコマンドでプロバイダーを呼び出す。言語プロバイダーからの取り込みには固定値を返すテストプロバイダーも使用する。別の CLI 試験では実際の TypeScript 言語サーバーからメソッド参照を取り込み、LSP の読み取りサーバーへ UTF-16 座標で問い合わせている。各言語サーバーの全組み合わせは未検証。
+## Key Invariant Test Files
 
-## 再現しやすい境界例
+- `test/stayline.test.cjs`: `stayline init`, fresh-clone CI check (pure rename vs. body/spec drift without dirtying `.iflp/links.json`), sharded `.iflp/links/*.json`, full MCP stdio workflow, GitHub Action PR comment upsert & release tarball download, nested `.gitignore`, incremental parse cache, `L10-L20` / `#heading` locators, and TS/JS/Python/Go/Rust adapter coverage.
+- `test/invariants.test.cjs`: Replays the original `0.1` `scenario.json` vectors against `0.3` (rename preservation, sequential prose edits, stale token rejection, surrounding-line sensitivity).
+- `test/graph.test.cjs`: Shop round-trip, ambiguous quotes, unchanged file moves, PNG bounds & modification review, and local Ollama suggestion validation.
+- `test/adapters.test.cjs`: Comments, string literals, import aliases, shadowed parameters, HTTP method separation, syntax error suspension, and ignore-rule enforcement.
+- `test/interop.test.cjs`: JSON-RPC framing & error codes, batch `adapter/references`, CLI `--no-sync` vs. auto-reconcile, path traversal & symlink rejection, and lockfile contention.
+- `test/lsp.test.cjs`: Read-only LSP server UTF-16 navigation and live `typescript-language-server` reference capture.
 
-- `test/invariants.test.cjs` は 0.1 の `scenario.json` を入力にして、リネーム後の正確な位置、2 回の文章変更、古い確認の破棄を検証する。
-- `test/graph.test.cjs` では重複引用、移動と再作成、PNG の範囲、明示的な確認を扱う。Ollama はテスト用の固定応答を使っており、モデル自体の推論精度は検証しない。
-- `test/adapters.test.cjs` ではコメント、文字列、別名 import、同名候補、重複サービス、構文エラーなどを含める。
-- `test/interop.test.cjs` は JSON-RPC のエラー、変更の一括反映、壊れた索引、シンボリックリンク、ルート外のパスを試す。
+## Exit Codes
 
-## 手動確認
+- `0`: Clean / no drift
+- `1`: Usage, I/O, schema, or stale-snapshot error (e.g., `check --no-sync` when files changed)
+- `2`: Drift or diagnostics detected with `--strict` (pending anchors, pending relations, or diagnostics > 0)
 
-サンプルのファイルはコピーして使う。`.iflp/` をコピーせずに `index` と `import` を実行する。二度目の import は追加 0 件になる。`guide.md` の本文を変えて再索引し、`review` の候補を選び、関係が自動承認されないことを確認する。
+## Dogfooding Verification
 
-`check --strict` は未解決・要確認・警告が残れば終了コード 2、形式不正・版不一致などのエラーは 1、問題がなければ 0 を返す。`status` は保存済み索引の概要であり、現行ファイルとの一致を検査しない。
+This repository verifies its own specs, adapters, MCP skill, and tests on every pull request using `.iflp/links.json` and `.github/workflows/stayline.yml`:
 
-## 検証環境と未検証範囲
-
-Linux x64、Node.js 24、Python 3.12、VS Code 1.151.1。VS Code 1.101.2 はこの環境で拡張の起動より前にプロセスが異常終了した。manifest の API 下限は互換性試験済みの最小バージョンを示さない。Windows、macOS、リモート開発環境、実モデル、複数ユーザーでの同時編集、巨大なモノレポは未検証。
+```sh
+node dist/cli.cjs check --strict --format markdown
+```

@@ -26,7 +26,7 @@ exports.run = async () => {
   console.log('IFLP activated', v.version)
   const result = await cmd('iflp.index')
   assert.equal(result?.links, 5, 'index worker')
-  const source = await select('guide.md', '合計額には送料を含みます。')
+  const source = await select('guide.md', 'The total includes shipping.')
   const from = await cmd('iflp.source')
   assert.equal(from.path, 'guide.md')
   const target = await select('pricing.py', 'amount')
@@ -52,7 +52,7 @@ exports.run = async () => {
   await cmd('iflp.open', link.source)
   assert.equal(
     v.window.activeTextEditor.document.getText(v.window.activeTextEditor.selection),
-    '合計額には送料を含みます。',
+    'The total includes shipping.',
   )
   const provider = v.languages.registerDefinitionProvider(
     { scheme: 'file', language: 'plaintext' },
@@ -60,7 +60,7 @@ exports.run = async () => {
       provideDefinition: () => new v.Location(target.document.uri, target.selection),
     },
   )
-  const plain = await select('notes.txt', '注文の合計金額')
+  const plain = await select('notes.txt', 'Verify the order total')
   assert.equal(await cmd('iflp.capture'), 1)
   provider.dispose()
   assert(graph().links.some((l) => l.owner === 'lsp'))
@@ -73,8 +73,8 @@ exports.run = async () => {
   await select('pricing.py', 'amount')
   assert.equal(await cmd('iflp.usages'), 1)
   usages.dispose()
-  const edited = await select('guide.md', '合計額には送料を含みます。')
-  await edited.edit((b) => b.replace(edited.selection, '送料は別途請求されます。'))
+  const edited = await select('guide.md', 'The total includes shipping.')
+  await edited.edit((b) => b.replace(edited.selection, 'Shipping is billed separately.'))
   await edited.document.save()
   for (let i = 0; i < 60; i++) {
     if (graph().links.find((l) => l.id === link.id)?.status === 'review') break

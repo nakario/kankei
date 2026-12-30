@@ -178,7 +178,7 @@ function render() {
     ],
     changed: [
       'Drift detected — confirm the new span first',
-      'The original sentence in guide.md changed. Review the proposed span ("送料は別途ご請求します。") before deciding whether the relation still holds.',
+      'The original sentence in guide.md changed. Review the proposed span ("Shipping is billed separately.") before deciding whether the relation still holds.',
     ],
     accepted: [
       'Span relocated — does the meaning still match?',

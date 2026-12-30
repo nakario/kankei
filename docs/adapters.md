@@ -1,60 +1,64 @@
-# アダプターの対応範囲
+# Language & Format Adapters
 
-この実装では構文を読む処理と、複数ファイルを照合して関係を作る処理を分けている。対応拡張子は `src/document.ts`、構文抽出は `src/code.ts`、文書解析は `src/prose.ts`、ファイル間の照合は `src/adapters.ts` を参照。
+Stayline separates per-file fact extraction from cross-file relation resolution. Supported extensions live in `src/document.ts`, Tree-sitter code extraction in `src/code.ts`, prose/Markdown extraction in `src/prose.ts`, and cross-file linking + incremental parse caching in `src/adapters.ts`.
 
-## 何が自動でつながるか
+## Automatic Extraction Coverage
 
-| 形式 | 自動で扱う主な箇所 | 制約 |
+| Format | Extracted Automatically | Limitations |
 | --- | --- | --- |
-| Python `.py .pyi` | トップレベル関数、クラスメソッド、`self.method()` 呼び出し、直接呼び出し、`from pricing import amount` など | 同一ルートの静的なモジュール、相対 import。型・実行時の名前解決は行わない |
-| JavaScript `.js .mjs .cjs .jsx` | 関数宣言、関数式・アロー関数、クラス・メソッド、`this.method()`、相対 import（名前付き・別名・default）・バレル re-export・CommonJS `require` / `module.exports` | 動的 import は未対応 |
-| TypeScript `.ts .tsx .mts .cts` | JS と同じ参照＋`class` / `interface` / `type` 定義、バレル re-export、TSX 内の関数呼び出し | tsconfig のパス別名、型やオーバーロード解決は未対応 |
-| Go `.go` | 同一パッケージ内の関数、レシーバメソッド（`func (r *T) M()`） | ビルドタグ、他パッケージの網羅的な解決は未対応 |
-| Rust `.rs` | ファイル直下の関数、`impl` ブロック内のメソッドと `self.method()` 呼び出し | マクロ展開、他クレートのモジュール解決は未対応 |
-| Java `.java` | 同一クラス内のメソッドと修飾のない呼び出し | 同名オーバーロードは一意に決めない |
-| Markdown `.md .markdown .mdx` | 見出し、段落、相対インラインリンク、見出しフラグメント | MDX は Markdown として扱う。複雑な URL・参照型リンク・独自見出し ID は対象外 |
-| テキスト `.txt .text .rst .adoc` | 空白でない行。設定でバッククォート内の識別子 | rst と adoc の固有構文は解釈しない |
-| PNG | CLI で矩形指定、VS Code で枠を表示 | サイズ変更・画像差し替えは確認が必要 |
-| その他 | パスでファイル全体、UTF-8 なら明示的な範囲 | 手動リンクまたは Markdown のローカルリンク先として追加 |
+| Python (`.py`, `.pyi`) | Top-level functions, class methods, `self.method()` intra-class calls, direct calls, static & relative `from ... import ...`, FastAPI `@app`/`@router` routes | No dynamic dispatch or runtime type resolution |
+| JavaScript (`.js`, `.mjs`, `.cjs`, `.jsx`) | Functions, function expressions/arrows, classes & methods, `this.method()`, relative imports (named, aliased, default), barrel re-exports (`export { ... } from`, `export * from`), CommonJS `require` / `module.exports` | No dynamic `import()` |
+| TypeScript (`.ts`, `.tsx`, `.mts`, `.cts`) | Everything in JS plus `interface` and `type` definitions, TSX calls | No `tsconfig` path aliases or type-level overload resolution |
+| Go (`.go`) | Package-level functions and receiver methods (`func (r *T) Method()`) within the same package | No build tags or cross-package module resolution |
+| Rust (`.rs`) | File-level functions, `impl` block methods, and `self.method()` intra-impl calls | No macro expansion or cross-crate resolution |
+| Java (`.java`) | Methods within a class and unqualified intra-class calls | Ambiguous overloads are not guessed |
+| Markdown (`.md`, `.markdown`, `.mdx`) | Headings, paragraphs, relative inline links, heading fragments | MDX parsed as Markdown; reference-style links and custom heading IDs excluded |
+| Plain text (`.txt`, `.text`, `.rst`, `.adoc`) | Non-empty lines; opt-in backtick symbol mentions | RST/AsciiDoc-specific syntax not parsed |
+| PNG (`.png`) | Pixel rectangle regions (`xywh=x,y,w,h`) via CLI/MCP, rendered with overlay in VS Code | Image replacement or resize requires review |
+| Other formats | Whole-file anchors (`path`), or explicit UTF-8 spans if valid UTF-8 text | Linked manually or via local Markdown links |
 
-テストファイル（`*.test.*`、`*.spec.*`、`test_*.py`、`*_test.py`、`*_test.go`、`*_test.rs`、`*Test.java`、および `test/`・`tests/`・`__tests__/` 配下）から非テストファイルの定義への呼び出しは自動で `verifies` 関係として抽出します。サブディレクトリ配下の `.gitignore` / `.iflpignore` も階層的に評価し、未変更ファイルの解析結果は `.iflp/parse-cache.json` で差分再利用します。構文解析は Tree-sitter の WASM 文法を同梱する。静的な候補を生成するための実装で、コンパイラーと同等の精度は保証しない。特にスコープ、別名、動的な再代入に注意する。対応範囲外の参照は手動で作成するか、VS Code の言語プロバイダーから明示的に取り込める。
+Calls from test files (`*.test.*`, `*.spec.*`, `test_*.py`, `*_test.py`, `*_test.go`, `*_test.rs`, `*Test.java`, or files under `test/`, `tests/`, `__tests__/`) to definitions in non-test files are automatically emitted with relation `verifies` (`owner: "syntax"`).
 
-## 設定例
+Subdirectory `.gitignore` and `.iflpignore` files are evaluated hierarchically during workspace traversal, and unchanged file parse results are reused incrementally via `.iflp/parse-cache.json`.
 
-ルートに `iflp.config.json` を置く。両機能とも既定では無効。例は `examples/shop` に同梱している。
+Bundled Tree-sitter WASM grammars provide fast, deterministic static extraction without requiring external compilers or language servers. For full type-checked references outside static coverage, use `stayline capture` or VS Code's language-provider capture commands.
+
+## Optional Configuration (`iflp.config.json`)
+
+Place `iflp.config.json` at the workspace root (both features are opt-in and disabled by default):
 
 ```json
 {
   "mentions": true,
   "services": [
-    {"name":"shop","clients":["client.ts"],"servers":["server.py"]}
+    {"name": "shop", "clients": ["client.ts"], "servers": ["server.py"]}
   ]
 }
 ```
 
-- `mentions` はバッククォートで囲まれた単独識別子が、索引全体で一意な定義と一致したときだけ `mentions` を作る。明示的に書いた一般のコード片まで説明と断定しない。
-- `services` はファイル単位の対応表。パスは完全一致で、glob ではない。クライアント側は JS・TS の `fetch("/total")` などルート相対リテラルと、オプション内の静的な `method`。サーバー側は Python の `@app.get("/total")` または `@router.post(...)` など。GET、POST、PUT、PATCH、DELETE、HEAD に対応する。
-- サービス・メソッド・経路の組が一意な場合に `calls` を作る。動的引数、ルーターのプレフィックス、URL パラメータ、プロキシの書き換えを推測しない。設定の正しさはプロジェクト側が確認する。
-- Markdown の見出しキーはラベルを小文字化し、文字・数字・結合記号・空白・ハイフン・アンダースコア以外を除き、連続空白をハイフンに置換する。同名は `-1` から連番。GitHub など他実装と常に同じ結果になるとは限らない。
+- `mentions`: Creates a `mentions` link when a standalone backticked identifier in Markdown/text matches a unique definition in the workspace.
+- `services`: Maps exact workspace-relative client and server file paths (not globs). Matches static root-relative `fetch("/path", { method })` calls in JS/TS against Python `@app.<method>("/path")` or `@router.<method>("/path")` handlers for `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, and `HEAD`.
+- A `calls` link is emitted only when `(service, method, route)` resolves to a unique handler. Dynamic routes, router prefixes, path parameters, and proxy rewrites are not guessed.
+- Markdown heading slugs lowercase the heading text, strip punctuation outside letters/numbers/combining marks/spaces/hyphens/underscores, and replace whitespace runs with `-` (duplicates receive `-1`, `-2`, ...).
 
-## 編集時の挙動
+## Behavior on Edits
 
-再索引では、版が同じ範囲、一意な引用、重複時の前後文脈、一意な構文上の特徴を順に利用する。名前だけが変わり、宣言や呼び出しの残りの部分が一致する場合に ID の継続を推定できる。同じ内容のファイルが一つだけ移動し、形式が同じならパスも追跡する。削除と新規作成が同じ編集内で起きた場合、似た構文が偶然一致する可能性は残る。
+Re-indexing tracks anchors in order: identical revision/range, unique quote match, unique surrounding context match, and unique AST `fingerprint` match (allowing pure function renames to auto-relocate with zero false positives). Unchanged file moves of the same format preserve path and IDs automatically.
 
-説明文や定義の変更により手動リンクの妥当性が疑われる場合は要確認にする。言語プロバイダーから取り込んだ静的な参照は、端点ファイルの版が変わると再確認が必要。生成した自動リンクは解析結果から再作成し、構文エラー時には該当する過去の関係を一時停止する。
+When a linked definition's body changes (AST fingerprint changes) or a linked prose span/line context changes, attached durable links transition to `review`. Captured `lsp` links require reconfirmation whenever an endpoint file revision changes. Syntax errors suspend generated edges for that file while preserving durable links for review.
 
-## ローカル LLM の利用
+## Optional Local Ollama Candidate Suggestions
 
-既定の候補生成は、引用・前後の一致・文字の連なりをローカルで比較する。追加の候補が必要なら、インストール済みでローカル実行される Ollama モデルを指定できる。
+Default relocation runs 100% locally using exact quotes, context similarity, and bigrams. If you want additional candidate lines for a drifted Markdown/text anchor (<= 16 KiB), you can explicitly invoke a local Ollama model:
 
 ```sh
-iflp review
-iflp suggest ANCHOR_ID --model LOCAL_MODEL
-iflp review
+stayline review
+stayline suggest <ANCHOR_ID> --model <LOCAL_MODEL>
+stayline review
 ```
 
-このコマンドだけが `127.0.0.1:11434/api/generate` に旧引用と現在の文書全体を送る。対象は 16 KiB 以内の Markdown・テキスト。モデルは行番号だけを提案し、実装が実在する行を取り出して確認待ちにする。配布物にモデルは含まれない。VS Code の「変更を確認」からも、対象と送信内容を確認して明示的に依頼できる。利用者がモデルの実行先を確認すること。サーバー側のクラウド転送やログ保存をクライアントから完全には制御できない。
+Only `suggest` contacts `127.0.0.1:11434/api/generate`. The model proposes a line number; Stayline verifies that the line exists in the current file and leaves the anchor in `review` for confirmation.
 
-## アダプターを追加する
+## Adding an Adapter
 
-内部実装では `Facts` に節点と参照候補を追加し、`discover` で対応付ける。位置には `Document.range` を使う。候補が複数あるときの誤接続、改名、Unicode、壊れた入力、解析失敗時の手動リンク維持をテストする。外部プロセスは JSON-RPC の `adapter/references` で確認済みの参照を送れる。任意コードをワークスペース設定から読み込むプラグインローダーは提供しない。
+Populate `Facts` with anchors and symbol/call candidates, then resolve cross-file edges in `discover()`. Always compute spans with `Document.range()`. Test ambiguous matches, renames, UTF-8/CRLF/astral characters, syntax errors, and preservation of durable links. External tools can also inject verified references via JSON-RPC `adapter/references` or MCP `create_link`.
