@@ -17,6 +17,8 @@ import {
 import { capture, serveLsp } from './lsp'
 import { serve } from './rpc'
 import { serveMcp } from './mcp'
+import { runHookCommand } from './hook'
+import { formatInstallReport, runInstall, runUninstall } from './install'
 import { suggest } from './suggest'
 import { indexWorkspace, reconcileWorkspace } from './relocate'
 import { initLinkbase, writeLinkbase } from './linkbase'
@@ -26,10 +28,16 @@ const help = `Kankei ${TOOL_VERSION} (format ${VERSION}) — Keep code, specs, a
 
 Core workflow:
   kankei init                          Initialize .kankei/links.json, .gitignore & index
+  kankei install [--target LIST] [--scope global|local] [--hook stop|post-tool|both|none] [--git-hook] [--yes]
+                                       Configure MCP, skill, and auto-check hooks for AI coding agents
+  kankei uninstall [--target LIST] [--scope global|local] [--git-hook]
+                                       Remove Kankei MCP, skill, and hook entries from agents
   kankei check [--strict] [--format text|json|markdown] [--no-sync]
                                        Detect link/spec drift against current files
   kankei sync                          Flush cleanly relocated durable links to .kankei/links.json
   kankei mcp                           Start MCP stdio server for AI coding agents
+  kankei hook [--agent NAME] [--event stop|post-tool]
+                                       Agent lifecycle hook runner (reads event JSON on stdin)
   kankei index [--strict]              Build or refresh local .kankei/index.json cache
   kankei status                        Summarize the saved graph
 
@@ -55,6 +63,10 @@ Exchange & integrations:
 LOCATOR = anchor ID, path, path::unique quote, path::L10-L20, path::#heading,
           path::bytes=START,END, or image.png::xywh=X,Y,W,H. Quote arguments in your shell.
 Options: --root DIR   --json   --help   --version
+Install options: --target auto|all|claude,codex,cursor,gemini,antigravity,git
+                 --scope global|local   --hook stop|post-tool|both|none
+                 --git-hook   --no-skill   --no-permissions   --command CMD
+                 --print-config TARGET   --yes
 `
 
 const desc = (a: Anchor) =>
@@ -105,16 +117,65 @@ async function main() {
       evidence: { type: 'string' },
       by: { type: 'string' },
       shard: { type: 'string' },
+      target: { type: 'string' },
+      scope: { type: 'string' },
+      hook: { type: 'string' },
+      'git-hook': { type: 'boolean' },
+      'no-skill': { type: 'boolean' },
+      'no-permissions': { type: 'boolean' },
+      command: { type: 'string' },
+      'print-config': { type: 'string' },
+      yes: { type: 'boolean', short: 'y' },
+      agent: { type: 'string' },
+      event: { type: 'string' },
     },
   })
   if (v.version) return console.log(TOOL_VERSION)
   if (!cmd || cmd === 'help' || v.help) return console.log(help)
-  const ws = new Workspace(v.root ?? '.')
   const show = (data: unknown, plain?: () => string) =>
     console.log(v.json || !plain ? JSON.stringify(data, null, 2) : plain())
   const arity = (n: number, max = n) => {
     if (args.length < n || args.length > max) fail('usage', 'See kankei --help for ' + cmd)
   }
+
+  if (cmd === 'hook') {
+    arity(0)
+    return runHookCommand({ agent: v.agent, event: v.event, root: v.root })
+  }
+  if (cmd === 'install') {
+    arity(0)
+    const res = await runInstall({
+      target: v.target,
+      scope: v.scope,
+      hook: v.hook,
+      gitHook: v['git-hook'],
+      skill: !v['no-skill'],
+      permissions: !v['no-permissions'],
+      command: v.command,
+      printConfig: v['print-config'],
+      yes: v.yes,
+      json: v.json,
+      root: v.root,
+    })
+    if ('printed' in res && typeof res.printed === 'string') {
+      process.stdout.write(res.printed)
+      return
+    }
+    return show(res, () => formatInstallReport('install', res))
+  }
+  if (cmd === 'uninstall') {
+    arity(0)
+    const res = runUninstall({
+      target: v.target,
+      scope: v.scope,
+      gitHook: v['git-hook'],
+      command: v.command,
+      root: v.root,
+    })
+    return show(res, () => formatInstallReport('uninstall', res))
+  }
+
+  const ws = new Workspace(v.root ?? '.')
   const [first, second, third] = args
   const summarize = (g: Graph) => {
     const s = stats(g)
@@ -159,9 +220,9 @@ async function main() {
           '  · Indexed ' + s.files + ' files, ' + s.anchors + ' anchors, ' + s.links + ' active links',
           '',
           'Next steps:',
+          '  kankei install   # Wire MCP, skill, and auto-check Stop hook into your AI coding agents',
           '  kankei link "docs/spec.md::unique quote" explains "src/app.ts::fnName" --note "why"',
           '  kankei check --strict',
-          '  kankei mcp   # Connect to Claude Code, Cursor, Codex, or Antigravity via MCP',
         ].join('\n'),
       )
     }

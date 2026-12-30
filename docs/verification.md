@@ -12,7 +12,7 @@
 
 ## Key Invariant Test Files
 
-- `test/kankei.test.cjs`: `kankei init`, fresh-clone CI check (pure rename vs. body/spec drift without dirtying `.kankei/links.json`), sharded `.kankei/links/*.json`, full MCP stdio workflow, GitHub Action PR comment upsert & release tarball download, nested `.gitignore`, incremental parse cache, `L10-L20` / `#heading` locators, and TS/JS/Python/Go/Rust adapter coverage.
+- `test/kankei.test.cjs`: `kankei init`, fresh-clone CI check (pure rename vs. body/spec drift without dirtying `.kankei/links.json`), sharded `.kankei/links/*.json`, full MCP stdio workflow, multi-agent `kankei install` / `uninstall` & `kankei hook` (Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Git pre-commit), GitHub Action PR comment upsert & release tarball download, nested `.gitignore`, incremental parse cache, `L10-L20` / `#heading` locators, and TS/JS/Python/Go/Rust adapter coverage.
 - `test/invariants.test.cjs`: Replays the original `0.1` `scenario.json` vectors against `0.3` (rename preservation, sequential prose edits, stale token rejection, surrounding-line sensitivity).
 - `test/graph.test.cjs`: Shop round-trip, ambiguous quotes, unchanged file moves, PNG bounds & modification review, and local Ollama suggestion validation.
 - `test/adapters.test.cjs`: Comments, string literals, import aliases, shadowed parameters, HTTP method separation, syntax error suspension, and ignore-rule enforcement.

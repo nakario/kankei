@@ -125,17 +125,12 @@ kankei check --strict --format markdown</pre><button id="copyBtn" aria-label="Co
 <small id="copyStatus" aria-live="polite">Installs the <code>kankei</code> CLI, MCP server, and LSP bridge.</small>
 </div>
 <div id="mcp" class="tool" hidden>
-<p>Connect Claude Code, Cursor, Codex, or Antigravity to Kankei's zero-dependency stdio MCP server:</p>
-<div class="terminal"><pre>{
-  "mcpServers": {
-    "kankei": {
-      "command": "npx",
-      "args": ["-y", "kankei", "mcp"]
-    }
-  }
-}</pre></div>
+<p>Wire Kankei's MCP server, skill, and automatic Stop-hook drift check into Claude Code, Codex, Cursor, Gemini CLI, and Antigravity in one command:</p>
+<div class="terminal"><pre>npx kankei install
+# Optional: include Git pre-commit hook or project-local scope
+npx kankei install --scope local --git-hook --yes</pre></div>
 <a href="skill.html"><svg><use href="#book"/></svg>Read bundled SKILL.md</a>
-<small>Exposes 10 tools for impact analysis, link authoring, and drift review.</small>
+<small>Exposes 10 MCP tools and runs silent in repos without <code>.kankei/links.json</code>.</small>
 </div>
 <div id="action" class="tool" hidden>
 <p>Post or update one clean PR drift report on every pull request — no LLM API keys required:</p>

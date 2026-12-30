@@ -551,4 +551,347 @@ test('GitHub Action downloadReleaseCli fetches and extracts kankei-cli tarball c
   assert(fs.existsSync(cliPath))
 })
 
+function runCliWithEnv(root, args, envExtra = {}, input) {
+  const result = spawnSync(process.execPath, [path.resolve('dist/cli.cjs'), ...args], {
+    cwd: root,
+    input,
+    encoding: 'utf8',
+    env: { ...process.env, ...envExtra },
+  })
+  if (result.error) throw result.error
+  return result
+}
+
+test('kankei install / uninstall manages MCP, skills, permissions, and Stop/PostToolUse hooks idempotently while preserving sibling configs', (t) => {
+  const os = require('node:os')
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'kankei-home-'))
+  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'kankei-repo-'))
+  t.after(() => {
+    fs.rmSync(home, { recursive: true, force: true })
+    fs.rmSync(repo, { recursive: true, force: true })
+  })
+
+  // Seed pre-existing sibling MCP servers, hooks, permissions, and Codex TOML entries.
+  fs.writeFileSync(
+    path.join(home, '.claude.json'),
+    JSON.stringify({ mcpServers: { other: { command: 'other-mcp', args: [] } } }, null, 2) + '\n',
+  )
+  fs.mkdirSync(path.join(home, '.claude'), { recursive: true })
+  fs.writeFileSync(
+    path.join(home, '.claude', 'settings.json'),
+    JSON.stringify(
+      {
+        permissions: { allow: ['Bash(git status)'] },
+        hooks: { Stop: [{ hooks: [{ type: 'command', command: 'echo sibling-stop' }] }] },
+      },
+      null,
+      2,
+    ) + '\n',
+  )
+  fs.mkdirSync(path.join(home, '.codex'), { recursive: true })
+  fs.writeFileSync(
+    path.join(home, '.codex', 'config.toml'),
+    'model = "gpt-5"\n\n[mcp_servers.other]\ncommand = "other"\nargs = []\n',
+  )
+  fs.mkdirSync(path.join(home, '.cursor'), { recursive: true })
+  fs.writeFileSync(
+    path.join(home, '.cursor', 'hooks.json'),
+    JSON.stringify({ version: 1, hooks: { stop: [{ command: 'echo cursor-sibling' }] } }, null, 2) + '\n',
+  )
+  fs.mkdirSync(path.join(home, '.gemini', 'config'), { recursive: true })
+  fs.writeFileSync(
+    path.join(home, '.gemini', 'config', 'hooks.json'),
+    JSON.stringify({ otherHook: { Stop: [{ type: 'command', command: 'echo agy-sibling' }] } }, null, 2) + '\n',
+  )
+
+  const env = { KANKEI_HOME: home }
+
+  // 1. Auto-detect should discover installed agents (claude, codex, cursor, antigravity) without touching git.
+  const first = runCliWithEnv(repo, ['install', '--target', 'auto', '--command', 'kankei', '--yes', '--json'], env)
+  assert.equal(first.status, 0, first.stderr)
+  const firstOut = JSON.parse(first.stdout)
+  assert.equal(firstOut.scope, 'global')
+  assert.equal(firstOut.hookMode, 'stop')
+  const installedIds = firstOut.outcomes.map((o) => o.id).sort()
+  assert.deepEqual(installedIds, ['antigravity', 'claude', 'codex', 'cursor'])
+
+  // Also install gemini explicitly.
+  const gem = runCliWithEnv(repo, ['install', '--target', 'gemini', '--command', 'kankei', '--yes', '--json'], env)
+  assert.equal(gem.status, 0, gem.stderr)
+
+  // Verify Claude Code config + sibling preservation.
+  const claudeJson = JSON.parse(fs.readFileSync(path.join(home, '.claude.json'), 'utf8'))
+  assert.deepEqual(claudeJson.mcpServers.other, { command: 'other-mcp', args: [] })
+  assert.deepEqual(claudeJson.mcpServers.kankei, { type: 'stdio', command: 'kankei', args: ['mcp'] })
+  const claudeSettings = JSON.parse(fs.readFileSync(path.join(home, '.claude', 'settings.json'), 'utf8'))
+  assert(claudeSettings.permissions.allow.includes('Bash(git status)'))
+  assert(claudeSettings.permissions.allow.includes('mcp__kankei__*'))
+  assert.equal(claudeSettings.hooks.Stop.length, 2)
+  assert(fs.existsSync(path.join(home, '.claude', 'skills', 'kankei', 'SKILL.md')))
+
+  // Verify Codex TOML + hooks.json.
+  const codexToml = fs.readFileSync(path.join(home, '.codex', 'config.toml'), 'utf8')
+  assert(codexToml.includes('[mcp_servers.other]'))
+  assert(codexToml.includes('[mcp_servers.kankei]'))
+  const codexHooks = JSON.parse(fs.readFileSync(path.join(home, '.codex', 'hooks.json'), 'utf8'))
+  assert.equal(codexHooks.hooks.Stop.length, 1)
+
+  // Verify Cursor MCP + hooks.json + sibling preservation.
+  const cursorHooks = JSON.parse(fs.readFileSync(path.join(home, '.cursor', 'hooks.json'), 'utf8'))
+  assert.equal(cursorHooks.hooks.stop.length, 2)
+  assert.equal(cursorHooks.hooks.stop[1].loop_limit, 1)
+
+  // Verify Gemini settings.json (MCP + AfterAgent hook).
+  const geminiSettings = JSON.parse(fs.readFileSync(path.join(home, '.gemini', 'settings.json'), 'utf8'))
+  assert.deepEqual(geminiSettings.mcpServers.kankei, { command: 'kankei', args: ['mcp'] })
+  assert.equal(geminiSettings.hooks.AfterAgent.length, 1)
+
+  // Verify Antigravity MCP (no `type` field!) + hooks.json + sibling preservation.
+  const agyMcp = JSON.parse(fs.readFileSync(path.join(home, '.gemini', 'config', 'mcp_config.json'), 'utf8'))
+  assert.deepEqual(agyMcp.mcpServers.kankei, { command: 'kankei', args: ['mcp'] })
+  assert(!('type' in agyMcp.mcpServers.kankei))
+  const agyHooks = JSON.parse(fs.readFileSync(path.join(home, '.gemini', 'config', 'hooks.json'), 'utf8'))
+  assert(agyHooks.otherHook)
+  assert.equal(agyHooks.kankei.Stop.length, 1)
+
+  // 2. Idempotent re-run reports every file as unchanged.
+  const second = runCliWithEnv(
+    repo,
+    ['install', '--target', 'claude,codex,cursor,gemini,antigravity', '--command', 'kankei', '--yes', '--json'],
+    env,
+  )
+  assert.equal(second.status, 0, second.stderr)
+  for (const o of JSON.parse(second.stdout).outcomes) {
+    for (const f of o.files) {
+      assert.equal(f.action, 'unchanged', `Expected unchanged for ${o.id}:${f.path}, got ${f.action}`)
+    }
+  }
+
+  // 3. Switching hook mode to `both` then `none` cleans up Kankei hooks while preserving sibling hooks.
+  assert.equal(
+    runCliWithEnv(repo, ['install', '--target', 'claude', '--hook', 'both', '--command', 'kankei', '--yes'], env).status,
+    0,
+  )
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(home, '.claude', 'settings.json'), 'utf8')).hooks.PostToolUse.length,
+    1,
+  )
+  assert.equal(
+    runCliWithEnv(repo, ['install', '--target', 'claude', '--hook', 'none', '--command', 'kankei', '--yes'], env).status,
+    0,
+  )
+  const claudeAfterNone = JSON.parse(fs.readFileSync(path.join(home, '.claude', 'settings.json'), 'utf8'))
+  assert.equal(claudeAfterNone.hooks.PostToolUse, undefined)
+  assert.equal(claudeAfterNone.hooks.Stop.length, 1)
+  assert.equal(claudeAfterNone.hooks.Stop[0].hooks[0].command, 'echo sibling-stop')
+
+  // 4. Uninstall strips only Kankei entries and preserves all sibling configs.
+  const un = runCliWithEnv(repo, ['uninstall', '--target', 'all', '--scope', 'global', '--json'], env)
+  assert.equal(un.status, 0, un.stderr)
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(home, '.claude.json'), 'utf8')).mcpServers, {
+    other: { command: 'other-mcp', args: [] },
+  })
+  const claudeAfterUn = JSON.parse(fs.readFileSync(path.join(home, '.claude', 'settings.json'), 'utf8'))
+  assert.deepEqual(claudeAfterUn.permissions.allow, ['Bash(git status)'])
+  assert.equal(claudeAfterUn.hooks.Stop.length, 1)
+  assert(!fs.existsSync(path.join(home, '.claude', 'skills', 'kankei', 'SKILL.md')))
+  const codexTomlAfter = fs.readFileSync(path.join(home, '.codex', 'config.toml'), 'utf8')
+  assert(codexTomlAfter.includes('[mcp_servers.other]'))
+  assert(!codexTomlAfter.includes('[mcp_servers.kankei]'))
+  const agyHooksAfter = JSON.parse(fs.readFileSync(path.join(home, '.gemini', 'config', 'hooks.json'), 'utf8'))
+  assert(agyHooksAfter.otherHook)
+  assert.equal(agyHooksAfter.kankei, undefined)
+})
+
+test('kankei install --scope local --git-hook and --print-config work cleanly without clobbering existing pre-commit hooks', (t) => {
+  const os = require('node:os')
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'kankei-home-local-'))
+  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'kankei-repo-local-'))
+  t.after(() => {
+    fs.rmSync(home, { recursive: true, force: true })
+    fs.rmSync(repo, { recursive: true, force: true })
+  })
+
+  fs.mkdirSync(path.join(repo, '.git', 'hooks'), { recursive: true })
+  const preCommit = path.join(repo, '.git', 'hooks', 'pre-commit')
+  fs.writeFileSync(preCommit, '#!/bin/sh\necho existing-check\n', { mode: 0o755 })
+
+  const env = { KANKEI_HOME: home }
+
+  // --print-config must not touch the filesystem.
+  const printed = runCliWithEnv(repo, ['install', '--print-config', 'claude', '--scope', 'local', '--command', 'kankei'], env)
+  assert.equal(printed.status, 0, printed.stderr)
+  assert(printed.stdout.includes('.mcp.json'))
+  assert(!fs.existsSync(path.join(repo, '.mcp.json')))
+
+  // Local install with --git-hook.
+  const res = runCliWithEnv(
+    repo,
+    ['install', '--scope', 'local', '--target', 'claude,cursor,antigravity', '--git-hook', '--command', 'kankei', '--yes', '--json'],
+    env,
+  )
+  assert.equal(res.status, 0, res.stderr)
+  assert(fs.existsSync(path.join(repo, '.mcp.json')))
+  assert(fs.existsSync(path.join(repo, '.cursor', 'rules', 'kankei.mdc')))
+  assert(fs.existsSync(path.join(repo, '.agents', 'hooks.json')))
+  assert(fs.existsSync(path.join(repo, '.agents', 'skills', 'kankei', 'SKILL.md')))
+  const hookBody = fs.readFileSync(preCommit, 'utf8')
+  assert(hookBody.includes('echo existing-check'))
+  assert(hookBody.includes('kankei check --strict'))
+
+  // Uninstall removes Kankei block but keeps existing pre-commit hook intact.
+  const un = runCliWithEnv(repo, ['uninstall', '--scope', 'local', '--target', 'claude,cursor,antigravity,git', '--json'], env)
+  assert.equal(un.status, 0, un.stderr)
+  const hookAfter = fs.readFileSync(preCommit, 'utf8')
+  assert(hookAfter.includes('echo existing-check'))
+  assert(!hookAfter.includes('kankei check --strict'))
+  assert(!fs.existsSync(path.join(repo, '.cursor', 'rules', 'kankei.mdc')))
+})
+
+test('kankei hook stays silent outside Kankei repos, reports drift in each agent JSON contract, and enforces loop guards', (t) => {
+  const os = require('node:os')
+  // 1. Non-Kankei git repo -> silent exit 0.
+  const plainRepo = fs.mkdtempSync(path.join(os.tmpdir(), 'kankei-plain-'))
+  t.after(() => fs.rmSync(plainRepo, { recursive: true, force: true }))
+  fs.mkdirSync(path.join(plainRepo, '.git'), { recursive: true })
+  const silentClaude = runCli(
+    plainRepo,
+    ['hook', '--agent', 'claude', '--event', 'stop'],
+    JSON.stringify({ cwd: plainRepo, hook_event_name: 'Stop' }),
+  )
+  assert.equal(silentClaude.status, 0, silentClaude.stderr)
+  assert.equal(silentClaude.stdout, '')
+  const silentAgy = runCli(
+    plainRepo,
+    ['hook', '--agent', 'antigravity', '--event', 'stop'],
+    JSON.stringify({ cwd: plainRepo, hookEventName: 'Stop', terminationReason: 'NO_TOOL_CALL' }),
+  )
+  assert.equal(silentAgy.status, 0, silentAgy.stderr)
+  assert.deepEqual(JSON.parse(silentAgy.stdout), {})
+
+  // 2. Kankei repo: clean -> silent; drifted -> per-agent contract; loop guards -> silent.
+  const f = fixture(t, {
+    'src/pricing.py': 'def amount(subtotal, shipping):\n    return subtotal + shipping\n',
+    'docs/guide.md': '# Payment\n\nTotal includes shipping.\n',
+  })
+  fs.mkdirSync(path.join(f.root, '.git'), { recursive: true })
+  assert.equal(runCli(f.root, ['init']).status, 0)
+  assert.equal(
+    runCli(f.root, ['link', 'docs/guide.md::Total includes shipping.', 'explains', 'src/pricing.py::amount', '--note', 'Keep pricing aligned']).status,
+    0,
+  )
+
+  // Clean state -> no block.
+  const clean = runCli(
+    f.root,
+    ['hook', '--agent', 'claude', '--event', 'stop'],
+    JSON.stringify({ cwd: f.root, hook_event_name: 'Stop' }),
+  )
+  assert.equal(clean.status, 0, clean.stderr)
+  assert.equal(clean.stdout, '')
+
+  // Introduce behavioral drift in src/pricing.py, and test invocation from subdirectory `src/`.
+  f.write('src/pricing.py', 'def amount(subtotal, shipping):\n    return subtotal\n')
+  const subDir = path.join(f.root, 'src')
+
+  // Claude Code Stop -> { decision: 'block', reason }
+  const claudeStop = runCli(
+    subDir,
+    ['hook', '--agent', 'claude', '--event', 'stop'],
+    JSON.stringify({ cwd: subDir, hook_event_name: 'Stop', stop_hook_active: false }),
+  )
+  assert.equal(claudeStop.status, 0, claudeStop.stderr)
+  const claudeOut = JSON.parse(claudeStop.stdout)
+  assert.equal(claudeOut.decision, 'block')
+  assert(claudeOut.reason.includes('docs/guide.md'))
+  assert(claudeOut.reason.includes('Keep pricing aligned'))
+
+  // Claude Code stop_hook_active: true -> loop guard prevents infinite retries.
+  const claudeGuarded = runCli(
+    subDir,
+    ['hook', '--agent', 'claude', '--event', 'stop'],
+    JSON.stringify({ cwd: subDir, hook_event_name: 'Stop', stop_hook_active: true }),
+  )
+  assert.equal(claudeGuarded.status, 0)
+  assert.equal(claudeGuarded.stdout, '')
+
+  // Claude Code PostToolUse -> hookSpecificOutput.additionalContext, and skips .kankei/ edits.
+  const claudePost = runCli(
+    f.root,
+    ['hook', '--agent', 'claude', '--event', 'post-tool'],
+    JSON.stringify({ cwd: f.root, hook_event_name: 'PostToolUse', tool_input: { file_path: 'src/pricing.py' } }),
+  )
+  assert.equal(claudePost.status, 0)
+  assert(JSON.parse(claudePost.stdout).hookSpecificOutput.additionalContext.includes('docs/guide.md'))
+  const claudePostSkip = runCli(
+    f.root,
+    ['hook', '--agent', 'claude', '--event', 'post-tool'],
+    JSON.stringify({ cwd: f.root, hook_event_name: 'PostToolUse', tool_input: { file_path: '.kankei/links.json' } }),
+  )
+  assert.equal(claudePostSkip.stdout, '')
+
+  // Codex Stop -> { decision: 'block', reason }
+  const codexStop = runCli(
+    f.root,
+    ['hook', '--agent', 'codex', '--event', 'stop'],
+    JSON.stringify({ cwd: f.root, hook_event_name: 'Stop', turn_id: 't1', stop_hook_active: false }),
+  )
+  assert.equal(JSON.parse(codexStop.stdout).decision, 'block')
+
+  // Cursor stop -> { followup_message }, and skips aborted / loop_count > 0.
+  const cursorStop = runCli(
+    f.root,
+    ['hook', '--agent', 'cursor', '--event', 'stop'],
+    JSON.stringify({ workspace_roots: [f.root], status: 'completed', loop_count: 0 }),
+  )
+  assert(JSON.parse(cursorStop.stdout).followup_message.includes('docs/guide.md'))
+  const cursorAborted = runCli(
+    f.root,
+    ['hook', '--agent', 'cursor', '--event', 'stop'],
+    JSON.stringify({ workspace_roots: [f.root], status: 'aborted' }),
+  )
+  assert.deepEqual(JSON.parse(cursorAborted.stdout), {})
+
+  // Gemini AfterAgent -> { decision: 'deny', reason }, AfterTool -> hookSpecificOutput.additionalContext.
+  const geminiStop = runCli(
+    f.root,
+    ['hook', '--agent', 'gemini', '--event', 'stop'],
+    JSON.stringify({ cwd: f.root, hook_event_name: 'AfterAgent', stop_hook_active: false }),
+  )
+  assert.equal(JSON.parse(geminiStop.stdout).decision, 'deny')
+  const geminiPost = runCli(
+    f.root,
+    ['hook', '--agent', 'gemini', '--event', 'post-tool'],
+    JSON.stringify({ cwd: f.root, hook_event_name: 'AfterTool', tool_input: { file_path: 'src/pricing.py' } }),
+  )
+  assert(JSON.parse(geminiPost.stdout).hookSpecificOutput.additionalContext.includes('docs/guide.md'))
+
+  // Antigravity Stop -> { decision: 'continue', reason }, and guards continuationActive / USER_CANCELED.
+  const agyStop = runCli(
+    f.root,
+    ['hook', '--agent', 'antigravity', '--event', 'stop'],
+    JSON.stringify({
+      workspacePaths: [f.root],
+      hookEventName: 'Stop',
+      executionNum: 0,
+      continuationActive: false,
+      terminationReason: 'NO_TOOL_CALL',
+    }),
+  )
+  assert.equal(JSON.parse(agyStop.stdout).decision, 'continue')
+  const agyGuarded = runCli(
+    f.root,
+    ['hook', '--agent', 'antigravity', '--event', 'stop'],
+    JSON.stringify({
+      workspacePaths: [f.root],
+      hookEventName: 'Stop',
+      executionNum: 1,
+      continuationActive: true,
+      terminationReason: 'NO_TOOL_CALL',
+    }),
+  )
+  assert.deepEqual(JSON.parse(agyGuarded.stdout), {})
+})
+
+
 
