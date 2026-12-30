@@ -5,7 +5,7 @@ import standalone from 'ajv/dist/standalone/index.js'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 process.chdir(fileURLToPath(new URL('..', import.meta.url)))
-const schema = JSON.parse(fs.readFileSync('schema/iflp.schema.json'))
+const schema = JSON.parse(fs.readFileSync('schema/kankei.schema.json'))
 const ajv = new Ajv({ code: { source: true } })
 const validation = standalone(ajv, ajv.compile(schema))
 const grammars = ['python', 'typescript', 'tsx', 'javascript', 'rust', 'go', 'java']
@@ -45,6 +45,7 @@ await bundle('src/index.ts', 'dist/core.cjs')
 if (fs.existsSync('extension/main.ts')) await bundle('extension/main.ts', 'extension/dist/main.cjs')
 
 await bundle('extension/worker.ts', 'extension/dist/worker.cjs')
+fs.rmSync('extension/shop', { recursive: true, force: true })
 fs.mkdirSync('extension/shop', { recursive: true })
 for (const name of fs.readdirSync('examples/shop'))
   if (!name.startsWith('.') && fs.statSync('examples/shop/' + name).isFile())

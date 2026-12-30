@@ -1,11 +1,11 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "IFLP 0.3 workspace graph",
+  "title": "Kankei 0.3 workspace graph",
   "type": "object",
   "additionalProperties": false,
-  "required": ["iflp", "resources", "anchors", "links", "diagnostics"],
+  "required": ["kankei", "resources", "anchors", "links", "diagnostics"],
   "properties": {
-    "iflp": { "enum": ["0.2", "0.3"] },
+    "kankei": { "const": "0.3" },
     "policy": { "$ref": "#/definitions/revision" },
     "resources": { "type": "array", "items": { "$ref": "#/definitions/resource" } },
     "anchors": { "type": "array", "items": { "$ref": "#/definitions/anchor" } },

@@ -29,7 +29,7 @@ function syncIfLinkbase(ws: Workspace) {
 export async function dispatch(ws: Workspace, method: string, p: Record<string, any>) {
   switch (method) {
     case 'initialize':
-      return { iflp: VERSION, methods, positionEncoding: 'utf-8', framing: 'ndjson' }
+      return { kankei: VERSION, methods, positionEncoding: 'utf-8', framing: 'ndjson' }
     case 'workspace/index':
       return stats(await indexWorkspace(ws))
     case 'workspace/check': {
@@ -108,7 +108,7 @@ export async function dispatch(ws: Workspace, method: string, p: Record<string, 
       return res
     }
     default:
-      fail('methodNotFound', 'Unknown IFLP method')
+      fail('methodNotFound', 'Unknown Kankei method')
   }
 }
 export async function rpc(ws: Workspace, line: string) {

@@ -1,7 +1,7 @@
-"""Read an IFLP 0.2 snapshot with standard Python and query a SQLite projection.
+"""Read a Kankei 0.3 snapshot with standard Python and query a SQLite projection.
 
 This reader never opens paths stored in the graph. The result is a snapshot,
-not a live navigation target. Run "iflp check" before exporting current data.
+not a live navigation target. Run "kankei check" before exporting current data.
 """
 from __future__ import annotations
 
@@ -39,8 +39,8 @@ CREATE VIEW neighbors AS
 
 
 def load(conn: sqlite3.Connection, graph: dict) -> None:
-    if graph["iflp"] not in ("0.2", "0.3"):
-        raise ValueError("Expected IFLP 0.2 or 0.3")
+    if graph["kankei"] != "0.3":
+        raise ValueError("Expected Kankei 0.3")
     conn.executescript(SCHEMA)
     with conn:
         for a in graph["anchors"]:
@@ -104,7 +104,7 @@ def main():
                 dest.close()
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ValueError, KeyError, TypeError, sqlite3.Error, OSError) as exc:
-        print("IFLP:", exc, file=sys.stderr)
+        print("Kankei:", exc, file=sys.stderr)
         return 1
     finally:
         conn.close()

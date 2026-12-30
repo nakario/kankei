@@ -1,41 +1,41 @@
 {
-  "iflp": "0.3",
+  "kankei": "0.3",
   "resources": [
     {
       "path": "README.md",
-      "revision": "sha256:c5f1d7e4d6db3c34a778e38d577147a3adaf82cbb3e7aff66a0829cee8844574",
+      "revision": "sha256:eca36d136041bff14f2f5f6bcf331ce7eac7e44b5458d6682f10b8448e5b161c",
       "format": "markdown",
-      "size": 8493
+      "size": 8445
     },
     {
       "path": "docs/adapters.md",
-      "revision": "sha256:db09f96239087fd88c4836e7f4885bdb65982a06a23c9e0f16e1ca1402cfbc0c",
+      "revision": "sha256:da523b310ba75b6eb595789f5c5ad73e5d657f3e76f2b43078aa4c2b3fd4c1af",
       "format": "markdown",
-      "size": 5662
+      "size": 5658
     },
     {
       "path": "docs/protocol.md",
-      "revision": "sha256:f2ebda0ceb44eb0237de9b8d9eca9d9e3794590746db25c9d8ed77507728ab0a",
+      "revision": "sha256:01a834cb1e6914b8a5079e07ccc3ebb1eab6e80f11cf365c08ea96813f2222b1",
       "format": "markdown",
-      "size": 4195
+      "size": 4199
     },
     {
       "path": "docs/spec.md",
-      "revision": "sha256:f29e8492cda2aceb58d7733512fcf2a238c10bed4d2dd26eb179d01c01acb313",
+      "revision": "sha256:9a866654de9b73d841ea32078ba43290a042d3e4ec3e82369d5f5766363467d5",
       "format": "markdown",
-      "size": 8343
+      "size": 8236
     },
     {
       "path": "scripts/action.mjs",
-      "revision": "sha256:f6857135fdaf3320bd6ceffd596bad0f6ca68c1ed7f6337c467a40b659fe9b76",
+      "revision": "sha256:f3123d1a6a9171952f91996a1d7fa0140f18646591590fb79a675a3155d91d15",
       "format": "javascript",
-      "size": 7910
+      "size": 7890
     },
     {
-      "path": "skills/stayline/SKILL.md",
-      "revision": "sha256:259fdd4d529f1d05090765a81b53cc47e3bba36cf852db787ae42d5771a8712f",
+      "path": "skills/kankei/SKILL.md",
+      "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
       "format": "markdown",
-      "size": 3141
+      "size": 3095
     },
     {
       "path": "src/code.ts",
@@ -51,143 +51,143 @@
     },
     {
       "path": "src/linkbase.ts",
-      "revision": "sha256:d71983d949ebffbae815dc622f5900ae13df07a0346c006337d024e6dfd94260",
+      "revision": "sha256:5c8a0abba4c68296cb1e8cb1d2e13a73987d4be9c15d7e3aff6cc730c00c5873",
       "format": "typescript",
-      "size": 10510
+      "size": 10535
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:0748946ef09f378030cf38ad50d7034a92a659f2bc1f120aae8b6c9ce0214b5a",
+      "revision": "sha256:0b8eae758f5ca4b7d0f3352393f681a2f224623b108a3248393a12f0533e4cbb",
       "format": "typescript",
-      "size": 14712
+      "size": 14728
     },
     {
       "path": "src/relocate.ts",
-      "revision": "sha256:76050914317e26360ac90e0b2d23183479da99f353c600cf671f65d56ac9112a",
+      "revision": "sha256:3fbb20d169349fb5e9db5a7b8614309a1ccd7df479a6fa6679016eab3726fc40",
       "format": "typescript",
-      "size": 11572
+      "size": 11574
     },
     {
       "path": "src/rpc.ts",
-      "revision": "sha256:9eb7b3adb1beff78981b8942f41dfadf009407841a69b6009c632aab12250724",
+      "revision": "sha256:28119a68c330abd37463affb98bc01d5ef9a914ce51266c756f7994be1a3526f",
       "format": "typescript",
-      "size": 5098
+      "size": 5102
     },
     {
-      "path": "test/stayline.test.cjs",
-      "revision": "sha256:6c402e15a52cd74b5fffa7d405ba170cd8d36e80dc66aed6dbd1363cdbcec282",
+      "path": "test/kankei.test.cjs",
+      "revision": "sha256:7640a0e00c9254eeb4346744736d89e568a2404b7cf95d0132032b616f462202",
       "format": "javascript",
-      "size": 22666
+      "size": 22690
     }
   ],
   "anchors": [
     {
-      "id": "a_01f048ba-9567-4348-aeac-805149fdf854",
+      "id": "a_1ec28a21-019a-48a1-bf39-4d6c68e78d19",
       "path": "README.md",
       "kind": "heading",
       "status": "resolved",
       "label": "GitHub Action (PR Drift Comments & CI Gate)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c5f1d7e4d6db3c34a778e38d577147a3adaf82cbb3e7aff66a0829cee8844574",
-        "start": 3750,
-        "end": 3793,
+        "revision": "sha256:eca36d136041bff14f2f5f6bcf331ce7eac7e44b5458d6682f10b8448e5b161c",
+        "start": 3772,
+        "end": 3815,
         "exact": "GitHub Action (PR Drift Comments & CI Gate)",
-        "prefix": "nks.json` (Git canonical linkbase) and `.iflp/index.json` (local cache) automatically.\n\n---\n\n## ",
-        "suffix": "\n\nAdd `.github/workflows/stayline.yml` to your repository. On every pull request, Stayline recon"
+        "prefix": "s.json` (Git canonical linkbase) and `.kankei/index.json` (local cache) automatically.\n\n---\n\n## ",
+        "suffix": "\n\nAdd `.github/workflows/kankei.yml` to your repository. On every pull request, Kankei reconcile"
       }
     },
     {
-      "id": "a_f850ef2e-c4c3-400b-9a32-17c7b2442da0",
+      "id": "a_9efb9359-43ca-49cf-bdf2-667488a06ab3",
       "path": "docs/adapters.md",
       "kind": "heading",
       "status": "resolved",
       "label": "Automatic Extraction Coverage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:db09f96239087fd88c4836e7f4885bdb65982a06a23c9e0f16e1ca1402cfbc0c",
-        "start": 327,
-        "end": 356,
+        "revision": "sha256:da523b310ba75b6eb595789f5c5ad73e5d657f3e76f2b43078aa4c2b3fd4c1af",
+        "start": 325,
+        "end": 354,
         "exact": "Automatic Extraction Coverage",
         "prefix": "in `src/prose.ts`, and cross-file linking + incremental parse caching in `src/adapters.ts`.\n\n## ",
         "suffix": "\n\n| Format | Extracted Automatically | Limitations |\n| --- | --- | --- |\n| Python (`.py`, `.pyi`"
       }
     },
     {
-      "id": "a_33f31097-17e8-4fcb-83d6-c7ebcc88be54",
+      "id": "a_c4400dd3-41e7-4328-9340-4e8cab4d3b2d",
       "path": "docs/protocol.md",
       "kind": "heading",
       "status": "resolved",
       "label": "Methods",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f2ebda0ceb44eb0237de9b8d9eca9d9e3794590746db25c9d8ed77507728ab0a",
+        "revision": "sha256:01a834cb1e6914b8a5079e07ccc3ebb1eab6e80f11cf365c08ea96813f2222b1",
         "start": 1024,
         "end": 1031,
         "exact": "Methods",
         "prefix": "sonrpc\":\"2.0\",\"id\":4,\"method\":\"link/list\",\"params\":{\"id\":\"ANCHOR_ID\",\"direction\":\"in\"}}\n```\n\n## ",
-        "suffix": "\n\n| Method | Params | Result |\n| --- | --- | --- |\n| `initialize` | optional | `iflp, methods, p"
+        "suffix": "\n\n| Method | Params | Result |\n| --- | --- | --- |\n| `initialize` | optional | `kankei, methods,"
       }
     },
     {
-      "id": "a_29eb1ffd-6ad7-4d5e-b34a-8df973126233",
+      "id": "a_742733fe-f729-46c2-9b6c-9c7f6fa04dab",
       "path": "docs/spec.md",
       "kind": "heading",
       "status": "resolved",
       "label": "1. What Is Exchanged",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f29e8492cda2aceb58d7733512fcf2a238c10bed4d2dd26eb179d01c01acb313",
-        "start": 407,
-        "end": 427,
+        "revision": "sha256:9a866654de9b73d841ea32078ba43290a042d3e4ec3e82369d5f5766363467d5",
+        "start": 346,
+        "end": 366,
         "exact": "1. What Is Exchanged",
-        "prefix": " (JSON Schema draft-07). Conformant 0.3 readers **MUST** also accept valid `0.2` snapshots.\n\n## ",
-        "suffix": "\n\nIFLP exchanges a UTF-8 JSON object scoped to a single workspace. The minimal valid document is"
+        "prefix": "hema in [`schema/kankei.schema.json`](../schema/kankei.schema.json) (JSON Schema draft-07).\n\n## ",
+        "suffix": "\n\nKankei exchanges a UTF-8 JSON object scoped to a single workspace. The minimal valid document "
       }
     },
     {
-      "id": "a_db15f390-4462-4f45-95b6-ad157d2c0fb6",
+      "id": "a_98d4ae23-1d4c-4a4b-8d16-e30e9b0004b0",
       "path": "docs/spec.md",
       "kind": "heading",
       "status": "resolved",
       "label": "3. Anchors",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f29e8492cda2aceb58d7733512fcf2a238c10bed4d2dd26eb179d01c01acb313",
-        "start": 2690,
-        "end": 2700,
+        "revision": "sha256:9a866654de9b73d841ea32078ba43290a042d3e4ec3e82369d5f5766363467d5",
+        "start": 2579,
+        "end": 2589,
         "exact": "3. Anchors",
         "prefix": "isions verify span location validity; they do not establish authorship or provenance trust.\n\n## ",
         "suffix": "\n\n`id` is a persistent identifier within a workspace graph that is preserved across renames and "
       }
     },
     {
-      "id": "a_b357dd3d-c5e0-47c0-b82c-037247d46aec",
+      "id": "a_2932bdc2-54d0-49f5-a3b1-453712d974c8",
       "path": "docs/spec.md",
       "kind": "heading",
       "status": "resolved",
       "label": "5. State Transitions and Consistency",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f29e8492cda2aceb58d7733512fcf2a238c10bed4d2dd26eb179d01c01acb313",
-        "start": 6158,
-        "end": 6194,
+        "revision": "sha256:9a866654de9b73d841ea32078ba43290a042d3e4ec3e82369d5f5766363467d5",
+        "start": 6047,
+        "end": 6083,
         "exact": "5. State Transitions and Consistency",
         "prefix": "tc.)\n\n`owner` and `reviewedBy` are informational labels, not cryptographic identity proofs.\n\n## ",
         "suffix": "\n\n1. Readers **MUST** limit normal navigation to `active` links whose endpoints are both `resolv"
       }
     },
     {
-      "id": "a_55c93cf5-da11-4013-b1e4-0f6dbda7dc57",
+      "id": "a_a5c26d3c-ddd2-4c3d-8679-09de79ae6e1f",
       "path": "scripts/action.mjs",
       "kind": "definition",
       "status": "resolved",
       "label": "upsertPrComment",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f6857135fdaf3320bd6ceffd596bad0f6ca68c1ed7f6337c467a40b659fe9b76",
-        "start": 4360,
-        "end": 4375,
+        "revision": "sha256:f3123d1a6a9171952f91996a1d7fa0140f18646591590fb79a675a3155d91d15",
+        "start": 4344,
+        "end": 4359,
         "exact": "upsertPrComment",
         "prefix": "ile) return\n  fs.appendFileSync(file, lines.join('\\n') + '\\n', 'utf8')\n}\n\nexport async function ",
         "suffix": "({ apiBase, repo, prNumber, token, body, drifted, fetchImpl = fetch }) {\n  const headers = githu"
@@ -195,23 +195,23 @@
       "fingerprint": "sha256:eaed1b8cb69bfb53f0f41212dd91978cbc90602bf5e31d77b11641b5af60f9b6"
     },
     {
-      "id": "a_7d637e34-24f0-427f-9c4b-45778c58ea05",
-      "path": "skills/stayline/SKILL.md",
+      "id": "a_f048e00c-a463-4f6d-8fb2-dd18d6cbfbfb",
+      "path": "skills/kankei/SKILL.md",
       "kind": "heading",
       "status": "resolved",
       "label": "2. After Editing (Detect & Resolve Drift)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:259fdd4d529f1d05090765a81b53cc47e3bba36cf852db787ae42d5771a8712f",
-        "start": 914,
-        "end": 955,
+        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+        "start": 882,
+        "end": 923,
         "exact": "2. After Editing (Detect & Resolve Drift)",
         "prefix": "ection: \"in\"`).\n2. Read the linked specs, tests, and docs before making behavioral changes.\n\n## ",
-        "suffix": "\n\n1. Call MCP `check_drift` (or run `stayline check --strict`).\n2. If any anchors or relations a"
+        "suffix": "\n\n1. Call MCP `check_drift` (or run `kankei check --strict`).\n2. If any anchors or relations are"
       }
     },
     {
-      "id": "a_a9752131-c07f-4f57-a80d-74788f023fca",
+      "id": "a_e052db87-e692-405e-9344-536753e0079f",
       "path": "src/code.ts",
       "kind": "definition",
       "status": "resolved",
@@ -228,7 +228,7 @@
       "fingerprint": "sha256:9ee51ba768849bca35594c9911c4ad01db4656c096cf4898eae59ef5f6ca2673"
     },
     {
-      "id": "a_f4e65b88-e4fd-457e-b980-1c133c40a735",
+      "id": "a_a1d58f5f-6446-463a-8e8d-d564ec51ff3d",
       "path": "src/document.ts",
       "kind": "definition",
       "status": "resolved",
@@ -245,33 +245,33 @@
       "fingerprint": "sha256:a6e8a01ad7e33f675d3b9666dad8f521f7b8700b0b3eec99ccc2d80d0511866e"
     },
     {
-      "id": "a_e13d31e4-d0df-46ef-8fb7-e393a77a3fda",
+      "id": "a_0c039959-1c60-47da-b568-6876591d9108",
       "path": "src/linkbase.ts",
       "kind": "definition",
       "status": "resolved",
       "label": "canonicalize",
       "binding": {
         "kind": "text",
-        "revision": "sha256:d71983d949ebffbae815dc622f5900ae13df07a0346c006337d024e6dfd94260",
+        "revision": "sha256:5c8a0abba4c68296cb1e8cb1d2e13a73987d4be9c15d7e3aff6cc730c00c5873",
         "start": 687,
         "end": 699,
         "exact": "canonicalize",
         "prefix": "tion compareText(a: string, b: string) {\n  return a < b ? -1 : a > b ? 1 : 0\n}\n\nexport function ",
         "suffix": "(g: Graph, filter?: (l: Link) => boolean): Graph {\n  const links = g.links.filter((l) => durable"
       },
-      "fingerprint": "sha256:ff62da8c39cb36ac64145612b6c2174994e7e15f7cc72df6dd58a865468d8a2d"
+      "fingerprint": "sha256:d778de5e41d8ebb2821f398852f1ccc0ad486736ad128511b676bd8621fb27b6"
     },
     {
-      "id": "a_1fa56b64-b1f0-42b2-b18d-04a9d820f074",
+      "id": "a_ab477660-fc3e-4bcc-a15e-2f1f6a833dbd",
       "path": "src/mcp.ts",
       "kind": "definition",
       "status": "resolved",
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0748946ef09f378030cf38ad50d7034a92a659f2bc1f120aae8b6c9ce0214b5a",
-        "start": 7535,
-        "end": 7546,
+        "revision": "sha256:0b8eae758f5ca4b7d0f3352393f681a2f224623b108a3248393a12f0533e4cbb",
+        "start": 7551,
+        "end": 7562,
         "exact": "callMcpTool",
         "prefix": "> {\n  if (!ws.hasIndex()) return indexWorkspace(ws)\n  return ws.load()\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
@@ -279,145 +279,148 @@
       "fingerprint": "sha256:0ef6cf605a0bcc907dd8944d280b75c6fb095134aab7e0544e4f764e021bf701"
     },
     {
-      "id": "a_e1850b5d-2293-4c4f-9cbb-eed5c405fb21",
+      "id": "a_8f3f1d3d-33dd-478f-91ef-8dbfd3a8a8bd",
       "path": "src/mcp.ts",
       "kind": "definition",
       "status": "resolved",
       "label": "handleMcpMessage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0748946ef09f378030cf38ad50d7034a92a659f2bc1f120aae8b6c9ce0214b5a",
-        "start": 12082,
-        "end": 12098,
+        "revision": "sha256:0b8eae758f5ca4b7d0f3352393f681a2f224623b108a3248393a12f0533e4cbb",
+        "start": 12098,
+        "end": 12114,
         "exact": "handleMcpMessage",
         "prefix": "default:\n      fail('methodNotFound', 'Unknown MCP tool: ' + name)\n  }\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, line: string) {\n  let msg: any\n  try {\n    msg = JSON.parse(line)\n  } catch {\n  "
       },
-      "fingerprint": "sha256:5603c49c7d9de1cd10f038aee96a06d8b120a1b542c52fc00151889ce2829c68"
+      "fingerprint": "sha256:f789be78e97e5dd113de8dbc5c9df406a9738138f6acd7d0d2c5ba02181f0784"
     },
     {
-      "id": "a_cee13938-3ffd-4477-a3aa-e84f90f7af4d",
+      "id": "a_460ae745-571f-42b9-a61e-d3a1bef83c86",
       "path": "src/relocate.ts",
       "kind": "definition",
       "status": "resolved",
       "label": "reconcileGraph",
       "binding": {
         "kind": "text",
-        "revision": "sha256:76050914317e26360ac90e0b2d23183479da99f353c600cf671f65d56ac9112a",
+        "revision": "sha256:3fbb20d169349fb5e9db5a7b8614309a1ccd7df479a6fa6679016eab3726fc40",
         "start": 7025,
         "end": 7039,
         "exact": "reconcileGraph",
         "prefix": "hanged.add(a.id)\n      }\n      result.push(updated)\n    }\n  }\n  return result\n}\n\nasync function ",
         "suffix": "(ws: Workspace, g: Graph, writeCache = false): Promise<Graph> {\n  const policy = ws.policy()\n  c"
       },
-      "fingerprint": "sha256:c93debe1b010e597e347500677750f70618808aef9d63e59bb7da5fa58bc3230"
+      "fingerprint": "sha256:17818deae68b7c0bdb90b41d6c2b524849753cb1a2e0d68fce4d31d7c90dd74f"
     },
     {
-      "id": "a_7258a971-8b73-4cfd-907c-d615d0f1cf5a",
+      "id": "a_f7199e9c-9f5e-4b07-b510-1f389831b265",
       "path": "src/rpc.ts",
       "kind": "definition",
       "status": "resolved",
       "label": "dispatch",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9eb7b3adb1beff78981b8942f41dfadf009407841a69b6009c632aab12250724",
+        "revision": "sha256:28119a68c330abd37463affb98bc01d5ef9a914ce51266c756f7994be1a3526f",
         "start": 888,
         "end": 896,
         "exact": "dispatch",
         "prefix": "ace) {\n  if (listLinkbaseFiles(ws).length) writeLinkbase(ws, ws.load())\n}\nexport async function ",
         "suffix": "(ws: Workspace, method: string, p: Record<string, any>) {\n  switch (method) {\n    case 'initiali"
       },
-      "fingerprint": "sha256:97bb15ef0c3a7a1d311132a4f11e63497abb30822d92d0b8cd53283650d1f086"
+      "fingerprint": "sha256:1ddb99431705a8c248db9bcc237af4814c52e9eda6fdc0a506a830099feda439"
     },
     {
-      "id": "a_b520cf53-cd86-46ff-bb63-43cd2a68d794",
-      "path": "test/stayline.test.cjs",
+      "id": "a_749ba951-cb47-47e0-a5b8-fd8e9204f33f",
+      "path": "test/kankei.test.cjs",
       "kind": "file",
-      "label": "test/stayline.test.cjs",
+      "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:6c402e15a52cd74b5fffa7d405ba170cd8d36e80dc66aed6dbd1363cdbcec282"
+        "revision": "sha256:7640a0e00c9254eeb4346744736d89e568a2404b7cf95d0132032b616f462202"
       },
       "status": "resolved"
     }
   ],
   "links": [
     {
-      "id": "l_5bdfbb07-9aca-4e15-841e-9a787f56c420",
-      "source": "a_01f048ba-9567-4348-aeac-805149fdf854",
-      "target": "a_55c93cf5-da11-4013-b1e4-0f6dbda7dc57",
+      "id": "l_c0d229a1-b479-4057-9259-fe273322b9cb",
+      "source": "a_1ec28a21-019a-48a1-bf39-4d6c68e78d19",
+      "target": "a_a5c26d3c-ddd2-4c3d-8679-09de79ae6e1f",
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "README PR comment behavior must match GitHub Action upsert logic"
+      "note": "README PR comment behavior must match GitHub Action upsert logic",
+      "reviewedBy": "agent"
     },
     {
-      "id": "l_0ec6aa31-f4bd-4195-a5c4-067010200bad",
-      "source": "a_f850ef2e-c4c3-400b-9a32-17c7b2442da0",
-      "target": "a_a9752131-c07f-4f57-a80d-74788f023fca",
+      "id": "l_938895c7-b5fa-4deb-9dfd-52528362e263",
+      "source": "a_9efb9359-43ca-49cf-bdf2-667488a06ab3",
+      "target": "a_e052db87-e692-405e-9344-536753e0079f",
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "Adapter docs must stay aligned with Tree-sitter extraction coverage (translated to English)",
+      "note": "Adapter docs must stay aligned with Tree-sitter extraction coverage",
       "reviewedBy": "agent"
     },
     {
-      "id": "l_6603338d-972d-48b6-8bca-23cad44d6652",
-      "source": "a_33f31097-17e8-4fcb-83d6-c7ebcc88be54",
-      "target": "a_7258a971-8b73-4cfd-907c-d615d0f1cf5a",
+      "id": "l_49ad6577-5675-4237-821f-94fccc042852",
+      "source": "a_c4400dd3-41e7-4328-9340-4e8cab4d3b2d",
+      "target": "a_f7199e9c-9f5e-4b07-b510-1f389831b265",
       "owner": "human",
       "rel": "specifies",
       "status": "active",
-      "note": "JSON-RPC 2.0 method dispatch table must match protocol spec (translated to English)",
+      "note": "JSON-RPC 2.0 method dispatch table must match protocol spec",
       "reviewedBy": "agent"
     },
     {
-      "id": "l_a1e25612-dc47-4e2a-9d8c-97c1119f17e8",
-      "source": "a_db15f390-4462-4f45-95b6-ad157d2c0fb6",
-      "target": "a_f4e65b88-e4fd-457e-b980-1c133c40a735",
+      "id": "l_ccbbe1cb-d811-416e-85b5-04bdb7cbe218",
+      "source": "a_98d4ae23-1d4c-4a4b-8d16-e30e9b0004b0",
+      "target": "a_a1d58f5f-6446-463a-8e8d-d564ec51ff3d",
       "owner": "human",
       "rel": "specifies",
       "status": "active",
-      "note": "Spec section 3 defines UTF-8 byte-range anchor binding and validation (translated to English)",
+      "note": "Spec section 3 defines UTF-8 byte-range anchor binding and validation",
       "reviewedBy": "agent"
     },
     {
-      "id": "l_f5f6946d-99c4-4a05-9745-cf894d904803",
-      "source": "a_29eb1ffd-6ad7-4d5e-b34a-8df973126233",
-      "target": "a_e13d31e4-d0df-46ef-8fb7-e393a77a3fda",
+      "id": "l_775dc59c-66f1-4b8d-be58-a4fbf30247e8",
+      "source": "a_742733fe-f729-46c2-9b6c-9c7f6fa04dab",
+      "target": "a_0c039959-1c60-47da-b568-6876591d9108",
       "owner": "human",
       "rel": "specifies",
       "status": "active",
-      "note": "Spec section 1 defines two-layer .iflp/links.json canonical format (translated to English)",
+      "note": "Spec section 1 defines two-layer .kankei/links.json canonical format",
       "reviewedBy": "agent"
     },
     {
-      "id": "l_353ef20d-7a90-4ff7-82b1-a7c84b601cd7",
-      "source": "a_b357dd3d-c5e0-47c0-b82c-037247d46aec",
-      "target": "a_cee13938-3ffd-4477-a3aa-e84f90f7af4d",
+      "id": "l_c35cf46a-0381-4c34-bd4c-1b2d5551f76c",
+      "source": "a_2932bdc2-54d0-49f5-a3b1-453712d974c8",
+      "target": "a_460ae745-571f-42b9-a61e-d3a1bef83c86",
       "owner": "human",
       "rel": "specifies",
       "status": "active",
-      "note": "Spec section 5 defines staleness propagation and relocation invariants (translated to English)",
+      "note": "Spec section 5 defines staleness propagation and relocation invariants",
       "reviewedBy": "agent"
     },
     {
-      "id": "l_da7581c5-0231-47dc-9c20-50d2c304c5a4",
-      "source": "a_7d637e34-24f0-427f-9c4b-45778c58ea05",
-      "target": "a_1fa56b64-b1f0-42b2-b18d-04a9d820f074",
+      "id": "l_92271dc5-63d1-4f86-8c5a-4ec19cafb466",
+      "source": "a_f048e00c-a463-4f6d-8fb2-dd18d6cbfbfb",
+      "target": "a_ab477660-fc3e-4bcc-a15e-2f1f6a833dbd",
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "Agent skill drift resolution flow must match MCP tool behavior"
+      "note": "Agent skill drift resolution flow must match MCP tool behavior",
+      "reviewedBy": "agent"
     },
     {
-      "id": "l_8611b6f2-ac51-499b-97a6-b0d76784370f",
-      "source": "a_b520cf53-cd86-46ff-bb63-43cd2a68d794",
-      "target": "a_e1850b5d-2293-4c4f-9cbb-eed5c405fb21",
+      "id": "l_dd3effaf-f976-4634-b66f-07de33f43210",
+      "source": "a_749ba951-cb47-47e0-a5b8-fd8e9204f33f",
+      "target": "a_8f3f1d3d-33dd-478f-91ef-8dbfd3a8a8bd",
       "owner": "human",
       "rel": "verifies",
       "status": "active",
-      "note": "Integration test suite verifies MCP stdio protocol end-to-end"
+      "note": "Integration test suite verifies MCP stdio protocol end-to-end",
+      "reviewedBy": "agent"
     }
   ],
   "diagnostics": []

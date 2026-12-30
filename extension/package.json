@@ -1,9 +1,9 @@
 {
-  "name": "iflp",
-  "displayName": "Stayline (IFLP) — Inter-File Links",
-  "description": "Keep code, specs, tests, and PNG regions linked and drift-free through an external IFLP link graph.",
+  "name": "kankei",
+  "displayName": "Kankei — Inter-File Links",
+  "description": "Keep code, specs, tests, and PNG regions linked and drift-free through an external Kankei link graph.",
   "version": "0.3.0",
-  "publisher": "iflp-lab",
+  "publisher": "kankei-lab",
   "license": "MIT",
   "icon": "icon.png",
   "engines": {
@@ -15,16 +15,15 @@
     "Other"
   ],
   "keywords": [
-    "stayline",
-    "iflp",
+    "kankei",
     "links",
     "drift",
     "documentation",
     "traceability"
   ],
   "activationEvents": [
-    "workspaceContains:.iflp/links.json",
-    "workspaceContains:.iflp/index.json"
+    "workspaceContains:.kankei/links.json",
+    "workspaceContains:.kankei/index.json"
   ],
   "main": "./dist/main.cjs",
   "extensionKind": [
@@ -41,77 +40,77 @@
   "contributes": {
     "commands": [
       {
-        "command": "iflp.index",
+        "command": "kankei.index",
         "title": "%index%",
-        "category": "IFLP",
+        "category": "Kankei",
         "icon": "$(refresh)"
       },
       {
-        "command": "iflp.find",
+        "command": "kankei.find",
         "title": "%find%",
-        "category": "IFLP",
+        "category": "Kankei",
         "icon": "$(search)"
       },
       {
-        "command": "iflp.links",
+        "command": "kankei.links",
         "title": "%links%",
-        "category": "IFLP",
+        "category": "Kankei",
         "icon": "$(link)"
       },
       {
-        "command": "iflp.source",
+        "command": "kankei.source",
         "title": "%source%",
-        "category": "IFLP",
+        "category": "Kankei",
         "icon": "$(link)"
       },
       {
-        "command": "iflp.target",
+        "command": "kankei.target",
         "title": "%target%",
-        "category": "IFLP",
+        "category": "Kankei",
         "icon": "$(insert)"
       },
       {
-        "command": "iflp.unlink",
+        "command": "kankei.unlink",
         "title": "%unlink%",
-        "category": "IFLP"
+        "category": "Kankei"
       },
       {
-        "command": "iflp.review",
+        "command": "kankei.review",
         "title": "%review%",
-        "category": "IFLP",
+        "category": "Kankei",
         "icon": "$(checklist)"
       },
       {
-        "command": "iflp.capture",
+        "command": "kankei.capture",
         "title": "%capture%",
-        "category": "IFLP"
+        "category": "Kankei"
       },
       {
-        "command": "iflp.import",
+        "command": "kankei.import",
         "title": "%import%",
-        "category": "IFLP"
+        "category": "Kankei"
       },
       {
-        "command": "iflp.export",
+        "command": "kankei.export",
         "title": "%export%",
-        "category": "IFLP"
+        "category": "Kankei"
       },
       {
-        "command": "iflp.demo",
+        "command": "kankei.demo",
         "title": "%demo%",
-        "category": "IFLP"
+        "category": "Kankei"
       },
       {
-        "command": "iflp.usages",
+        "command": "kankei.usages",
         "title": "%usages%",
-        "category": "IFLP"
+        "category": "Kankei"
       }
     ],
     "views": {
       "explorer": [
         {
-          "id": "iflp.linksView",
-          "name": "IFLP",
+          "id": "kankei.linksView",
+          "name": "Kankei",
           "visibility": "collapsed"
         }
       ]
@@ -119,60 +118,60 @@
     "menus": {
       "editor/context": [
         {
-          "command": "iflp.links",
+          "command": "kankei.links",
           "when": "resourceScheme == file",
-          "group": "iflp@0"
+          "group": "kankei@0"
         },
         {
-          "command": "iflp.source",
+          "command": "kankei.source",
           "when": "resourceScheme == file",
-          "group": "iflp@1"
+          "group": "kankei@1"
         },
         {
-          "command": "iflp.target",
+          "command": "kankei.target",
           "when": "resourceScheme == file",
-          "group": "iflp@2"
+          "group": "kankei@2"
         },
         {
-          "command": "iflp.capture",
+          "command": "kankei.capture",
           "when": "resourceScheme == file",
-          "group": "iflp@3"
+          "group": "kankei@3"
         }
       ],
       "view/title": [
         {
-          "command": "iflp.review",
-          "when": "view == iflp.linksView",
+          "command": "kankei.review",
+          "when": "view == kankei.linksView",
           "group": "navigation@0"
         },
         {
-          "command": "iflp.find",
-          "when": "view == iflp.linksView",
+          "command": "kankei.find",
+          "when": "view == kankei.linksView",
           "group": "navigation@1"
         },
         {
-          "command": "iflp.index",
-          "when": "view == iflp.linksView",
+          "command": "kankei.index",
+          "when": "view == kankei.linksView",
           "group": "navigation@2"
         }
       ]
     },
     "configuration": {
-      "title": "IFLP",
+      "title": "Kankei",
       "properties": {
-        "iflp.autoIndex": {
+        "kankei.autoIndex": {
           "type": "boolean",
           "default": true,
           "scope": "resource",
           "description": "%auto%"
         },
-        "iflp.navigation": {
+        "kankei.navigation": {
           "type": "boolean",
           "default": true,
           "scope": "resource",
           "description": "%nav%"
         },
-        "iflp.notifyOnReview": {
+        "kankei.notifyOnReview": {
           "type": "boolean",
           "default": true,
           "scope": "resource",

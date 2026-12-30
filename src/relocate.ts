@@ -280,7 +280,7 @@ async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Prom
   if (policy !== ws.policy()) fail('revisionMismatch', 'Configuration changed during indexing')
   if (writeCache) saveParseCache(ws.dir, nextCache)
   return {
-    iflp: VERSION,
+    kankei: VERSION,
     policy,
     resources: [...docs.values()].map((d) => d.info),
     anchors,

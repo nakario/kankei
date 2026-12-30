@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "IFLP development host",
+      "name": "Kankei development host",
       "type": "extensionHost",
       "request": "launch",
       "args": [

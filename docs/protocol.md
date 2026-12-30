@@ -1,12 +1,12 @@
-# IFLP 0.3 JSON-RPC & Locators
+# Kankei 0.3 JSON-RPC & Locators
 
-Start the IFLP JSON-RPC 2.0 server with:
+Start the Kankei JSON-RPC 2.0 server with:
 
 ```sh
-stayline serve --root examples/shop
+kankei serve --root examples/shop
 ```
 
-The workspace root is fixed at startup. This is a constrained local JSON-RPC 2.0 profile for trusted local clients (for AI coding agents, use the standard MCP server via `stayline mcp` instead).
+The workspace root is fixed at startup. This is a constrained local JSON-RPC 2.0 profile for trusted local clients (for AI coding agents, use the standard MCP server via `kankei mcp` instead).
 
 ## Framing and Initialization
 
@@ -28,14 +28,14 @@ Pass the returned anchor `id` to `link/list`:
 
 | Method | Params | Result |
 | --- | --- | --- |
-| `initialize` | optional | `iflp, methods, positionEncoding, framing` |
-| `workspace/index` | optional | Summary stats after re-indexing (hydrating `.iflp/links.json`) |
+| `initialize` | optional | `kankei, methods, positionEncoding, framing` |
+| `workspace/index` | optional | Summary stats after re-indexing (hydrating `.kankei/links.json`) |
 | `workspace/check` | optional | Validation stats and `diagnostics` |
 | `anchor/list` | optional `path, kind, query` or `path, byte` | Matching anchors (`byte` returns resolved anchors containing that offset, narrowest first) |
 | `anchor/resolve` | `id` | Verified current anchor |
 | `link/list` | `id`, optional `direction` (`in`/`out`/`both`), `rel` | Array of `{ direction, link, other }` for active verified links |
-| `link/create` | `source, target, rel`, optional `owner`, `note`, `evidence`, `reviewedBy` | Created or existing active durable link (auto-syncs `.iflp/links.json` if present) |
-| `link/remove` | `id` | Removed durable link (auto-syncs `.iflp/links.json` if present) |
+| `link/create` | `source, target, rel`, optional `owner`, `note`, `evidence`, `reviewedBy` | Created or existing active durable link (auto-syncs `.kankei/links.json` if present) |
+| `link/remove` | `id` | Removed durable link (auto-syncs `.kankei/links.json` if present) |
 | `adapter/references` | `references`: up to 500 `{ source, target }` pairs | Captured `lsp` links (all-or-nothing) |
 | `review/list` | optional | `{ anchors, links }`, each paired with a conflict-detection `token` |
 | `review/accept` | `id, token, choice` | Relocated resolved anchor |
@@ -55,7 +55,7 @@ On the wire, `source` and `target` accept either an anchor ID string or `{ path,
 
 `selector` may also be `{"kind":"file"}` or `{"kind":"rect","x":48,"y":280,"width":624,"height":96}`.
 
-In the CLI (`stayline`) and MCP (`stayline mcp`), human-readable locators are resolved to wire selectors automatically:
+In the CLI (`kankei`) and MCP (`kankei mcp`), human-readable locators are resolved to wire selectors automatically:
 - `ANCHOR_ID` — existing anchor ID
 - `path` — whole file
 - `path::symbol` — unique quote or unique `definition` anchor in `path`

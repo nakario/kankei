@@ -1,5 +1,5 @@
 {
-  "iflp": "0.3",
+  "kankei": "0.3",
   "resources": [
     {
       "path": "checkout.png",
@@ -28,7 +28,7 @@
   ],
   "anchors": [
     {
-      "id": "a_ad73dc53-b40e-44d2-8dd1-f5635510dad3",
+      "id": "a_6a035938-2994-4a5d-902b-69c604b8c91d",
       "path": "checkout.png",
       "kind": "region",
       "label": "r48,280,624,96",
@@ -43,7 +43,7 @@
       "status": "resolved"
     },
     {
-      "id": "a_54d55db2-e087-437b-a5fa-a8b578a3e0fb",
+      "id": "a_3f201c21-9834-442d-91b5-73faa7fd7fbf",
       "path": "guide.md",
       "kind": "paragraph",
       "status": "resolved",
@@ -59,7 +59,7 @@
       }
     },
     {
-      "id": "a_24e44b03-b9e0-4f39-8c79-5b3d22599dc0",
+      "id": "a_ef3f732d-9a2b-45ab-92f8-227ccbed023c",
       "path": "notes.txt",
       "kind": "paragraph",
       "status": "resolved",
@@ -75,7 +75,7 @@
       }
     },
     {
-      "id": "a_97f6b48a-a388-45d9-abb0-4f008d640d83",
+      "id": "a_9268c473-3511-46ea-850e-a5c0e7f95047",
       "path": "pricing.py",
       "kind": "definition",
       "status": "resolved",
@@ -94,25 +94,25 @@
   ],
   "links": [
     {
-      "id": "l_8863102d-7182-4450-b20f-89348ef121d6",
-      "source": "a_ad73dc53-b40e-44d2-8dd1-f5635510dad3",
-      "target": "a_54d55db2-e087-437b-a5fa-a8b578a3e0fb",
+      "id": "l_218ce195-ad26-4fde-b0de-324b0d515c2c",
+      "source": "a_6a035938-2994-4a5d-902b-69c604b8c91d",
+      "target": "a_3f201c21-9834-442d-91b5-73faa7fd7fbf",
       "owner": "human",
       "rel": "illustrates",
       "status": "active"
     },
     {
-      "id": "l_a6d5d0d2-38bc-4bf9-bbe5-c58c4840d88a",
-      "source": "a_54d55db2-e087-437b-a5fa-a8b578a3e0fb",
-      "target": "a_97f6b48a-a388-45d9-abb0-4f008d640d83",
+      "id": "l_4277504d-2bf1-4a4e-bcdc-0e6552b70e9f",
+      "source": "a_3f201c21-9834-442d-91b5-73faa7fd7fbf",
+      "target": "a_9268c473-3511-46ea-850e-a5c0e7f95047",
       "owner": "human",
       "rel": "explains",
       "status": "active"
     },
     {
-      "id": "l_98e2b85f-5fa8-4472-a6be-2f55e4b87889",
-      "source": "a_24e44b03-b9e0-4f39-8c79-5b3d22599dc0",
-      "target": "a_97f6b48a-a388-45d9-abb0-4f008d640d83",
+      "id": "l_a5c4260f-b8d4-4c2e-b5bf-cd02abafd41a",
+      "source": "a_ef3f732d-9a2b-45ab-92f8-227ccbed023c",
+      "target": "a_9268c473-3511-46ea-850e-a5c0e7f95047",
       "owner": "human",
       "rel": "verifies",
       "status": "active"

@@ -15,7 +15,7 @@ function runCli(root, args, input) {
   return result
 }
 
-test('stayline init sets up .iflp/links.json and .gitignore without ignoring links.json', (t) => {
+test('kankei init sets up .kankei/links.json and .gitignore without ignoring links.json', (t) => {
   const f = fixture(t, {
     'pricing.py': 'def amount(subtotal, shipping):\n    return subtotal + shipping\n',
     'guide.md': '# Guide\n\nTotal includes shipping.\n',
@@ -26,10 +26,10 @@ test('stayline init sets up .iflp/links.json and .gitignore without ignoring lin
   const out = JSON.parse(res.stdout)
   assert.equal(out.createdLinksFile, true)
   assert.equal(out.gitignoreUpdated, true)
-  assert(fs.existsSync(path.join(f.root, '.iflp/links.json')))
+  assert(fs.existsSync(path.join(f.root, '.kankei/links.json')))
   const gitignore = fs.readFileSync(path.join(f.root, '.gitignore'), 'utf8')
-  assert(gitignore.includes('.iflp/index.json'))
-  assert(!gitignore.split('\n').some((l) => l.trim() === '.iflp/' || l.trim() === '.iflp'))
+  assert(gitignore.includes('.kankei/index.json'))
+  assert(!gitignore.split('\n').some((l) => l.trim() === '.kankei/' || l.trim() === '.kankei'))
 })
 
 test('Git linkbase round-trip: fresh-clone CI check survives pure rename and catches body/spec drift without dirtying links.json', (t) => {
@@ -56,16 +56,16 @@ test('Git linkbase round-trip: fresh-clone CI check survives pure rename and cat
   assert.equal(link.owner, 'agent')
   assert.equal(link.note, 'Guide must match amount() pricing logic')
 
-  const linksPath = path.join(f.root, '.iflp/links.json')
+  const linksPath = path.join(f.root, '.kankei/links.json')
   const originalLinksJson = fs.readFileSync(linksPath, 'utf8')
   const parsed = JSON.parse(originalLinksJson)
-  assert.equal(parsed.iflp, '0.3')
+  assert.equal(parsed.kankei, '0.3')
   assert.equal(parsed.links.length, 1)
   assert.equal(parsed.links[0].note, 'Guide must match amount() pricing logic')
 
   // Simulate fresh git clone in CI: remove local cache & sync marker.
-  fs.rmSync(path.join(f.root, '.iflp/index.json'))
-  fs.rmSync(path.join(f.root, '.iflp/.linkbase-sync'))
+  fs.rmSync(path.join(f.root, '.kankei/index.json'))
+  fs.rmSync(path.join(f.root, '.kankei/.linkbase-sync'))
 
   // 1. Clean repo passes strict check.
   const clean = runCli(f.root, ['check', '--strict', '--json'])
@@ -84,14 +84,14 @@ test('Git linkbase round-trip: fresh-clone CI check survives pure rename and cat
   f.write('pricing.py', 'def order_amount(subtotal, shipping):\n    return subtotal\n')
   const drifted = runCli(f.root, ['check', '--strict', '--format', 'markdown'])
   assert.equal(drifted.status, 2)
-  assert(drifted.stdout.includes('<!-- stayline-drift-report -->'))
+  assert(drifted.stdout.includes('<!-- kankei-drift-report -->'))
   assert(drifted.stdout.includes('Review Needed'))
   assert(drifted.stdout.includes('guide.md'))
   assert(drifted.stdout.includes('Guide must match amount() pricing logic'))
   assert.equal(fs.readFileSync(linksPath, 'utf8'), originalLinksJson)
 })
 
-test('sharded .iflp/links/*.json files load and reconcile cleanly across fresh clones', (t) => {
+test('sharded .kankei/links/*.json files load and reconcile cleanly across fresh clones', (t) => {
   const f = fixture(t, {
     'pricing.py': 'def amount(x): return x\n',
     'auth.py': 'def login(u): return u\n',
@@ -106,12 +106,12 @@ test('sharded .iflp/links/*.json files load and reconcile cleanly across fresh c
     runCli(f.root, ['link', 'docs.md::Auth rule.', 'explains', 'auth.py::login', '--shard', 'auth']).status,
     0,
   )
-  assert(fs.existsSync(path.join(f.root, '.iflp/links/billing.json')))
-  assert(fs.existsSync(path.join(f.root, '.iflp/links/auth.json')))
+  assert(fs.existsSync(path.join(f.root, '.kankei/links/billing.json')))
+  assert(fs.existsSync(path.join(f.root, '.kankei/links/auth.json')))
 
   // Drop local cache and verify fresh check sees both shards.
-  fs.rmSync(path.join(f.root, '.iflp/index.json'))
-  fs.rmSync(path.join(f.root, '.iflp/.linkbase-sync'))
+  fs.rmSync(path.join(f.root, '.kankei/index.json'))
+  fs.rmSync(path.join(f.root, '.kankei/.linkbase-sync'))
 
   const clean = runCli(f.root, ['check', '--strict', '--json'])
   assert.equal(clean.status, 0, clean.stderr)
@@ -156,7 +156,7 @@ test('MCP stdio server handles initialize, tools/list, create_link, drift detect
     .split('\n')
     .map((l) => JSON.parse(l))
   assert.equal(msgs1.length, 6)
-  assert.equal(msgs1[0].result.serverInfo.name, 'stayline')
+  assert.equal(msgs1[0].result.serverInfo.name, 'kankei')
   assert.equal(msgs1[0].result.protocolVersion, '2025-03-26')
   assert.deepEqual(msgs1[1].result, {})
   assert.equal(msgs1[2].result.tools.length, 10)
@@ -166,8 +166,8 @@ test('MCP stdio server handles initialize, tools/list, create_link, drift detect
   const backlinks = JSON.parse(msgs1[5].result.content[0].text)
   assert.equal(backlinks.length, 1)
 
-  // Verify .iflp/links.json was automatically written.
-  assert(fs.existsSync(path.join(f.root, '.iflp/links.json')))
+  // Verify .kankei/links.json was automatically written.
+  assert(fs.existsSync(path.join(f.root, '.kankei/links.json')))
 
   // Mutate guide.md to cause drift.
   f.write('guide.md', '# Payment\n\nShipping is billed separately.\n')
@@ -229,8 +229,8 @@ test('MCP stdio server handles initialize, tools/list, create_link, drift detect
   assert.equal(confirmed.note, 'Updated guide.md to match separate shipping rule')
   assert.equal(JSON.parse(msgs3b[1].result.content[0].text).drifted, false)
 
-  // Verify persisted .iflp/links.json contains the confirmed link and review rationale for PR diff review.
-  const saved = JSON.parse(fs.readFileSync(path.join(f.root, '.iflp/links.json'), 'utf8'))
+  // Verify persisted .kankei/links.json contains the confirmed link and review rationale for PR diff review.
+  const saved = JSON.parse(fs.readFileSync(path.join(f.root, '.kankei/links.json'), 'utf8'))
   assert.equal(saved.links[0].status, 'active')
   assert.equal(saved.links[0].note, 'Updated guide.md to match separate shipping rule')
   assert.equal(saved.links[0].reviewedBy, 'agent')
@@ -265,7 +265,7 @@ test('GitHub Action upsertPrComment skips clean PRs, posts on drift, and updates
     repo: 'o/r',
     prNumber: 1,
     token: 'tok',
-    body: '<!-- stayline-drift-report -->\nClean',
+    body: '<!-- kankei-drift-report -->\nClean',
     drifted: false,
     fetchImpl: fakeFetch,
   })
@@ -278,7 +278,7 @@ test('GitHub Action upsertPrComment skips clean PRs, posts on drift, and updates
     repo: 'o/r',
     prNumber: 1,
     token: 'tok',
-    body: '<!-- stayline-drift-report -->\nDrifted',
+    body: '<!-- kankei-drift-report -->\nDrifted',
     drifted: true,
     fetchImpl: fakeFetch,
   })
@@ -291,7 +291,7 @@ test('GitHub Action upsertPrComment skips clean PRs, posts on drift, and updates
     repo: 'o/r',
     prNumber: 1,
     token: 'tok',
-    body: '<!-- stayline-drift-report -->\nAll Links Verified',
+    body: '<!-- kankei-drift-report -->\nAll Links Verified',
     drifted: false,
     fetchImpl: fakeFetch,
   })
@@ -300,14 +300,14 @@ test('GitHub Action upsertPrComment skips clean PRs, posts on drift, and updates
   assert(comments[0].body.includes('All Links Verified'))
 })
 
-test('nested .gitignore and .iflpignore scope rules to subdirectories and invalidate policy on change', async (t) => {
+test('nested .gitignore and .kankeiignore scope rules to subdirectories and invalidate policy on change', async (t) => {
   const { ws, index, write, api } = (() => {
     const f = fixture(t, {
       'generated.ts': 'export function rootGen() { return 1 }\n',
       'packages/app/.gitignore': 'generated.ts\n',
       'packages/app/generated.ts': 'export function subGen() { return 2 }\n',
       'packages/app/real.ts': 'export function realFn() { return 3 }\n',
-      'packages/app/.iflpignore': 'secret.md\n',
+      'packages/app/.kankeiignore': 'secret.md\n',
       'packages/app/secret.md': 'private\n',
     })
     return { ...f, api: require('../dist/core.cjs') }
@@ -515,9 +515,9 @@ test('TS/JS types/classes, barrel re-exports, CommonJS require, Go receiver meth
   assert.equal(api.validateWorkspace(ws, after), true)
 })
 
-test('GitHub Action downloadReleaseCli fetches and extracts stayline-cli tarball cleanly', async (t) => {
+test('GitHub Action downloadReleaseCli fetches and extracts kankei-cli tarball cleanly', async (t) => {
   const { downloadReleaseCli } = await import('../scripts/action.mjs')
-  const tmp = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'stayline-action-'))
+  const tmp = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'kankei-action-'))
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }))
 
   const fakeFetch = async (url) => {
@@ -525,7 +525,7 @@ test('GitHub Action downloadReleaseCli fetches and extracts stayline-cli tarball
       return {
         ok: true,
         json: async () => ({
-          assets: [{ name: 'stayline-cli-0.3.0.tgz', url: 'https://api.github.com/assets/99' }],
+          assets: [{ name: 'kankei-cli-0.3.0.tgz', url: 'https://api.github.com/assets/99' }],
         }),
       }
     }
@@ -537,7 +537,7 @@ test('GitHub Action downloadReleaseCli fetches and extracts stayline-cli tarball
 
   const cliPath = await downloadReleaseCli({
     apiBase: 'https://api.github.com',
-    repo: 'nakario/iflp',
+    repo: 'nakario/kankei',
     tag: 'v0.3.0',
     token: 'tok',
     cacheDir: tmp,

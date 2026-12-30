@@ -1,4 +1,4 @@
-# Contributing to Stayline (IFLP)
+# Contributing to Kankei
 
 ## Development Setup
 
@@ -24,27 +24,27 @@ You can point `VSCODE_EXECUTABLE_PATH` at an existing VS Code binary to skip dow
 
 ## Codebase Layout
 
-- `src/model.ts` & `schema/iflp.schema.json`: Core data model and JSON Schema (keep them updated together).
+- `src/model.ts` & `schema/kankei.schema.json`: Core data model and JSON Schema (keep them updated together).
 - `src/document.ts`: UTF-8 byte-range / UTF-16 position conversion and PNG bounds validation.
-- `src/storage.ts`: Workspace traversal, nested `.gitignore` / `.iflpignore`, atomic index locking, and graph validation.
-- `src/linkbase.ts`: Git-tracked `.iflp/links.json` (and sharded `.iflp/links/*.json`) canonical serialization and hydration.
-- `src/facts.ts`, `src/code.ts`, `src/prose.ts`, `src/adapters.ts`: Tree-sitter & Markdown fact extraction, cross-file resolution, and `.iflp/parse-cache.json`.
+- `src/storage.ts`: Workspace traversal, nested `.gitignore` / `.kankeiignore`, atomic index locking, and graph validation.
+- `src/linkbase.ts`: Git-tracked `.kankei/links.json` (and sharded `.kankei/links/*.json`) canonical serialization and hydration.
+- `src/facts.ts`, `src/code.ts`, `src/prose.ts`, `src/adapters.ts`: Tree-sitter & Markdown fact extraction, cross-file resolution, and `.kankei/parse-cache.json`.
 - `src/relocate.ts`: Anchor relocation, AST fingerprint drift detection, and non-mutating reconciliation.
 - `src/actions.ts`, `src/report.ts`, `src/cli.ts`, `src/mcp.ts`, `src/rpc.ts`, `src/lsp.ts`: User/agent workflows, Markdown PR reports, CLI, MCP stdio server, JSON-RPC, and LSP bridge.
 - `scripts/action.mjs` & `action.yml`: Composite GitHub Action for PR drift comments and CI gating.
 - `extension/`: VS Code extension (uses `extension/worker.ts` for background indexing; run `npm run build` after editing `src/`).
-- `tools/iflp_sqlite.py`: Independent Python stdlib SQLite reader — verify compatibility whenever changing the exchange format.
+- `tools/kankei_sqlite.py`: Independent Python stdlib SQLite reader — verify compatibility whenever changing the exchange format.
 
 ## Dogfooding Check
 
-Before opening a pull request, run Stayline's own drift check against `.iflp/links.json`:
+Before opening a pull request, run Kankei's own drift check against `.kankei/links.json`:
 
 ```sh
 node dist/cli.cjs check --strict
 ```
 
-If your PR updates linked specs or core functions, resolve any flagged drift and commit the updated `.iflp/links.json` with a clear `--note`.
+If your PR updates linked specs or core functions, resolve any flagged drift and commit the updated `.kankei/links.json` with a clear `--note`.
 
 ## Reporting Issues
 
-Please include OS, Node.js version, minimal synthetic reproduction files, commands run, and expected vs. actual output. Never attach sensitive real-world `.iflp/index.json` or `.iflp/links.json` excerpts containing private code.
+Please include OS, Node.js version, minimal synthetic reproduction files, commands run, and expected vs. actual output. Never attach sensitive real-world `.kankei/index.json` or `.kankei/links.json` excerpts containing private code.

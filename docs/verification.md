@@ -4,15 +4,15 @@
 
 | Command | What It Verifies |
 | --- | --- |
-| `npm test` | TypeScript typecheck (`tsc --noEmit`), `esbuild` bundles + WASM grammars, 6 language adapters, nested ignore files, incremental parse cache, UTF-8/UTF-16 round-trips, review conflict tokens, two-layer `.iflp/links.json` & shard sync, CLI, JSON-RPC, MCP stdio server, GitHub Action helpers, and live TypeScript LSP capture |
-| `npm run test:python` | Independent Python stdlib SQLite projection (`tools/iflp_sqlite.py`): backlinks, foreign-key integrity, and UTF-8 byte-range validation |
+| `npm test` | TypeScript typecheck (`tsc --noEmit`), `esbuild` bundles + WASM grammars, 6 language adapters, nested ignore files, incremental parse cache, UTF-8/UTF-16 round-trips, review conflict tokens, two-layer `.kankei/links.json` & shard sync, CLI, JSON-RPC, MCP stdio server, GitHub Action helpers, and live TypeScript LSP capture |
+| `npm run test:python` | Independent Python stdlib SQLite projection (`tools/kankei_sqlite.py`): backlinks, foreign-key integrity, and UTF-8 byte-range validation |
 | `npm run test:vscode` | Isolated VS Code host running the extension: indexing, manual links, definitions/references, HTTP links, and review flow |
 | `npm run release` | Runs `npm test` + `npm run test:python`, packages VSIX, CLI `.tgz`, full source ZIP, and `SHA256SUMS`, and smoke-tests CLI execution from an extracted archive |
 | `npm run test:site` | Builds the interactive static demo site (`artifacts/site/`) and validates all HTML pages, internal links, SHA-256 download checksums, setup tabs, and interactive JSDOM playback |
 
 ## Key Invariant Test Files
 
-- `test/stayline.test.cjs`: `stayline init`, fresh-clone CI check (pure rename vs. body/spec drift without dirtying `.iflp/links.json`), sharded `.iflp/links/*.json`, full MCP stdio workflow, GitHub Action PR comment upsert & release tarball download, nested `.gitignore`, incremental parse cache, `L10-L20` / `#heading` locators, and TS/JS/Python/Go/Rust adapter coverage.
+- `test/kankei.test.cjs`: `kankei init`, fresh-clone CI check (pure rename vs. body/spec drift without dirtying `.kankei/links.json`), sharded `.kankei/links/*.json`, full MCP stdio workflow, GitHub Action PR comment upsert & release tarball download, nested `.gitignore`, incremental parse cache, `L10-L20` / `#heading` locators, and TS/JS/Python/Go/Rust adapter coverage.
 - `test/invariants.test.cjs`: Replays the original `0.1` `scenario.json` vectors against `0.3` (rename preservation, sequential prose edits, stale token rejection, surrounding-line sensitivity).
 - `test/graph.test.cjs`: Shop round-trip, ambiguous quotes, unchanged file moves, PNG bounds & modification review, and local Ollama suggestion validation.
 - `test/adapters.test.cjs`: Comments, string literals, import aliases, shadowed parameters, HTTP method separation, syntax error suspension, and ignore-rule enforcement.
@@ -27,7 +27,7 @@
 
 ## Dogfooding Verification
 
-This repository verifies its own specs, adapters, MCP skill, and tests on every pull request using `.iflp/links.json` and `.github/workflows/stayline.yml`:
+This repository verifies its own specs, adapters, MCP skill, and tests on every pull request using `.kankei/links.json` and `.github/workflows/kankei.yml`:
 
 ```sh
 node dist/cli.cjs check --strict --format markdown

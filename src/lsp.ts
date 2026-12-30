@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { createMessageConnection, StreamMessageReader, StreamMessageWriter } from 'vscode-jsonrpc/node'
 import { Workspace, assertPath } from './storage'
 import { Document } from './document'
-import { anchorAt, Endpoint, fail, Graph, shape } from './model'
+import { anchorAt, Endpoint, fail, Graph, shape, TOOL_VERSION } from './model'
 import { verify, createLink } from './actions'
 
 type Point = { line: number; character: number }
@@ -78,7 +78,7 @@ function locations(ws: Workspace, g: Graph, params: Request, open: Map<string, s
 }
 
 // Read-only bridge for editors which already speak LSP, including Neovim.
-// Input is framed with Content-Length, independently from the IFLP NDJSON server.
+// Input is framed with Content-Length, independently from the Kankei NDJSON server.
 export function serveLsp(ws: Workspace) {
   const rpc = createMessageConnection(
     new StreamMessageReader(process.stdin),
@@ -96,7 +96,7 @@ export function serveLsp(ws: Workspace) {
         referencesProvider: true,
         textDocumentSync: { openClose: true, change: 1 },
       },
-      serverInfo: { name: 'iflp', version: '0.2.0' },
+      serverInfo: { name: 'kankei', version: TOOL_VERSION },
     }
   })
   function remember(uri: string, text?: string) {

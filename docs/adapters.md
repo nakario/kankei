@@ -1,6 +1,6 @@
 # Language & Format Adapters
 
-Stayline separates per-file fact extraction from cross-file relation resolution. Supported extensions live in `src/document.ts`, Tree-sitter code extraction in `src/code.ts`, prose/Markdown extraction in `src/prose.ts`, and cross-file linking + incremental parse caching in `src/adapters.ts`.
+Kankei separates per-file fact extraction from cross-file relation resolution. Supported extensions live in `src/document.ts`, Tree-sitter code extraction in `src/code.ts`, prose/Markdown extraction in `src/prose.ts`, and cross-file linking + incremental parse caching in `src/adapters.ts`.
 
 ## Automatic Extraction Coverage
 
@@ -19,13 +19,13 @@ Stayline separates per-file fact extraction from cross-file relation resolution.
 
 Calls from test files (`*.test.*`, `*.spec.*`, `test_*.py`, `*_test.py`, `*_test.go`, `*_test.rs`, `*Test.java`, or files under `test/`, `tests/`, `__tests__/`) to definitions in non-test files are automatically emitted with relation `verifies` (`owner: "syntax"`).
 
-Subdirectory `.gitignore` and `.iflpignore` files are evaluated hierarchically during workspace traversal, and unchanged file parse results are reused incrementally via `.iflp/parse-cache.json`.
+Subdirectory `.gitignore` and `.kankeiignore` files are evaluated hierarchically during workspace traversal, and unchanged file parse results are reused incrementally via `.kankei/parse-cache.json`.
 
-Bundled Tree-sitter WASM grammars provide fast, deterministic static extraction without requiring external compilers or language servers. For full type-checked references outside static coverage, use `stayline capture` or VS Code's language-provider capture commands.
+Bundled Tree-sitter WASM grammars provide fast, deterministic static extraction without requiring external compilers or language servers. For full type-checked references outside static coverage, use `kankei capture` or VS Code's language-provider capture commands.
 
-## Optional Configuration (`iflp.config.json`)
+## Optional Configuration (`kankei.config.json`)
 
-Place `iflp.config.json` at the workspace root (both features are opt-in and disabled by default):
+Place `kankei.config.json` at the workspace root (both features are opt-in and disabled by default):
 
 ```json
 {
@@ -52,12 +52,12 @@ When a linked definition's body changes (AST fingerprint changes) or a linked pr
 Default relocation runs 100% locally using exact quotes, context similarity, and bigrams. If you want additional candidate lines for a drifted Markdown/text anchor (<= 16 KiB), you can explicitly invoke a local Ollama model:
 
 ```sh
-stayline review
-stayline suggest <ANCHOR_ID> --model <LOCAL_MODEL>
-stayline review
+kankei review
+kankei suggest <ANCHOR_ID> --model <LOCAL_MODEL>
+kankei review
 ```
 
-Only `suggest` contacts `127.0.0.1:11434/api/generate`. The model proposes a line number; Stayline verifies that the line exists in the current file and leaves the anchor in `review` for confirmation.
+Only `suggest` contacts `127.0.0.1:11434/api/generate`. The model proposes a line number; Kankei verifies that the line exists in the current file and leaves the anchor in `review` for confirmation.
 
 ## Adding an Adapter
 

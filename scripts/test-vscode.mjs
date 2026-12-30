@@ -5,8 +5,8 @@ import fs from 'node:fs'
 fs.mkdirSync('.vscode-test', { recursive: true })
 const dir = fs.mkdtempSync(path.resolve('.vscode-test/run-'))
 const sample = path.join(dir, 'shop')
-fs.cpSync('examples/shop', sample, { recursive: true, filter: (f) => path.basename(f) !== '.iflp' })
-const extensionDevelopmentPath = path.resolve(process.env.IFLP_EXTENSION ?? 'extension')
+fs.cpSync('examples/shop', sample, { recursive: true, filter: (f) => path.basename(f) !== '.kankei' })
+const extensionDevelopmentPath = path.resolve(process.env.KANKEI_EXTENSION ?? 'extension')
 await runTests({
   version: '1.151.1',
   vscodeExecutablePath: process.env.VSCODE_EXECUTABLE_PATH,

@@ -1,7 +1,7 @@
 import { Anchor, Graph, stats } from './model'
 import { review } from './actions'
 
-export const PR_COMMENT_MARKER = '<!-- stayline-drift-report -->'
+export const PR_COMMENT_MARKER = '<!-- kankei-drift-report -->'
 
 function escapeMd(s: string) {
   return s.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ')
@@ -21,8 +21,8 @@ export function renderMarkdownReport(g: Graph): string {
   const lines: string[] = [
     PR_COMMENT_MARKER,
     drifted
-      ? '## Stayline Drift Report — Review Needed'
-      : '## Stayline Drift Report — All Links Verified',
+      ? '## Kankei Drift Report — Review Needed'
+      : '## Kankei Drift Report — All Links Verified',
     '',
     `| Metric | Count |`,
     `| --- | ---: |`,
@@ -35,7 +35,7 @@ export function renderMarkdownReport(g: Graph): string {
   ]
 
   if (!drifted) {
-    lines.push('No link or specification drift detected against `.iflp/links.json`.')
+    lines.push('No link or specification drift detected against `.kankei/links.json`.')
     return lines.join('\n') + '\n'
   }
 
@@ -83,14 +83,14 @@ export function renderMarkdownReport(g: Graph): string {
     '<summary>How to resolve drift (CLI or AI agent via MCP)</summary>',
     '',
     '```sh',
-    'npx stayline review',
+    'npx kankei review',
     '# Accept moved anchor location (if any):',
-    'npx stayline accept <ANCHOR_ID> <ANCHOR_TOKEN> 1',
+    'npx kankei accept <ANCHOR_ID> <ANCHOR_TOKEN> 1',
     '# Confirm relation is still accurate (or retire it):',
-    'npx stayline confirm <LINK_ID> <LINK_TOKEN> --note "Updated docs to match code"',
+    'npx kankei confirm <LINK_ID> <LINK_TOKEN> --note "Updated docs to match code"',
     '```',
     '',
-    'Or ask your coding agent (connected to `stayline mcp`) to inspect `list_reviews`, update affected docs/tests, and call `accept_anchor` / `decide_link`.',
+    'Or ask your coding agent (connected to `kankei mcp`) to inspect `list_reviews`, update affected docs/tests, and call `accept_anchor` / `decide_link`.',
     '</details>',
   )
 

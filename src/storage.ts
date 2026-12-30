@@ -10,7 +10,7 @@ const validate = require('./validate.cjs')
 const MAX_GRAPH = 96 * 1024 * 1024
 const excluded = new Set([
   '.git',
-  '.iflp',
+  '.kankei',
   '.hg',
   '.svn',
   'node_modules',
@@ -36,7 +36,7 @@ export function assertPath(p: string) {
           !k ||
           k === '.' ||
           k === '..' ||
-          ['.git', '.iflp'].includes(k.toLowerCase()) ||
+          ['.git', '.kankei'].includes(k.toLowerCase()) ||
           /[ .]$/.test(k) ||
           /^(con|aux|prn|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(k),
       )
@@ -114,7 +114,7 @@ export class Workspace {
   constructor(root: string) {
     this.root = fs.realpathSync(root)
     if (!fs.statSync(this.root).isDirectory()) fail('unsafePath', 'Expected a workspace directory')
-    this.dir = path.join(this.root, '.iflp')
+    this.dir = path.join(this.root, '.kankei')
     this.file = path.join(this.dir, 'index.json')
   }
   absolute(rel: string) {
@@ -147,7 +147,7 @@ export class Workspace {
       } catch (e) {
         if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e
       }
-    if (!fs.lstatSync(this.dir).isDirectory()) fail('unsafePath', '.iflp must be a real directory')
+    if (!fs.lstatSync(this.dir).isDirectory()) fail('unsafePath', '.kankei must be a real directory')
   }
   hasIndex() {
     return fs.existsSync(this.file)
@@ -159,7 +159,7 @@ export class Workspace {
     } catch (e) {
       if (!isMissing(e)) throw e
       if (optional) return empty()
-      return fail('notIndexed', 'Run stayline index first')
+      return fail('notIndexed', 'Run kankei index first')
     }
   }
   async update<T>(change: (g: Graph) => T | Promise<T>, init = false) {
@@ -179,7 +179,7 @@ export class Workspace {
       checkGraph(g)
       const json = JSON.stringify(g) + '\n'
       if (Buffer.byteLength(json) > MAX_GRAPH)
-        fail('tooLarge', 'Index too large. Narrow the workspace with .iflpignore')
+        fail('tooLarge', 'Index too large. Narrow the workspace with .kankeiignore')
       fs.writeFileSync(tmp, json, { mode: 0o600, flag: 'wx' })
       fs.renameSync(tmp, this.file)
       return result
@@ -211,7 +211,7 @@ export class Workspace {
   }
   private collectIgnoreChain(dir: string, chain: { prefix: string; rules: ReturnType<typeof ignore> }[]) {
     const gi = this.optionalAt(dir + '.gitignore')
-    const ii = this.optionalAt(dir + '.iflpignore')
+    const ii = this.optionalAt(dir + '.kankeiignore')
     if (!gi && !ii) return chain
     const rules = ignore()
     if (gi) rules.add(gi)
@@ -226,18 +226,18 @@ export class Workspace {
     return false
   }
   policy() {
-    const items: [string, string | null][] = [['iflp.config.json', this.optional('iflp.config.json') ?? null]]
+    const items: [string, string | null][] = [['kankei.config.json', this.optional('kankei.config.json') ?? null]]
     let entries = 0
     const walk = (dir: string, chain: { prefix: string; rules: ReturnType<typeof ignore> }[]) => {
       const nextChain = this.collectIgnoreChain(dir, chain)
-      for (const name of ['.gitignore', '.iflpignore']) {
+      for (const name of ['.gitignore', '.kankeiignore']) {
         const content = this.optionalAt(dir + name)
         if (content !== undefined) items.push([dir + name, content])
       }
       for (const entry of fs
         .readdirSync(path.join(this.root, dir), { withFileTypes: true })
         .sort((a, b) => (a.name < b.name ? -1 : 1))) {
-        if (++entries > 50000) fail('tooLarge', 'Too many entries. Use .iflpignore')
+        if (++entries > 50000) fail('tooLarge', 'Too many entries. Use .kankeiignore')
         const p = dir + entry.name
         if (
           entry.name.startsWith('.') ||
@@ -259,7 +259,7 @@ export class Workspace {
     return hash(JSON.stringify(items))
   }
   config(): Config {
-    const raw = this.optional('iflp.config.json')
+    const raw = this.optional('kankei.config.json')
     if (raw === undefined) return {}
     const obj = JSON.parse(raw)
     if (
@@ -270,7 +270,7 @@ export class Workspace {
       ('mentions' in obj && typeof obj.mentions !== 'boolean') ||
       ('services' in obj && !Array.isArray(obj.services))
     )
-      fail('badConfig', 'Invalid iflp.config.json')
+      fail('badConfig', 'Invalid kankei.config.json')
     const names = new Set()
     for (const s of obj.services ?? []) {
       if (
@@ -291,7 +291,7 @@ export class Workspace {
     const docs = new Map<string, Document>()
     let bytes = 0,
       entries = 0
-    // Ignore rules are evaluated once during traversal (supporting nested .gitignore and .iflpignore).
+    // Ignore rules are evaluated once during traversal (supporting nested .gitignore and .kankeiignore).
     // A document may request a non-code target only if its path was admitted by this traversal.
     const assets = new Set<string>()
     const include = (p: string) => {
@@ -302,7 +302,7 @@ export class Workspace {
         return
       }
       if ((bytes += size) > 64 * 1024 * 1024 || docs.size >= 5000)
-        fail('tooLarge', 'Index limit (5000 files, 64 MiB). Use .iflpignore')
+        fail('tooLarge', 'Index limit (5000 files, 64 MiB). Use .kankeiignore')
       const doc = this.read(p)
       if (doc.data.length && !doc.text && !['asset', 'png'].includes(fmt)) {
         diagnostics.push({ path: p, message: 'Expected UTF-8 text' })
@@ -316,7 +316,7 @@ export class Workspace {
       for (const entry of fs
         .readdirSync(path.join(this.root, dir), { withFileTypes: true })
         .sort((a, b) => (a.name < b.name ? -1 : 1))) {
-        if (++entries > 50000) fail('tooLarge', 'Too many entries. Use .iflpignore')
+        if (++entries > 50000) fail('tooLarge', 'Too many entries. Use .kankeiignore')
         const p = dir + entry.name
         if (
           entry.name.startsWith('.') ||

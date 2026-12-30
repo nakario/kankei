@@ -40,7 +40,7 @@ export function canonicalize(g: Graph, filter?: (l: Link) => boolean): Graph {
     )
   })
   return {
-    iflp: VERSION,
+    kankei: VERSION,
     resources,
     anchors,
     links: sortedLinks,
@@ -53,16 +53,16 @@ export function listLinkbaseFiles(ws: Workspace): string[] {
   const mainFile = path.join(ws.dir, LINKS_FILE)
   if (fs.existsSync(mainFile)) {
     const st = fs.lstatSync(mainFile)
-    if (st.isSymbolicLink() || !st.isFile()) fail('unsafePath', '.iflp/links.json must be a regular file')
+    if (st.isSymbolicLink() || !st.isFile()) fail('unsafePath', '.kankei/links.json must be a regular file')
     files.push(mainFile)
   }
   const shardDir = path.join(ws.dir, LINKS_DIR)
   if (fs.existsSync(shardDir)) {
     const st = fs.lstatSync(shardDir)
-    if (st.isSymbolicLink() || !st.isDirectory()) fail('unsafePath', '.iflp/links must be a directory')
+    if (st.isSymbolicLink() || !st.isDirectory()) fail('unsafePath', '.kankei/links must be a directory')
     for (const entry of fs.readdirSync(shardDir, { withFileTypes: true }).sort((a, b) => compareText(a.name, b.name))) {
       if (entry.name.startsWith('.')) continue
-      if (!entry.name.endsWith('.json') && !entry.name.endsWith('.iflp')) continue
+      if (!entry.name.endsWith('.json') && !entry.name.endsWith('.kankei')) continue
       if (entry.isSymbolicLink() || !entry.isFile())
         fail('unsafePath', 'Shard must be a regular file: ' + entry.name)
       files.push(path.join(shardDir, entry.name))
@@ -189,7 +189,7 @@ export function hydrateGraph(ws: Workspace, local: Graph, replaceDurable: boolea
   }
 
   return {
-    iflp: VERSION,
+    kankei: VERSION,
     policy: local.policy,
     resources: [...resourceMap.values()],
     anchors: [...anchorMap.values()],
@@ -269,15 +269,15 @@ export function initLinkbase(ws: Workspace): { createdLinksFile: boolean; gitign
   const digest = linkbaseDigest(ws)
   if (digest) writeSyncMarker(ws, digest)
 
-  // Ensure local cache files in .iflp/ are gitignored while keeping .iflp/links.json tracked.
+  // Ensure local cache files in .kankei/ are gitignored while keeping .kankei/links.json tracked.
   const gitignorePath = path.join(ws.root, '.gitignore')
   const entries = [
-    '.iflp/index.json',
-    '.iflp/parse-cache.json',
-    '.iflp/write.lock',
-    '.iflp/.linkbase-sync',
-    '.iflp/.*.tmp',
-    '.iflp/*.tmp',
+    '.kankei/index.json',
+    '.kankei/parse-cache.json',
+    '.kankei/write.lock',
+    '.kankei/.linkbase-sync',
+    '.kankei/.*.tmp',
+    '.kankei/*.tmp',
   ]
   let existing = ''
   let gitignoreUpdated = false
@@ -285,11 +285,11 @@ export function initLinkbase(ws: Workspace): { createdLinksFile: boolean; gitign
     existing = fs.readFileSync(gitignorePath, 'utf8')
   }
   const lines = new Set(existing.split(/\r?\n/).map((l) => l.trim()))
-  // Only add specific cache entries if the repo doesn't already ignore all of .iflp/
+  // Only add specific cache entries if the repo doesn't already ignore all of .kankei/
   const missing = entries.filter((e) => !lines.has(e))
-  if (missing.length && !lines.has('.iflp/') && !lines.has('.iflp')) {
+  if (missing.length && !lines.has('.kankei/') && !lines.has('.kankei')) {
     const prefix = existing && !existing.endsWith('\n') ? '\n' : ''
-    const block = (existing ? prefix + '\n' : '') + '# Stayline / IFLP local cache (keep .iflp/links.json in Git)\n' + missing.join('\n') + '\n'
+    const block = (existing ? prefix + '\n' : '') + '# Kankei local cache (keep .kankei/links.json in Git)\n' + missing.join('\n') + '\n'
     fs.writeFileSync(gitignorePath, existing + block, 'utf8')
     gitignoreUpdated = true
   }

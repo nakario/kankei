@@ -23,7 +23,7 @@ jobs:
       - run: npm ci
       - run: npm run release
       - run: npm run test:site
-      - name: Dogfood Stayline GitHub Action
+      - name: Dogfood Kankei GitHub Action
         uses: ./
         with:
           root: examples/shop
