@@ -101,6 +101,66 @@
 </div>
 </section>
 
+<section class="compare" id="compare">
+<div class="shell">
+<div class="overline">WHERE KANKEI FITS</div>
+<h2>Built for the boundaries other tools leave unguarded.</h2>
+<p class="intro">Use code graphs like SpannerCG/SCIP for cross-repo call paths and SDD tools for spec authoring — use Kankei as the zero-infra, standoff drift gate connecting code, specs, tests, and UI screenshots.</p>
+<div tabindex="0" role="region" aria-labelledby="compare-caption" class="compareWrap">
+<table class="compareTable">
+<caption id="compare-caption" class="srOnly">Comparison of Kankei against deterministic drift CLIs, shared code-graph MCP servers, spec-driven development tools, and LLM documentation drift SaaS</caption>
+<thead>
+<tr>
+<th scope="col">Tool / Category</th>
+<th scope="col">Scope</th>
+<th scope="col">Source Edits</th>
+<th scope="col">CI Without LLM</th>
+<th scope="col">Fit with Kankei</th>
+</tr>
+</thead>
+<tbody>
+<tr class="isKankei">
+<th scope="row">Kankei v0.4.0</th>
+<td>Code, specs, tests, HTTP &amp; PNG regions</td>
+<td>None (<code>.kankei/links.json</code>)</td>
+<td>Yes (<code>--fast</code> &lt; 5 ms)</td>
+<td>Standoff spans, location vs. meaning approval, 5-agent MCP + Stop hooks</td>
+</tr>
+<tr>
+<th scope="row">Deterministic Drift CLIs<br><small>fiberplane/drift, artgraph, ContextGit</small></th>
+<td>Code &harr; Markdown / Req IDs</td>
+<td>Markdown or <code>@impl</code> tags</td>
+<td>Yes</td>
+<td>Closest peers; Kankei avoids source pollution and adds PNG rects &amp; 5-agent hooks</td>
+</tr>
+<tr>
+<th scope="row">Code-Graph MCPs<br><small>Google SpannerCG, SCIP, Serena</small></th>
+<td>Code &harr; Code (multi-repo)</td>
+<td>Minimal / None</td>
+<td>Read-only graph</td>
+<td>Complementary: code call graphs there, spec/test/UI drift gates in Kankei</td>
+</tr>
+<tr>
+<th scope="row">Spec-Driven Dev (SDD)<br><small>Spec Kit, Kiro, OpenSpec, Tessl</small></th>
+<td>Spec &rarr; Plan &rarr; Code</td>
+<td>Spec templates</td>
+<td>LLM prompts</td>
+<td>Complementary: Kankei guards the post-merge back half deterministically</td>
+</tr>
+<tr>
+<th scope="row">LLM Drift SaaS<br><small>DeepDocs, Moxie, DocDrift, Dosu</small></th>
+<td>Code &harr; Docs / Wikis</td>
+<td>Opens doc PRs</td>
+<td>No (token / seat cost)</td>
+<td>Kankei provides a free MIT CI gate; local agents update docs via MCP</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="compareFoot"><a href="comparison.html">Read full comparison, 3-minute SDD recipe &amp; SCIP roadmap</a></p>
+</div>
+</section>
+
 <section id="start">
 <div class="shell install">
 <div><div class="overline">GET STARTED</div><h2>Try Kankei in 5 minutes</h2>
@@ -157,5 +217,5 @@ npx kankei install --scope local --git-hook --yes</pre></div>
 </section>
 </main>
 <footer><div class="shell"><a class="brand" href="#top"><img src="mark.svg" alt="" width="32" height="32">Kankei</a>
-<span>Kankei v0.3 · MIT License</span><nav><a href="spec.html">Spec</a><a href="protocol.html">JSON-RPC</a><a href="security.html">Security</a><a href="SHA256SUMS" download>SHA-256</a></nav></div></footer>
+<span>Kankei v0.3 · MIT License</span><nav><a href="comparison.html">Compare</a><a href="spec.html">Spec</a><a href="protocol.html">JSON-RPC</a><a href="security.html">Security</a><a href="SHA256SUMS" download>SHA-256</a></nav></div></footer>
 </body></html>

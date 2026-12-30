@@ -37,4 +37,6 @@ Kankei is a Git-native tool suite (CLI, MCP server, GitHub Action, and VS Code e
 ## Next Milestones
 
 1. **Public registry & ecosystem launch**: Publish `kankei` to npm, publish the VS Code extension to VS Code Marketplace / Open VSX, and enable GitHub Pages for the interactive documentation site.
-2. **Future format review (v0.4+)**: Cross-repository / external URL namespaces, PDF page regions and audio/video time ranges, and multi-implementation round-trip conformance suites.
+2. **Spec-Driven Development (SDD) integration**: Build on the [SDD integration recipe](comparison.md) with optional requirement-ID (`FR-###` / `REQ-###`) locator helpers and `kankei-bootstrap` presets for GitHub Spec Kit, AWS Kiro, and OpenSpec — keeping zero inline tag pollution in source files.
+3. **Optional SCIP index import (`kankei capture --scip`)**: Complement Kankei's zero-build Tree-sitter WASM baseline with an optional `.scip` Protobuf importer that maps compiler-verified symbol definitions and cross-file references into durable links without requiring a live language server or changing the zero-setup default workflow.
+4. **Future format review (v0.4+)**: Cross-repository / external URL namespaces, PDF page regions and audio/video time ranges, and multi-implementation round-trip conformance suites.

@@ -9,7 +9,7 @@ const html = (file) =>
   new JSDOM(read(file), { runScripts: 'outside-only', url: 'https://example.test/' + file })
 test('all local navigation, assets, fragments and downloads resolve', () => {
   const pages = fs.readdirSync(base).filter((p) => p.endsWith('.html'))
-  assert.equal(pages.length, 9)
+  assert.equal(pages.length, 10)
   for (const p of pages) {
     const doc = html(p).window.document
     assert(doc.querySelector('h1'))

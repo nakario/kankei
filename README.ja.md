@@ -116,6 +116,20 @@ kankei uninstall
 
 エージェント向けの運用スキルは [skills/kankei/SKILL.md](skills/kankei/SKILL.md) および初期リンク導入用スキル [skills/kankei-bootstrap/SKILL.md](skills/kankei-bootstrap/SKILL.md) に同梱しており、`plugin/`（`.claude-plugin/`・`.agents/plugins/`・`plugin/gemini-extension.json`）からマルチエージェントプラグインとしても利用できます。
 
+## 他ツールとの比較・棲み分け
+
+Kankei は **「コードと仕様書・テスト・UI スクショの境界」を元ファイル無改変・LLM 不要・ゼロインフラで守る** ことに特化しています。
+
+| カテゴリ / 代表ツール | 主な対象 | 元ファイル改変 | CI の決定性（LLM不要） | Kankei との違い・棲み分け |
+| --- | --- | --- | --- | --- |
+| **Kankei (v0.4.0)** | コード ↔ 仕様 ↔ テスト ↔ HTTP ↔ **PNG 矩形** | **なし**（`.kankei/links.json`） | **はい**（`--fast` 5ms 未満） | 完全非侵襲、位置と意味の承認分離、5エージェント MCP + Hook 統合 |
+| **決定論的ドリフト CLI** (`fiberplane/drift`, `artgraph`, `ContextGit`) | コード ↔ Markdown / 要求 ID | あり（frontmatter / `// @impl` 等） | はい | 最直接競合。Kankei は元ファイル無改変・PNG 矩形・二段階承認・5エージェント対応で差別化 |
+| **コードグラフ MCP** (`Google SpannerCG`, `SCIP`, `Serena`, `GitNexus`) | **コード ↔ コード**（多言語・マルチリポ） | 最小 / なし | 対象外（読取コードグラフ） | **補完関係**: コード内コールグラフは SpannerCG / SCIP、仕様・テスト・UI のドリフト検知＆承認は Kankei |
+| **仕様駆動開発 (SDD)** (`Spec Kit`, `Kiro`, `OpenSpec`, `Tessl`) | 仕様 → 計画 → 実装（**前半工程**） | 仕様テンプレート | 検証は多くが LLM 依存 | **補完関係**: SDD で作った仕様と実装の**後半ドリフト検証**を Kankei が決定論的に担保 |
+| **LLM ドリフト SaaS** (`DeepDocs`, `Moxie Docs`, `DocDrift`, `Dosu`) / Post-Swimm | コード ↔ ドキュメント | 修正 PR を自動作成 | いいえ（トークン・月額課金） | Kankei は MIT OSS・トークン不要の CI ゲートを提供し、修正はローカルのエージェントが MCP 経由で実施 |
+
+詳細な比較表・**Spec Kit / Kiro / OpenSpec 向け 3 分連携レシピ**・Tree-sitter と将来の SCIP 取り込み方針は [docs/comparison.md](docs/comparison.md) および [docs/plan.md](docs/plan.md) を参照してください。
+
 ## 同梱サンプル（ショップ）を試す
 
 ```sh
