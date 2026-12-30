@@ -96,6 +96,9 @@ function relocateSelection(a: Anchor, doc: Document): Anchor {
       return pending(a, 'Image changed or resized')
     }
   }
+  if (old.kind !== 'text') {
+    return pending(a, 'File changed; unsupported binding kind "' + String(old.kind) + '" cannot be auto-relocated')
+  }
   const choices: Candidate[] = []
   for (let i = 0; choices.length < 10;) {
     i = doc.text.indexOf(old.exact, i)

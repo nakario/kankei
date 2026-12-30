@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 import ignore from 'ignore'
-import { Config, Diagnostic, Graph, empty, fail, hash, pair, Binding } from './model'
+import { Config, Diagnostic, Graph, empty, fail, hash, isCoreBinding, pair, Binding } from './model'
 import { Document, formatOf, MAX_ASSET, MAX_TEXT } from './document'
 
 // Generated from the distributed schema at build time, no dynamic compilation at runtime.
@@ -71,8 +71,12 @@ export function checkGraph(value: unknown): asserts value is Graph {
     assertPath(anchor.path)
     const file = r.get(anchor.path)
     validateBinding(anchor.binding)
-    const kind = anchor.kind === 'region' ? 'rect' : anchor.kind === 'file' ? 'file' : 'text'
-    if (anchor.binding.kind !== kind) fail('invalidGraph', 'Mismatched selector ' + anchor.id)
+    const expectedKind = anchor.kind === 'region' ? 'rect' : anchor.kind === 'file' ? 'file' : 'text'
+    if (isCoreBinding(anchor.binding)) {
+      if (anchor.binding.kind !== expectedKind) fail('invalidGraph', 'Mismatched selector ' + anchor.id)
+    } else if (anchor.kind !== 'region' && anchor.kind !== 'selection') {
+      fail('invalidGraph', 'Mismatched selector ' + anchor.id)
+    }
     if ((anchor.status === 'review') !== !!anchor.candidates?.length)
       fail('invalidGraph', 'Candidate list does not match status ' + anchor.id)
     if (

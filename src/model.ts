@@ -18,7 +18,16 @@ export type Range = { kind: 'text'; start: number; end: number }
 export type Rect = { kind: 'rect'; x: number; y: number; width: number; height: number }
 export type Selector = Range | Rect | { kind: 'file' }
 export type TextBinding = Range & { revision: string; exact: string; prefix: string; suffix: string }
-export type Binding = TextBinding | ((Rect | { kind: 'file' }) & { revision: string })
+export type FileBinding = { kind: 'file'; revision: string }
+export type RectBinding = Rect & { revision: string }
+export type CoreBinding = TextBinding | FileBinding | RectBinding
+// Unique-symbol brand keeps Binding a strict discriminated union for core kinds; at runtime kind is a validated string.
+declare const extensionBindingKind: unique symbol
+export type ExtensionBindingKind = typeof extensionBindingKind
+export type ExtensionBinding = { kind: ExtensionBindingKind; revision: string; [key: string]: unknown }
+export type Binding = CoreBinding | ExtensionBinding
+export const isCoreBinding = (b: { kind: string | symbol }): b is CoreBinding =>
+  b.kind === 'text' || b.kind === 'file' || b.kind === 'rect'
 export type Candidate = { binding: Binding; reason: string }
 export type Anchor = {
   id: string
@@ -81,10 +90,20 @@ export const fresh = (type: 'a' | 'l') => type + '_' + randomUUID()
 export function shortLabel(text: string) {
   return Array.from(text.trim().replace(/\s+/gu, ' ')).slice(0, 120).join('') || '(selection)'
 }
-export function shape(b: Selector): string {
+function stableJson(value: unknown): string {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value)
+  if (Array.isArray(value)) return '[' + value.map(stableJson).join(',') + ']'
+  const entries = Object.entries(value as Record<string, unknown>)
+    .filter(([, v]) => v !== undefined)
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+  return '{' + entries.map(([k, v]) => JSON.stringify(k) + ':' + stableJson(v)).join(',') + '}'
+}
+export function shape(b: Selector | Binding): string {
   if (b.kind === 'text') return 't' + b.start + '-' + b.end
   if (b.kind === 'rect') return 'r' + [b.x, b.y, b.width, b.height].join(',')
-  return 'f'
+  if (b.kind === 'file') return 'f'
+  const rest = Object.fromEntries(Object.entries(b).filter(([k]) => k !== 'kind' && k !== 'revision'))
+  return 'x:' + String(b.kind) + ':' + stableJson(rest)
 }
 export const pair = (l: Pick<Link, 'source' | 'target' | 'rel' | 'owner'>) =>
   JSON.stringify([l.source, l.target, l.rel, l.owner])

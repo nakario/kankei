@@ -11,7 +11,8 @@ function quoteOf(a: Anchor) {
   if (a.binding.kind === 'text') return a.binding.exact
   if (a.binding.kind === 'rect')
     return `rect(${a.binding.x},${a.binding.y},${a.binding.width}x${a.binding.height})`
-  return '(whole file)'
+  if (a.binding.kind === 'file') return '(whole file)'
+  return `${String(a.binding.kind)}: ${a.label}`
 }
 
 export function renderMarkdownReport(g: Graph): string {

@@ -55,6 +55,18 @@ The UTF-8 bytes of `exact` **MUST** equal the source file's bytes in `[start, en
 
 `issue` optionally describes why an anchor is pending. Readers **MUST NOT** display a stale binding as a current file location. When a file disappears, its path may be absent from `resources`.
 
+### Extension Bindings and Forward Compatibility
+
+The core binding kinds defined by this specification are `text`, `rect`, and `file`. Future formats (such as PDF page regions or audio/video time ranges) may introduce additional `binding.kind` values matching `^[a-z][a-z0-9._-]{0,63}$` (excluding `text`, `rect`, and `file`). Extension bindings **MUST** include `kind` and `revision`, may carry arbitrary format-specific JSON fields, and **MUST** be attached to anchors with `anchor.kind` set to `region` or `selection`.
+
+Tools encountering an unrecognized extension `binding.kind` within a supported `kankei` format version **MUST** follow these rules:
+
+1. **Lossless preservation**: Consumers and updaters **MUST** accept and preserve the unknown binding object (including all extension fields) intact across loads, saves, linkbase syncs, and exports, rather than rejecting or stripping it.
+2. **Revision verification**: Readers and validators **MUST** still verify that the target file exists and that `binding.revision` matches the current file bytes; sub-file coordinates are not interpreted.
+3. **No silent carry-over on edits**: Unchanged file moves (identical `revision`) preserve the anchor as `resolved`. When file bytes change (`revision` mismatch), an updater that does not support that `binding.kind` **MUST NOT** guess or carry over old coordinates; it **MUST** retain the previous `binding`, set the anchor to `unresolved`, and transition attached active durable links to `review`.
+4. **Reader fallback**: Interactive readers that cannot render an unknown sub-file `binding.kind` **MUST** explicitly indicate that sub-file display is unsupported and fall back to opening the whole file (provided the file revision still matches).
+5. **Version boundary**: Adding an extension `binding.kind` is forward-compatible within a `kankei` format version. Breaking changes to core binding semantics (such as changing `start`/`end` byte units or required core fields) require incrementing the top-level `kankei` version, and unknown `kankei` versions **MUST NOT** be silently overwritten.
+
 ## 4. Links
 
 ```json
@@ -101,9 +113,19 @@ Custom relations matching `^[a-z][a-z0-9._-]{0,63}$` are allowed. `owner` distin
 
 The historical `0.1` test vector file (`scenario.json`) stores step-by-step fixtures rather than a workspace graph; `test/invariants.test.cjs` verifies `0.3` behavior against those vectors.
 
+## 7. Design Rationale: Why Not W3C Web Annotation Data Model Directly?
+
+To avoid reinventing standards unnecessarily, Kankei examined adopting the [W3C Web Annotation Data Model](https://www.w3.org/TR/annotation-model/) (WADM) directly for anchor selectors (`SpecificResource`, `TextQuoteSelector`, `TextPositionSelector`, `FragmentSelector`, `State`). Kankei borrows WADM's conceptual separation of quotes (`exact`/`prefix`/`suffix`), coordinates, and revision state, but deliberately defines its own minimal JSON schema rather than serializing anchors as WADM:
+
+1. **Coordinate unit conflict**: WADM's `TextPositionSelector` measures Unicode character offsets (often over normalized text), whereas Kankei binds unnormalized UTF-8 byte spans `[start, end)` so anchors align directly with SHA-256 raw-byte revisions, Tree-sitter byte offsets, and zero-conversion validation across languages. Reusing `TextPositionSelector` with UTF-8 byte offsets would violate WADM semantics; switching to character offsets would introduce conversion overhead and mismatch risks.
+2. **No standard content-hash state**: WADM defines `TimeState` and `HttpRequestState`, not cryptographic file-digest states (`sha256:...`), so deterministic Git/CI drift checks would require custom extensions regardless.
+3. **Git PR diff and AI agent ergonomics**: Representing both byte span and quote context plus revision state using WADM's nested JSON-LD `SpecificResource` / multi-selector arrays significantly inflates line count and nesting, degrading human PR diff review of `.kankei/links.json` and increasing token overhead for MCP agents.
+4. **Bidirectional graph & drift-review model**: Kankei stores a workspace graph of persistent shared anchor IDs with AST `fingerprint`, `candidates`, and separate location/meaning `review` workflows rather than standalone Body→Target annotations. Adopting WADM syntax for selectors alone would not make `.kankei/links.json` directly interoperable with existing WADM clients.
+5. **Interoperability boundary**: If WADM interoperability is needed in the future, it belongs in a dedicated export/conversion adapter (which can explicitly convert UTF-8 byte spans to WADM character offsets and emit JSON-LD) rather than complicating the canonical Git-tracked linkbase format.
+
 ## Related Standards
 
 - [XLink 1.1](https://www.w3.org/TR/xlink11/) — third-party links and external linkbases.
-- [Web Annotation Data Model](https://www.w3.org/TR/annotation-model/) — separating selectors, quotes, and state/revisions.
+- [Web Annotation Data Model](https://www.w3.org/TR/annotation-model/) — conceptual inspiration for separating selectors, quotes, and state/revisions (not adopted directly; see Section 7).
 - [LSIF](https://microsoft.github.io/language-server-protocol/overviews/lsif/overview/) & [SCIP](https://github.com/sourcegraph/scip/blob/main/scip.proto) — precomputed code reference graphs.
 - [Language Server Protocol 3.17](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/) — rename edits vs. saved content confirmation.
