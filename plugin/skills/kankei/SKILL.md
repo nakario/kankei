@@ -1,0 +1,52 @@
+---
+name: kankei
+description: Maintain and verify cross-file links between code, specs, docs, tests, and screenshots using Kankei. Use when editing code or documentation, checking impact before refactoring, bootstrapping initial links, or resolving CI drift reports.
+---
+
+# Kankei Agent Workflow
+
+Kankei stores standoff links in `.kankei/links.json` (committed in Git) without modifying your source files. When code, docs, tests, or images change, Kankei deterministically detects drift using file hashes, UTF-8 byte spans, and AST fingerprints.
+
+## 1. Before Editing Code or Docs (Impact Analysis)
+
+Check what specs, tests, or screenshots depend on the code or document you are about to modify:
+
+1. Call MCP `find_anchors` (with `path` or `query`) or `list_links` (with `locator`, `direction: "in"`).
+2. Read the linked specs, tests, and docs before making behavioral changes.
+
+## 2. After Editing (Detect & Resolve Drift)
+
+1. Call MCP `check_drift` (or run `kankei check --strict`).
+2. If any anchors or relations are pending:
+   - Inspect each pending anchor and affected relation via `list_reviews`.
+   - Update the corresponding spec, documentation, or test so it accurately reflects the new behavior.
+   - If a span moved or was reworded, resolve the anchor position first via `accept_anchor` (`candidateIndex` or explicit `locator`).
+   - Reload `list_reviews` to get the fresh link token, then call `decide_link` with `decision: "confirm"` (or `"retire"` if the relation is obsolete) and a clear `note` explaining what changed and why.
+3. Re-run `check_drift` until `drifted: false`.
+
+> **Review transparency:** Always include a concise `note` when calling `create_link` or `decide_link`. Humans review your code, docs, and `.kankei/links.json` diff together in the Git PR.
+
+## 3. Bootstrapping Links in a New Repository
+
+When asked to connect existing specs/docs/tests to code:
+
+1. Run `kankei init` (or `index_workspace`) to build the initial symbol & document index.
+2. Identify high-value invariants (business rules, pricing/auth/billing logic, public API contracts, runbooks, critical tests).
+3. Create concise, high-signal links using `create_link`:
+   - `explains`: doc/spec paragraph -> code definition
+   - `specifies`: requirement/ADR -> implementation
+   - `verifies`: test/checklist -> code definition or requirement
+   - `illustrates`: screenshot region (`image.png::xywh=x,y,w,h`) -> doc paragraph or UI code
+4. Use human-readable locators: `path::symbol` (unique definition), `path::#heading-slug` (Markdown heading), `path::L10-L20` (line range), `path::unique quote`, or `image.png::xywh=x,y,w,h`.
+5. Keep link counts focused on invariants that must not silently drift. Avoid linking trivial boilerplate.
+
+## CLI Fallback (when MCP is unavailable)
+
+```sh
+kankei init
+kankei check --strict
+kankei review
+kankei accept <ANCHOR_ID> <TOKEN> 1
+kankei confirm <LINK_ID> <TOKEN> --by agent --note "Updated guide.md for new shipping rule"
+kankei link "docs/spec.md::unique quote" explains "src/pricing.py::amount" --owner agent --note "Links payment rule to implementation"
+```

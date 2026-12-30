@@ -1,0 +1,21 @@
+{
+  "name": "kankei",
+  "interface": {
+    "displayName": "Kankei",
+    "description": "Keep code, specs, tests, and screenshots from drifting — MCP server, skills, and auto-check hooks."
+  },
+  "plugins": [
+    {
+      "name": "kankei",
+      "version": "0.3.0",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

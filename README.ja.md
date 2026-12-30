@@ -92,6 +92,9 @@ kankei install --hook both --yes
 # 設定スニペットの確認のみ（ファイル未変更）
 kankei install --print-config claude
 
+# ワークスペースの健全性・各エージェント設定・未リンクの docs/tests を診断
+kankei doctor
+
 # Kankei の設定のみを安全に削除
 kankei uninstall
 ```
@@ -111,7 +114,7 @@ kankei uninstall
 }
 ```
 
-エージェント向けの運用ガイドは [skills/kankei/SKILL.md](skills/kankei/SKILL.md) に同梱しています。
+エージェント向けの運用スキルは [skills/kankei/SKILL.md](skills/kankei/SKILL.md) および初期リンク導入用スキル [skills/kankei-bootstrap/SKILL.md](skills/kankei-bootstrap/SKILL.md) に同梱しており、`plugin/`（`.claude-plugin/`・`.agents/plugins/`・`plugin/gemini-extension.json`）からマルチエージェントプラグインとしても利用できます。
 
 ## 同梱サンプル（ショップ）を試す
 

@@ -49,7 +49,7 @@ with tarfile.open(npm, "w:gz", format=tarfile.PAX_FORMAT) as tar:
     for file in sorted((root / "dist").rglob("*")):
         if file.is_file():
             add(file.relative_to(root).as_posix(), file.read_bytes())
-    for filename in ["README.md", "README.ja.md", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt", "schema/kankei.schema.json", "action.yml", "scripts/action.mjs", "skills/kankei/SKILL.md"]:
+    for filename in ["README.md", "README.ja.md", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt", "schema/kankei.schema.json", "action.yml", "scripts/action.mjs", "skills/kankei/SKILL.md", "skills/kankei-bootstrap/SKILL.md"]:
         add(filename, (root / filename).read_bytes())
 
 paths = [root / s for s in [
@@ -58,7 +58,7 @@ paths = [root / s for s in [
     "CONTRIBUTING.md", "README.md", "README.ja.md", "CHANGELOG.md", "KANKEI.md", "SECURITY.md", "action.yml",
 ]]
 for folder in ["src", "docs", "dist", "examples", "assets", "schema", "licenses", "test",
-               "tools", "extension", "site", "scripts", "skills", ".vscode"]:
+               "tools", "extension", "site", "scripts", "skills", "plugin", ".claude-plugin", ".agents", ".vscode"]:
     for p in sorted((root / folder).rglob("*")):
         rel = p.relative_to(root)
         if any(q in rel.parts for q in (".kankei", "__pycache__", "node_modules", ".git", ".env")):

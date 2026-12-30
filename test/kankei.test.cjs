@@ -976,5 +976,120 @@ test('kankei.config.json limits validates bounds and enforces custom maxFiles / 
   assert.throws(() => f.ws.config(), /Invalid limits\.unknownKey/)
 })
 
+test('kankei doctor diagnoses workspace health, agent setup, drift, and unlinked high-signal docs/tests', (t) => {
+  const f = fixture(t, {
+    '.gitignore': '.kankei/\n',
+    'src/calc.py': 'def total(items):\n    return sum(items)\n',
+    'docs/pricing.md': '# Pricing\n\nTotal sums all item prices.\n',
+    'docs/auth.md': '# Auth\n\nTokens expire in 1 hour.\n',
+    'test/calc.test.js': 'function testTotal() { return true }\n',
+  })
+  const fakeHome = path.join(f.root, '.fake-home')
+  fs.mkdirSync(fakeHome, { recursive: true })
+  const runWithHome = (args) =>
+    spawnSync(process.execPath, [path.resolve('dist/cli.cjs'), ...args], {
+      cwd: f.root,
+      env: { ...process.env, KANKEI_HOME: fakeHome },
+      encoding: 'utf8',
+    })
+
+  // 1. Before init: catches .gitignore ignoring .kankei/ and lists unlinked docs & tests
+  const before = runWithHome(['doctor', '--scope', 'local', '--json'])
+  assert.equal(before.status, 0, before.stderr)
+  const b = JSON.parse(before.stdout)
+  assert.equal(b.workspace.initialized, false)
+  assert.equal(b.workspace.gitignoreStatus, 'ignores-linkbase')
+  assert(b.issues.some((i) => i.includes('.gitignore')))
+  assert(b.suggestions.unlinkedDocs.includes('docs/pricing.md'))
+  assert(b.suggestions.unlinkedDocs.includes('docs/auth.md'))
+  assert(b.suggestions.unlinkedTests.includes('test/calc.test.js'))
+
+  // 2. Fix .gitignore, init, create a link, and install claude + cursor locally
+  f.write('.gitignore', 'node_modules/\n')
+  assert.equal(runWithHome(['init']).status, 0)
+  assert.equal(
+    runWithHome([
+      'link',
+      'docs/pricing.md::Total sums all item prices.',
+      'explains',
+      'src/calc.py::total',
+      '--owner',
+      'agent',
+      '--note',
+      'Keep pricing spec synced',
+    ]).status,
+    0,
+  )
+  assert.equal(runWithHome(['install', '--target', 'claude,cursor', '--scope', 'local', '--yes']).status, 0)
+
+  const after = runWithHome(['doctor', '--scope', 'local', '--json'])
+  assert.equal(after.status, 0, after.stderr)
+  const a = JSON.parse(after.stdout)
+  assert.equal(a.workspace.initialized, true)
+  assert.equal(a.workspace.gitignoreStatus, 'ok')
+  assert.equal(a.workspace.links.total, 1)
+  assert.equal(a.workspace.links.byOwner.agent, 1)
+  assert.equal(a.workspace.drift.clean, true)
+  assert(!a.suggestions.unlinkedDocs.includes('docs/pricing.md'))
+  assert(a.suggestions.unlinkedDocs.includes('docs/auth.md'))
+  const claude = a.targets.find((x) => x.id === 'claude')
+  const cursor = a.targets.find((x) => x.id === 'cursor')
+  assert.equal(claude.mcp, true)
+  assert.equal(claude.skill, true)
+  assert.equal(claude.hook, true)
+  assert.equal(cursor.mcp, true)
+  assert.equal(cursor.skill, true)
+  assert.equal(cursor.hook, true)
+
+  // 3. Introduce drift -> doctor flags pendingLinks and recommends kankei review
+  f.write('src/calc.py', 'def total(items):\n    return sum(items) + 5\n')
+  const drifted = runWithHome(['doctor', '--scope', 'local', '--json'])
+  assert.equal(drifted.status, 0, drifted.stderr)
+  const d = JSON.parse(drifted.stdout)
+  assert.equal(d.workspace.drift.clean, false)
+  assert.equal(d.workspace.drift.pendingLinks, 1)
+  assert(d.nextSteps.some((s) => s.includes('kankei review')))
+
+  // Plain text output renders cleanly
+  const plain = runWithHome(['doctor', '--scope', 'local'])
+  assert.equal(plain.status, 0, plain.stderr)
+  assert(plain.stdout.includes('Kankei Doctor'))
+  assert(plain.stdout.includes('Agents & Hooks (local):'))
+})
+
+test('multi-agent plugin bundle manifests are valid, consistent, and synced with skills/', () => {
+  const root = path.resolve(__dirname, '..')
+  const pkgVersion = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version
+  const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'))
+
+  const pluginJson = readJson('plugin/plugin.json')
+  const mcpJson = readJson('plugin/mcp.json')
+  const mcpConfig = readJson('plugin/mcp_config.json')
+  const geminiExt = readJson('plugin/gemini-extension.json')
+  const hooksJson = readJson('plugin/hooks/hooks.json')
+  const claudeMkt = readJson('.claude-plugin/marketplace.json')
+  const agentsMkt = readJson('.agents/plugins/marketplace.json')
+
+  assert.equal(pluginJson.name, 'kankei')
+  assert.equal(pluginJson.version, pkgVersion)
+  assert.equal(geminiExt.version, pkgVersion)
+  assert.equal(claudeMkt.metadata.version, pkgVersion)
+  assert.equal(claudeMkt.plugins[0].version, pkgVersion)
+  assert.equal(agentsMkt.plugins[0].version, pkgVersion)
+
+  assert.equal(mcpJson.mcpServers.kankei.type, 'stdio')
+  assert.equal(mcpConfig.mcpServers.kankei.type, undefined)
+  assert(hooksJson.hooks.Stop[0].hooks[0].command.includes('kankei hook'))
+
+  assert.equal(
+    fs.readFileSync(path.join(root, 'plugin/skills/kankei/SKILL.md'), 'utf8'),
+    fs.readFileSync(path.join(root, 'skills/kankei/SKILL.md'), 'utf8'),
+  )
+  assert.equal(
+    fs.readFileSync(path.join(root, 'plugin/skills/kankei-bootstrap/SKILL.md'), 'utf8'),
+    fs.readFileSync(path.join(root, 'skills/kankei-bootstrap/SKILL.md'), 'utf8'),
+  )
+})
+
 
 

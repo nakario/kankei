@@ -3,9 +3,9 @@
   "resources": [
     {
       "path": "README.md",
-      "revision": "sha256:b99c1aa786913205d88ba987d6291a95b288b79f17ea9071f1889d0249243674",
+      "revision": "sha256:b1ae03fdd0c906e93c4723010d758d2b8d8435d87cdd7a5b5d5296beb061658c",
       "format": "markdown",
-      "size": 9824
+      "size": 10402
     },
     {
       "path": "docs/adapters.md",
@@ -32,6 +32,12 @@
       "size": 7890
     },
     {
+      "path": "skills/kankei-bootstrap/SKILL.md",
+      "revision": "sha256:46317d5e408f2afb892cd64577f7f413dcaf4a71acad72054576f83f9cae34cb",
+      "format": "markdown",
+      "size": 2513
+    },
+    {
       "path": "skills/kankei/SKILL.md",
       "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
       "format": "markdown",
@@ -42,6 +48,12 @@
       "revision": "sha256:8f1d5e4d4efa76535b923d04ad2556be3f2057c75292f59b1498efc88e038730",
       "format": "typescript",
       "size": 15850
+    },
+    {
+      "path": "src/doctor.ts",
+      "revision": "sha256:e5e9fb8baa86aa376bae9dce538ff0aafeff7c5b333276422b45bc6cc1a91354",
+      "format": "typescript",
+      "size": 11680
     },
     {
       "path": "src/document.ts",
@@ -57,9 +69,9 @@
     },
     {
       "path": "src/install.ts",
-      "revision": "sha256:344f5c80da0784f06c9db9fab5e8473f3ec812ecb55be85a21ee90e3679bd9f1",
+      "revision": "sha256:014108a46551125f4784bd63096bb7f915f6c112fb0f4d8693cf6bee520a8e86",
       "format": "typescript",
-      "size": 49772
+      "size": 56651
     },
     {
       "path": "src/linkbase.ts",
@@ -75,9 +87,9 @@
     },
     {
       "path": "src/relocate.ts",
-      "revision": "sha256:16b2a9f5ba6a456d22fc4e027be7636cde72208d96b2694c6e805dd64fe44739",
+      "revision": "sha256:af91759a80e6d647a4dadab12e37385a836b061639d9d1a6b42edb984c8a968d",
       "format": "typescript",
-      "size": 15551
+      "size": 15633
     },
     {
       "path": "src/rpc.ts",
@@ -87,9 +99,9 @@
     },
     {
       "path": "test/kankei.test.cjs",
-      "revision": "sha256:81a8d85ef4ba8b370d663cefce828ad797e86479e089c21ed13c257964161faa",
+      "revision": "sha256:5d7afc3e833f8023f60eeebbb4bb938e6bcf777c89822a7e17da6cbb12794c3b",
       "format": "javascript",
-      "size": 42277
+      "size": 47339
     }
   ],
   "anchors": [
@@ -101,7 +113,7 @@
       "label": "GitHub Action (PR Drift Comments & CI Gate)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b99c1aa786913205d88ba987d6291a95b288b79f17ea9071f1889d0249243674",
+        "revision": "sha256:b1ae03fdd0c906e93c4723010d758d2b8d8435d87cdd7a5b5d5296beb061658c",
         "start": 3883,
         "end": 3926,
         "exact": "GitHub Action (PR Drift Comments & CI Gate)",
@@ -117,7 +129,7 @@
       "label": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b99c1aa786913205d88ba987d6291a95b288b79f17ea9071f1889d0249243674",
+        "revision": "sha256:b1ae03fdd0c906e93c4723010d758d2b8d8435d87cdd7a5b5d5296beb061658c",
         "start": 4714,
         "end": 4769,
         "exact": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
@@ -223,6 +235,22 @@
       "fingerprint": "sha256:eaed1b8cb69bfb53f0f41212dd91978cbc90602bf5e31d77b11641b5af60f9b6"
     },
     {
+      "id": "a_c734593e-d410-4047-8c52-3450a2e85d82",
+      "path": "skills/kankei-bootstrap/SKILL.md",
+      "kind": "heading",
+      "status": "resolved",
+      "label": "1. Diagnose the Repository",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:46317d5e408f2afb892cd64577f7f413dcaf4a71acad72054576f83f9cae34cb",
+        "start": 413,
+        "end": 439,
+        "exact": "1. Diagnose the Repository",
+        "prefix": "i in a repository for the first time or expanding link coverage to undocumented subsystems.\n\n## ",
+        "suffix": "\n\n1. Run `kankei doctor --json` (or `kankei doctor`).\n2. If `workspace.initialized` is `false`, "
+      }
+    },
+    {
       "id": "a_f048e00c-a463-4f6d-8fb2-dd18d6cbfbfb",
       "path": "skills/kankei/SKILL.md",
       "kind": "heading",
@@ -254,6 +282,23 @@
         "suffix": "(f: Facts) {\n  const { text, info } = f.doc,\n    lang = info.format\n  if (!text) return\n  const "
       },
       "fingerprint": "sha256:9ee51ba768849bca35594c9911c4ad01db4656c096cf4898eae59ef5f6ca2673"
+    },
+    {
+      "id": "a_837de79d-1236-4c75-a3c7-80c08f24b7f9",
+      "path": "src/doctor.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "runDoctor",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:e5e9fb8baa86aa376bae9dce538ff0aafeff7c5b333276422b45bc6cc1a91354",
+        "start": 4796,
+        "end": 4805,
+        "exact": "runDoctor",
+        "prefix": "s: docs.slice(0, limit),\n    unlinkedTests: tests.slice(0, limit),\n  }\n}\n\nexport async function ",
+        "suffix": "(args: RunDoctorArgs = {}): Promise<DoctorReport> {\n  const scopeRaw = args.scope ?? 'global'\n  "
+      },
+      "fingerprint": "sha256:da5a532d6514e6a9b99d221feb25056c2e44fac675aa75bb701232497b7f17e5"
     },
     {
       "id": "a_a1d58f5f-6446-463a-8e8d-d564ec51ff3d",
@@ -297,11 +342,11 @@
       "label": "installTarget",
       "binding": {
         "kind": "text",
-        "revision": "sha256:344f5c80da0784f06c9db9fab5e8473f3ec812ecb55be85a21ee90e3679bd9f1",
-        "start": 17294,
-        "end": 17307,
+        "revision": "sha256:014108a46551125f4784bd63096bb7f915f6c112fb0f4d8693cf6bee520a8e86",
+        "start": 24173,
+        "end": 24186,
         "exact": "installTarget",
-        "prefix": "ed: !!hooksDir, alreadyConfigured: already, configPath: hookPath }\n    }\n  }\n}\n\nexport function ",
+        "prefix": "tatus[] {\n  return ALL_TARGET_IDS.map((id) => inspectTarget(id, scope, env))\n}\n\nexport function ",
         "suffix": "(id: TargetId, opts: InstallOptions): TargetOutcome {\n  const { scope, hookMode, skill, permissi"
       },
       "fingerprint": "sha256:19b579a38223579a853a4c6a102507bea7cd42fa7dae1d255beedbcba520368b"
@@ -365,7 +410,7 @@
       "label": "reconcileGraph",
       "binding": {
         "kind": "text",
-        "revision": "sha256:16b2a9f5ba6a456d22fc4e027be7636cde72208d96b2694c6e805dd64fe44739",
+        "revision": "sha256:af91759a80e6d647a4dadab12e37385a836b061639d9d1a6b42edb984c8a968d",
         "start": 7025,
         "end": 7039,
         "exact": "reconcileGraph",
@@ -398,7 +443,7 @@
       "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:81a8d85ef4ba8b370d663cefce828ad797e86479e089c21ed13c257964161faa"
+        "revision": "sha256:5d7afc3e833f8023f60eeebbb4bb938e6bcf777c89822a7e17da6cbb12794c3b"
       },
       "status": "resolved"
     }
@@ -485,6 +530,15 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_224162b2-19dc-44c2-a381-8f8c3b0d435b",
+      "source": "a_c734593e-d410-4047-8c52-3450a2e85d82",
+      "target": "a_837de79d-1236-4c75-a3c7-80c08f24b7f9",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Bootstrap skill relies on kankei doctor --json workspace and unlinked suggestion fields"
+    },
+    {
       "id": "l_92271dc5-63d1-4f86-8c5a-4ec19cafb466",
       "source": "a_f048e00c-a463-4f6d-8fb2-dd18d6cbfbfb",
       "target": "a_ab477660-fc3e-4bcc-a15e-2f1f6a833dbd",
@@ -501,7 +555,7 @@
       "owner": "human",
       "rel": "verifies",
       "status": "active",
-      "note": "Added fast-path reconcile and configurable limits tests to test/kankei.test.cjs",
+      "note": "Added kankei doctor and multi-agent plugin bundle tests to test/kankei.test.cjs",
       "reviewedBy": "agent"
     }
   ],

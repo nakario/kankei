@@ -1,0 +1,11 @@
+{
+  "name": "kankei",
+  "version": "0.3.0",
+  "description": "Keep code, specs, tests, and screenshots from drifting using Kankei's standoff linkbase and deterministic drift detection.",
+  "mcpServers": {
+    "kankei": {
+      "command": "npx",
+      "args": ["-y", "kankei", "mcp"]
+    }
+  }
+}

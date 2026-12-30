@@ -1,0 +1,15 @@
+{
+  "name": "kankei",
+  "version": "0.3.0",
+  "description": "Keep code, specs, tests, and screenshots from drifting — standoff linkbase & deterministic drift detection for humans and AI coding agents.",
+  "author": {
+    "name": "nakario",
+    "url": "https://github.com/nakario/kankei"
+  },
+  "repository": "https://github.com/nakario/kankei",
+  "license": "MIT",
+  "keywords": ["kankei", "drift-detection", "mcp", "traceability", "standoff-links", "specs"],
+  "mcpServers": "./mcp.json",
+  "hooks": "./hooks/hooks.json",
+  "skills": "./skills/"
+}

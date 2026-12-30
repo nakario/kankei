@@ -347,7 +347,11 @@ async function reconcileLinkedFast(ws: Workspace, base: Graph): Promise<Graph | 
   const cfg = ws.config()
   const { all } = dirtyDocs.size ? await discover(dirtyDocs, cfg, () => undefined) : { all: new Map() }
   const diagnostics: Graph['diagnostics'] = []
-  for (const f of all.values()) diagnostics.push(...f.diagnostics)
+  for (const f of all.values()) {
+    for (const d of f.diagnostics) {
+      if (d.message.startsWith('Syntax error')) diagnostics.push(d)
+    }
+  }
 
   const changed = new Set<string>()
   const anchors: Anchor[] = []
