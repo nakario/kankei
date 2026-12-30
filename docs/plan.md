@@ -27,7 +27,7 @@ Kankei is a Git-native tool suite (CLI, MCP server, GitHub Action, and VS Code e
 - **Shipped**:
   - Kankei v0.3 schema with `owner: "agent"`, `note`, and `reviewedBy`
   - Two-layer Git linkbase (`.kankei/links.json` + `.kankei/links/*.json`) with transparent auto-sync and fresh-clone CI checks
-  - Zero-dependency MCP stdio server (`kankei mcp`, 10 tools) & reusable agent skill (`skills/kankei/SKILL.md`)
+  - Zero-dependency MCP stdio server (`kankei mcp`, 10 tools), reusable agent skill (`skills/kankei/SKILL.md`), one-command multi-agent installer (`kankei install` / `uninstall`), and automatic end-of-turn / post-tool drift-check hooks (`kankei hook`)
   - Composite GitHub Action (`action.yml`) with single-comment PR upsert and Warn/Fail mode
   - Tree-sitter adapters for Python, JS/TS/TSX (classes, interfaces, types, methods, default imports, barrel re-exports, CommonJS), Go (functions & receiver methods), Rust (functions & `impl` methods), Java, Markdown, plain text, PNG regions, HTTP routes, and automatic test `verifies` links
   - Nested `.gitignore` / `.kankeiignore` evaluation and incremental `.kankei/parse-cache.json`

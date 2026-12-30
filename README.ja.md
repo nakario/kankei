@@ -75,7 +75,29 @@ jobs:
 
 ---
 
-## MCP サーバー接続（Claude Code / Cursor / Codex / Antigravity 等）
+## AI コーディングエージェント自動導入（ワンコマンド + 自動検査フック）
+
+```sh
+# 検出したエージェント（Claude Code / Codex / Cursor / Gemini CLI / Antigravity）へ
+# MCP サーバー・SKILL.md・ターン終了時の自動ドリフト検査フックを一括設定（デフォルト global）
+kankei install
+
+# プロジェクトローカルへ配置、Git pre-commit フックも有効にする場合
+kankei install --scope local --git-hook --yes
+
+# 編集後（PostToolUse）＋ 終了時（Stop）の両方で検査する場合
+kankei install --hook both --yes
+
+# 設定スニペットの確認のみ（ファイル未変更）
+kankei install --print-config claude
+
+# Kankei の設定のみを安全に削除
+kankei uninstall
+```
+
+`.kankei/links.json` が無いリポジトリではフックが即座に無音終了するため、他プロジェクトに影響しません。未解消ドリフトがある場合のみターン終了時に 1 回だけエージェントへ差し戻します。
+
+手動で MCP だけ設定する場合：
 
 ```json
 {

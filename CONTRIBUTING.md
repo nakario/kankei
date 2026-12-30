@@ -31,6 +31,7 @@ You can point `VSCODE_EXECUTABLE_PATH` at an existing VS Code binary to skip dow
 - `src/facts.ts`, `src/code.ts`, `src/prose.ts`, `src/adapters.ts`: Tree-sitter & Markdown fact extraction, cross-file resolution, and `.kankei/parse-cache.json`.
 - `src/relocate.ts`: Anchor relocation, AST fingerprint drift detection, and non-mutating reconciliation.
 - `src/actions.ts`, `src/report.ts`, `src/cli.ts`, `src/mcp.ts`, `src/rpc.ts`, `src/lsp.ts`: User/agent workflows, Markdown PR reports, CLI, MCP stdio server, JSON-RPC, and LSP bridge.
+- `src/hook.ts` & `src/install.ts`: Unified agent lifecycle hook runner (`kankei hook`) and multi-agent installer/uninstaller (`kankei install` / `kankei uninstall`).
 - `scripts/action.mjs` & `action.yml`: Composite GitHub Action for PR drift comments and CI gating.
 - `extension/`: VS Code extension (uses `extension/worker.ts` for background indexing; run `npm run build` after editing `src/`).
 - `tools/kankei_sqlite.py`: Independent Python stdlib SQLite reader — verify compatibility whenever changing the exchange format.

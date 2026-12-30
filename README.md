@@ -104,9 +104,36 @@ Clean PRs receive no comment spam; if a previous drift comment existed and the d
 
 ---
 
-## AI Coding Agents (MCP Server)
+## AI Coding Agents (One-Command Setup & Auto-Check Hooks)
 
-Kankei ships a zero-dependency standard MCP stdio server (`kankei mcp`). Add it to your agent's MCP configuration (`.mcp.json`, Claude Code, Cursor, Codex, Antigravity, etc.):
+Wire Kankei's MCP server, agent skill (`SKILL.md`), and automatic drift-check hooks into all detected coding agents in one command:
+
+```sh
+kankei install
+```
+
+Supported targets: **Claude Code** (`claude`), **Codex CLI** (`codex`), **Cursor** (`cursor`), **Gemini CLI** (`gemini`), **Antigravity** (`antigravity`), and optional **Git `pre-commit` hook** (`--git-hook` / `--target git`).
+
+- **Automatic end-of-turn drift check (default `--hook stop`)**: Runs `kankei hook` when an agent finishes a turn. In repositories without `.kankei/links.json`, the hook exits silently with zero overhead. If unreviewed drift remains in a Kankei-enabled repo, the hook feeds a concise summary back to the agent once (with infinite-loop guards via `stop_hook_active` / `continuationActive` / `loop_limit`) so it resolves drift before handing off.
+- **Global by default (`--scope global`)**: Install once and every repository containing `.kankei/links.json` is automatically protected. Use `--scope local` to write shareable project configs (`.mcp.json`, `.claude/`, `.cursor/`, `.gemini/`, `.codex/`, `.agents/`).
+- **Flexible flags**:
+  ```sh
+  # Non-interactive install for specific targets + Git pre-commit hook
+  kankei install --target claude,cursor --git-hook --yes
+
+  # Also inject drift notices after file edits (PostToolUse / AfterTool)
+  kankei install --hook both --yes
+
+  # Print config snippet without touching files
+  kankei install --print-config claude
+
+  # Cleanly remove only Kankei's entries (preserves other MCP servers & hooks)
+  kankei uninstall
+  ```
+
+### Manual MCP Configuration
+
+If you prefer manual configuration, Kankei's stdio MCP server (`kankei mcp`) works with any MCP client:
 
 ```json
 {
@@ -114,19 +141,6 @@ Kankei ships a zero-dependency standard MCP stdio server (`kankei mcp`). Add it 
     "kankei": {
       "command": "npx",
       "args": ["-y", "kankei", "mcp"]
-    }
-  }
-}
-```
-
-Or from a local checkout:
-
-```json
-{
-  "mcpServers": {
-    "kankei": {
-      "command": "node",
-      "args": ["/path/to/kankei/dist/cli.cjs", "mcp", "--root", "."]
     }
   }
 }
@@ -147,7 +161,7 @@ Or from a local checkout:
 | `decide_link` | `confirm` or `retire` a relation with a PR-reviewable `note` |
 | `sync_links` | Flush cleanly relocated durable links to `.kankei/links.json` |
 
-Drop [skills/kankei/SKILL.md](skills/kankei/SKILL.md) into your agent skills directory (or link it from `AGENTS.md` / `CLAUDE.md`) so agents automatically check impact before editing and keep specs, tests, and `.kankei/links.json` in sync.
+Bundled agent workflow instructions live in [skills/kankei/SKILL.md](skills/kankei/SKILL.md) and are installed automatically by `kankei install`.
 
 ---
 

@@ -3,9 +3,9 @@
   "resources": [
     {
       "path": "README.md",
-      "revision": "sha256:eca36d136041bff14f2f5f6bcf331ce7eac7e44b5458d6682f10b8448e5b161c",
+      "revision": "sha256:9f60cd7fa844722ccab212f85e2c4975421d13e60bfe52b84eb010e9aaea73f8",
       "format": "markdown",
-      "size": 8445
+      "size": 9713
     },
     {
       "path": "docs/adapters.md",
@@ -50,6 +50,18 @@
       "size": 5303
     },
     {
+      "path": "src/hook.ts",
+      "revision": "sha256:9b9c4f6f16642c5b957d4212ba7715ecfc9420d9d11b3758c77fcd063bb6b9c9",
+      "format": "typescript",
+      "size": 10352
+    },
+    {
+      "path": "src/install.ts",
+      "revision": "sha256:344f5c80da0784f06c9db9fab5e8473f3ec812ecb55be85a21ee90e3679bd9f1",
+      "format": "typescript",
+      "size": 49772
+    },
+    {
       "path": "src/linkbase.ts",
       "revision": "sha256:5c8a0abba4c68296cb1e8cb1d2e13a73987d4be9c15d7e3aff6cc730c00c5873",
       "format": "typescript",
@@ -75,9 +87,9 @@
     },
     {
       "path": "test/kankei.test.cjs",
-      "revision": "sha256:7640a0e00c9254eeb4346744736d89e568a2404b7cf95d0132032b616f462202",
+      "revision": "sha256:e2b1d16b56cd0bc9122f683e3a214d1eb9d59f7448ae919d4ad1169efa475e0d",
       "format": "javascript",
-      "size": 22690
+      "size": 38401
     }
   ],
   "anchors": [
@@ -89,12 +101,28 @@
       "label": "GitHub Action (PR Drift Comments & CI Gate)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eca36d136041bff14f2f5f6bcf331ce7eac7e44b5458d6682f10b8448e5b161c",
+        "revision": "sha256:9f60cd7fa844722ccab212f85e2c4975421d13e60bfe52b84eb010e9aaea73f8",
         "start": 3772,
         "end": 3815,
         "exact": "GitHub Action (PR Drift Comments & CI Gate)",
         "prefix": "s.json` (Git canonical linkbase) and `.kankei/index.json` (local cache) automatically.\n\n---\n\n## ",
         "suffix": "\n\nAdd `.github/workflows/kankei.yml` to your repository. On every pull request, Kankei reconcile"
+      }
+    },
+    {
+      "id": "a_81196151-a5b8-4ad5-9a2e-c9059af03a44",
+      "path": "README.md",
+      "kind": "heading",
+      "status": "resolved",
+      "label": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:9f60cd7fa844722ccab212f85e2c4975421d13e60bfe52b84eb010e9aaea73f8",
+        "start": 4603,
+        "end": 4658,
+        "exact": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
+        "prefix": "ted and the drift is fixed, the existing comment is updated to **All Links Verified**.\n\n---\n\n## ",
+        "suffix": "\n\nWire Kankei's MCP server, agent skill (`SKILL.md`), and automatic drift-check hooks into all d"
       }
     },
     {
@@ -245,6 +273,40 @@
       "fingerprint": "sha256:a6e8a01ad7e33f675d3b9666dad8f521f7b8700b0b3eec99ccc2d80d0511866e"
     },
     {
+      "id": "a_2cd17e08-75d5-4a1b-b1bf-e43678076994",
+      "path": "src/hook.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "evaluateHook",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:9b9c4f6f16642c5b957d4212ba7715ecfc9420d9d11b3758c77fcd063bb6b9c9",
+        "start": 6334,
+        "end": 6346,
+        "exact": "evaluateHook",
+        "prefix": "stdout: string\n  stderr?: string\n  drifted: boolean\n  skipped?: string\n}\n\nexport async function ",
+        "suffix": "(\n  payload: Record<string, any>,\n  opts?: { agent?: string; event?: string; root?: string; cwd?"
+      },
+      "fingerprint": "sha256:75263a73d809d7771f1078213776015156ed5ce0c3e12e3b3e4fdeb0d52727ed"
+    },
+    {
+      "id": "a_5a063597-c552-4f9c-9007-f7afa5beff4e",
+      "path": "src/install.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "installTarget",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:344f5c80da0784f06c9db9fab5e8473f3ec812ecb55be85a21ee90e3679bd9f1",
+        "start": 17294,
+        "end": 17307,
+        "exact": "installTarget",
+        "prefix": "ed: !!hooksDir, alreadyConfigured: already, configPath: hookPath }\n    }\n  }\n}\n\nexport function ",
+        "suffix": "(id: TargetId, opts: InstallOptions): TargetOutcome {\n  const { scope, hookMode, skill, permissi"
+      },
+      "fingerprint": "sha256:19b579a38223579a853a4c6a102507bea7cd42fa7dae1d255beedbcba520368b"
+    },
+    {
       "id": "a_0c039959-1c60-47da-b568-6876591d9108",
       "path": "src/linkbase.ts",
       "kind": "definition",
@@ -336,7 +398,7 @@
       "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:7640a0e00c9254eeb4346744736d89e568a2404b7cf95d0132032b616f462202"
+        "revision": "sha256:e2b1d16b56cd0bc9122f683e3a214d1eb9d59f7448ae919d4ad1169efa475e0d"
       },
       "status": "resolved"
     }
@@ -350,6 +412,26 @@
       "rel": "explains",
       "status": "active",
       "note": "README PR comment behavior must match GitHub Action upsert logic",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_3d415a8c-d135-4f8d-ab82-41913e1948ff",
+      "source": "a_81196151-a5b8-4ad5-9a2e-c9059af03a44",
+      "target": "a_2cd17e08-75d5-4a1b-b1bf-e43678076994",
+      "owner": "human",
+      "rel": "explains",
+      "status": "active",
+      "note": "README auto-check hook behavior must match hook runner contracts",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_2532c3e5-4cf9-40a7-aaa2-f9eba8007ab0",
+      "source": "a_81196151-a5b8-4ad5-9a2e-c9059af03a44",
+      "target": "a_5a063597-c552-4f9c-9007-f7afa5beff4e",
+      "owner": "human",
+      "rel": "explains",
+      "status": "active",
+      "note": "README agent setup section must match multi-agent installer targets",
       "reviewedBy": "agent"
     },
     {
@@ -419,7 +501,7 @@
       "owner": "human",
       "rel": "verifies",
       "status": "active",
-      "note": "Integration test suite verifies MCP stdio protocol end-to-end",
+      "note": "Added multi-agent install/uninstall and lifecycle hook tests to test/kankei.test.cjs",
       "reviewedBy": "agent"
     }
   ],
