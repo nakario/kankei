@@ -125,6 +125,8 @@ export async function discover(
           parseProse(f, !!config.mentions)
           break
         case 'png':
+        case 'jpeg':
+        case 'webp':
         case 'asset':
           break
         default:

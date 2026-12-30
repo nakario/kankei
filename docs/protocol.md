@@ -62,7 +62,7 @@ In the CLI (`kankei`) and MCP (`kankei mcp`), human-readable locators are resolv
 - `path::L10` or `path::L10-L20` — 1-based inclusive line or line range
 - `path::#heading-slug` — Markdown heading by slug
 - `path::bytes=START,END` — exact UTF-8 half-open byte range
-- `image.png::xywh=X,Y,W,H` — PNG pixel rectangle
+- `image.png::xywh=X,Y,W,H` — pixel rectangle on a PNG, JPEG, or WebP image
 - `path::literal=...` — literal text escape for quotes starting with `#` or `L`
 
 ## Review Flow

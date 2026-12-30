@@ -14,7 +14,7 @@ Kankei separates per-file fact extraction from cross-file relation resolution. S
 | Java (`.java`) | Methods within a class and unqualified intra-class calls | Ambiguous overloads are not guessed |
 | Markdown (`.md`, `.markdown`, `.mdx`) | Headings, paragraphs, relative inline links, heading fragments | MDX parsed as Markdown; reference-style links and custom heading IDs excluded |
 | Plain text (`.txt`, `.text`, `.rst`, `.adoc`) | Non-empty lines; opt-in backtick symbol mentions | RST/AsciiDoc-specific syntax not parsed |
-| PNG (`.png`) | Pixel rectangle regions (`xywh=x,y,w,h`) via CLI/MCP, rendered with overlay in VS Code | Image replacement or resize requires review |
+| Images (`.png`, `.jpg`, `.jpeg`, `.webp`) | Pixel rectangle regions (`xywh=x,y,w,h`, EXIF-orientation aware) via CLI/MCP, rendered with overlay in VS Code | Image replacement or resize requires review |
 | Other formats | Whole-file anchors (`path`), or explicit UTF-8 spans if valid UTF-8 text | Linked manually or via local Markdown links |
 
 Calls from test files (`*.test.*`, `*.spec.*`, `test_*.py`, `*_test.py`, `*_test.go`, `*_test.rs`, `*Test.java`, or files under `test/`, `tests/`, `__tests__/`) to definitions in non-test files are automatically emitted with relation `verifies` (`owner: "syntax"`).

@@ -29,7 +29,7 @@ Kankei uses two-layer storage:
 
 `path` **MUST** be relative to the workspace root using `/` separators. Absolute paths, empty segments, `.`, `..`, backslashes, control characters, and colons are **MUST NOT** be used. The reference implementation also rejects symlinks, `.git`/`.kankei` directories, and Windows reserved filenames. Consumers **MUST NOT** pass received paths directly to shell commands or execute them as URIs.
 
-`revision` is `"sha256:"` followed by the 64-character lowercase hexadecimal SHA-256 digest of the raw file bytes without newline, Unicode, or BOM normalization. `size` is the exact byte length. `format` identifies the parser category (`python`, `typescript`, `tsx`, `javascript`, `go`, `rust`, `java`, `markdown`, `text`, `png`, `asset`). Revisions verify span location validity; they do not establish authorship or provenance trust.
+`revision` is `"sha256:"` followed by the 64-character lowercase hexadecimal SHA-256 digest of the raw file bytes without newline, Unicode, or BOM normalization. `size` is the exact byte length. `format` identifies the parser category (`python`, `typescript`, `tsx`, `javascript`, `go`, `rust`, `java`, `markdown`, `text`, `png`, `jpeg`, `webp`, `asset`). Revisions verify span location validity; they do not establish authorship or provenance trust.
 
 ## 3. Anchors
 
@@ -40,7 +40,7 @@ Kankei uses two-layer storage:
 | `binding.kind` | Required fields | Semantics |
 | --- | --- | --- |
 | `text` | `start, end, exact, prefix, suffix` | 0-based half-open UTF-8 byte span `[start, end)` on character boundaries, 1–16,384 bytes |
-| `rect` | `x, y, width, height` | Integer pixel rectangle from top-left origin of a PNG image (`width >= 1`, `height >= 1`, within bounds) |
+| `rect` | `x, y, width, height` | Integer pixel rectangle from top-left origin of an orientation-corrected PNG, JPEG, or WebP image (`width >= 1`, `height >= 1`, within bounds) |
 | `file` | *(none)* | Entire file, format-agnostic |
 
 The UTF-8 bytes of `exact` **MUST** equal the source file's bytes in `[start, end)`. `prefix` and `suffix` hold up to 96 UTF-8 bytes immediately before/after `exact`, truncated on UTF-8 character boundaries (empty string allowed at file boundaries). For example, in `😀x`, `x` is byte span `[4, 5)` (whereas UTF-16 LSP coordinates are `[2, 3)`).

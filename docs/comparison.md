@@ -1,6 +1,6 @@
 # How Kankei Compares & Fits Your Stack
 
-Kankei occupies a specific, high-signal layer in modern engineering workflows: **standoff cross-file links, deterministic drift detection without LLMs in CI, separated location vs. meaning approval, multimodal spans (code, prose, tests, and PNG regions), and native multi-agent MCP + hook integration**.
+Kankei occupies a specific, high-signal layer in modern engineering workflows: **standoff cross-file links, deterministic drift detection without LLMs in CI, separated location vs. meaning approval, multimodal spans (code, prose, tests, and PNG/JPEG/WebP image regions), and native multi-agent MCP + hook integration**.
 
 Rather than replacing code-intelligence graphs or spec-authoring workflows, Kankei protects the boundaries between them — with **zero edits to source files** and **zero cloud infrastructure**.
 
@@ -8,9 +8,9 @@ Rather than replacing code-intelligence graphs or spec-authoring workflows, Kank
 
 ## At-a-Glance Comparison
 
-| Tool / Category | Primary Layer | Modifies Source / Docs? | Deterministic CI (No LLM)? | Location vs. Meaning Split | Multimodal (Span + PNG `xywh`) | AI Agent Integration | Infra Required |
+| Tool / Category | Primary Layer | Modifies Source / Docs? | Deterministic CI (No LLM)? | Location vs. Meaning Split | Multimodal (Span + Image `xywh`) | AI Agent Integration | Infra Required |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Kankei (v0.4.0)** | Code (6 langs) ↔ Specs ↔ Tests ↔ HTTP ↔ **PNG regions** | **No** (`.kankei/links.json`) | **Yes** (`--fast` < 5 ms on 5k files) | **Yes** (`accept` vs `confirm` + `note`) | **Yes** (UTF-8 spans, lines, headings, PNG rects) | **MCP (10 tools) + 5-agent `install` + Stop/PostToolUse hooks + Plugin** | **None** (Git only) |
+| **Kankei (v0.4.0)** | Code (6 langs) ↔ Specs ↔ Tests ↔ HTTP ↔ **image regions (PNG/JPEG/WebP)** | **No** (`.kankei/links.json`) | **Yes** (`--fast` < 5 ms on 5k files) | **Yes** (`accept` vs `confirm` + `note`) | **Yes** (UTF-8 spans, lines, headings, PNG/JPEG/WebP rects) | **MCP (10 tools) + 5-agent `install` + Stop/PostToolUse hooks + Plugin** | **None** (Git only) |
 | **fiberplane/drift** | Markdown ↔ Code (6 langs) | Yes (Markdown frontmatter / `@path#Symbol`) | **Yes** (Tree-sitter AST `drift.lock`) | No (re-link stamps provenance) | No (file / symbol only) | Agent Skill (Claude Code, Codex) | None (Zig binary) |
 | **artgraph** | Reqs ↔ Docs ↔ Code ↔ Tests (TS-focused) | Yes (`// @impl FR-001`, test name tags) | **Yes** (TS AST `.trace.lock`) | No (reconcile re-hashes) | No (ID / symbol / file) | Skills + Claude Stop Hook + Spec Kit/Kiro hooks | None (Node.js) |
 | **ContextGit** | Requirements ↔ Design ↔ Code ↔ Tests | Requirement IDs / metadata | **Yes** (hash staleness) | No | No | MCP Server + Watch Mode | None (Python) |
@@ -28,7 +28,7 @@ These tools share Kankei's core conviction that CI drift checks should be **dete
 
 - **Strictly standoff (zero source-file pollution)**: Unlike `fiberplane/drift` (which writes anchor syntax into Markdown) or `artgraph` (which adds `// @impl` comments or test-name markers), Kankei never modifies code, specs, tests, or images. You can link third-party specs, read-only contracts, or existing codebases immediately.
 - **Location relocation separated from meaning approval**: Pure function renames and unchanged file moves auto-relocate without CI noise. When behavior or wording changes, Kankei refuses to silently re-stamp the link — relocating an anchor (`accept`) is distinct from confirming that the relation still holds (`confirm` with a PR-reviewable `note`).
-- **Exact spans & PNG screenshot regions**: Link a single billing sentence (`docs/billing.md::The total includes shipping.`), a line range (`::L10-L20`), a heading (`::#shipping`), or a UI screenshot box (`checkout.png::xywh=48,280,624,96`). Screenshot rot detection for help docs and UI flows is something text-only drift tools cannot cover.
+- **Exact spans & image screenshot regions**: Link a single billing sentence (`docs/billing.md::The total includes shipping.`), a line range (`::L10-L20`), a heading (`::#shipping`), or a UI screenshot box (`checkout.png::xywh=48,280,624,96` — supports PNG, JPEG, and WebP). Screenshot rot detection for help docs and UI flows is something text-only drift tools cannot cover.
 - **Turnkey 5-agent automation**: `kankei install` wires MCP, skills (`kankei` + `kankei-bootstrap`), and loop-guarded Stop / PostToolUse hooks into Claude Code, Codex CLI, Cursor, Gemini CLI, and Antigravity in one command, while `kankei doctor` surfaces unlinked high-signal docs and tests.
 
 ### 2. Shared Code-Graph MCP Servers (`Google SpannerCG`, `SCIP`, `Serena`, `GitNexus`)
