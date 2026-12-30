@@ -210,7 +210,7 @@ export async function evaluateHook(
 
   const g = await reconcileWorkspace(ws, { fast: true })
   const s = stats(g)
-  const drifted = s.pendingAnchors > 0 || s.pendingLinks > 0 || s.diagnostics > 0
+  const drifted = s.pendingAnchors > 0 || s.pendingLinks > 0
   if (!drifted) {
     return { exitCode: 0, stdout: emptyOutput(agent), drifted: false }
   }

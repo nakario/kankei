@@ -158,11 +158,13 @@ async function main() {
   const root = process.env.INPUT_ROOT || '.'
   const failOnDrift = (process.env.INPUT_FAIL_ON_DRIFT || 'false').toLowerCase() === 'true'
   const shouldComment = (process.env.INPUT_COMMENT || 'true').toLowerCase() === 'true'
+  const fast = (process.env.INPUT_FAST || 'true').toLowerCase() !== 'false'
   const invocation = await resolveCliInvocation()
+  const baseArgs = ['check', '--root', root, ...(fast ? ['--fast'] : [])]
 
-  const jsonRes = runCli(invocation, ['check', '--root', root, '--format', 'json'])
+  const jsonRes = runCli(invocation, [...baseArgs, '--format', 'json'])
   const summary = JSON.parse(jsonRes.stdout)
-  const mdRes = runCli(invocation, ['check', '--root', root, '--format', 'markdown'])
+  const mdRes = runCli(invocation, [...baseArgs, '--format', 'markdown'])
   const markdown = mdRes.stdout
 
   appendOutput(process.env.GITHUB_OUTPUT, [

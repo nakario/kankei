@@ -27,9 +27,9 @@
     },
     {
       "path": "docs/adapters.md",
-      "revision": "sha256:87970afe0910acecdbd5d70b6975dda8fe428b9cddacb0ef798a4198071fabd4",
+      "revision": "sha256:083d5a9dbb6aefe66cb0821455750aee4eebbc1b2971b82547e4397414973de3",
       "format": "markdown",
-      "size": 6560
+      "size": 7293
     },
     {
       "path": "docs/lsp.md",
@@ -117,9 +117,9 @@
     },
     {
       "path": "src/cli.ts",
-      "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
+      "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
       "format": "typescript",
-      "size": 14367
+      "size": 14323
     }
   ],
   "anchors": [
@@ -738,9 +738,9 @@
       "label": "kankei capture",
       "binding": {
         "kind": "text",
-        "revision": "sha256:87970afe0910acecdbd5d70b6975dda8fe428b9cddacb0ef798a4198071fabd4",
-        "start": 2908,
-        "end": 2922,
+        "revision": "sha256:083d5a9dbb6aefe66cb0821455750aee4eebbc1b2971b82547e4397414973de3",
+        "start": 3419,
+        "end": 3433,
         "exact": "kankei capture",
         "prefix": "l compilers or language servers. For full type-checked references outside static coverage, use `",
         "suffix": "` or VS Code's language-provider capture commands.\n\n## Optional Configuration (`kankei.config.js"
@@ -754,12 +754,12 @@
       "label": "kankei check",
       "binding": {
         "kind": "text",
-        "revision": "sha256:87970afe0910acecdbd5d70b6975dda8fe428b9cddacb0ef798a4198071fabd4",
-        "start": 4877,
-        "end": 4889,
+        "revision": "sha256:083d5a9dbb6aefe66cb0821455750aee4eebbc1b2971b82547e4397414973de3",
+        "start": 5388,
+        "end": 5400,
         "exact": "kankei check",
         "prefix": " the same format preserve path and IDs automatically.\n\nFor large repositories and agent hooks, `",
-        "suffix": " --fast` (also used by `kankei hook` and MCP `check_drift({ fast: true })`) inspects only files "
+        "suffix": " --fast` (also used by `kankei hook`, the GitHub Action by default, and MCP `check_drift({ fast:"
       },
       "status": "resolved"
     },
@@ -770,12 +770,12 @@
       "label": "kankei hook",
       "binding": {
         "kind": "text",
-        "revision": "sha256:87970afe0910acecdbd5d70b6975dda8fe428b9cddacb0ef798a4198071fabd4",
-        "start": 4913,
-        "end": 4924,
+        "revision": "sha256:083d5a9dbb6aefe66cb0821455750aee4eebbc1b2971b82547e4397414973de3",
+        "start": 5424,
+        "end": 5435,
         "exact": "kankei hook",
         "prefix": "Ds automatically.\n\nFor large repositories and agent hooks, `kankei check --fast` (also used by `",
-        "suffix": "` and MCP `check_drift({ fast: true })`) inspects only files referenced by durable links first"
+        "suffix": "`, the GitHub Action by default, and MCP `check_drift({ fast: true })`) inspects only files refe"
       },
       "status": "resolved"
     },
@@ -786,9 +786,9 @@
       "label": "kankei review",
       "binding": {
         "kind": "text",
-        "revision": "sha256:87970afe0910acecdbd5d70b6975dda8fe428b9cddacb0ef798a4198071fabd4",
-        "start": 5885,
-        "end": 5898,
+        "revision": "sha256:083d5a9dbb6aefe66cb0821455750aee4eebbc1b2971b82547e4397414973de3",
+        "start": 6618,
+        "end": 6631,
         "exact": "kankei review",
         "prefix": "rifted Markdown/text anchor (<= 16 KiB), you can explicitly invoke a local Ollama model:\n\n```sh\n",
         "suffix": "\nkankei suggest <ANCHOR_ID> --model <LOCAL_MODEL>\nkankei review\n```\n\nOnly `suggest` contacts `12"
@@ -802,9 +802,9 @@
       "label": "kankei suggest",
       "binding": {
         "kind": "text",
-        "revision": "sha256:87970afe0910acecdbd5d70b6975dda8fe428b9cddacb0ef798a4198071fabd4",
-        "start": 5899,
-        "end": 5913,
+        "revision": "sha256:083d5a9dbb6aefe66cb0821455750aee4eebbc1b2971b82547e4397414973de3",
+        "start": 6632,
+        "end": 6646,
         "exact": "kankei suggest",
         "prefix": "n/text anchor (<= 16 KiB), you can explicitly invoke a local Ollama model:\n\n```sh\nkankei review\n",
         "suffix": " <ANCHOR_ID> --model <LOCAL_MODEL>\nkankei review\n```\n\nOnly `suggest` contacts `127.0.0.1:11434/a"
@@ -1618,7 +1618,7 @@
       "label": "if (cmd === 'hook')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
         "start": 5956,
         "end": 5975,
         "exact": "if (cmd === 'hook')",
@@ -1634,7 +1634,7 @@
       "label": "if (cmd === 'install')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
         "start": 6073,
         "end": 6095,
         "exact": "if (cmd === 'install')",
@@ -1650,7 +1650,7 @@
       "label": "if (cmd === 'uninstall')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
         "start": 6633,
         "end": 6657,
         "exact": "if (cmd === 'uninstall')",
@@ -1666,7 +1666,7 @@
       "label": "if (cmd === 'doctor')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
         "start": 6905,
         "end": 6926,
         "exact": "if (cmd === 'doctor')",
@@ -1682,9 +1682,9 @@
       "label": "case 'init':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 8010,
-        "end": 8022,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 7966,
+        "end": 7978,
         "exact": "case 'init':",
         "prefix": "nostics.map((d) => '\\n! ' + d.path + ' ' + d.message).join(''),\n    )\n  }\n\n  switch (cmd) {\n    ",
         "suffix": " {\n      arity(0)\n      const initResult = initLinkbase(ws)\n      const g = await indexWorkspace"
@@ -1698,9 +1698,9 @@
       "label": "case 'mcp':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 9038,
-        "end": 9049,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 8994,
+        "end": 9005,
         "exact": "case 'mcp':",
         "prefix": "me\" --note \"why\"',\n          '  kankei check --strict',\n        ].join('\\n'),\n      )\n    }\n    ",
         "suffix": "\n      arity(0)\n      return serveMcp(ws)\n    case 'sync':\n      arity(0)\n      return summarize"
@@ -1714,9 +1714,9 @@
       "label": "case 'lsp':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 9200,
-        "end": 9211,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 9156,
+        "end": 9167,
         "exact": "case 'lsp':",
         "prefix": "c':\n      arity(0)\n      return summarize(await indexWorkspace(ws, { syncLinkbase: true }))\n    ",
         "suffix": "\n      arity(0)\n      return serveLsp(ws)\n    case 'capture': {\n      const delimiter = process."
@@ -1730,9 +1730,9 @@
       "label": "case 'capture':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 9257,
-        "end": 9272,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 9213,
+        "end": 9228,
         "exact": "case 'capture':",
         "prefix": "space(ws, { syncLinkbase: true }))\n    case 'lsp':\n      arity(0)\n      return serveLsp(ws)\n    ",
         "suffix": " {\n      const delimiter = process.argv.indexOf('--')\n      if (delimiter < 0 || args.length < 3"
@@ -1746,9 +1746,9 @@
       "label": "case 'serve':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 9636,
-        "end": 9649,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 9592,
+        "end": 9605,
         "exact": "case 'serve':",
         "prefix": "second, args.slice(2))\n      writeLinkbase(ws, ws.load())\n      return show(captured)\n    }\n    ",
         "suffix": "\n      arity(0)\n      return serve(ws)\n    case 'index':\n      arity(0)\n      return summarize(a"
@@ -1762,9 +1762,9 @@
       "label": "case 'index':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 9692,
-        "end": 9705,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 9648,
+        "end": 9661,
         "exact": "case 'index':",
         "prefix": ")\n      return show(captured)\n    }\n    case 'serve':\n      arity(0)\n      return serve(ws)\n    ",
         "suffix": "\n      arity(0)\n      return summarize(await indexWorkspace(ws))\n    case 'check': {\n      arity"
@@ -1778,9 +1778,9 @@
       "label": "case 'check':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 9774,
-        "end": 9787,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 9730,
+        "end": 9743,
         "exact": "case 'check':",
         "prefix": "serve(ws)\n    case 'index':\n      arity(0)\n      return summarize(await indexWorkspace(ws))\n    ",
         "suffix": " {\n      arity(0)\n      if (v.format && !['text', 'json', 'markdown'].includes(v.format))\n      "
@@ -1794,9 +1794,9 @@
       "label": "case 'links':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 10652,
-        "end": 10665,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 10608,
+        "end": 10621,
         "exact": "case 'links':",
         "prefix": "(list, () => list.map((a) => [a.id, a.status, a.kind, desc(a)].join(' ')).join('\\n'))\n    }\n    ",
         "suffix": " {\n      arity(0, 1)\n      if ((v.in && v.out) || (!first && (v.in || v.out))) fail('usage', '--"
@@ -1810,9 +1810,9 @@
       "label": "case 'link':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 11259,
-        "end": 11271,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 11215,
+        "end": 11227,
         "exact": "case 'link':",
         "prefix": "v.rel)\n      return show(list, () => list.map((l) => renderLink(l, byId)).join('\\n'))\n    }\n    ",
         "suffix": " {\n      arity(3)\n      if (!ws.hasIndex()) await indexWorkspace(ws)\n      const owner: DurableO"
@@ -1826,9 +1826,9 @@
       "label": "case 'review':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 11968,
-        "end": 11982,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 11924,
+        "end": 11938,
         "exact": "case 'review':",
         "prefix": "g) => remove(g, first))\n      writeLinkbase(ws, ws.load())\n      return show(removed)\n    }\n    ",
         "suffix": " {\n      arity(0)\n      const g = ws.load(),\n        r = review(g),\n        map = new Map(g.anch"
@@ -1842,9 +1842,9 @@
       "label": "case 'accept':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 12991,
-        "end": 13005,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 12947,
+        "end": 12961,
         "exact": "case 'accept':",
         "prefix": " map) + '  token ' + token),\n          ].join('\\n') || 'No pending reviews.',\n      )\n    }\n    ",
         "suffix": "\n    case 'rebind': {\n      arity(3)\n      const updated = await ws.update((g) => {\n        cons"
@@ -1858,9 +1858,9 @@
       "label": "case 'confirm':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 13380,
-        "end": 13395,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 13336,
+        "end": 13351,
         "exact": "case 'confirm':",
         "prefix": "t, second, to)\n      })\n      writeLinkbase(ws, ws.load())\n      return show(updated)\n    }\n    ",
         "suffix": "\n    case 'retire': {\n      arity(2)\n      const updated = await ws.update((g) =>\n        decide"
@@ -1874,9 +1874,9 @@
       "label": "case 'suggest':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 13636,
-        "end": 13651,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 13592,
+        "end": 13607,
         "exact": "case 'suggest':",
         "prefix": "wedBy: v.by }),\n      )\n      writeLinkbase(ws, ws.load())\n      return show(updated)\n    }\n    ",
         "suffix": "\n      arity(1)\n      return show(await suggest(ws, first, v.model ?? ''))\n    case 'export': {\n"
@@ -1890,9 +1890,9 @@
       "label": "case 'export':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 13730,
-        "end": 13744,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 13686,
+        "end": 13700,
         "exact": "case 'export':",
         "prefix": "  case 'suggest':\n      arity(1)\n      return show(await suggest(ws, first, v.model ?? ''))\n    ",
         "suffix": " {\n      arity(0)\n      const g = ws.load()\n      return show(v.all ? g : portable(g))\n    }\n   "
@@ -1906,9 +1906,9 @@
       "label": "case 'import':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:beb941f382aacc01890a2cf9f7c156f0744cbf58807a16f2773a9eb010331a43",
-        "start": 13841,
-        "end": 13855,
+        "revision": "sha256:e86cbcbde03d83e9ed728852d4592bf18e7b095856c46c8f98d423ac400d1543",
+        "start": 13797,
+        "end": 13811,
         "exact": "case 'import':",
         "prefix": "{\n      arity(0)\n      const g = ws.load()\n      return show(v.all ? g : portable(g))\n    }\n    ",
         "suffix": " {\n      arity(1)\n      if (!ws.hasIndex()) await indexWorkspace(ws)\n      const result = await "
@@ -2285,7 +2285,8 @@
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "Adapters docs explain `kankei check` fast path"
+      "note": "Updated docs/adapters.md to note GitHub Action --fast default and advisory diagnostics behavior",
+      "reviewedBy": "agent"
     },
     {
       "id": "l_abca9d0e-cafd-40ff-9fe1-98bf5d13d30f",
@@ -2294,7 +2295,8 @@
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "Adapters docs reference `kankei hook` subcommand"
+      "note": "Updated docs/adapters.md Behavior on Edits paragraph referencing kankei hook",
+      "reviewedBy": "agent"
     },
     {
       "id": "l_d2d3d6b9-b1ff-46e4-ab8c-e2f62b59bfb6",

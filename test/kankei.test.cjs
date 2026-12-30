@@ -1116,5 +1116,154 @@ test('multi-agent plugin bundle manifests are valid, consistent, and synced with
   )
 })
 
+test('strict check and markdown report ignore unrelated advisory diagnostics while still gating link drift', async (t) => {
+  const f = fixture(t, {
+    'docs.md': '# API\n\nReturns total.\n',
+    'other.md': 'Broken [ref](does-not-exist.md).\n',
+    'app.ts': 'export function total(x: number) { return x + 1 }\n',
+  })
+  assert.equal(runCli(f.root, ['init']).status, 0)
+  assert.equal(runCli(f.root, ['link', 'docs.md::Returns total.', 'explains', 'app.ts::total']).status, 0)
+
+  // Full scan sees unrelated diagnostic in other.md, yet strict check exits 0 and drifted=false.
+  const fullClean = runCli(f.root, ['check', '--strict', '--json'])
+  assert.equal(fullClean.status, 0, fullClean.stderr)
+  const fullJson = JSON.parse(fullClean.stdout)
+  assert.equal(fullJson.drifted, false)
+  assert.equal(fullJson.diagnostics, 1)
+
+  const mdClean = runCli(f.root, ['check', '--format', 'markdown'])
+  assert.equal(mdClean.status, 0)
+  assert(mdClean.stdout.includes('All Links Verified'))
+
+  // Editing linked code still fails strict check with exit 2.
+  f.write('app.ts', 'export function total(x: number) { return x + 2 }\n')
+  const drifted = runCli(f.root, ['check', '--strict', '--json'])
+  assert.equal(drifted.status, 2)
+  assert.equal(JSON.parse(drifted.stdout).drifted, true)
+  assert.equal(JSON.parse(drifted.stdout).pendingLinks, 1)
+})
+
+test('Markdown #heading fingerprints detect section body changes without false positives on sibling sections', async (t) => {
+  const f = fixture(t, {
+    'guide.md': '# Guide\n\n## Auth\n\nUses Bearer tokens.\n\n- Scope A\n- Scope B\n\n## Billing\n\nBilled monthly.\n',
+    'auth.ts': 'export function verify() { return true }\n',
+  })
+  assert.equal(runCli(f.root, ['init']).status, 0)
+  assert.equal(runCli(f.root, ['link', 'guide.md::#auth', 'explains', 'auth.ts::verify']).status, 0)
+
+  // Editing sibling section ## Billing must NOT trigger drift on ## Auth.
+  f.write('guide.md', '# Guide\n\n## Auth\n\nUses Bearer tokens.\n\n- Scope A\n- Scope B\n\n## Billing\n\nBilled annually.\n')
+  const sibling = runCli(f.root, ['check', '--fast', '--strict', '--json'])
+  assert.equal(sibling.status, 0, sibling.stdout)
+  assert.equal(JSON.parse(sibling.stdout).pendingLinks, 0)
+
+  // Editing body inside ## Auth (heading text unchanged) MUST trigger drift.
+  f.write('guide.md', '# Guide\n\n## Auth\n\nUses OAuth2 tokens.\n\n- Scope A\n- Scope B\n\n## Billing\n\nBilled annually.\n')
+  const bodyEdit = runCli(f.root, ['check', '--fast', '--strict', '--json'])
+  assert.equal(bodyEdit.status, 2)
+  const bodyJson = JSON.parse(bodyEdit.stdout)
+  assert.equal(bodyJson.pendingAnchors, 0)
+  assert.equal(bodyJson.pendingLinks, 1)
+
+  // Confirming the relation updates the heading fingerprint so subsequent checks pass.
+  assert.equal(runCli(f.root, ['index']).status, 0)
+  const rev = JSON.parse(runCli(f.root, ['review', '--json']).stdout)
+  assert.equal(rev.links.length, 1)
+  assert.equal(runCli(f.root, ['confirm', rev.links[0].link.id, rev.links[0].token]).status, 0)
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+
+  // Inserting a new bullet under ## Auth MUST trigger drift again.
+  f.write('guide.md', '# Guide\n\n## Auth\n\nUses OAuth2 tokens.\n\n- Scope C\n- Scope A\n- Scope B\n\n## Billing\n\nBilled annually.\n')
+  const listInsert = runCli(f.root, ['check', '--fast', '--strict', '--json'])
+  assert.equal(listInsert.status, 2)
+  assert.equal(JSON.parse(listInsert.stdout).pendingLinks, 1)
+})
+
+test('adjacent list insertions trigger drift on prose selections without false positives on separated paragraphs', async (t) => {
+  const f = fixture(t, {
+    'README.md': '#### Minimum API\n\n- v2: API 21\n- v1: API 19\n\nUnrelated note.\n',
+    'app.ts': 'export function minApi() { return 21 }\n',
+  })
+  assert.equal(runCli(f.root, ['init']).status, 0)
+  assert.equal(runCli(f.root, ['link', 'README.md::L3-L4', 'explains', 'app.ts::minApi']).status, 0)
+
+  // Editing unrelated paragraph separated by a blank line must stay clean.
+  f.write('README.md', '#### Minimum API\n\n- v2: API 21\n- v1: API 19\n\nUpdated unrelated note.\n')
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+
+  // Prepending a new bullet directly above the linked list block MUST trigger drift.
+  f.write('README.md', '#### Minimum API\n\n- v3: API 24\n- v2: API 21\n- v1: API 19\n\nUpdated unrelated note.\n')
+  const prepended = runCli(f.root, ['check', '--fast', '--strict', '--json'])
+  assert.equal(prepended.status, 2)
+  assert.equal(JSON.parse(prepended.stdout).pendingLinks, 1)
+})
+
+test('RST and AsciiDoc parse multi-line paragraphs and section headings with #heading locators', async (t) => {
+  const f = fixture(t, {
+    'docs.rst': 'Teardown\n--------\n\nLine one of a wrapped\nparagraph that ends here.\n\nOther\n-----\n\nUntouched.\n',
+    'spec.adoc': '== Config\n\nFirst line of adoc\nsecond line.\n\n== Other\n\nKeep.\n',
+    'app.py': 'def teardown():\n    return 1\n',
+  })
+  assert.equal(runCli(f.root, ['init']).status, 0)
+
+  // RST wrapped paragraph is extracted as a single paragraph anchor.
+  const rstAnchors = JSON.parse(runCli(f.root, ['anchors', '--path', 'docs.rst', '--kind', 'paragraph', '--json']).stdout)
+  const wrapped = rstAnchors.find((a) => a.binding.exact.includes('Line one'))
+  assert(wrapped)
+  assert(wrapped.binding.exact.includes('paragraph that ends here.'))
+
+  // Both #heading locators and full paragraph anchors work for .rst and .adoc.
+  assert.equal(runCli(f.root, ['link', 'docs.rst::#teardown', 'explains', 'app.py::teardown']).status, 0)
+  assert.equal(runCli(f.root, ['link', 'spec.adoc::#config', 'explains', 'app.py::teardown']).status, 0)
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+
+  // Editing the second line of the RST paragraph under Teardown triggers drift.
+  f.write('docs.rst', 'Teardown\n--------\n\nLine one of a wrapped\nparagraph that changed.\n\nOther\n-----\n\nUntouched.\n')
+  const rstDrift = runCli(f.root, ['check', '--fast', '--strict', '--json'])
+  assert.equal(rstDrift.status, 2)
+  assert.equal(JSON.parse(rstDrift.stdout).pendingLinks, 1)
+
+  // Editing the second line under AsciiDoc == Config triggers drift.
+  f.write('docs.rst', 'Teardown\n--------\n\nLine one of a wrapped\nparagraph that ends here.\n\nOther\n-----\n\nUntouched.\n')
+  f.write('spec.adoc', '== Config\n\nFirst line of adoc\nsecond line edited.\n\n== Other\n\nKeep.\n')
+  const adocDrift = runCli(f.root, ['check', '--fast', '--strict', '--json'])
+  assert.equal(adocDrift.status, 2)
+  assert.equal(JSON.parse(adocDrift.stdout).pendingLinks, 1)
+})
+
+test('non-function top-level declarations across Go, TS, Rust, Python, and Java are extracted and detect drift', async (t) => {
+  const { ws, index, link, write } = fixture(t, {
+    'events.go': 'package ev\nvar EventTypes = []string{"review"}\nconst MaxEvents = 5\ntype Event struct { Name string }\n',
+    'snippets.ts': 'export const INLINE = "v1"\nexport enum Mode { Fast, Safe }\n',
+    'cfg.rs': 'pub const DEFAULT_PORT: u16 = 8080;\npub struct Config { pub port: u16 }\npub enum Kind { A, B }\n',
+    'app.py': 'DEFAULT_TIMEOUT = 30\nclass Service:\n    def run(self):\n        return 1\n',
+    'ListWrapper.java': 'public class ListWrapper {\n  public static final int MIN_API = 21;\n  public int size() { return 0; }\n}\n',
+    'docs.md': 'Go events.\n\nTS inline.\n\nRust port.\n\nPy timeout.\n\nJava list.\n\nJava min api.\n',
+  })
+  const api = require('../dist/core.cjs')
+  await index()
+
+  const lGo = await link('docs.md::Go events.', 'explains', 'events.go::EventTypes')
+  const lTs = await link('docs.md::TS inline.', 'explains', 'snippets.ts::INLINE')
+  const lRs = await link('docs.md::Rust port.', 'explains', 'cfg.rs::DEFAULT_PORT')
+  const lPy = await link('docs.md::Py timeout.', 'explains', 'app.py::DEFAULT_TIMEOUT')
+  const lJavaCls = await link('docs.md::Java list.', 'explains', 'ListWrapper.java::ListWrapper')
+  const lJavaConst = await link('docs.md::Java min api.', 'explains', 'ListWrapper.java::MIN_API')
+
+  // Modify each non-function declaration (including adding a new method to Java class).
+  write('events.go', 'package ev\nvar EventTypes = []string{"review", "comment"}\nconst MaxEvents = 5\ntype Event struct { Name string }\n')
+  write('snippets.ts', 'export const INLINE = "v2"\nexport enum Mode { Fast, Safe }\n')
+  write('cfg.rs', 'pub const DEFAULT_PORT: u16 = 9090;\npub struct Config { pub port: u16 }\npub enum Kind { A, B }\n')
+  write('app.py', 'DEFAULT_TIMEOUT = 60\nclass Service:\n    def run(self):\n        return 1\n')
+  write('ListWrapper.java', 'public class ListWrapper {\n  public static final int MIN_API = 24;\n  public int size() { return 0; }\n  public void sort() {}\n}\n')
+
+  const after = await index()
+  for (const l of [lGo, lTs, lRs, lPy, lJavaCls, lJavaConst]) {
+    assert.equal(api.findLink(after, l.id).status, 'review', `Expected review for ${l.id}`)
+  }
+  assert.equal(api.validateWorkspace(ws, after), true)
+})
+
 
 

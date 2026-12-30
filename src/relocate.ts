@@ -114,6 +114,19 @@ function relocateSelection(a: Anchor, doc: Document): Anchor {
   return pending(a, 'Original text no longer found', similarLines(doc, old))
 }
 
+function proseBlockContext(b: TextBinding) {
+  const pre = b.prefix.replace(/\r\n/g, '\n').split('\n')
+  const suf = b.suffix.replace(/\r\n/g, '\n').split('\n')
+  const sameBefore = pre.at(-1) ?? ''
+  const sameAfter = suf[0] ?? ''
+  // Capture immediately adjacent non-blank lines within the same contiguous block (list/paragraph/table)
+  // so prepending or appending a bullet/line inside the block triggers review without false-flagging
+  // unrelated paragraphs separated by blank lines.
+  const prevBlock = sameBefore === '' && pre.length >= 2 ? pre.at(-2)!.trim() : ''
+  const nextBlock = sameAfter === '' && suf.length >= 2 ? suf[1]!.trim() : ''
+  return [sameBefore, sameAfter, prevBlock, nextBlock].join('\0')
+}
+
 function matchDocument(
   doc: Document,
   previous: Anchor[],
@@ -128,8 +141,18 @@ function matchDocument(
     b.id = a.id
     assigned.add(b)
     matched.add(a.id)
-    if (a.fingerprint && a.fingerprint !== b.fingerprint && a.kind === 'definition') changed.add(a.id)
+    if (a.fingerprint && a.fingerprint !== b.fingerprint && (a.kind === 'definition' || a.kind === 'heading'))
+      changed.add(a.id)
     if (a.binding.kind === 'file' && a.binding.revision !== b.binding.revision) changed.add(a.id)
+    if (
+      doc.info.format === 'markdown' &&
+      a.kind === 'paragraph' &&
+      a.binding.kind === 'text' &&
+      b.binding.kind === 'text' &&
+      a.binding.revision !== b.binding.revision &&
+      proseBlockContext(a.binding) !== proseBlockContext(b.binding)
+    )
+      changed.add(a.id)
   }
   const key = (a: Anchor) => a.kind + '\0' + (a.binding.kind === 'text' ? a.binding.exact : shape(a.binding))
   const prior = group(old, key),
@@ -195,9 +218,7 @@ function matchDocument(
         a.binding.kind === 'text' &&
         updated.binding.kind === 'text'
       ) {
-        const lineContext = (b: TextBinding) =>
-          [b.prefix.split('\n').at(-1), b.suffix.split('\n')[0]].join('\0')
-        if (lineContext(a.binding) !== lineContext(updated.binding)) changed.add(a.id)
+        if (proseBlockContext(a.binding) !== proseBlockContext(updated.binding)) changed.add(a.id)
       }
       result.push(updated)
     }

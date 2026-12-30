@@ -181,9 +181,21 @@ const defTypes = [
   'method_declaration',
   'method_definition',
   'class_declaration',
+  'class_definition',
   'interface_declaration',
   'type_alias_declaration',
+  'enum_declaration',
   'variable_declarator',
+  'var_spec',
+  'const_spec',
+  'type_spec',
+  'const_item',
+  'static_item',
+  'struct_item',
+  'enum_item',
+  'trait_item',
+  'type_item',
+  'field_declaration',
 ]
 const scopeTypes = new Set([
   'class_declaration',
@@ -222,7 +234,8 @@ function scopeOf(n: SyntaxNode, lang: string): string | undefined {
   }
   let p = n.parent
   while (p) {
-    if (lang === 'java' && p.type === 'class_declaration') return field(p, 'name')?.text
+    if (lang === 'java' && ['class_declaration', 'interface_declaration', 'enum_declaration'].includes(p.type))
+      return field(p, 'name')?.text
     if (jsLike(lang) && p.type === 'class_declaration') {
       const cname = field(p, 'name')?.text
       return cname ? 'class:' + cname : undefined
@@ -242,10 +255,47 @@ function scopeOf(n: SyntaxNode, lang: string): string | undefined {
 }
 
 function directName(n: SyntaxNode, lang: string): SyntaxNode | null {
-  if (lang === 'java' && n.type !== 'method_declaration') return null
-  if (lang === 'go' && n.type === 'method_declaration') {
-    if (n.parent?.type !== 'source_file') return null
-    return symbolName(field(n, 'name'))
+  if (lang === 'java') {
+    if (n.type === 'method_declaration') {
+      return n.parent?.type === 'class_body' ? leafName(field(n, 'name')) : null
+    }
+    if (['class_declaration', 'interface_declaration', 'enum_declaration'].includes(n.type)) {
+      if (n.parent?.type !== 'program' && n.parent?.type !== 'class_body') return null
+      return symbolName(field(n, 'name'))
+    }
+    if (n.type === 'field_declaration') {
+      if (n.parent?.type !== 'class_body') return null
+      const mods = children(n).find((c) => c.type === 'modifiers')?.text ?? ''
+      if (!/\bstatic\b/.test(mods) || !/\bfinal\b/.test(mods)) return null
+      const decls = n.childrenForFieldName('declarator').filter(Boolean)
+      if (decls.length !== 1) return null
+      return leafName(field(decls[0]!, 'name'))
+    }
+    return null
+  }
+  if (lang === 'go') {
+    if (n.type === 'method_declaration') {
+      if (n.parent?.type !== 'source_file') return null
+      return symbolName(field(n, 'name'))
+    }
+    if (n.type === 'var_spec') {
+      const p = n.parent
+      const topVar =
+        (p?.type === 'var_declaration' && p.parent?.type === 'source_file') ||
+        (p?.type === 'var_spec_list' && p.parent?.type === 'var_declaration' && p.parent.parent?.type === 'source_file')
+      if (!topVar) return null
+      const names = n.childrenForFieldName('name').filter(Boolean)
+      return names.length === 1 ? leafName(names[0]!) : null
+    }
+    if (n.type === 'const_spec') {
+      if (n.parent?.type !== 'const_declaration' || n.parent.parent?.type !== 'source_file') return null
+      const names = n.childrenForFieldName('name').filter(Boolean)
+      return names.length === 1 ? leafName(names[0]!) : null
+    }
+    if (n.type === 'type_spec') {
+      if (n.parent?.type !== 'type_declaration' || n.parent.parent?.type !== 'source_file') return null
+      return symbolName(field(n, 'name'))
+    }
   }
   if (n.type === 'method_definition') {
     if (!jsLike(lang) || n.parent?.type !== 'class_body') return null
@@ -253,24 +303,47 @@ function directName(n: SyntaxNode, lang: string): SyntaxNode | null {
     if (!id || id.text === 'constructor') return null
     return id
   }
-  if (['class_declaration', 'interface_declaration', 'type_alias_declaration'].includes(n.type)) {
+  if (['class_declaration', 'interface_declaration', 'type_alias_declaration', 'enum_declaration'].includes(n.type)) {
     if (!jsLike(lang)) return null
     let parent = n.parent
     if (parent?.type === 'export_statement') parent = parent.parent
     if (!parent || !top.has(parent.type)) return null
     return symbolName(field(n, 'name'))
   }
-  if (lang === 'rust' && n.type === 'function_item' && n.parent?.type === 'declaration_list') {
-    if (n.parent.parent?.type === 'impl_item') return leafName(field(n, 'name'))
-    return null
+  if (lang === 'rust') {
+    if (n.type === 'function_item' && n.parent?.type === 'declaration_list') {
+      if (n.parent.parent?.type === 'impl_item') return leafName(field(n, 'name'))
+      return null
+    }
+    if (['const_item', 'static_item', 'struct_item', 'enum_item', 'trait_item', 'type_item'].includes(n.type)) {
+      if (n.parent?.type === 'source_file') return symbolName(field(n, 'name'))
+      if (
+        ['const_item', 'type_item'].includes(n.type) &&
+        n.parent?.type === 'declaration_list' &&
+        n.parent.parent?.type === 'impl_item'
+      )
+        return symbolName(field(n, 'name'))
+      return null
+    }
   }
+  if (lang === 'python') {
+    if (n.type === 'class_definition') {
+      let parent = n.parent
+      if (parent?.type === 'decorated_definition') parent = parent.parent
+      return parent?.type === 'module' ? leafName(field(n, 'name')) : null
+    }
+    if (n.type === 'assignment') {
+      if (n.parent?.type !== 'expression_statement' || n.parent.parent?.type !== 'module') return null
+      return leafName(field(n, 'left'))
+    }
+  }
+  if (n.type === 'assignment') return null
+  if (['var_spec', 'const_spec', 'type_spec', 'const_item', 'static_item', 'struct_item', 'enum_item', 'trait_item', 'type_item', 'field_declaration', 'class_definition'].includes(n.type))
+    return null
   let parent = n.parent
   if (n.type === 'variable_declarator') {
-    if (
-      !jsLike(lang) ||
-      !['arrow_function', 'function_expression'].includes(field(n, 'value')?.type ?? '')
-    )
-      return null
+    if (!jsLike(lang) || !field(n, 'value')) return null
+    if (!['lexical_declaration', 'variable_declaration'].includes(parent?.type ?? '')) return null
     parent = parent?.parent ?? null
   }
   if (['export_statement', 'decorated_definition'].includes(parent?.type ?? ''))

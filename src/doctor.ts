@@ -272,7 +272,7 @@ export async function runDoctor(args: RunDoctorArgs = {}): Promise<DoctorReport>
       drift.pendingAnchors = s.pendingAnchors
       drift.pendingLinks = s.pendingLinks
       drift.diagnostics = s.diagnostics
-      drift.clean = s.pendingAnchors === 0 && s.pendingLinks === 0 && s.diagnostics === 0
+      drift.clean = s.pendingAnchors === 0 && s.pendingLinks === 0
       if (!drift.clean) {
         issues.push(
           `Workspace has pending drift (${s.pendingAnchors} anchor(s), ${s.pendingLinks} relation(s), ${s.diagnostics} diagnostic(s)).`,

@@ -21,6 +21,10 @@ inputs:
     description: GitHub token used to post or update PR comments and fetch release assets
     required: false
     default: ${{ github.token }}
+  fast:
+    description: Inspect only linked files first (falls back to full scan on file moves)
+    required: false
+    default: 'true'
   version:
     description: Optional Kankei release tag (e.g. v0.4.0) when running from a tagged release without bundled dist/
     required: false
@@ -28,7 +32,7 @@ inputs:
 
 outputs:
   drifted:
-    description: "'true' if any pending anchors, pending relations, or diagnostics were found"
+    description: "'true' if any pending anchors or pending relations were found"
     value: ${{ steps.check.outputs.drifted }}
   pending-anchors:
     description: Number of anchors requiring location review
@@ -49,6 +53,7 @@ runs:
         INPUT_ROOT: ${{ inputs.root }}
         INPUT_FAIL_ON_DRIFT: ${{ inputs.fail-on-drift }}
         INPUT_COMMENT: ${{ inputs.comment }}
+        INPUT_FAST: ${{ inputs.fast }}
         INPUT_VERSION: ${{ inputs.version }}
         GITHUB_TOKEN: ${{ inputs.github-token }}
       run: node "${{ github.action_path }}/scripts/action.mjs"
