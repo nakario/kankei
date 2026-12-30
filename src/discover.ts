@@ -1,0 +1,1167 @@
+import { execFileSync } from 'node:child_process'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { Anchor, Graph, TextBinding, durable } from './model'
+import { Document } from './document'
+import { Workspace } from './storage'
+import { isTestFile } from './adapters'
+import { slug } from './prose'
+import { locate } from './actions'
+import { indexWorkspace } from './relocate'
+import { inspectAllTargets, resolveCommandSpec } from './install'
+
+export type DiscoveryLayer = 'tokens' | 'references' | 'git-cochange'
+
+export type DiscoverOptions = {
+  limit?: number
+  minScore?: number
+  pathPrefix?: string
+  useGit?: boolean
+  gitCommits?: number
+  includeExisting?: boolean
+  homeDir?: string
+  platform?: NodeJS.Platform
+}
+
+export type DiscoverCandidate = {
+  from: string
+  rel: 'explains' | 'specifies'
+  to: string
+  docPath: string
+  codePath: string
+  docLabel: string
+  codeLabel: string
+  docExcerpt: string
+  codeExcerpt: string
+  score: number
+  confidence: 'high' | 'medium'
+  layers: DiscoveryLayer[]
+  reasons: string[]
+  suggestedNote: string
+}
+
+export type DetectedAgentSummary = {
+  id: string
+  displayName: string
+  configured: boolean
+}
+
+export type DiscoverReport = {
+  mode: 'starter' | 'expand'
+  existingDurableLinks: number
+  scannedDocs: number
+  scannedCode: number
+  gitCommitsScanned: number
+  totalCandidates: number
+  candidates: DiscoverCandidate[]
+  detectedAgents: DetectedAgentSummary[]
+}
+
+const CODE_FORMATS = new Set(['python', 'typescript', 'tsx', 'javascript', 'go', 'rust', 'java'])
+const DOC_EXT_RE = /\.(md|markdown|mdx|rst|adoc)$/i
+const MANIFEST_NAMES = new Set(['pom.xml', 'pyproject.toml', 'package.json', 'cargo.toml', 'go.mod', 'action.yml'])
+
+const EXCLUDED_DOC_RE =
+  /(^|\/)(changelog|changes|history|releases|release[-_]?notes|news|license|copying|third[-_]?party[-_]?notices|notice|authors|code_of_conduct|contributing|pull_request_template|issue_template)(\.[^/]*)?$/i
+const EXCLUDED_LOCALE_RE =
+  /(^|\/)(?:docs?|i18n|l10n)\/(?:[a-z]{2,3}-[A-Z]{2}|[a-z]{2}\/|zh-[A-Za-z0-9]+\/)/
+const EXCLUDED_FIXTURE_RE =
+  /(^|\/)(?:__fixtures__|fixtures|testdata|mdtest|snapshots?|benchmarks?|bench|playground|evals?|blog)\//i
+const EXCLUDED_CODE_RE =
+  /(^|\/)(?:examples?|demos?|benchmarks?|bench|fixtures|__fixtures__|testdata|playground|mocks?|__mocks__|evals?)\//i
+
+const GENERIC_ENV_TOKENS = new Set([
+  'UTF_8',
+  'UTF_16',
+  'ISO_8859',
+  'HTTP_OK',
+  'NODE_ENV',
+  'NODE_OPTIONS',
+  'CI_COMMIT',
+  'GITHUB_TOKEN',
+  'GITHUB_ACTIONS',
+  'GITHUB_REF',
+  'GITHUB_SHA',
+  'GITHUB_WORKSPACE',
+  'GITHUB_OUTPUT',
+  'GITHUB_EVENT_PATH',
+  'GITHUB_STEP_SUMMARY',
+  'GITHUB_REPOSITORY',
+  'GITHUB_API_URL',
+  'RUNNER_TEMP',
+  'HOME_DIR',
+  'MAX_VALUE',
+  'MIN_VALUE',
+  'PULL_REQUEST',
+  'OPEN_SOURCE',
+  'MIT_LICENSE',
+  'APACHE_LICENSE',
+  'README_MD',
+  'TODO_FIX',
+  'EXIT_CODE',
+  'STATUS_CODE',
+  'ERROR_CODE',
+  'CONTENT_TYPE',
+  'USER_AGENT',
+  'LOCAL_HOST',
+  'TRUE_FALSE',
+  'KEY_VALUE',
+  'LINE_NUMBER',
+  'FILE_PATH',
+  'API_KEY',
+  'SECRET_KEY',
+  'ACCESS_TOKEN',
+])
+
+const GENERIC_FLAGS = new Set([
+  '--help',
+  '--version',
+  '--verbose',
+  '--quiet',
+  '--debug',
+  '--output',
+  '--input',
+  '--force',
+  '--json',
+  '--format',
+  '--config',
+  '--file',
+  '--all',
+  '--yes',
+  '--no-color',
+  '--color',
+  '--dry-run',
+  '--watch',
+  '--port',
+  '--host',
+  '--root',
+  '--cwd',
+  '--dir',
+  '--path',
+  '--name',
+  '--type',
+  '--mode',
+  '--target',
+  '--check',
+  '--fix',
+  '--init',
+  '--list',
+  '--info',
+  '--warn',
+  '--error',
+  '--silent',
+  '--stdin',
+  '--stdout',
+  '--stderr',
+  '--save',
+  '--save-dev',
+  '--global',
+  '--local',
+  '--prod',
+  '--dev',
+  '--test',
+  '--only',
+  '--ignore',
+  '--include',
+  '--exclude',
+  '--filter',
+  '--limit',
+  '--offset',
+  '--sort',
+  '--reverse',
+])
+
+const DOTTED_BAD_EXT = /\.(?:md|markdown|mdx|rst|adoc|txt|json|ya?ml|toml|xml|html?|css|scss|svg|png|jpe?g|webp|gif|pdf|ts|tsx|js|jsx|mjs|cjs|py|pyi|go|rs|java|kt|c|cc|cpp|h|hpp|sh|bash|zsh|ps1|bat|cmd|lock|log|gz|tgz|zip|tar|vsix|jar|whl|exe|dll|so|dylib|com|org|net|io|dev|rs|app|edu|gov|gg|ai|co|me|info)$/i
+
+function isDiscoverDoc(rel: string): boolean {
+  if (!DOC_EXT_RE.test(rel)) return false
+  if (EXCLUDED_DOC_RE.test(rel)) return false
+  if (EXCLUDED_LOCALE_RE.test(rel)) return false
+  if (EXCLUDED_FIXTURE_RE.test(rel)) return false
+  // Skip locale README copies like README.ja.md / README.zh-CN.md when root README.md exists
+  if (/(^|\/)README\.[a-z]{2}(?:-[A-Za-z]{2,4})?\.md$/i.test(rel)) return false
+  return true
+}
+
+function isDiscoverCode(rel: string, format: string): boolean {
+  if (!CODE_FORMATS.has(format)) return false
+  if (isTestFile(rel)) return false
+  if (EXCLUDED_CODE_RE.test(rel)) return false
+  return true
+}
+
+function isManifestFile(rel: string): boolean {
+  const depth = rel.split('/').length
+  if (depth > 2) return false
+  return MANIFEST_NAMES.has(path.posix.basename(rel).toLowerCase())
+}
+
+function normalizePathPrefix(prefix?: string): string | undefined {
+  if (!prefix) return undefined
+  const clean = prefix.replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/+$/, '')
+  return clean || undefined
+}
+
+function matchesPrefix(rel: string, prefix?: string): boolean {
+  if (!prefix) return true
+  return rel === prefix || rel.startsWith(prefix + '/')
+}
+
+type DocUnit = {
+  key: string
+  path: string
+  anchor: Anchor
+  locator: string
+  label: string
+  startLine: number
+  endLine: number
+  text: string
+  excerpt: string
+  isHeading: boolean
+}
+
+type CodeUnit = {
+  key: string
+  path: string
+  anchor?: Anchor
+  locator: string
+  label: string
+  startLine: number
+  endLine: number
+  text: string
+  excerpt: string
+  isManifest: boolean
+}
+
+type TokenHit = {
+  token: string
+  kind: 'env' | 'dotted' | 'flag' | 'manifest'
+  weight: number
+}
+
+function lineIndexForChar(lines: number[], charOffset: number): number {
+  let lo = 0
+  let hi = lines.length - 1
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1
+    if (lines[mid] <= charOffset) lo = mid + 1
+    else hi = mid - 1
+  }
+  return Math.max(0, hi)
+}
+
+function byteToCharOffset(doc: Document, byteOffset: number): number {
+  const buf = doc.data
+  if (byteOffset <= 0) return 0
+  if (byteOffset >= buf.length) return doc.text.length
+  return buf.subarray(0, byteOffset).toString('utf8').length
+}
+
+function excerptOf(text: string, maxLen = 140): string {
+  const oneLine = text.replace(/\s+/g, ' ').trim()
+  return oneLine.length <= maxLen ? oneLine : oneLine.slice(0, maxLen - 1) + '…'
+}
+
+function lineRangeLocator(rel: string, startLine1: number, endLine1: number): string {
+  return startLine1 === endLine1 ? `${rel}::L${startLine1}` : `${rel}::L${startLine1}-L${endLine1}`
+}
+
+function buildDocUnits(ws: Workspace, g: Graph, docPaths: string[]): Map<string, DocUnit[]> {
+  const anchorsByPath = new Map<string, Anchor[]>()
+  for (const a of g.anchors) {
+    if (a.status !== 'resolved' || a.binding.kind !== 'text') continue
+    if (a.kind !== 'heading' && a.kind !== 'paragraph') continue
+    const list = anchorsByPath.get(a.path)
+    if (list) list.push(a)
+    else anchorsByPath.set(a.path, [a])
+  }
+
+  const unitsByPath = new Map<string, DocUnit[]>()
+  for (const p of docPaths) {
+    let doc: Document
+    try {
+      doc = ws.read(p)
+    } catch {
+      continue
+    }
+    const items = (anchorsByPath.get(p) ?? []).slice().sort((a, b) => {
+      const as = (a.binding as TextBinding).start
+      const bs = (b.binding as TextBinding).start
+      return as - bs
+    })
+    const headings = items.filter((a) => a.kind === 'heading')
+    const paragraphs = items.filter((a) => a.kind === 'paragraph')
+
+    // Compute heading section spans (from heading line until next heading line).
+    const headingInfos = headings.map((h, idx) => {
+      const b = h.binding as TextBinding
+      const startChar = byteToCharOffset(doc, b.start)
+      const startLine = lineIndexForChar(doc.lines, startChar)
+      const nextH = headings[idx + 1]
+      const endChar = nextH ? byteToCharOffset(doc, (nextH.binding as TextBinding).start) : doc.text.length
+      const endLine = Math.max(startLine, lineIndexForChar(doc.lines, Math.max(startChar, endChar - 1)))
+      const sectionText = doc.text.slice(startChar, endChar)
+      const sectionLines = endLine - startLine + 1
+      return { h, startChar, endChar, startLine, endLine, sectionText, sectionLines }
+    })
+
+    // Build slug uniqueness map for #heading locators.
+    const slugCounts = new Map<string, number>()
+    for (const hi of headingInfos) {
+      const s = slug(hi.h.label)
+      slugCounts.set(s, (slugCounts.get(s) ?? 0) + 1)
+    }
+
+    const units: DocUnit[] = []
+    const coveredRanges: [number, number][] = []
+
+    // Prefer focused section headings (not whole-file top titles, <= 50 lines) as units.
+    for (let idx = 0; idx < headingInfos.length; idx++) {
+      const hi = headingInfos[idx]
+      const isFileTopTitle = idx === 0 && hi.startLine <= 2 && hi.sectionLines > 20 && headingInfos.length > 1
+      if (isFileTopTitle || hi.sectionLines > 50 || hi.sectionText.length > 4000) continue
+      const sl = slug(hi.h.label)
+      const canUseHash = sl.length > 0 && (slugCounts.get(sl) ?? 0) === 1
+      const locator = canUseHash ? `${p}::#${sl}` : lineRangeLocator(p, hi.startLine + 1, hi.startLine + 1)
+      units.push({
+        key: `${p}\0h:${hi.h.id}`,
+        path: p,
+        anchor: hi.h,
+        locator,
+        label: hi.h.label,
+        startLine: hi.startLine + 1,
+        endLine: hi.endLine + 1,
+        text: hi.sectionText,
+        excerpt: excerptOf(hi.sectionText),
+        isHeading: true,
+      })
+      coveredRanges.push([hi.startChar, hi.endChar])
+    }
+
+    // Add paragraph units for content not inside a focused heading section (e.g. intro paragraphs or long sections).
+    for (const para of paragraphs) {
+      const b = para.binding as TextBinding
+      const startChar = byteToCharOffset(doc, b.start)
+      const endChar = byteToCharOffset(doc, b.end)
+      if (coveredRanges.some(([cs, ce]) => startChar >= cs && endChar <= ce)) continue
+      if (b.exact.trim().length < 20) continue
+      const startLine = lineIndexForChar(doc.lines, startChar)
+      const endLine = lineIndexForChar(doc.lines, Math.max(startChar, endChar - 1))
+      units.push({
+        key: `${p}\0p:${para.id}`,
+        path: p,
+        anchor: para,
+        locator: lineRangeLocator(p, startLine + 1, endLine + 1),
+        label: para.label,
+        startLine: startLine + 1,
+        endLine: endLine + 1,
+        text: b.exact,
+        excerpt: excerptOf(b.exact),
+        isHeading: false,
+      })
+    }
+
+    if (units.length) unitsByPath.set(p, units)
+  }
+
+  return unitsByPath
+}
+
+function buildCodeUnits(ws: Workspace, g: Graph, codePaths: string[], manifestPaths: string[]): Map<string, CodeUnit[]> {
+  const defsByPath = new Map<string, Anchor[]>()
+  for (const a of g.anchors) {
+    if (a.status !== 'resolved' || a.kind !== 'definition' || a.binding.kind !== 'text') continue
+    const list = defsByPath.get(a.path)
+    if (list) list.push(a)
+    else defsByPath.set(a.path, [a])
+  }
+
+  const unitsByPath = new Map<string, CodeUnit[]>()
+
+  for (const p of codePaths) {
+    let doc: Document
+    try {
+      doc = ws.read(p)
+    } catch {
+      continue
+    }
+    const defs = (defsByPath.get(p) ?? []).slice().sort((a, b) => {
+      return (a.binding as TextBinding).start - (b.binding as TextBinding).start
+    })
+    if (!defs.length) continue
+
+    const labelCounts = new Map<string, number>()
+    for (const d of defs) labelCounts.set(d.label, (labelCounts.get(d.label) ?? 0) + 1)
+
+    const units: CodeUnit[] = []
+    for (let i = 0; i < defs.length; i++) {
+      const d = defs[i]
+      const b = d.binding as TextBinding
+      const startChar = byteToCharOffset(doc, b.start)
+      const startLine = lineIndexForChar(doc.lines, startChar)
+      const lineStartChar = doc.lines[startLine] ?? startChar
+      const nextDef = defs[i + 1]
+      const rawEndChar = nextDef ? byteToCharOffset(doc, (nextDef.binding as TextBinding).start) : doc.text.length
+      // Cap each definition's text slice to avoid huge trailing gaps.
+      const maxEndLine = Math.min(doc.lines.length - 1, startLine + 160)
+      const cappedEndChar = Math.min(rawEndChar, doc.lineRange(maxEndLine).end)
+      const endChar = Math.max(byteToCharOffset(doc, b.end), cappedEndChar)
+      const endLine = lineIndexForChar(doc.lines, Math.max(lineStartChar, endChar - 1))
+      const slice = doc.text.slice(lineStartChar, endChar)
+      const uniqueLabel = (labelCounts.get(d.label) ?? 0) === 1
+      const locator = uniqueLabel ? `${p}::${d.label}` : d.id
+      const firstLine = doc.text.slice(doc.lineRange(startLine).start, doc.lineRange(startLine).end)
+      units.push({
+        key: `${p}\0d:${d.id}`,
+        path: p,
+        anchor: d,
+        locator,
+        label: d.label,
+        startLine: startLine + 1,
+        endLine: endLine + 1,
+        text: slice,
+        excerpt: excerptOf(firstLine),
+        isManifest: false,
+      })
+    }
+    if (units.length) unitsByPath.set(p, units)
+  }
+
+  for (const p of manifestPaths) {
+    let doc: Document
+    try {
+      doc = ws.read(p)
+    } catch {
+      continue
+    }
+    if (doc.data.length > 256 * 1024) continue
+    // Split manifest into focused ~25-line windows or keep whole if small.
+    const units: CodeUnit[] = []
+    const windowSize = 25
+    for (let start = 0; start < doc.lines.length; start += windowSize) {
+      const end = Math.min(doc.lines.length - 1, start + windowSize - 1)
+      const sOff = doc.lineRange(start).start
+      const eOff = doc.lineRange(end).end
+      const slice = doc.text.slice(sOff, eOff)
+      if (!slice.trim()) continue
+      units.push({
+        key: `${p}\0m:${start + 1}-${end + 1}`,
+        path: p,
+        locator: lineRangeLocator(p, start + 1, end + 1),
+        label: `${path.posix.basename(p)} (L${start + 1}-L${end + 1})`,
+        startLine: start + 1,
+        endLine: end + 1,
+        text: slice,
+        excerpt: excerptOf(slice),
+        isManifest: true,
+      })
+    }
+    if (units.length) unitsByPath.set(p, units)
+  }
+
+  return unitsByPath
+}
+
+function extractContractTokens(text: string, isManifest: boolean): TokenHit[] {
+  const seen = new Map<string, TokenHit>()
+  const add = (token: string, kind: TokenHit['kind'], weight: number) => {
+    const prev = seen.get(token)
+    if (!prev || prev.weight < weight) seen.set(token, { token, kind, weight })
+  }
+
+  // 1. Environment variables & UPPER_SNAKE constants
+  for (const m of text.matchAll(/\b([A-Z][A-Z0-9]{1,}(?:_[A-Z0-9]+)+)\b/g)) {
+    const tok = m[1]
+    if (tok.length < 6 || tok.length > 64) continue
+    if (GENERIC_ENV_TOKENS.has(tok)) continue
+    if (/^[A-Z]_[A-Z]$/.test(tok)) continue
+    const ctx = text.slice(Math.max(0, (m.index ?? 0) - 32), (m.index ?? 0) + tok.length + 16)
+    const envBoost = /\b(?:env|environ|getenv|var_os|process\.env|config\[)/i.test(ctx) ? 1.0 : 0
+    add(tok, 'env', 4.5 + envBoost)
+  }
+
+  // 2. Namespaced / dotted domain identifiers (event types, config keys, error codes)
+  for (const m of text.matchAll(/(?<![/@\w-])([a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*){2,})\b/g)) {
+    const tok = m[1]
+    if (tok.length < 10 || tok.length > 96) continue
+    if (DOTTED_BAD_EXT.test(tok)) continue
+    if (/^(?:www|http|https|docs|api|github|gitlab|npmjs|pypi|crates|maven|org\.apache|java\.lang|java\.util|std\.|node\.|self\.|this\.)/.test(tok))
+      continue
+    add(tok, 'dotted', 5.0)
+  }
+
+  // 3. CLI flags (--some-flag)
+  for (const m of text.matchAll(/(?<![a-zA-Z0-9_-])(--[a-z][a-z0-9-]{2,})\b/g)) {
+    const tok = m[1]
+    if (tok.length < 5 || tok.length > 48) continue
+    if (GENERIC_FLAGS.has(tok)) continue
+    add(tok, 'flag', 3.4)
+  }
+
+  // 4. Build / platform compatibility markers (e.g. Android API level, requires-python, engines.node)
+  if (/android[\s_-]*api[\s_-]*level/i.test(text)) {
+    add('compat:android-api-level', 'manifest', isManifest ? 4.5 : 4.2)
+  }
+  if (/(?:requires[-_ ]python|minimum python|python\s*>=\s*3\.\d+)/i.test(text)) {
+    add('compat:requires-python', 'manifest', isManifest ? 3.8 : 3.5)
+  }
+  if (/(?:rust-version|msrv|minimum supported rust)/i.test(text)) {
+    add('compat:rust-msrv', 'manifest', isManifest ? 4.0 : 3.8)
+  }
+
+  return [...seen.values()]
+}
+
+type DocRef = {
+  symbol: string
+  qualifier?: string
+  weight: number
+  kind: string
+}
+
+const GENERIC_IDENT_WORDS = new Set([
+  'config',
+  'default',
+  'options',
+  'params',
+  'result',
+  'status',
+  'output',
+  'input',
+  'client',
+  'server',
+  'request',
+  'response',
+  'handler',
+  'context',
+  'logger',
+  'format',
+  'parser',
+  'render',
+  'create',
+  'update',
+  'delete',
+  'remove',
+  'insert',
+  'select',
+  'search',
+  'filter',
+  'export',
+  'import',
+  'module',
+  'plugin',
+  'target',
+  'source',
+  'object',
+  'string',
+  'number',
+  'boolean',
+  'method',
+  'return',
+  'errors',
+  'readme',
+])
+
+const QUALIFIED_IGNORE_QUAL = new Set(['import', 'self', 'this', 'super', 'window', 'document', 'process', 'console', 'math', 'object', 'array', 'string', 'number', 'promise'])
+const QUALIFIED_IGNORE_SYM = new Set([
+  'json',
+  'yaml',
+  'yml',
+  'toml',
+  'xml',
+  'html',
+  'css',
+  'scss',
+  'md',
+  'mdx',
+  'rst',
+  'adoc',
+  'txt',
+  'ts',
+  'tsx',
+  'js',
+  'jsx',
+  'mjs',
+  'cjs',
+  'py',
+  'go',
+  'rs',
+  'java',
+  'sh',
+  'lock',
+  'log',
+  'csv',
+  'sql',
+  'png',
+  'jpg',
+  'jpeg',
+  'webp',
+  'svg',
+  'meta',
+  'env',
+])
+
+function extractDocReferences(text: string): DocRef[] {
+  const refs: DocRef[] = []
+  const seen = new Set<string>()
+  const push = (symbol: string, qualifier: string | undefined, weight: number, kind: string) => {
+    const key = `${qualifier ?? ''}\0${symbol}`
+    if (seen.has(key)) return
+    seen.add(key)
+    refs.push({ symbol, qualifier, weight, kind })
+  }
+
+  // Sphinx / RST roles: :meth:`.Flask.teardown_appcontext`, :func:`~pkg.fn`, :class:`.App`, :data:`FOO`
+  for (const m of text.matchAll(/:(?:meth|func|class|data|attr|exc|obj):`~?\.?([A-Za-z_][A-Za-z0-9_.]*)`/g)) {
+    const parts = m[1].split('.')
+    const sym = parts.at(-1)!
+    const qual = parts.length >= 2 ? parts.at(-2) : undefined
+    if (sym.length >= 3) push(sym, qual, 4.4, 'rst-role')
+  }
+
+  // Javadoc {@link Class#method}
+  for (const m of text.matchAll(/\{@link\s+([A-Za-z_][A-Za-z0-9_.]*)(?:#([A-Za-z_][A-Za-z0-9_]*))?/g)) {
+    if (m[2]) push(m[2], m[1].split('.').at(-1), 4.4, 'javadoc-link')
+    else if (m[1]) push(m[1].split('.').at(-1)!, undefined, 3.8, 'javadoc-link')
+  }
+
+  // Qualified backtick references: `Class.method`, `Struct::method`, `Class#method`
+  for (const m of text.matchAll(/(?<![`\\])`([A-Za-z_][A-Za-z0-9_]*)(?:\.|::|#)([A-Za-z_][A-Za-z0-9_]+)(?:\(\))?`(?!`)/g)) {
+    const qual = m[1]
+    const sym = m[2]
+    if (sym.length < 3) continue
+    if (GENERIC_IDENT_WORDS.has(sym.toLowerCase())) continue
+    if (QUALIFIED_IGNORE_QUAL.has(qual.toLowerCase()) || QUALIFIED_IGNORE_SYM.has(sym.toLowerCase())) continue
+    push(sym, qual, 4.1, 'qualified-ref')
+  }
+
+  // High-signal standalone backtick identifiers (must contain `_` or camelCase transition, len >= 6)
+  for (const m of text.matchAll(/(?<![`\\])`([A-Za-z_][A-Za-z0-9_]{5,})(?:\(\))?`(?!`)/g)) {
+    const sym = m[1]
+    if (GENERIC_IDENT_WORDS.has(sym.toLowerCase())) continue
+    const hasStructure = sym.includes('_') || /[a-z][A-Z]/.test(sym)
+    if (!hasStructure) continue
+    // Skip ALL_CAPS (already handled as Layer 1 env/constant tokens)
+    if (/^[A-Z0-9_]+$/.test(sym)) continue
+    push(sym, undefined, 3.3, 'symbol-mention')
+  }
+
+  return refs
+}
+
+type CochangeStat = {
+  count: number
+  weight: number
+  latestCommit: string
+}
+
+function mineGitCochange(
+  root: string,
+  docSet: Set<string>,
+  codeSet: Set<string>,
+  maxCommits: number,
+): { commitsScanned: number; pairs: Map<string, CochangeStat> } {
+  const pairs = new Map<string, CochangeStat>()
+  let raw: string
+  try {
+    raw = execFileSync(
+      'git',
+      ['log', '-n', String(maxCommits), '--no-merges', '--name-only', '--format=COMMIT:%H'],
+      { cwd: root, encoding: 'utf8', timeout: 5000, maxBuffer: 8 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] },
+    )
+  } catch {
+    return { commitsScanned: 0, pairs }
+  }
+
+  const chunks = raw.split(/^COMMIT:/m).slice(1)
+  if (chunks.length < 2) return { commitsScanned: chunks.length, pairs }
+
+  for (const chunk of chunks) {
+    const lines = chunk.split(/\r?\n/)
+    const sha = lines[0]?.trim()
+    if (!sha) continue
+    const files = lines.slice(1).map((l) => l.trim()).filter(Boolean)
+    if (files.length < 2 || files.length > 15) continue
+    const docs = files.filter((f) => docSet.has(f))
+    const codes = files.filter((f) => codeSet.has(f))
+    if (!docs.length || !codes.length || docs.length > 4 || codes.length > 6) continue
+    const w = 1 / (docs.length * codes.length)
+    for (const d of docs) {
+      for (const c of codes) {
+        const key = `${d}\0${c}`
+        const prev = pairs.get(key)
+        if (prev) {
+          prev.count++
+          prev.weight += w
+        } else {
+          pairs.set(key, { count: 1, weight: w, latestCommit: sha })
+        }
+      }
+    }
+  }
+  return { commitsScanned: chunks.length, pairs }
+}
+
+function parseHunkNewLines(root: string, sha: string, relPath: string): number[] {
+  try {
+    const out = execFileSync('git', ['show', '--unified=0', '--format=', sha, '--', relPath], {
+      cwd: root,
+      encoding: 'utf8',
+      timeout: 3000,
+      maxBuffer: 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+    const nums: number[] = []
+    for (const m of out.matchAll(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/gm)) {
+      const start = Number(m[1])
+      const count = m[2] === undefined ? 1 : Number(m[2])
+      if (start > 0) nums.push(start, start + Math.max(0, count - 1))
+    }
+    return nums
+  } catch {
+    return []
+  }
+}
+
+function collectManifestPaths(ws: Workspace): string[] {
+  const found: string[] = []
+  const scanDir = (relDir: string, depth: number) => {
+    if (depth > 1) return
+    const abs = relDir ? path.join(ws.root, relDir) : ws.root
+    let entries: fs.Dirent[]
+    try {
+      entries = fs.readdirSync(abs, { withFileTypes: true })
+    } catch {
+      return
+    }
+    for (const ent of entries) {
+      if (ent.isSymbolicLink() || ent.name.startsWith('.')) continue
+      const rel = relDir ? `${relDir}/${ent.name}` : ent.name
+      if (ent.isFile() && isManifestFile(rel)) {
+        found.push(rel)
+      } else if (ent.isDirectory() && depth === 0 && !['node_modules', 'dist', 'build', 'target', 'vendor'].includes(ent.name)) {
+        scanDir(rel, depth + 1)
+      }
+    }
+  }
+  scanDir('', 0)
+  return found.sort()
+}
+
+function buildSuggestedNote(doc: DocUnit, code: CodeUnit, reasons: string[]): string {
+  const lead = reasons[0] ?? 'shared contract'
+  const shortDoc = doc.label.length > 52 ? doc.label.slice(0, 51) + '…' : doc.label
+  return `Keep ${path.posix.basename(doc.path)} (${shortDoc}) aligned with ${code.label} (${lead})`
+}
+
+function verifyLocator(ws: Workspace, g: Graph, locator: string, fallback?: string): string | undefined {
+  try {
+    locate(ws, g, locator)
+    return locator
+  } catch {
+    if (fallback) {
+      try {
+        locate(ws, g, fallback)
+        return fallback
+      } catch {
+        return undefined
+      }
+    }
+    return undefined
+  }
+}
+
+export async function discoverLinkCandidates(
+  ws: Workspace,
+  options: DiscoverOptions = {},
+): Promise<DiscoverReport> {
+  const limit = Math.max(1, Math.min(50, options.limit ?? 8))
+  const minScore = options.minScore ?? 3.0
+  const prefix = normalizePathPrefix(options.pathPrefix)
+  const useGit = options.useGit ?? true
+  const gitCommits = Math.max(10, Math.min(1000, options.gitCommits ?? 200))
+
+  const g: Graph = ws.hasIndex() ? ws.load() : await indexWorkspace(ws)
+
+  const durableLinks = g.links.filter((l) => durable(l) && l.status !== 'retired')
+  const byId = new Map(g.anchors.map((a) => [a.id, a]))
+  const existingFilePairs = new Set<string>()
+  const existingAnchorPairs = new Set<string>()
+  for (const l of durableLinks) {
+    const s = byId.get(l.source)
+    const t = byId.get(l.target)
+    if (!s || !t) continue
+    existingFilePairs.add(`${s.path}\0${t.path}`)
+    existingFilePairs.add(`${t.path}\0${s.path}`)
+    existingAnchorPairs.add(`${s.id}\0${t.id}`)
+    existingAnchorPairs.add(`${t.id}\0${s.id}`)
+  }
+
+  const allDocPaths = g.resources.map((r) => r.path).filter(isDiscoverDoc)
+  const allCodePaths = g.resources.filter((r) => isDiscoverCode(r.path, r.format)).map((r) => r.path)
+  const manifestPaths = collectManifestPaths(ws)
+
+  const docPaths = prefix ? allDocPaths.filter((p) => matchesPrefix(p, prefix) || allCodePaths.some((c) => matchesPrefix(c, prefix))) : allDocPaths
+  const codePaths = allCodePaths
+
+  const docUnitsByPath = buildDocUnits(ws, g, docPaths)
+  const codeUnitsByPath = buildCodeUnits(ws, g, codePaths, manifestPaths)
+
+  const docUnits: DocUnit[] = [...docUnitsByPath.values()].flat()
+  const codeUnits: CodeUnit[] = [...codeUnitsByPath.values()].flat()
+
+  // Candidate accumulator keyed by `${docUnit.key}\0${codeUnit.key}`
+  type Acc = {
+    doc: DocUnit
+    code: CodeUnit
+    score: number
+    layers: Set<DiscoveryLayer>
+    reasons: string[]
+    tokenWeights: number[]
+  }
+  const accMap = new Map<string, Acc>()
+  const getAcc = (doc: DocUnit, code: CodeUnit): Acc => {
+    const k = `${doc.key}\0${code.key}`
+    let acc = accMap.get(k)
+    if (!acc) {
+      acc = { doc, code, score: 0, layers: new Set(), reasons: [], tokenWeights: [] }
+      accMap.set(k, acc)
+    }
+    return acc
+  }
+
+  // ---- Layer 1: Shared high-entropy contract tokens ----
+  const docTokenIndex = new Map<string, { unit: DocUnit; hit: TokenHit }[]>()
+  for (const du of docUnits) {
+    for (const hit of extractContractTokens(du.text, false)) {
+      const bucket = docTokenIndex.get(hit.token)
+      if (bucket) bucket.push({ unit: du, hit })
+      else docTokenIndex.set(hit.token, [{ unit: du, hit }])
+    }
+  }
+  const codeTokenIndex = new Map<string, { unit: CodeUnit; hit: TokenHit }[]>()
+  for (const cu of codeUnits) {
+    for (const hit of extractContractTokens(cu.text, cu.isManifest)) {
+      const bucket = codeTokenIndex.get(hit.token)
+      if (bucket) bucket.push({ unit: cu, hit })
+      else codeTokenIndex.set(hit.token, [{ unit: cu, hit }])
+    }
+  }
+
+  for (const [token, dHits] of docTokenIndex) {
+    const cHits = codeTokenIndex.get(token)
+    if (!cHits || !cHits.length) continue
+    // Drop overly common tokens to preserve precision.
+    if (dHits.length > 10 || cHits.length > 8) continue
+    const idfDenom = Math.sqrt(dHits.length * cHits.length)
+    for (const d of dHits) {
+      for (const c of cHits) {
+        if (prefix && !matchesPrefix(d.unit.path, prefix) && !matchesPrefix(c.unit.path, prefix)) continue
+        const w = Math.max(d.hit.weight, c.hit.weight) / idfDenom
+        const acc = getAcc(d.unit, c.unit)
+        acc.layers.add('tokens')
+        acc.tokenWeights.push(w)
+        const label =
+          d.hit.kind === 'env'
+            ? `shared env/const ${token}`
+            : d.hit.kind === 'dotted'
+              ? `shared identifier ${token}`
+              : d.hit.kind === 'flag'
+                ? `shared CLI flag ${token}`
+                : `shared build constraint ${token.replace(/^compat:/, '')}`
+        if (acc.reasons.length < 4 && !acc.reasons.includes(label)) acc.reasons.push(label)
+      }
+    }
+  }
+
+  for (const acc of accMap.values()) {
+    if (!acc.tokenWeights.length) continue
+    acc.tokenWeights.sort((a, b) => b - a)
+    const primary = acc.tokenWeights[0]
+    const extra = acc.tokenWeights.slice(1, 5).reduce((s, v) => s + v * 0.45, 0)
+    acc.score += primary + extra
+  }
+
+  // ---- Layer 2: Format-aware cross-references + 1-hop internal resolution ----
+  const codeUnitsByName = new Map<string, CodeUnit[]>()
+  for (const cu of codeUnits) {
+    if (cu.isManifest) continue
+    const bucket = codeUnitsByName.get(cu.label)
+    if (bucket) bucket.push(cu)
+    else codeUnitsByName.set(cu.label, [cu])
+  }
+
+  // Build 1-hop syntax call index (caller definition -> callee CodeUnit) for public API -> internal helper expansion.
+  const codeUnitByAnchorId = new Map<string, CodeUnit>()
+  for (const cu of codeUnits) {
+    if (cu.anchor) codeUnitByAnchorId.set(cu.anchor.id, cu)
+  }
+
+  for (const du of docUnits) {
+    for (const ref of extractDocReferences(du.text)) {
+      const matches = codeUnitsByName.get(ref.symbol) ?? []
+      let resolved: CodeUnit[] = []
+      if (ref.qualifier) {
+        const qualLower = ref.qualifier.toLowerCase()
+        const qualified = matches.filter((cu) => {
+          const base = path.posix.basename(cu.path).toLowerCase()
+          const dir = path.posix.dirname(cu.path).toLowerCase()
+          return base.includes(qualLower) || dir.includes(qualLower) || cu.text.toLowerCase().includes(qualLower)
+        })
+        if (qualified.length >= 1 && qualified.length <= 2) resolved = qualified
+        else if (matches.length === 1) resolved = matches
+      } else if (matches.length === 1) {
+        resolved = matches
+      }
+
+      // 1-hop internal helper discovery (e.g. Flask.teardown_appcontext -> do_teardown_appcontext)
+      const expanded: { unit: CodeUnit; factor: number; note: string }[] = resolved.map((unit) => ({
+        unit,
+        factor: 1.0,
+        note: `${ref.kind} \`${ref.qualifier ? ref.qualifier + '.' : ''}${ref.symbol}\``,
+      }))
+      for (const direct of resolved) {
+        for (const candidateName of [`do_${ref.symbol}`, `_${ref.symbol}`, `${ref.symbol}_impl`]) {
+          for (const sibling of codeUnitsByName.get(candidateName) ?? []) {
+            if (sibling.path === direct.path || path.posix.dirname(sibling.path) === path.posix.dirname(direct.path)) {
+              expanded.push({
+                unit: sibling,
+                factor: 0.9,
+                note: `1-hop implementation of \`${ref.symbol}\` → \`${sibling.label}\``,
+              })
+            }
+          }
+        }
+      }
+      // If no direct definition was found (e.g. decorator registered in another mixin), still check `do_<symbol>`.
+      if (!resolved.length) {
+        const implMatches = codeUnitsByName.get(`do_${ref.symbol}`) ?? []
+        if (implMatches.length === 1) {
+          expanded.push({
+            unit: implMatches[0],
+            factor: 0.95,
+            note: `${ref.kind} \`${ref.symbol}\` → \`${implMatches[0].label}\``,
+          })
+        }
+      }
+
+      for (const item of expanded) {
+        if (prefix && !matchesPrefix(du.path, prefix) && !matchesPrefix(item.unit.path, prefix)) continue
+        const acc = getAcc(du, item.unit)
+        acc.layers.add('references')
+        acc.score += ref.weight * item.factor
+        if (acc.reasons.length < 4 && !acc.reasons.includes(item.note)) acc.reasons.push(item.note)
+      }
+    }
+  }
+
+  // ---- Layer 3: Git co-change mining ----
+  let gitCommitsScanned = 0
+  if (useGit) {
+    const docSet = new Set(allDocPaths)
+    const codeSet = new Set([...allCodePaths, ...manifestPaths])
+    const git = mineGitCochange(ws.root, docSet, codeSet, gitCommits)
+    gitCommitsScanned = git.commitsScanned
+
+    // 3A. Corroboration boost for Layer 1/2 candidates whose files co-changed in git history.
+    const coveredFilePairs = new Set<string>()
+    for (const acc of accMap.values()) {
+      const pairKey = `${acc.doc.path}\0${acc.code.path}`
+      coveredFilePairs.add(pairKey)
+      const stat = git.pairs.get(pairKey)
+      if (stat) {
+        acc.layers.add('git-cochange')
+        acc.score += Math.min(2.5, 1.0 + 0.6 * stat.weight)
+        acc.reasons.push(`git co-change (${stat.count} commit${stat.count > 1 ? 's' : ''})`)
+      }
+    }
+
+    // 3B. Standalone high-signal co-change pairs (>= 2 clean co-change commits, not yet covered by L1/L2).
+    const topStandalone = [...git.pairs.entries()]
+      .filter(([k, st]) => !coveredFilePairs.has(k) && st.count >= 2 && st.weight >= 0.4)
+      .sort((a, b) => b[1].weight - a[1].weight || b[1].count - a[1].count)
+      .slice(0, 6)
+
+    for (const [pairKey, stat] of topStandalone) {
+      const [dPath, cPath] = pairKey.split('\0')
+      if (prefix && !matchesPrefix(dPath, prefix) && !matchesPrefix(cPath, prefix)) continue
+      const dUnits = docUnitsByPath.get(dPath)
+      const cUnits = codeUnitsByPath.get(cPath)
+      if (!dUnits?.length || !cUnits?.length) continue
+
+      const dLines = parseHunkNewLines(ws.root, stat.latestCommit, dPath)
+      const cLines = parseHunkNewLines(ws.root, stat.latestCommit, cPath)
+      if (!dLines.length || !cLines.length) continue
+
+      const pickUnit = <T extends { startLine: number; endLine: number }>(units: T[], changedLines: number[]) => {
+        for (const ln of changedLines) {
+          const hit = units.find((u) => ln >= u.startLine && ln <= u.endLine)
+          if (hit) return hit
+        }
+        return undefined
+      }
+      const du = pickUnit(dUnits, dLines)
+      const cu = pickUnit(cUnits, cLines)
+      if (!du || !cu) continue
+      const acc = getAcc(du, cu)
+      acc.layers.add('git-cochange')
+      acc.score += Math.min(4.5, 2.4 + 0.8 * stat.weight)
+      acc.reasons.push(`git co-change (${stat.count} commits, latest ${stat.latestCommit.slice(0, 7)})`)
+    }
+  }
+
+  // ---- Precision filtering, deduplication, and diversity capping ----
+  const ranked = [...accMap.values()]
+    .filter((acc) => {
+      if (acc.score < minScore) return false
+      if (!options.includeExisting) {
+        if (existingFilePairs.has(`${acc.doc.path}\0${acc.code.path}`)) return false
+        if (acc.code.anchor && existingAnchorPairs.has(`${acc.doc.anchor.id}\0${acc.code.anchor.id}`)) return false
+      }
+      return true
+    })
+    .sort((a, b) => {
+      // Multi-layer corroborated candidates win ties first, then highest score, then deterministic path order.
+      if (Math.abs(b.score - a.score) > 0.05) return b.score - a.score
+      if (b.layers.size !== a.layers.size) return b.layers.size - a.layers.size
+      return a.doc.path.localeCompare(b.doc.path) || a.code.path.localeCompare(b.code.path)
+    })
+
+  // Deduplicate to at most 1 best candidate per (docPath, codePath) pair to prevent noisy spam.
+  const deduped: Acc[] = []
+  const seenFilePair = new Set<string>()
+  for (const acc of ranked) {
+    const pairKey = `${acc.doc.path}\0${acc.code.path}`
+    if (seenFilePair.has(pairKey)) continue
+    seenFilePair.add(pairKey)
+    deduped.push(acc)
+  }
+
+  // Diversity cap: at most 2 candidates per docPath and 2 per codePath unless --path is explicitly scoped.
+  const maxPerFile = prefix ? 4 : 2
+  const docCount = new Map<string, number>()
+  const codeCount = new Map<string, number>()
+  const selected: DiscoverCandidate[] = []
+
+  for (const acc of deduped) {
+    if (selected.length >= limit) break
+    const dc = docCount.get(acc.doc.path) ?? 0
+    const cc = codeCount.get(acc.code.path) ?? 0
+    if (dc >= maxPerFile || cc >= maxPerFile) continue
+
+    const fromFallback = lineRangeLocator(acc.doc.path, acc.doc.startLine, acc.doc.startLine)
+    const fromLoc = verifyLocator(ws, g, acc.doc.locator, fromFallback)
+    const toFallback = acc.code.anchor ? acc.code.anchor.id : acc.code.locator
+    const toLoc = verifyLocator(ws, g, acc.code.locator, toFallback)
+    if (!fromLoc || !toLoc) continue
+
+    docCount.set(acc.doc.path, dc + 1)
+    codeCount.set(acc.code.path, cc + 1)
+    const rounded = Math.round(acc.score * 100) / 100
+    selected.push({
+      from: fromLoc,
+      rel: acc.code.isManifest ? 'specifies' : 'explains',
+      to: toLoc,
+      docPath: acc.doc.path,
+      codePath: acc.code.path,
+      docLabel: acc.doc.label,
+      codeLabel: acc.code.label,
+      docExcerpt: acc.doc.excerpt,
+      codeExcerpt: acc.code.excerpt,
+      score: rounded,
+      confidence: rounded >= 4.2 || acc.layers.size >= 2 ? 'high' : 'medium',
+      layers: [...acc.layers],
+      reasons: acc.reasons,
+      suggestedNote: buildSuggestedNote(acc.doc, acc.code, acc.reasons),
+    })
+  }
+
+  // Detect installed AI coding agents so the CLI can encourage agent-assisted review & expansion.
+  const platform = options.platform ?? process.platform
+  const homeDir = options.homeDir ?? process.env.KANKEI_HOME ?? os.homedir()
+  const targets = inspectAllTargets('global', {
+    homeDir,
+    cwd: ws.root,
+    platform,
+    command: resolveCommandSpec(undefined, platform),
+  })
+  const detectedAgents: DetectedAgentSummary[] = targets
+    .filter((t) => t.id !== 'git' && t.installed)
+    .map((t) => ({
+      id: t.id,
+      displayName: t.displayName,
+      configured: !!(t.mcp && t.skill),
+    }))
+
+  return {
+    mode: durableLinks.length === 0 ? 'starter' : 'expand',
+    existingDurableLinks: durableLinks.length,
+    scannedDocs: allDocPaths.length,
+    scannedCode: allCodePaths.length + manifestPaths.length,
+    gitCommitsScanned,
+    totalCandidates: deduped.length,
+    candidates: selected,
+    detectedAgents,
+  }
+}
+
+export function formatDiscoverReport(report: DiscoverReport, options?: { applied?: number }): string {
+  const lines: string[] = []
+  const heading =
+    report.mode === 'starter'
+      ? `Kankei Discover — Starter Set (${report.candidates.length} of ${report.totalCandidates} high-signal candidates)`
+      : `Kankei Discover — Next Expansion Batch (${report.candidates.length} of ${report.totalCandidates} remaining candidates; ${report.existingDurableLinks} links active)`
+  lines.push(heading)
+  lines.push(
+    `Scanned ${report.scannedDocs} docs, ${report.scannedCode} code/config files` +
+      (report.gitCommitsScanned ? `, ${report.gitCommitsScanned} git commits` : ''),
+  )
+  lines.push('')
+
+  if (!report.candidates.length) {
+    lines.push('No additional high-confidence candidates matched the current filters.')
+    lines.push('Tip: lower --min-score, scope with --path <dir>, or ask your AI coding agent to propose semantic links via `kankei-bootstrap`.')
+    return lines.join('\n')
+  }
+
+  report.candidates.forEach((c, idx) => {
+    const toDisplay = c.to.startsWith('a_') ? `${c.codePath}::${c.codeLabel} [${c.to}]` : c.to
+    lines.push(
+      `${idx + 1}. [${c.confidence}, score ${c.score}] ${c.from} --${c.rel}--> ${toDisplay}`,
+    )
+    lines.push(`   Why: ${c.reasons.join(' · ')}`)
+    lines.push(`   Note: ${c.suggestedNote}`)
+  })
+
+  lines.push('')
+  const batchLabel = report.mode === 'starter' ? 'starter set' : 'expansion batch'
+  if (options?.applied !== undefined) {
+    lines.push(`Added ${options.applied} link(s) to .kankei/links.json.`)
+    lines.push('Verify with `kankei check --fast --strict`. Once these prove useful in PRs, run `kankei discover` again to expand coverage incrementally.')
+  } else {
+    if (report.detectedAgents.length) {
+      const names = report.detectedAgents.map((a) => a.displayName).join(', ')
+      const unconfigured = report.detectedAgents.filter((a) => !a.configured)
+      lines.push(`AI coding agent(s) detected (${names}) — recommended for review & refinement:`)
+      if (unconfigured.length) {
+        lines.push(`  1. Wire MCP & skill once: kankei install`)
+      }
+      lines.push(
+        `  • Ask your agent: "Run the kankei-bootstrap skill (discover_links) to review this ${batchLabel}, drop any noise, and link the best ones."`,
+      )
+      lines.push(`  • Or apply directly without review: kankei discover --apply --limit ${report.candidates.length}`)
+    } else {
+      lines.push(`Next steps:`)
+      lines.push(`  • Apply this ${batchLabel} directly: kankei discover --apply --limit ${report.candidates.length}`)
+      lines.push(`  • Or create individual links with: kankei link "<from>" explains "<to>" --note "..."`)
+    }
+    if (report.totalCandidates > report.candidates.length) {
+      lines.push(
+        `  • ${report.totalCandidates - report.candidates.length} more candidate(s) available later — start small and run \`kankei discover\` again once these prove useful.`,
+      )
+    }
+  }
+
+  return lines.join('\n')
+}

@@ -174,7 +174,8 @@ test('MCP stdio server handles initialize, tools/list, create_link, drift detect
   assert.equal(msgs1[0].result.serverInfo.name, 'kankei')
   assert.equal(msgs1[0].result.protocolVersion, '2025-03-26')
   assert.deepEqual(msgs1[1].result, {})
-  assert.equal(msgs1[2].result.tools.length, 10)
+  assert.equal(msgs1[2].result.tools.length, 11)
+  assert(msgs1[2].result.tools.some((t) => t.name === 'discover_links'))
   const createdLink = JSON.parse(msgs1[4].result.content[0].text)
   assert.equal(createdLink.owner, 'agent')
   assert.equal(createdLink.note, 'Initial agent link')
@@ -1263,6 +1264,107 @@ test('non-function top-level declarations across Go, TS, Rust, Python, and Java 
     assert.equal(api.findLink(after, l.id).status, 'review', `Expected review for ${l.id}`)
   }
   assert.equal(api.validateWorkspace(ws, after), true)
+})
+
+test('kankei discover proposes a concise high-signal starter set (Layers 1-3), supports progressive expansion, agent hints, and MCP discover_links', async (t) => {
+  const os = require('node:os')
+  const { execFileSync } = require('node:child_process')
+  const f = fixture(t, {
+    'docs/config.md':
+      '# Config\n\n## Cache Directory\n\nOverride the default cache location using `MYAPP_CACHE_DIR`.\n\n## Events\n\nEmits `com.myapp.order.created.v1` and `com.myapp.order.cancelled.v1` when orders change.\n',
+    'docs/auth.md': '# Auth\n\nCall `AuthClient.verifyToken` before accepting requests.\n',
+    'docs/teardown.rst': 'Teardown\n--------\n\nRegisters :meth:`.App.teardown_hook` callbacks.\n',
+    'docs/rules.md': '# Rules\n\nShipping fee is flat.\n',
+    'CHANGELOG.md': '# Changelog\n\nMentioned `MYAPP_CACHE_DIR` and `AuthClient.verifyToken`.\n',
+    'docs/ja-JP/config.md': '# Config\n\n## Cache Directory\n\nOverride with `MYAPP_CACHE_DIR`.\n',
+    'src/cache.ts': 'export function resolveCacheDir() { return process.env.MYAPP_CACHE_DIR || "/tmp" }\n',
+    'src/events.go': 'package events\nvar SupportedEvents = []string{"com.myapp.order.created.v1", "com.myapp.order.cancelled.v1"}\n',
+    'src/auth.ts': 'export class AuthClient {\n  verifyToken(t: string) { return t.length > 0 }\n}\n',
+    'src/app.py': 'class App:\n    def teardown_hook(self, fn): return fn\n    def do_teardown_hook(self): return True\n',
+    'src/rules.ts': 'export function shippingFee() { return 500 }\n',
+    'tests/cache.test.ts': 'export function testCache() { return process.env.MYAPP_CACHE_DIR }\n',
+  })
+
+  // Create real git co-change history (2 commits touching docs/rules.md + src/rules.ts together).
+  const git = (args) =>
+    execFileSync('git', args, {
+      cwd: f.root,
+      env: {
+        ...process.env,
+        GIT_AUTHOR_NAME: 'Test',
+        GIT_AUTHOR_EMAIL: 'test@example.com',
+        GIT_COMMITTER_NAME: 'Test',
+        GIT_COMMITTER_EMAIL: 'test@example.com',
+      },
+      stdio: 'ignore',
+    })
+  git(['init', '-q'])
+  git(['add', '.'])
+  git(['commit', '-q', '-m', 'initial'])
+  f.write('docs/rules.md', '# Rules\n\nShipping fee is flat $5.\n')
+  f.write('src/rules.ts', 'export function shippingFee() { return 500 }\n')
+  git(['add', 'docs/rules.md', 'src/rules.ts'])
+  git(['commit', '-q', '-m', 'update shipping rule 1'])
+  f.write('docs/rules.md', '# Rules\n\nShipping fee is flat $6.\n')
+  f.write('src/rules.ts', 'export function shippingFee() { return 600 }\n')
+  git(['add', 'docs/rules.md', 'src/rules.ts'])
+  git(['commit', '-q', '-m', 'update shipping rule 2'])
+
+  assert.equal(runCli(f.root, ['init']).status, 0)
+
+  // 1. Starter mode respects small --limit cap and filters out CHANGELOG, locale copies, and test files.
+  const fakeHome = fs.mkdtempSync(path.join(os.tmpdir(), 'kankei-discover-home-'))
+  t.after(() => fs.rmSync(fakeHome, { recursive: true, force: true }))
+  fs.mkdirSync(path.join(fakeHome, '.claude'), { recursive: true })
+  const env = { ...process.env, HOME: fakeHome, KANKEI_HOME: fakeHome }
+
+  const starterRes = runCliWithEnv(f.root, ['discover', '--limit', '2', '--json'], env)
+  assert.equal(starterRes.status, 0, starterRes.stderr)
+  const starter = JSON.parse(starterRes.stdout)
+  assert.equal(starter.mode, 'starter')
+  assert.equal(starter.candidates.length, 2)
+  assert(starter.totalCandidates >= 4, `Expected >=4 total candidates, got ${starter.totalCandidates}`)
+  assert(starter.gitCommitsScanned >= 3)
+  assert(starter.detectedAgents.some((a) => a.id === 'claude'))
+  for (const c of starter.candidates) {
+    assert(!c.docPath.includes('CHANGELOG'))
+    assert(!c.docPath.includes('ja-JP'))
+    assert(!c.codePath.includes('tests/'))
+  }
+
+  // Human-readable output recommends detected AI agent for review before applying.
+  const plainRes = runCliWithEnv(f.root, ['discover', '--limit', '2'], env)
+  assert.equal(plainRes.status, 0, plainRes.stderr)
+  assert(plainRes.stdout.includes('Claude Code'))
+  assert(plainRes.stdout.includes('kankei-bootstrap'))
+
+  // 2. Apply starter batch (2 links) -> links.json valid & clean.
+  const appliedRes = runCliWithEnv(f.root, ['discover', '--limit', '2', '--apply', '--json'], env)
+  assert.equal(appliedRes.status, 0, appliedRes.stderr)
+  const applied = JSON.parse(appliedRes.stdout)
+  assert.equal(applied.applied, 2)
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+
+  // 3. Running discover again enters expand mode and skips already-linked file pairs.
+  const expandRes = runCliWithEnv(f.root, ['discover', '--limit', '6', '--json'], env)
+  assert.equal(expandRes.status, 0, expandRes.stderr)
+  const expanded = JSON.parse(expandRes.stdout)
+  assert.equal(expanded.mode, 'expand')
+  assert.equal(expanded.existingDurableLinks, 2)
+  const appliedPairs = new Set(starter.candidates.map((c) => `${c.docPath}\0${c.codePath}`))
+  for (const c of expanded.candidates) {
+    assert(!appliedPairs.has(`${c.docPath}\0${c.codePath}`), 'Expand mode must skip already-linked pairs')
+  }
+  // Verify Layer 3 git co-change candidate surfaces for docs/rules.md <-> src/rules.ts.
+  const allFound = [...starter.candidates, ...expanded.candidates]
+  assert(allFound.some((c) => c.docPath === 'docs/rules.md' && c.codePath === 'src/rules.ts' && c.layers.includes('git-cochange')))
+  assert(allFound.some((c) => c.docPath === 'docs/config.md' && c.codePath === 'src/events.go'))
+
+  // 4. MCP discover_links returns structured candidates cleanly.
+  const api = require('../dist/core.cjs')
+  const mcpOut = await api.callMcpTool(f.ws, 'discover_links', { limit: 3 })
+  assert.equal(mcpOut.mode, 'expand')
+  assert(mcpOut.candidates.length >= 1 && mcpOut.candidates.length <= 3)
 })
 
 

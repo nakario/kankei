@@ -1,41 +1,46 @@
 ---
 name: kankei-bootstrap
-description: Bootstrap initial Kankei links in an existing repository by running kankei doctor, identifying high-value specs/docs/tests, proposing concise invariant links for approval, and committing .kankei/links.json.
+description: Bootstrap or incrementally expand Kankei links in a repository using discover_links (Layers 1-3) plus semantic AI review, starting with a small high-signal starter set and expanding only after value is proven.
 ---
 
-# Kankei Bootstrap Workflow
+# Kankei Bootstrap & Progressive Expansion Workflow
 
-Use this skill when setting up Kankei in a repository for the first time or expanding link coverage to undocumented subsystems.
+Use this skill when setting up Kankei in a repository for the first time, or when expanding link coverage after the initial starter links prove useful.
+
+**Core principle: start small and high-signal.** Never flood a repository with dozens or hundreds of speculative links on day one—review fatigue kills adoption. Aim for **5 to 8 high-confidence starter links** first, prove value on real PRs, and expand in small batches later.
 
 ## 1. Diagnose the Repository
 
 1. Run `kankei doctor --json` (or `kankei doctor`).
 2. If `workspace.initialized` is `false`, run `kankei init` to create `.kankei/links.json` and `.kankei/.gitignore` (keeping `.kankei/cache/` ignored and `.kankei/links.json` tracked without editing the root `.gitignore`).
-3. Review `suggestions.unlinkedDocs` and `suggestions.unlinkedTests` from the doctor report.
+3. Check whether `.kankei/links.json` already has active links:
+   - **0 links (`starter` mode)**: select a concise 5–8 link starter set across the repo's highest-impact contracts.
+   - **Existing links (`expand` mode)**: propose the next 5–8 unlinked invariants (optionally scoped to a user-chosen subsystem via `pathPrefix`).
 
-## 2. Discover High-Value Invariants
+## 2. Run Deterministic Discovery (`discover_links`) & Semantically Review Candidates
 
-Focus on **5 to 12 high-signal links** that prevent silent drift—never spam boilerplate or trivial getters:
+1. Call MCP `discover_links` (default `limit: 8`) — or run `kankei discover --json` — to gather precision-ranked candidates from:
+   - **Shared contract tokens**: env vars, namespaced event/config keys, CLI flags, build constraints.
+   - **Format-aware cross-references**: Sphinx/RST roles, Javadoc/Rustdoc/qualified backticks, and 1-hop internal implementations.
+   - **Git co-change history**: doc+code pairs that historically changed together in small commits.
+2. **Critically review every candidate yourself** by inspecting the actual doc section and code definition:
+   - **Drop false positives or trivial links** (e.g., coincidental token overlap, stale examples, boilerplate getters).
+   - **Verify anchor granularity**: prefer focused `#heading` sections (monitored via section-body fingerprints), specific claim paragraphs (`path::L10-L15`), and AST definitions (`path::symbol` including functions, classes, `var`/`const`/`struct`/`enum`). Avoid whole-file links unless truly appropriate.
+   - **Supplement with 1–3 semantic invariants** that static heuristics missed — especially behavioral assertions in docs (*"by default"*, *"does not support"*, *"minimum"*, *"always"*, *"in the following order"*). Use MCP `find_anchors` to confirm exact locators.
+   - **Rewrite each `note`** into a crisp, PR-reviewable contract statement (why drifting these two spans would break users).
 
-- **Business rules & pricing/auth/billing logic**: Spec paragraph or heading (`docs/...`) -> core implementation (`src/...::fnName`) with relation `explains` or `specifies`.
-- **Public API & CLI contracts**: README/protocol section -> entrypoint or handler function with relation `explains`.
-- **Critical verification suites**: Key test file or test function (`test/...`) -> target implementation with relation `verifies`.
-- **Visual/UI invariants**: Screenshot region (`docs/screen.png::xywh=x,y,w,h`) -> UI spec or component with relation `illustrates`.
+## 3. Present a Concise Review Table Before Writing
 
-Use MCP `find_anchors` (`path` or `query`) to verify exact anchor locators (`path::symbol`, `path::#heading`, `path::L10-L20`, or `path::unique quote`).
+Present a short table (**5–8 links**, never a wall of links) to the user before creating links (unless the user explicitly asked to apply directly):
 
-## 3. Propose Links Before Writing
-
-Present a concise table to the user before creating links (unless the user asked to proceed directly):
-
-| # | Source (`from`) | Relation | Target (`to`) | Note (why this invariant matters) |
+| # | Source (`from`) | Relation | Target (`to`) | Why / Contract (`note`) |
 | --- | --- | --- | --- | --- |
 
 For monorepos with multiple teams/domains, suggest `--shard <domain>` so links live in `.kankei/links/<domain>.json`.
 
-## 4. Create Links & Verify Zero Drift
+## 4. Apply Approved Links & Verify Zero Drift
 
-1. Call MCP `create_link` (or `kankei link ... --owner agent --note "..."`) for each approved link.
-2. Always include a concise, PR-reviewable `note` explaining what contract must stay aligned.
-3. Run MCP `check_drift` (`fast: true`) or `kankei check --strict` and verify 0 pending anchors and 0 pending relations.
-4. Remind the user to commit `.kankei/links.json` (and `.kankei/links/*.json` if sharded) plus `.kankei/.gitignore`, and optionally add the Kankei GitHub Action workflow.
+1. Call MCP `create_link` (or `kankei link ... --owner agent --note "..."`) ONLY for user-approved links.
+2. Run MCP `check_drift` (`fast: true`) or `kankei check --fast --strict` and verify 0 pending anchors and 0 pending relations.
+3. Remind the user to commit `.kankei/links.json` (and `.kankei/links/*.json` if sharded) plus `.kankei/.gitignore`, and optionally add the Kankei GitHub Action workflow.
+4. Note how to expand later: once these starter links prove useful on PRs, run `discover_links` (or `kankei discover --path <dir>`) again — already-linked pairs are automatically skipped so the next high-value batch surfaces cleanly.

@@ -3,9 +3,9 @@
   "resources": [
     {
       "path": "README.md",
-      "revision": "sha256:b7a90260d6e71a2fefc580c3a5a17745d7027754ebacc8f518045905c3fd4c10",
+      "revision": "sha256:3cd5dfaefc7cfaf4dd8d244525a5a0cb5b5160343374ddd4530ac790c0c94484",
       "format": "markdown",
-      "size": 12691
+      "size": 12912
     },
     {
       "path": "SECURITY.md",
@@ -39,9 +39,9 @@
     },
     {
       "path": "skills/kankei-bootstrap/SKILL.md",
-      "revision": "sha256:86c06ad5d353b1fe85eb222ddaf9bc0ad86099c6b38360bb8da9d42e5d656400",
+      "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
       "format": "markdown",
-      "size": 2575
+      "size": 3988
     },
     {
       "path": "skills/kankei/SKILL.md",
@@ -56,10 +56,16 @@
       "size": 18961
     },
     {
-      "path": "src/doctor.ts",
-      "revision": "sha256:6d1861b73ef72ada21412ae7af8b4c9c4427b4ca2f0c612ac92b4793cfd40b10",
+      "path": "src/discover.ts",
+      "revision": "sha256:b0194055a8e6c285ca7de3e21df004ac9a97758c413de23cd8ea59e95c120a22",
       "format": "typescript",
-      "size": 12919
+      "size": 40035
+    },
+    {
+      "path": "src/doctor.ts",
+      "revision": "sha256:25325eff92e73f02031f46884dd7649345dcfdbf4c6b44e1f7b82c35e008ef35",
+      "format": "typescript",
+      "size": 12957
     },
     {
       "path": "src/document.ts",
@@ -87,9 +93,9 @@
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:52a4b75f241a8bc7f80562b7b972907c5308ba8e6fce6ddab5ac88b9d69ef106",
+      "revision": "sha256:843aefaf81028fe82477d7450afd8e9f2ecccef2594e2ea591c5f803ff3189f8",
       "format": "typescript",
-      "size": 14984
+      "size": 17173
     },
     {
       "path": "src/relocate.ts",
@@ -111,9 +117,9 @@
     },
     {
       "path": "test/kankei.test.cjs",
-      "revision": "sha256:187e7627c21c7966071823acdf44e129e5fb608f03791b351dd3b57ccd0ebb1a",
+      "revision": "sha256:af9da4d02d6d2edee75a71ad9cbef5e1fa16a6f6e21969e2702115330e62e1a7",
       "format": "javascript",
-      "size": 58021
+      "size": 63800
     }
   ],
   "anchors": [
@@ -125,7 +131,7 @@
       "label": "GitHub Action (PR Drift Comments & CI Gate)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b7a90260d6e71a2fefc580c3a5a17745d7027754ebacc8f518045905c3fd4c10",
+        "revision": "sha256:3cd5dfaefc7cfaf4dd8d244525a5a0cb5b5160343374ddd4530ac790c0c94484",
         "start": 3943,
         "end": 3986,
         "exact": "GitHub Action (PR Drift Comments & CI Gate)",
@@ -142,14 +148,14 @@
       "label": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b7a90260d6e71a2fefc580c3a5a17745d7027754ebacc8f518045905c3fd4c10",
+        "revision": "sha256:3cd5dfaefc7cfaf4dd8d244525a5a0cb5b5160343374ddd4530ac790c0c94484",
         "start": 4774,
         "end": 4829,
         "exact": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
         "prefix": "ted and the drift is fixed, the existing comment is updated to **All Links Verified**.\n\n---\n\n## ",
         "suffix": "\n\nWire Kankei's MCP server, agent skill (`SKILL.md`), and automatic drift-check hooks into all d"
       },
-      "fingerprint": "sha256:65feedffd8ea78526d29e63af9cefbf109aa26e7e78a304a54328f00a86684c0"
+      "fingerprint": "sha256:8b6100285d730b402c7b4559133300819899d44cc05537c265f729795837ef1f"
     },
     {
       "id": "a_71639d46-2f96-4686-b590-bc7bccd05e8f",
@@ -159,9 +165,9 @@
       "label": "Two-Layer Storage & Large Repo Sharding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b7a90260d6e71a2fefc580c3a5a17745d7027754ebacc8f518045905c3fd4c10",
-        "start": 8674,
-        "end": 8713,
+        "revision": "sha256:3cd5dfaefc7cfaf4dd8d244525a5a0cb5b5160343374ddd4530ac790c0c94484",
+        "start": 8895,
+        "end": 8934,
         "exact": "Two-Layer Storage & Large Repo Sharding",
         "prefix": "::amount` <- `guide.md` <- `checkout.png` region + `notes.txt` verification checklist.\n\n---\n\n## ",
         "suffix": "\n\n| Layer | Path | Git | Contents |\n| --- | --- | --- | --- |\n| Canonical linkbase | `.kankei/li"
@@ -294,14 +300,31 @@
       "label": "1. Diagnose the Repository",
       "binding": {
         "kind": "text",
-        "revision": "sha256:86c06ad5d353b1fe85eb222ddaf9bc0ad86099c6b38360bb8da9d42e5d656400",
-        "start": 413,
-        "end": 439,
+        "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
+        "start": 744,
+        "end": 770,
         "exact": "1. Diagnose the Repository",
-        "prefix": "i in a repository for the first time or expanding link coverage to undocumented subsystems.\n\n## ",
+        "prefix": "nfidence starter links** first, prove value on real PRs, and expand in small batches later.\n\n## ",
         "suffix": "\n\n1. Run `kankei doctor --json` (or `kankei doctor`).\n2. If `workspace.initialized` is `false`, "
       },
-      "fingerprint": "sha256:dac24e8e7552a2ffe0324dfc30a5cc96205fcad63fe5ab2a87cf070ee212ad2b"
+      "fingerprint": "sha256:7d060dbfc414a84eab185e873757f1f3af70922e6731e0ac64f4abe935596f81"
+    },
+    {
+      "id": "a_d7b30448-c851-4262-8ee9-e029dc172c04",
+      "path": "skills/kankei-bootstrap/SKILL.md",
+      "kind": "heading",
+      "status": "resolved",
+      "label": "2. Run Deterministic Discovery (discover_links) & Semantically Review Candidates",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
+        "start": 1383,
+        "end": 1465,
+        "exact": "2. Run Deterministic Discovery (`discover_links`) & Semantically Review Candidates",
+        "prefix": " 5–8 unlinked invariants (optionally scoped to a user-chosen subsystem via `pathPrefix`).\n\n## ",
+        "suffix": "\n\n1. Call MCP `discover_links` (default `limit: 8`) — or run `kankei discover --json` — to g"
+      },
+      "fingerprint": "sha256:cb9aa442c287cf9517f5df95335f0c7eef17961e5cc68d63bd77591cb93cc36c"
     },
     {
       "id": "a_f048e00c-a463-4f6d-8fb2-dd18d6cbfbfb",
@@ -338,6 +361,23 @@
       "fingerprint": "sha256:9ee51ba768849bca35594c9911c4ad01db4656c096cf4898eae59ef5f6ca2673"
     },
     {
+      "id": "a_d7cdc13d-8c86-4a47-ace1-3f5af85e529e",
+      "path": "src/discover.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "discoverLinkCandidates",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b0194055a8e6c285ca7de3e21df004ac9a97758c413de23cd8ea59e95c120a22",
+        "start": 23392,
+        "end": 23414,
+        "exact": "discoverLinkCandidates",
+        "prefix": "atch {\n        return undefined\n      }\n    }\n    return undefined\n  }\n}\n\nexport async function ",
+        "suffix": "(\n  ws: Workspace,\n  options: DiscoverOptions = {},\n): Promise<DiscoverReport> {\n  const limit ="
+      },
+      "fingerprint": "sha256:ab6bc2a63cb755f9b44256a39b068c94e2907c8d0435e65072b3cbf7284641ae"
+    },
+    {
       "id": "a_837de79d-1236-4c75-a3c7-80c08f24b7f9",
       "path": "src/doctor.ts",
       "kind": "definition",
@@ -345,14 +385,14 @@
       "label": "runDoctor",
       "binding": {
         "kind": "text",
-        "revision": "sha256:6d1861b73ef72ada21412ae7af8b4c9c4427b4ca2f0c612ac92b4793cfd40b10",
+        "revision": "sha256:25325eff92e73f02031f46884dd7649345dcfdbf4c6b44e1f7b82c35e008ef35",
         "start": 5975,
         "end": 5984,
         "exact": "runDoctor",
         "prefix": "s: docs.slice(0, limit),\n    unlinkedTests: tests.slice(0, limit),\n  }\n}\n\nexport async function ",
         "suffix": "(args: RunDoctorArgs = {}): Promise<DoctorReport> {\n  const scopeRaw = args.scope ?? 'global'\n  "
       },
-      "fingerprint": "sha256:9a0b44fa33d129061ee48a8b660b1707e7fb1e1870e7c8eff26877a44782de4a"
+      "fingerprint": "sha256:3d0002a1419ca4b55f89e7c549dbbb23518d95b8d6320f6a0a1ac666ee9f29b8"
     },
     {
       "id": "a_a1d58f5f-6446-463a-8e8d-d564ec51ff3d",
@@ -447,14 +487,14 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:52a4b75f241a8bc7f80562b7b972907c5308ba8e6fce6ddab5ac88b9d69ef106",
-        "start": 7769,
-        "end": 7780,
+        "revision": "sha256:843aefaf81028fe82477d7450afd8e9f2ecccef2594e2ea591c5f803ff3189f8",
+        "start": 9163,
+        "end": 9174,
         "exact": "callMcpTool",
         "prefix": "> {\n  if (!ws.hasIndex()) return indexWorkspace(ws)\n  return ws.load()\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
       },
-      "fingerprint": "sha256:f62749f71d405133a020940c967f24b204e1ad01ced4503318fc3fbbeb4d4654"
+      "fingerprint": "sha256:c8f828e63299da621683f077232d25e7ad1b52e0602278d746e8198646d240f4"
     },
     {
       "id": "a_8f3f1d3d-33dd-478f-91ef-8dbfd3a8a8bd",
@@ -464,9 +504,9 @@
       "label": "handleMcpMessage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:52a4b75f241a8bc7f80562b7b972907c5308ba8e6fce6ddab5ac88b9d69ef106",
-        "start": 12354,
-        "end": 12370,
+        "revision": "sha256:843aefaf81028fe82477d7450afd8e9f2ecccef2594e2ea591c5f803ff3189f8",
+        "start": 14543,
+        "end": 14559,
         "exact": "handleMcpMessage",
         "prefix": "default:\n      fail('methodNotFound', 'Unknown MCP tool: ' + name)\n  }\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, line: string) {\n  let msg: any\n  try {\n    msg = JSON.parse(line)\n  } catch {\n  "
@@ -531,7 +571,7 @@
       "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:187e7627c21c7966071823acdf44e129e5fb608f03791b351dd3b57ccd0ebb1a"
+        "revision": "sha256:af9da4d02d6d2edee75a71ad9cbef5e1fa16a6f6e21969e2702115330e62e1a7"
       },
       "status": "resolved"
     }
@@ -554,7 +594,7 @@
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "evaluateHook now separates durable drift from advisory diagnostics while preserving all agent contracts",
+      "note": "Added kankei discover CLI and discover_links MCP tool under AI Coding Agents section in README.md; evaluateHook unchanged",
       "reviewedBy": "agent"
     },
     {
@@ -564,7 +604,7 @@
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "README agent setup section must match multi-agent installer targets",
+      "note": "Added kankei discover under AI Coding Agents section in README.md; installTarget unchanged",
       "reviewedBy": "agent"
     },
     {
@@ -648,13 +688,23 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_a9955a7c-5ef9-4794-b149-85280a40aca0",
+      "source": "a_d7b30448-c851-4262-8ee9-e029dc172c04",
+      "target": "a_d7cdc13d-8c86-4a47-ace1-3f5af85e529e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Bootstrap skill workflow must match discoverLinkCandidates starter/expand discovery behavior",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_224162b2-19dc-44c2-a381-8f8c3b0d435b",
       "source": "a_c734593e-d410-4047-8c52-3450a2e85d82",
       "target": "a_837de79d-1236-4c75-a3c7-80c08f24b7f9",
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "runDoctor now reports drift.clean based on pending anchors and relations separately from advisory diagnostics",
+      "note": "Updated runDoctor nextSteps and kankei-bootstrap skill section 1 for starter/expand discovery workflow",
       "reviewedBy": "agent"
     },
     {
@@ -664,7 +714,7 @@
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "MCP check_drift now gates drifted on pending anchors/relations while continuing to return diagnostics",
+      "note": "Added discover_links MCP tool to callMcpTool; daily drift workflow in kankei SKILL.md unchanged",
       "reviewedBy": "agent"
     },
     {
@@ -674,7 +724,7 @@
       "owner": "human",
       "rel": "verifies",
       "status": "active",
-      "note": "Added 5 regression tests in test/kankei.test.cjs for diagnostics separation, heading fingerprints, list insertions, RST/AsciiDoc, and non-function AST defs",
+      "note": "Added discover_links MCP test and updated tool count assertion to 11 in test/kankei.test.cjs",
       "reviewedBy": "agent"
     }
   ],

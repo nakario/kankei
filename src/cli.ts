@@ -20,6 +20,7 @@ import { serveMcp } from './mcp'
 import { runHookCommand } from './hook'
 import { formatInstallReport, runInstall, runUninstall } from './install'
 import { formatDoctorReport, runDoctor } from './doctor'
+import { discoverLinkCandidates, formatDiscoverReport } from './discover'
 import { suggest } from './suggest'
 import { indexWorkspace, reconcileWorkspace } from './relocate'
 import { initLinkbase, writeLinkbase } from './linkbase'
@@ -29,6 +30,8 @@ const help = `Kankei ${TOOL_VERSION} (format ${VERSION}) — Keep code, specs, a
 
 Core workflow:
   kankei init                          Initialize .kankei/ (links.json, .gitignore & index)
+  kankei discover [--limit N] [--min-score S] [--path DIR] [--no-git] [--apply] [--shard NAME]
+                                       Discover high-signal starter (or next expansion) doc↔code link candidates
   kankei install [--target LIST] [--scope global|local] [--hook stop|post-tool|both|none] [--git-hook] [--yes]
                                        Configure MCP, skill, and auto-check hooks for AI coding agents
   kankei uninstall [--target LIST] [--scope global|local] [--git-hook]
@@ -132,6 +135,11 @@ async function main() {
       yes: { type: 'boolean', short: 'y' },
       agent: { type: 'string' },
       event: { type: 'string' },
+      limit: { type: 'string' },
+      'min-score': { type: 'string' },
+      'no-git': { type: 'boolean' },
+      apply: { type: 'boolean' },
+      'include-existing': { type: 'boolean' },
     },
   })
   if (v.version) return console.log(TOOL_VERSION)
@@ -230,11 +238,48 @@ async function main() {
           '  · Indexed ' + s.files + ' files, ' + s.anchors + ' anchors, ' + s.links + ' active links',
           '',
           'Next steps:',
+          '  kankei discover  # Propose a small starter set of high-signal doc↔code links (AI agent review recommended)',
           '  kankei install   # Wire MCP, skill, and auto-check Stop hook into your AI coding agents',
           '  kankei link "docs/spec.md::unique quote" explains "src/app.ts::fnName" --note "why"',
           '  kankei check --strict',
         ].join('\n'),
       )
+    }
+    case 'discover': {
+      arity(0)
+      const limit = v.limit !== undefined ? Number(v.limit) : undefined
+      if (limit !== undefined && (!Number.isInteger(limit) || limit < 1 || limit > 50))
+        fail('usage', 'Expected --limit to be an integer between 1 and 50')
+      const minScore = v['min-score'] !== undefined ? Number(v['min-score']) : undefined
+      if (minScore !== undefined && (!Number.isFinite(minScore) || minScore < 0))
+        fail('usage', 'Expected --min-score to be a non-negative number')
+      const report = await discoverLinkCandidates(ws, {
+        limit,
+        minScore,
+        pathPrefix: v.path,
+        useGit: !v['no-git'],
+        includeExisting: !!v['include-existing'],
+      })
+      if (v.apply) {
+        initLinkbase(ws)
+        const owner: DurableOwner = (v.owner as DurableOwner) ?? 'human'
+        const created: Link[] = []
+        for (const c of report.candidates) {
+          const l = await ws.update((g) =>
+            createLink(ws, g, locate(ws, g, c.from), locate(ws, g, c.to), c.rel, owner, {
+              note: c.suggestedNote,
+              evidence: c.reasons.join('; '),
+              reviewedBy: v.by,
+            }),
+          )
+          writeLinkbase(ws, ws.load(), { shard: v.shard, linkId: l.id })
+          created.push(l)
+        }
+        return show({ ...report, applied: created.length, links: created }, () =>
+          formatDiscoverReport(report, { applied: created.length }),
+        )
+      }
+      return show(report, () => formatDiscoverReport(report))
     }
     case 'mcp':
       arity(0)
