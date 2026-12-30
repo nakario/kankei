@@ -1,0 +1,354 @@
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { Workspace } from './storage'
+import { TOOL_VERSION, durable, fail, stats } from './model'
+import { hydrateGraph, listLinkbaseFiles } from './linkbase'
+import { reconcileWorkspace } from './relocate'
+import {
+  InstallEnv,
+  InstallScope,
+  TargetStatus,
+  inspectAllTargets,
+  resolveCommandSpec,
+} from './install'
+import { empty } from './model'
+
+export type GitignoreStatus = 'ok' | 'ignores-linkbase' | 'missing-index-ignore' | 'missing'
+
+export type DoctorReport = {
+  version: string
+  scope: InstallScope
+  workspace: {
+    root: string
+    initialized: boolean
+    linkbaseFiles: string[]
+    hasIndex: boolean
+    hasConfig: boolean
+    hasKankeiIgnore: boolean
+    gitignoreStatus: GitignoreStatus
+    links: {
+      total: number
+      active: number
+      review: number
+      retired: number
+      byOwner: { human: number; agent: number; lsp: number }
+    }
+    drift: {
+      checked: boolean
+      clean: boolean
+      pendingAnchors: number
+      pendingLinks: number
+      diagnostics: number
+      error?: string
+    }
+  }
+  targets: TargetStatus[]
+  suggestions: {
+    unlinkedDocs: string[]
+    unlinkedTests: string[]
+  }
+  issues: string[]
+  nextSteps: string[]
+}
+
+export type RunDoctorArgs = {
+  scope?: string
+  root?: string
+  homeDir?: string
+  platform?: NodeJS.Platform
+}
+
+const SKIP_DIRS = new Set([
+  '.git',
+  '.kankei',
+  'node_modules',
+  'dist',
+  'build',
+  'artifacts',
+  'coverage',
+  '.next',
+  '.venv',
+  'venv',
+  'target',
+  '__pycache__',
+])
+
+function checkGitignore(root: string): GitignoreStatus {
+  const file = path.join(root, '.gitignore')
+  if (!fs.existsSync(file)) return 'missing'
+  const lines = fs
+    .readFileSync(file, 'utf8')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'))
+  const ignoresDir = lines.some((l) => l === '.kankei' || l === '.kankei/' || l === '/.kankei' || l === '/.kankei/')
+  const unignoresLinks = lines.some((l) => l === '!.kankei/links.json' || l === '!/.kankei/links.json')
+  if (ignoresDir && !unignoresLinks) return 'ignores-linkbase'
+  const ignoresIndex = lines.some(
+    (l) => l === '.kankei/index.json' || l === '/.kankei/index.json' || l === '.kankei/*.json',
+  )
+  return ignoresIndex || ignoresDir ? 'ok' : 'missing-index-ignore'
+}
+
+function isDocCandidate(rel: string): boolean {
+  const lower = rel.toLowerCase()
+  if (!/\.(md|markdown|mdx|txt|rst|adoc)$/.test(lower)) return false
+  if (lower.startsWith('licenses/') || lower.endsWith('license.txt') || lower.endsWith('third-party-notices.txt')) {
+    return false
+  }
+  if (lower.includes('changelog') || lower.includes('node_modules/')) return false
+  return true
+}
+
+function docPriority(rel: string): number {
+  const lower = rel.toLowerCase()
+  if (lower.startsWith('docs/')) return 0
+  if (lower.includes('spec') || lower.includes('arch') || lower.includes('design')) return 1
+  if (lower === 'readme.md') return 2
+  if (lower.endsWith('skill.md')) return 3
+  return 4
+}
+
+function isTestCandidate(rel: string): boolean {
+  const lower = rel.toLowerCase()
+  const base = path.posix.basename(lower)
+  if (!/\.(ts|tsx|js|jsx|mjs|cjs|py|go|rs|java)$/.test(lower)) return false
+  return (
+    /(^|\/)(test|tests|__tests__)\//.test(lower) ||
+    /\.(test|spec)\.[^./]+$/.test(base) ||
+    /^test_.*\.py$/.test(base) ||
+    /_test\.(py|go|rs)$/.test(base) ||
+    /test\.java$/.test(base)
+  )
+}
+
+function findUnlinkedCandidates(root: string, linkedPaths: Set<string>, limit = 8) {
+  const docs: string[] = []
+  const tests: string[] = []
+  let visited = 0
+  const maxEntries = 3000
+
+  function walk(absDir: string, relDir: string) {
+    if (visited >= maxEntries) return
+    let entries: fs.Dirent[]
+    try {
+      entries = fs.readdirSync(absDir, { withFileTypes: true })
+    } catch {
+      return
+    }
+    entries.sort((a, b) => a.name.localeCompare(b.name))
+    for (const ent of entries) {
+      if (visited >= maxEntries) return
+      if (ent.isSymbolicLink()) continue
+      if (ent.isDirectory()) {
+        if (SKIP_DIRS.has(ent.name) || ent.name.startsWith('.')) continue
+        visited++
+        walk(path.join(absDir, ent.name), relDir ? `${relDir}/${ent.name}` : ent.name)
+      } else if (ent.isFile()) {
+        visited++
+        const rel = relDir ? `${relDir}/${ent.name}` : ent.name
+        if (linkedPaths.has(rel)) continue
+        if (isDocCandidate(rel)) docs.push(rel)
+        else if (isTestCandidate(rel)) tests.push(rel)
+      }
+    }
+  }
+
+  walk(root, '')
+  docs.sort((a, b) => docPriority(a) - docPriority(b) || a.localeCompare(b))
+  tests.sort((a, b) => a.localeCompare(b))
+  return {
+    unlinkedDocs: docs.slice(0, limit),
+    unlinkedTests: tests.slice(0, limit),
+  }
+}
+
+export async function runDoctor(args: RunDoctorArgs = {}): Promise<DoctorReport> {
+  const scopeRaw = args.scope ?? 'global'
+  if (scopeRaw !== 'global' && scopeRaw !== 'local') fail('usage', 'Expected --scope global or local')
+  const scope: InstallScope = scopeRaw
+  const root = path.resolve(args.root ?? '.')
+  const homeDir = args.homeDir ?? process.env.KANKEI_HOME ?? os.homedir()
+  const platform = args.platform ?? process.platform
+  const env: InstallEnv = {
+    homeDir,
+    cwd: root,
+    platform,
+    command: resolveCommandSpec(undefined, platform),
+  }
+
+  const ws = new Workspace(root)
+  const linkbaseFiles = listLinkbaseFiles(ws).map((p) => path.relative(root, p).split(path.sep).join('/'))
+  const initialized = linkbaseFiles.length > 0
+  const hasIndex = ws.hasIndex()
+  const hasConfig = fs.existsSync(path.join(root, 'kankei.config.json'))
+  const hasKankeiIgnore = fs.existsSync(path.join(root, '.kankeiignore'))
+  const gitignoreStatus = checkGitignore(root)
+
+  const issues: string[] = []
+  const nextSteps: string[] = []
+  const linkedPaths = new Set<string>()
+  const linksSummary = {
+    total: 0,
+    active: 0,
+    review: 0,
+    retired: 0,
+    byOwner: { human: 0, agent: 0, lsp: 0 },
+  }
+  const drift: DoctorReport['workspace']['drift'] = {
+    checked: false,
+    clean: true,
+    pendingAnchors: 0,
+    pendingLinks: 0,
+    diagnostics: 0,
+  }
+
+  if (hasConfig) {
+    try {
+      ws.config()
+    } catch (e: any) {
+      issues.push('Invalid kankei.config.json: ' + (e?.message ?? String(e)))
+    }
+  }
+
+  if (initialized) {
+    try {
+      const hydrated = hydrateGraph(ws, empty(), true)
+      const durableLinks = hydrated.links.filter(durable)
+      const pinned = new Set(durableLinks.flatMap((l) => [l.source, l.target]))
+      for (const a of hydrated.anchors) {
+        if (pinned.has(a.id)) linkedPaths.add(a.path)
+      }
+      linksSummary.total = durableLinks.length
+      for (const l of durableLinks) {
+        if (l.status === 'active') linksSummary.active++
+        else if (l.status === 'review') linksSummary.review++
+        else if (l.status === 'retired') linksSummary.retired++
+        if (l.owner === 'human' || l.owner === 'agent' || l.owner === 'lsp') {
+          linksSummary.byOwner[l.owner]++
+        }
+      }
+      const g = await reconcileWorkspace(ws, { fast: true })
+      const s = stats(g)
+      drift.checked = true
+      drift.pendingAnchors = s.pendingAnchors
+      drift.pendingLinks = s.pendingLinks
+      drift.diagnostics = s.diagnostics
+      drift.clean = s.pendingAnchors === 0 && s.pendingLinks === 0 && s.diagnostics === 0
+      if (!drift.clean) {
+        issues.push(
+          `Workspace has pending drift (${s.pendingAnchors} anchor(s), ${s.pendingLinks} relation(s), ${s.diagnostics} diagnostic(s)).`,
+        )
+        nextSteps.push('kankei index && kankei review   # Inspect and resolve pending drift')
+      }
+    } catch (e: any) {
+      drift.checked = true
+      drift.clean = false
+      drift.error = e?.message ?? String(e)
+      issues.push('Failed to reconcile linkbase: ' + drift.error)
+    }
+  } else {
+    nextSteps.push('kankei init                     # Create .kankei/links.json and update .gitignore')
+  }
+
+  if (gitignoreStatus === 'ignores-linkbase') {
+    issues.push('.gitignore ignores .kankei/ — committed .kankei/links.json will not be tracked in Git.')
+    nextSteps.push('Update .gitignore to ignore .kankei/index.json instead of .kankei/')
+  } else if (initialized && gitignoreStatus === 'missing-index-ignore') {
+    nextSteps.push('Add .kankei/index.json and .kankei/parse-cache.json to .gitignore')
+  }
+
+  const targets = inspectAllTargets(scope, env)
+  for (const t of targets) {
+    if (t.error) issues.push(`${t.displayName}: ${t.error}`)
+  }
+
+  const unconfiguredInstalledAgents = targets.filter(
+    (t) => t.id !== 'git' && t.installed && (!t.hook || (t.mcp !== null && !t.mcp)),
+  )
+  if (unconfiguredInstalledAgents.length) {
+    nextSteps.push(
+      `kankei install --target ${unconfiguredInstalledAgents.map((t) => t.id).join(',')} --scope ${scope}   # Wire MCP, skill, and auto-check hook`,
+    )
+  }
+
+  const suggestions = findUnlinkedCandidates(root, linkedPaths)
+  if (initialized && linksSummary.total === 0 && (suggestions.unlinkedDocs.length || suggestions.unlinkedTests.length)) {
+    nextSteps.push('Ask your AI agent to run the kankei-bootstrap skill or run `kankei link` on key specs/tests')
+  }
+
+  return {
+    version: TOOL_VERSION,
+    scope,
+    workspace: {
+      root,
+      initialized,
+      linkbaseFiles,
+      hasIndex,
+      hasConfig,
+      hasKankeiIgnore,
+      gitignoreStatus,
+      links: linksSummary,
+      drift,
+    },
+    targets,
+    suggestions,
+    issues,
+    nextSteps,
+  }
+}
+
+export function formatDoctorReport(r: DoctorReport): string {
+  const lines: string[] = [`Kankei Doctor (v${r.version}, scope: ${r.scope})`, '']
+  const w = r.workspace
+
+  lines.push('Workspace:')
+  lines.push(`  Root:       ${w.root}`)
+  lines.push(
+    `  Linkbase:   ${w.initialized ? `${w.linkbaseFiles.join(', ')} (${w.links.total} durable: ${w.links.byOwner.human} human, ${w.links.byOwner.agent} agent, ${w.links.byOwner.lsp} lsp)` : 'not initialized (no .kankei/links.json)'}`,
+  )
+  if (w.initialized) {
+    const status = w.drift.error
+      ? `error (${w.drift.error})`
+      : w.drift.clean
+        ? 'clean (0 pending)'
+        : `${w.drift.pendingAnchors} anchor(s), ${w.drift.pendingLinks} relation(s), ${w.drift.diagnostics} diagnostic(s) pending`
+    lines.push(`  Drift:      ${status}`)
+  }
+  lines.push(
+    `  Files:      .gitignore=${w.gitignoreStatus}, index=${w.hasIndex ? 'present' : 'absent'}, config=${w.hasConfig ? 'present' : 'none'}, .kankeiignore=${w.hasKankeiIgnore ? 'present' : 'none'}`,
+  )
+
+  lines.push('', `Agents & Hooks (${r.scope}):`)
+  const flag = (v: boolean | null) => (v === null ? 'n/a' : v ? 'yes' : 'no ')
+  for (const t of r.targets) {
+    const mark = t.installed ? '●' : '○'
+    const err = t.error ? `  ! ${t.error}` : ''
+    lines.push(
+      `  ${mark} ${t.id.padEnd(11)} mcp=${flag(t.mcp)}  skill=${flag(t.skill)}  hook=${flag(t.hook)}${err}`,
+    )
+  }
+
+  if (r.suggestions.unlinkedDocs.length || r.suggestions.unlinkedTests.length) {
+    lines.push('', 'Unlinked High-Signal Candidates:')
+    if (r.suggestions.unlinkedDocs.length) {
+      lines.push(`  Docs (${r.suggestions.unlinkedDocs.length}):  ${r.suggestions.unlinkedDocs.join(', ')}`)
+    }
+    if (r.suggestions.unlinkedTests.length) {
+      lines.push(`  Tests (${r.suggestions.unlinkedTests.length}): ${r.suggestions.unlinkedTests.join(', ')}`)
+    }
+  }
+
+  if (r.issues.length) {
+    lines.push('', 'Issues:')
+    for (const issue of r.issues) lines.push(`  ! ${issue}`)
+  }
+
+  if (r.nextSteps.length) {
+    lines.push('', 'Next Steps:')
+    for (const step of r.nextSteps) lines.push(`  - ${step}`)
+  }
+
+  return lines.join('\n')
+}

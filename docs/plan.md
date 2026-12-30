@@ -27,7 +27,7 @@ Kankei is a Git-native tool suite (CLI, MCP server, GitHub Action, and VS Code e
 - **Shipped**:
   - Kankei v0.3 schema with `owner: "agent"`, `note`, and `reviewedBy`
   - Two-layer Git linkbase (`.kankei/links.json` + `.kankei/links/*.json`) with transparent auto-sync and fresh-clone CI checks
-  - Zero-dependency MCP stdio server (`kankei mcp`, 10 tools), reusable agent skill (`skills/kankei/SKILL.md`), one-command multi-agent installer (`kankei install` / `uninstall`), and automatic end-of-turn / post-tool drift-check hooks (`kankei hook`)
+  - Zero-dependency MCP stdio server (`kankei mcp`, 10 tools), reusable agent skills (`skills/kankei/SKILL.md`, `skills/kankei-bootstrap/SKILL.md`), multi-agent native plugin bundle (`plugin/`, `.claude-plugin/`, `.agents/plugins/`), one-command installer (`kankei install` / `uninstall`), workspace/agent diagnostics (`kankei doctor`), and automatic end-of-turn / post-tool drift-check hooks (`kankei hook`)
   - Composite GitHub Action (`action.yml`) with single-comment PR upsert and Warn/Fail mode
   - Tree-sitter adapters for Python, JS/TS/TSX (classes, interfaces, types, methods, default imports, barrel re-exports, CommonJS), Go (functions & receiver methods), Rust (functions & `impl` methods), Java, Markdown, plain text, PNG regions, HTTP routes, and automatic test `verifies` links
   - Nested `.gitignore` / `.kankeiignore` evaluation, incremental `.kankei/parse-cache.json`, linked-files fast path (`kankei check --fast`, `kankei hook`, MCP `check_drift({ fast: true })`), and configurable workspace `limits` in `kankei.config.json`
@@ -36,7 +36,6 @@ Kankei is a Git-native tool suite (CLI, MCP server, GitHub Action, and VS Code e
 
 ## Next Milestones
 
-1. **Onboarding & multi-agent plugin bundle**: Add `kankei doctor` diagnostics + unlinked doc/test discovery and native multi-agent plugin manifests (`plugin/` + interactive bootstrap skill).
-2. **VS Code v0.3 UX polish**: Surface link `note` / `reviewedBy` / `owner` directly in Explorer tooltips and add quick note input when creating or confirming links in VS Code.
-3. **Public registry & ecosystem launch**: Publish `kankei` to npm, publish the VS Code extension to VS Code Marketplace / Open VSX, and enable GitHub Pages for the interactive documentation site.
-4. **Future format review (v0.4+)**: Cross-repository / external URL namespaces, PDF page regions and audio/video time ranges, and multi-implementation round-trip conformance suites.
+1. **VS Code v0.3 UX polish**: Surface link `note` / `reviewedBy` / `owner` directly in Explorer tooltips and add quick note input when creating or confirming links in VS Code.
+2. **Public registry & ecosystem launch**: Publish `kankei` to npm, publish the VS Code extension to VS Code Marketplace / Open VSX, and enable GitHub Pages for the interactive documentation site.
+3. **Future format review (v0.4+)**: Cross-repository / external URL namespaces, PDF page regions and audio/video time ranges, and multi-implementation round-trip conformance suites.

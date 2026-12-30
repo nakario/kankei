@@ -19,6 +19,7 @@ import { serve } from './rpc'
 import { serveMcp } from './mcp'
 import { runHookCommand } from './hook'
 import { formatInstallReport, runInstall, runUninstall } from './install'
+import { formatDoctorReport, runDoctor } from './doctor'
 import { suggest } from './suggest'
 import { indexWorkspace, reconcileWorkspace } from './relocate'
 import { initLinkbase, writeLinkbase } from './linkbase'
@@ -32,6 +33,8 @@ Core workflow:
                                        Configure MCP, skill, and auto-check hooks for AI coding agents
   kankei uninstall [--target LIST] [--scope global|local] [--git-hook]
                                        Remove Kankei MCP, skill, and hook entries from agents
+  kankei doctor [--scope global|local] [--json]
+                                       Diagnose workspace health, agent setup, and unlinked docs/tests
   kankei check [--strict] [--fast] [--format text|json|markdown] [--no-sync]
                                        Detect link/spec drift against current files
   kankei sync                          Flush cleanly relocated durable links to .kankei/links.json
@@ -174,6 +177,11 @@ async function main() {
       root: v.root,
     })
     return show(res, () => formatInstallReport('uninstall', res))
+  }
+  if (cmd === 'doctor') {
+    arity(0)
+    const res = await runDoctor({ scope: v.scope, root: v.root })
+    return show(res, () => formatDoctorReport(res))
   }
 
   const ws = new Workspace(v.root ?? '.')

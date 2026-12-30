@@ -22,6 +22,17 @@ export type DetectionResult = {
   configPath: string
 }
 
+export type TargetStatus = {
+  id: TargetId
+  displayName: string
+  installed: boolean
+  mcp: boolean | null
+  skill: boolean | null
+  hook: boolean
+  configPath: string
+  error?: string
+}
+
 export type TargetOutcome = {
   id: TargetId
   displayName: string
@@ -455,6 +466,173 @@ export function detectTarget(id: TargetId, scope: InstallScope, env: InstallEnv)
       return { id, displayName: DISPLAY_NAMES[id], installed: !!hooksDir, alreadyConfigured: already, configPath: hookPath }
     }
   }
+}
+
+function readJsonSafe(filePath: string): { data: Record<string, any>; error?: string } {
+  if (!fs.existsSync(filePath)) return { data: {} }
+  try {
+    return { data: readJsonFile(filePath).data }
+  } catch (e: any) {
+    return { data: {}, error: e?.message ?? String(e) }
+  }
+}
+
+function hasGroupedKankeiHook(hooks: unknown, events: string[]): boolean {
+  if (!hooks || typeof hooks !== 'object' || Array.isArray(hooks)) return false
+  const map = hooks as Record<string, any>
+  for (const ev of events) {
+    const groups = map[ev]
+    if (!Array.isArray(groups)) continue
+    for (const g of groups) {
+      if (Array.isArray(g?.hooks) && g.hooks.some((h: any) => isKankeiHookCommand(h?.command))) {
+        return true
+      }
+    }
+  }
+  return false
+}
+
+export function inspectTarget(id: TargetId, scope: InstallScope, env: InstallEnv): TargetStatus {
+  const { homeDir, cwd } = env
+  const errors: string[] = []
+  const read = (p: string) => {
+    const r = readJsonSafe(p)
+    if (r.error) errors.push(r.error)
+    return r.data
+  }
+  const done = (base: Omit<TargetStatus, 'error'>): TargetStatus =>
+    errors.length ? { ...base, error: errors.join('; ') } : base
+
+  switch (id) {
+    case 'claude': {
+      const mcpPath = scope === 'global' ? path.join(homeDir, '.claude.json') : path.join(cwd, '.mcp.json')
+      const dir = scope === 'global' ? path.join(homeDir, '.claude') : path.join(cwd, '.claude')
+      const settingsPath = path.join(dir, 'settings.json')
+      const skillPath = path.join(dir, 'skills', 'kankei', 'SKILL.md')
+      const mcpData = read(mcpPath)
+      const settingsData = read(settingsPath)
+      return done({
+        id,
+        displayName: DISPLAY_NAMES[id],
+        installed: fs.existsSync(dir) || fs.existsSync(mcpPath),
+        mcp: !!mcpData.mcpServers?.kankei,
+        skill: fs.existsSync(skillPath),
+        hook: hasGroupedKankeiHook(settingsData.hooks, ['Stop', 'PostToolUse']),
+        configPath: mcpPath,
+      })
+    }
+    case 'codex': {
+      const globalDir = path.join(homeDir, '.codex')
+      const dir = scope === 'global' ? globalDir : path.join(cwd, '.codex')
+      const tomlPath = path.join(globalDir, 'config.toml')
+      const hooksPath = path.join(dir, 'hooks.json')
+      const skillPath =
+        scope === 'global'
+          ? path.join(globalDir, 'skills', 'kankei', 'SKILL.md')
+          : path.join(cwd, '.agents', 'skills', 'kankei', 'SKILL.md')
+      const tomlConfigured = fs.existsSync(tomlPath) && fs.readFileSync(tomlPath, 'utf8').includes('[mcp_servers.kankei]')
+      const hooksData = read(hooksPath)
+      return done({
+        id,
+        displayName: DISPLAY_NAMES[id],
+        installed: scope === 'global' ? fs.existsSync(globalDir) : fs.existsSync(dir),
+        mcp: scope === 'global' ? tomlConfigured : null,
+        skill: fs.existsSync(skillPath),
+        hook: hasGroupedKankeiHook(hooksData.hooks, ['Stop', 'PostToolUse']),
+        configPath: scope === 'global' ? tomlPath : hooksPath,
+      })
+    }
+    case 'cursor': {
+      const dir = scope === 'global' ? path.join(homeDir, '.cursor') : path.join(cwd, '.cursor')
+      const mcpPath = path.join(dir, 'mcp.json')
+      const hooksPath = path.join(dir, 'hooks.json')
+      const skillPath =
+        scope === 'local'
+          ? path.join(cwd, '.cursor', 'rules', 'kankei.mdc')
+          : path.join(homeDir, '.cursor', 'skills', 'kankei', 'SKILL.md')
+      const mcpData = read(mcpPath)
+      const hooksData = read(hooksPath)
+      const hook = ['stop', 'afterFileEdit'].some(
+        (ev) => Array.isArray(hooksData.hooks?.[ev]) && hooksData.hooks[ev].some((h: any) => isKankeiHookCommand(h?.command)),
+      )
+      return done({
+        id,
+        displayName: DISPLAY_NAMES[id],
+        installed: fs.existsSync(dir) || fs.existsSync(mcpPath),
+        mcp: !!mcpData.mcpServers?.kankei,
+        skill: fs.existsSync(skillPath),
+        hook,
+        configPath: mcpPath,
+      })
+    }
+    case 'gemini': {
+      const dir = scope === 'global' ? path.join(homeDir, '.gemini') : path.join(cwd, '.gemini')
+      const settingsPath = path.join(dir, 'settings.json')
+      const skillPath = path.join(dir, 'skills', 'kankei', 'SKILL.md')
+      const settingsData = read(settingsPath)
+      const installed =
+        scope === 'global'
+          ? fs.existsSync(settingsPath) || (fs.existsSync(dir) && fs.existsSync(path.join(dir, 'GEMINI.md')))
+          : fs.existsSync(dir) || fs.existsSync(settingsPath)
+      return done({
+        id,
+        displayName: DISPLAY_NAMES[id],
+        installed,
+        mcp: !!settingsData.mcpServers?.kankei,
+        skill: fs.existsSync(skillPath),
+        hook: hasGroupedKankeiHook(settingsData.hooks, ['AfterAgent', 'AfterTool']),
+        configPath: settingsPath,
+      })
+    }
+    case 'antigravity': {
+      const { unifiedDir, unified, legacyDir, legacy, preferred } = antigravityMcpPaths(homeDir)
+      const hooksPath =
+        scope === 'global'
+          ? path.join(homeDir, '.gemini', 'config', 'hooks.json')
+          : path.join(cwd, '.agents', 'hooks.json')
+      const skillPath =
+        scope === 'global'
+          ? path.join(homeDir, '.gemini', 'config', 'skills', 'kankei', 'SKILL.md')
+          : path.join(cwd, '.agents', 'skills', 'kankei', 'SKILL.md')
+      const mcpConfigured =
+        scope === 'global' ? !!read(unified).mcpServers?.kankei || !!read(legacy).mcpServers?.kankei : null
+      const hooksData = read(hooksPath)
+      const hook =
+        Array.isArray(hooksData.kankei?.Stop) &&
+        hooksData.kankei.Stop.some((h: any) => isKankeiHookCommand(h?.command))
+      const installed =
+        scope === 'global'
+          ? fs.existsSync(unifiedDir) || fs.existsSync(legacyDir)
+          : fs.existsSync(path.join(cwd, '.agents'))
+      return done({
+        id,
+        displayName: DISPLAY_NAMES[id],
+        installed,
+        mcp: mcpConfigured,
+        skill: fs.existsSync(skillPath),
+        hook,
+        configPath: scope === 'global' ? preferred : hooksPath,
+      })
+    }
+    case 'git': {
+      const hooksDir = resolveGitHooksDir(cwd)
+      const hookPath = hooksDir ? path.join(hooksDir, 'pre-commit') : path.join(cwd, '.git', 'hooks', 'pre-commit')
+      const hook = !!hooksDir && fs.existsSync(hookPath) && fs.readFileSync(hookPath, 'utf8').includes(GIT_HOOK_START)
+      return done({
+        id,
+        displayName: DISPLAY_NAMES[id],
+        installed: !!hooksDir,
+        mcp: null,
+        skill: null,
+        hook,
+        configPath: hookPath,
+      })
+    }
+  }
+}
+
+export function inspectAllTargets(scope: InstallScope, env: InstallEnv): TargetStatus[] {
+  return ALL_TARGET_IDS.map((id) => inspectTarget(id, scope, env))
 }
 
 export function installTarget(id: TargetId, opts: InstallOptions): TargetOutcome {

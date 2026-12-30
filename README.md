@@ -129,9 +129,14 @@ Supported targets: **Claude Code** (`claude`), **Codex CLI** (`codex`), **Cursor
   # Print config snippet without touching files
   kankei install --print-config claude
 
+  # Diagnose workspace linkbase, agent configs, and unlinked docs/tests
+  kankei doctor
+
   # Cleanly remove only Kankei's entries (preserves other MCP servers & hooks)
   kankei uninstall
   ```
+
+- **Native plugin bundle**: The repository also ships multi-agent plugin manifests under `plugin/` (`.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `plugin/gemini-extension.json`, `plugin/mcp.json`, `plugin/mcp_config.json`, `plugin/hooks/hooks.json`) along with two agent skills: [skills/kankei/SKILL.md](skills/kankei/SKILL.md) (daily drift workflow) and [skills/kankei-bootstrap/SKILL.md](skills/kankei-bootstrap/SKILL.md) (interactive initial-link onboarding).
 
 ### Manual MCP Configuration
 
