@@ -8,7 +8,7 @@ import { Facts, Edge, Imported, SerializedFacts, deserializeFacts, serializeFact
 import { parseCode } from './code'
 import { parseProse, slug } from './prose'
 
-const CACHE_VERSION = 1
+const CACHE_VERSION = 2
 const CACHE_FILE = 'parse-cache.json'
 const MAX_CACHE_BYTES = 32 * 1024 * 1024
 
@@ -145,24 +145,45 @@ export async function discover(
         for (const { a, method, route } of f.handlers) add(routes, key(service.name, method, route), a)
       }
   }
+  function resolveExport(from: Facts, name: string, isDefault: boolean, seen = new Set<string>()): Anchor[] {
+    if (seen.has(from.path) || seen.size > 16) return []
+    seen.add(from.path)
+    const found: Anchor[] = []
+    for (const d of from.definitions) {
+      if (d.scope !== '') continue
+      if (isDefault) {
+        if (d.defaultExport) found.push(d.a)
+      } else if (d.a.label === name && (d.exported || from.doc.info.format === 'python')) {
+        found.push(d.a)
+      }
+    }
+    if (found.length || isDefault) return found
+    for (const re of from.reexports) {
+      if (!re.star && re.exportedAs !== name) continue
+      const targets = importedPaths(from, { name: re.name, local: re.exportedAs, module: re.module }).filter((m) =>
+        all.has(m),
+      )
+      if (targets.length !== 1) continue
+      const next = all.get(targets[0])!
+      found.push(...resolveExport(next, re.star ? name : re.name, false, new Set(seen)))
+    }
+    return found
+  }
+
   for (const [p, f] of all) {
     const alias = new Map<string, Anchor[]>()
     for (const imp of f.imports) {
       const modules = importedPaths(f, imp).filter((m) => all.has(m))
       if (modules.length !== 1) continue
       const from = all.get(modules[0])!
-      for (const d of from.definitions) {
-        if (d.scope !== '') continue
-        if (imp.isDefault) {
-          if (d.defaultExport) add(alias, imp.local, d.a)
-        } else if (d.a.label === imp.name && (d.exported || from.doc.info.format === 'python')) {
-          add(alias, imp.local, d.a)
-        }
+      for (const a of resolveExport(from, imp.name, !!imp.isDefault)) {
+        add(alias, imp.local, a)
       }
     }
     const callerIsTest = isTestFile(p)
     for (const { a, scope } of f.uses) {
-      const local = f.packageName ? go.get(goKey(f, a.label)) : defs.get(key(p, scope, a.label))
+      const local =
+        f.packageName && scope === '' ? go.get(goKey(f, a.label)) : defs.get(key(p, scope, a.label))
       const imported = scope === '' ? alias.get(a.label) : undefined
       const options = [...(local ?? []), ...(imported ?? [])]
       if (options.length === 1) {
@@ -179,8 +200,8 @@ export async function discover(
               ? 'import'
               : f.packageName
                 ? 'Go package'
-                : scope.startsWith('class:')
-                  ? 'class method call'
+                : scope.startsWith('class:') || scope.startsWith('impl:')
+                  ? 'method call'
                   : 'unqualified call',
         })
       } else if (options.length > 1) f.warn('Ambiguous call: ' + a.label)

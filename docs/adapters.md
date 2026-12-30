@@ -7,10 +7,10 @@
 | 形式 | 自動で扱う主な箇所 | 制約 |
 | --- | --- | --- |
 | Python `.py .pyi` | トップレベル関数、クラスメソッド、`self.method()` 呼び出し、直接呼び出し、`from pricing import amount` など | 同一ルートの静的なモジュール、相対 import。型・実行時の名前解決は行わない |
-| JavaScript `.js .mjs .cjs .jsx` | 関数宣言、関数式・アロー関数の変数、クラスメソッド、`this.method()`、相対名前付き import・別名・default import/export | 動的 import、CommonJS の require は未対応 |
-| TypeScript `.ts .tsx .mts .cts` | JS と同じ直接参照、クラスメソッド、default import/export、TSX 内の関数呼び出し | tsconfig のパス別名、型やオーバーロード解決は未対応 |
-| Go `.go` | 同一ディレクトリ・パッケージ内の関数 | ビルドタグ、メソッド、他パッケージの網羅的な解決は未対応 |
-| Rust `.rs` | ファイル直下の関数と直接呼び出し | impl、マクロ展開、モジュール解決は未対応 |
+| JavaScript `.js .mjs .cjs .jsx` | 関数宣言、関数式・アロー関数、クラス・メソッド、`this.method()`、相対 import（名前付き・別名・default）・バレル re-export・CommonJS `require` / `module.exports` | 動的 import は未対応 |
+| TypeScript `.ts .tsx .mts .cts` | JS と同じ参照＋`class` / `interface` / `type` 定義、バレル re-export、TSX 内の関数呼び出し | tsconfig のパス別名、型やオーバーロード解決は未対応 |
+| Go `.go` | 同一パッケージ内の関数、レシーバメソッド（`func (r *T) M()`） | ビルドタグ、他パッケージの網羅的な解決は未対応 |
+| Rust `.rs` | ファイル直下の関数、`impl` ブロック内のメソッドと `self.method()` 呼び出し | マクロ展開、他クレートのモジュール解決は未対応 |
 | Java `.java` | 同一クラス内のメソッドと修飾のない呼び出し | 同名オーバーロードは一意に決めない |
 | Markdown `.md .markdown .mdx` | 見出し、段落、相対インラインリンク、見出しフラグメント | MDX は Markdown として扱う。複雑な URL・参照型リンク・独自見出し ID は対象外 |
 | テキスト `.txt .text .rst .adoc` | 空白でない行。設定でバッククォート内の識別子 | rst と adoc の固有構文は解釈しない |

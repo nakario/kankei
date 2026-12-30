@@ -29,11 +29,15 @@ const children = (n: SyntaxNode) =>
 const descendants = (n: SyntaxNode, types: string[]) =>
   n.descendantsOfType(types).filter((x): x is SyntaxNode => !!x)
 const leafName = (n: SyntaxNode | null) => (n?.type === 'identifier' ? n : null)
-const methodName = (n: SyntaxNode | null) =>
-  n && (n.type === 'identifier' || n.type === 'property_identifier') ? n : null
+const symbolName = (n: SyntaxNode | null) =>
+  n && ['identifier', 'property_identifier', 'type_identifier', 'field_identifier'].includes(n.type) ? n : null
 function literal(n: SyntaxNode | undefined | null) {
   if (!n) return undefined
   return n.text.match(/^["'](\/[a-zA-Z0-9_.~/-]*)["']$/)?.[1]
+}
+function stringLiteral(n: SyntaxNode | undefined | null) {
+  if (!n) return undefined
+  return n.text.match(/^["']([^"'\n]+)["']$/)?.[1]
 }
 function signature(n: SyntaxNode, id: SyntaxNode) {
   return hash(
@@ -64,6 +68,75 @@ function imports(f: Facts, n: SyntaxNode) {
       if (!child) continue
       const name = field(child, 'name')?.text ?? child.text
       f.imports.push({ name, local: field(child, 'alias')?.text ?? name, module })
+    }
+  }
+}
+function reexports(f: Facts, n: SyntaxNode) {
+  const source = stringLiteral(field(n, 'source'))
+  if (!source?.startsWith('.')) return
+  const specs = descendants(n, ['export_specifier'])
+  if (specs.length) {
+    for (const spec of specs) {
+      const name = field(spec, 'name')?.text
+      if (name)
+        f.reexports.push({ name, exportedAs: field(spec, 'alias')?.text ?? name, module: source })
+    }
+    return
+  }
+  if (n.children.some((c) => c?.type === '*')) {
+    f.reexports.push({ name: '*', exportedAs: '*', module: source, star: true })
+  }
+}
+function commonJsRequire(f: Facts, n: SyntaxNode) {
+  const val = field(n, 'value')
+  if (!val || val.type !== 'call_expression') return false
+  if (field(val, 'function')?.text !== 'require') return false
+  const args = field(val, 'arguments')
+  const firstArg = args ? children(args)[0] : undefined
+  const source = stringLiteral(firstArg)
+  if (!source?.startsWith('.')) return false
+  const lhs = field(n, 'name')
+  if (!lhs) return false
+  if (lhs.type === 'identifier') {
+    f.imports.push({ name: 'default', local: lhs.text, module: source, isDefault: true })
+    return true
+  }
+  if (lhs.type === 'object_pattern') {
+    for (const prop of children(lhs)) {
+      if (prop.type === 'shorthand_property_identifier_pattern') {
+        f.imports.push({ name: prop.text, local: prop.text, module: source })
+      } else if (prop.type === 'pair_pattern') {
+        const key = field(prop, 'key')?.text
+        const value = field(prop, 'value')
+        if (key && value?.type === 'identifier') {
+          f.imports.push({ name: key, local: value.text, module: source })
+        }
+      }
+    }
+    return true
+  }
+  return false
+}
+function markCommonJsExports(root: SyntaxNode, exportedNames: Set<string>) {
+  for (const assign of descendants(root, ['assignment_expression'])) {
+    const left = field(assign, 'left')
+    const right = field(assign, 'right')
+    if (!left || !right) continue
+    if (left.text === 'module.exports') {
+      if (right.type === 'identifier') exportedNames.add(right.text)
+      else if (right.type === 'object') {
+        for (const prop of children(right)) {
+          if (prop.type === 'shorthand_property_identifier') exportedNames.add(prop.text)
+          else if (prop.type === 'pair') {
+            const v = field(prop, 'value')
+            if (v?.type === 'identifier') exportedNames.add(v.text)
+          }
+        }
+      }
+    } else if (left.type === 'member_expression' && ['exports', 'module.exports'].includes(field(left, 'object')?.text ?? '')) {
+      const prop = field(left, 'property')?.text
+      if (prop) exportedNames.add(prop)
+      if (right.type === 'identifier') exportedNames.add(right.text)
     }
   }
 }
@@ -107,6 +180,9 @@ const defTypes = [
   'function_item',
   'method_declaration',
   'method_definition',
+  'class_declaration',
+  'interface_declaration',
+  'type_alias_declaration',
   'variable_declarator',
 ]
 const scopeTypes = new Set([
@@ -126,7 +202,24 @@ const scopeTypes = new Set([
 const top = new Set(['module', 'program', 'source_file', 'class_body'])
 const jsLike = (lang: string) => ['javascript', 'typescript', 'tsx'].includes(lang)
 
+function rustImplType(n: SyntaxNode): string | undefined {
+  const ty = field(n, 'type')
+  if (!ty) return undefined
+  if (ty.type === 'type_identifier') return ty.text
+  return descendants(ty, ['type_identifier'])[0]?.text
+}
+
+function goReceiverType(n: SyntaxNode): string | undefined {
+  const recv = field(n, 'receiver')
+  if (!recv) return undefined
+  return descendants(recv, ['type_identifier'])[0]?.text
+}
+
 function scopeOf(n: SyntaxNode, lang: string): string | undefined {
+  if (lang === 'go' && n.type === 'method_declaration') {
+    const recv = goReceiverType(n)
+    return recv ? 'type:' + recv : undefined
+  }
   let p = n.parent
   while (p) {
     if (lang === 'java' && p.type === 'class_declaration') return field(p, 'name')?.text
@@ -138,7 +231,11 @@ function scopeOf(n: SyntaxNode, lang: string): string | undefined {
       const cname = field(p, 'name')?.text
       return cname ? 'class:' + cname : undefined
     }
-    if (['impl_item', 'mod_item'].includes(p.type)) return
+    if (lang === 'rust' && p.type === 'impl_item') {
+      const tname = rustImplType(p)
+      return tname ? 'impl:' + tname : undefined
+    }
+    if (p.type === 'mod_item') return
     p = p.parent
   }
   return ''
@@ -146,11 +243,26 @@ function scopeOf(n: SyntaxNode, lang: string): string | undefined {
 
 function directName(n: SyntaxNode, lang: string): SyntaxNode | null {
   if (lang === 'java' && n.type !== 'method_declaration') return null
+  if (lang === 'go' && n.type === 'method_declaration') {
+    if (n.parent?.type !== 'source_file') return null
+    return symbolName(field(n, 'name'))
+  }
   if (n.type === 'method_definition') {
     if (!jsLike(lang) || n.parent?.type !== 'class_body') return null
-    const id = methodName(field(n, 'name'))
+    const id = symbolName(field(n, 'name'))
     if (!id || id.text === 'constructor') return null
     return id
+  }
+  if (['class_declaration', 'interface_declaration', 'type_alias_declaration'].includes(n.type)) {
+    if (!jsLike(lang)) return null
+    let parent = n.parent
+    if (parent?.type === 'export_statement') parent = parent.parent
+    if (!parent || !top.has(parent.type)) return null
+    return symbolName(field(n, 'name'))
+  }
+  if (lang === 'rust' && n.type === 'function_item' && n.parent?.type === 'declaration_list') {
+    if (n.parent.parent?.type === 'impl_item') return leafName(field(n, 'name'))
+    return null
   }
   let parent = n.parent
   if (n.type === 'variable_declarator') {
@@ -219,8 +331,12 @@ export async function parseCode(f: Facts) {
       return
     }
     if (lang === 'go') f.packageName = descendants(root, ['package_identifier'])[0]?.text
-    for (const n of children(root))
+    const cjsExports = new Set<string>()
+    if (jsLike(lang)) markCommonJsExports(root, cjsExports)
+    for (const n of children(root)) {
       if (n.type === 'import_statement' || n.type === 'import_from_statement') imports(f, n)
+      if (jsLike(lang) && n.type === 'export_statement' && field(n, 'source')) reexports(f, n)
+    }
     const shadow = new Set<string>()
     for (const n of descendants(root, [
       ...defTypes,
@@ -228,6 +344,7 @@ export async function parseCode(f: Facts) {
       'let_declaration',
       'short_var_declaration',
     ])) {
+      if (jsLike(lang) && n.type === 'variable_declarator' && commonJsRequire(f, n)) continue
       const id = directName(n, lang),
         scope = scopeOf(n, lang)
       if (!id || scope === undefined) {
@@ -237,10 +354,11 @@ export async function parseCode(f: Facts) {
       }
       const a = f.add('definition', f.doc.range(id.startIndex, id.endIndex), id.text, signature(n, id))
       const { exported, defaultExport } = exportInfo(n)
+      const isExported = exported || cjsExports.has(id.text)
       f.definitions.push({
         a,
         scope,
-        exported: exported || undefined,
+        exported: isExported || undefined,
         defaultExport: defaultExport || undefined,
       })
       if (lang === 'python' && scope === '') pythonRoutes(f, n, a)
@@ -251,14 +369,14 @@ export async function parseCode(f: Facts) {
       const scope = scopeOf(n, lang)
       if (scope === undefined) continue
 
-      // Handle explicit intra-class self.method() (Python) and this.method() (JS/TS).
+      // Handle explicit intra-class / intra-impl calls: this.m() (JS/TS), self.m() (Python & Rust).
       if (
         jsLike(lang) &&
         fnNode?.type === 'member_expression' &&
         field(fnNode, 'object')?.type === 'this' &&
         scope.startsWith('class:')
       ) {
-        const prop = methodName(field(fnNode, 'property'))
+        const prop = symbolName(field(fnNode, 'property'))
         if (prop) {
           const a = f.add('use', f.doc.range(prop.startIndex, prop.endIndex), prop.text, signature(n, prop))
           f.uses.push({ a, scope })
@@ -278,6 +396,19 @@ export async function parseCode(f: Facts) {
         }
         continue
       }
+      if (
+        lang === 'rust' &&
+        fnNode?.type === 'field_expression' &&
+        field(fnNode, 'value')?.text === 'self' &&
+        scope.startsWith('impl:')
+      ) {
+        const fld = symbolName(field(fnNode, 'field'))
+        if (fld) {
+          const a = f.add('use', f.doc.range(fld.startIndex, fld.endIndex), fld.text, signature(n, fld))
+          f.uses.push({ a, scope })
+        }
+        continue
+      }
 
       const id = leafName(fnNode)
       if (!id || shadow.has(id.text) || isShadowed(n, id.text)) continue
@@ -289,8 +420,12 @@ export async function parseCode(f: Facts) {
       )
         request(f, n)
       const a = f.add('use', f.doc.range(id.startIndex, id.endIndex), id.text, signature(n, id))
-      // Unqualified calls inside JS/TS/Python class methods resolve against module scope (not class methods).
-      const callScope = (jsLike(lang) || lang === 'python') && scope.startsWith('class:') ? '' : scope
+      // Unqualified calls inside JS/TS/Python/Rust class/impl methods resolve against module scope.
+      const callScope =
+        (jsLike(lang) || lang === 'python' || lang === 'rust') &&
+        (scope.startsWith('class:') || scope.startsWith('impl:'))
+          ? ''
+          : scope
       f.uses.push({ a, scope: callScope })
     }
   } finally {

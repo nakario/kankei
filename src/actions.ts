@@ -19,6 +19,8 @@ import {
 } from './model'
 import { Workspace, reviewKey, checkGraph } from './storage'
 import { Document } from './document'
+import { Facts } from './facts'
+import { parseProse, slug } from './prose'
 import { canonicalize } from './linkbase'
 
 export type LinkMeta = {
@@ -325,12 +327,47 @@ export function locate(ws: Workspace, g: Graph, input: string): Endpoint {
   } else if (/^bytes=\d+,\d+$/.test(value)) {
     const [start, end] = value.slice(6).split(',').map(Number)
     selector = { kind: 'text', start, end }
+  } else if (/^L\d+(?:-L?\d+)?$/.test(value)) {
+    const m = value.match(/^L(\d+)(?:-L?(\d+))?$/)!
+    const startLine = Number(m[1])
+    const endLine = m[2] ? Number(m[2]) : startLine
+    if (startLine < 1 || endLine < startLine || endLine > doc.lines.length)
+      fail('badRange', 'Line range out of bounds in ' + p + ': ' + value)
+    const startOffset = doc.lineRange(startLine - 1).start
+    const endOffset = doc.lineRange(endLine - 1).end
+    if (endOffset <= startOffset) fail('badRange', 'Line range is empty in ' + p + ': ' + value)
+    selector = { kind: 'text', start: doc.byte(startOffset), end: doc.byte(endOffset) }
+  } else if (value.startsWith('#') && value.length > 1) {
+    if (doc.info.format !== 'markdown') fail('badSelector', 'Heading locator (#...) requires a Markdown file')
+    let fragment = value.slice(1)
+    try {
+      fragment = decodeURIComponent(fragment)
+    } catch {}
+    const facts = new Facts(doc)
+    parseProse(facts, false)
+    const target = facts.headings.get(fragment.toLowerCase()) ?? facts.headings.get(slug(fragment))
+    if (!target || target.binding.kind !== 'text')
+      fail('notFound', 'Heading not found in ' + p + ': ' + value)
+    selector = { kind: 'text', start: target.binding.start, end: target.binding.end }
   } else {
-    const text = value.replace(/^literal=/, '')
+    const isLiteral = value.startsWith('literal=')
+    const text = isLiteral ? value.slice(8) : value
     const start = doc.text.indexOf(text)
     if (!text || start < 0) fail('notFound', 'Quote not found in ' + p)
-    if (doc.text.indexOf(text, start + 1) !== -1)
-      fail('ambiguous', 'Quote is not unique. Use an anchor ID or bytes=start,end.')
+    if (doc.text.indexOf(text, start + 1) !== -1) {
+      if (!isLiteral) {
+        const defs = g.anchors.filter(
+          (a) =>
+            a.path === p &&
+            a.status === 'resolved' &&
+            a.kind === 'definition' &&
+            a.label === text &&
+            a.binding.revision === doc.info.revision,
+        )
+        if (defs.length === 1) return defs[0].id
+      }
+      fail('ambiguous', 'Quote is not unique. Use an anchor ID, L10-L20, #heading, or bytes=start,end.')
+    }
     selector = { kind: 'text', start: doc.byte(start), end: doc.byte(start + text.length) }
   }
   return { path: p, revision: doc.info.revision, selector }

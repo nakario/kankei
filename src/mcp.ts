@@ -84,7 +84,7 @@ export const MCP_TOOLS = [
         locator: {
           type: 'string',
           description:
-            'Anchor ID, path, path::unique quote, path::bytes=start,end, or image.png::xywh=x,y,w,h. Omit to list all links.',
+            'Anchor ID, path, path::unique quote, path::L10-L20, path::#heading, path::bytes=start,end, or image.png::xywh=x,y,w,h. Omit to list all links.',
         },
         direction: {
           type: 'string',
@@ -106,7 +106,7 @@ export const MCP_TOOLS = [
       properties: {
         from: {
           type: 'string',
-          description: 'Source locator (anchor ID, path, path::unique quote, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
+          description: 'Source locator (anchor ID, path, path::unique quote, path::L10-L20, path::#heading, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
         },
         rel: {
           type: 'string',
@@ -114,7 +114,7 @@ export const MCP_TOOLS = [
         },
         to: {
           type: 'string',
-          description: 'Target locator (anchor ID, path, path::unique quote, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
+          description: 'Target locator (anchor ID, path, path::unique quote, path::L10-L20, path::#heading, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
         },
         owner: {
           type: 'string',
