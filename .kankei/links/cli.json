@@ -1,0 +1,2759 @@
+{
+  "kankei": "0.3",
+  "resources": [
+    {
+      "path": "CONTRIBUTING.md",
+      "revision": "sha256:96c690e8c164c3993bfd41b516f1fa819cefce8a6ec5208db38c65de570fc80f",
+      "format": "markdown",
+      "size": 2531
+    },
+    {
+      "path": "README.ja.md",
+      "revision": "sha256:231ec0bc995f5b0839ab71760939accebe76bf8cee3761084f790bed3431eeff",
+      "format": "markdown",
+      "size": 5247
+    },
+    {
+      "path": "README.md",
+      "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+      "format": "markdown",
+      "size": 10402
+    },
+    {
+      "path": "SECURITY.md",
+      "revision": "sha256:5ae7150d7d228b202877221b5b3e58c3d2a1fec5bea27916816d39c303e3d480",
+      "format": "markdown",
+      "size": 2869
+    },
+    {
+      "path": "docs/adapters.md",
+      "revision": "sha256:5e3dfe03e68654c03173aa4b2b3a36fdf8124d81fcd84fa7df4820ed8c72b2fd",
+      "format": "markdown",
+      "size": 6501
+    },
+    {
+      "path": "docs/lsp.md",
+      "revision": "sha256:087328765e5ded744423a3891895a5ce4c88d5c38f68dc19f25f67d24044497e",
+      "format": "markdown",
+      "size": 2790
+    },
+    {
+      "path": "docs/plan.md",
+      "revision": "sha256:900a757f5792af1a3ec654d394160a9c6d85237b2c6ccc5ecf182566039e6d52",
+      "format": "markdown",
+      "size": 4590
+    },
+    {
+      "path": "docs/protocol.md",
+      "revision": "sha256:01a834cb1e6914b8a5079e07ccc3ebb1eab6e80f11cf365c08ea96813f2222b1",
+      "format": "markdown",
+      "size": 4199
+    },
+    {
+      "path": "docs/spec.md",
+      "revision": "sha256:9a866654de9b73d841ea32078ba43290a042d3e4ec3e82369d5f5766363467d5",
+      "format": "markdown",
+      "size": 8236
+    },
+    {
+      "path": "docs/verification.md",
+      "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+      "format": "markdown",
+      "size": 2980
+    },
+    {
+      "path": "extension/README.md",
+      "revision": "sha256:5996308610231d5432c66fe8b429df256f0ae59ac643cdb878de08f0d7e44b07",
+      "format": "markdown",
+      "size": 2173
+    },
+    {
+      "path": "plugin/gemini-extension.json",
+      "revision": "sha256:0ec97d28091a4a176e98f80d28f81aefdf540b99d6cf35d26d9aabd9b067a9fa",
+      "format": "asset",
+      "size": 295
+    },
+    {
+      "path": "plugin/hooks/hooks.json",
+      "revision": "sha256:532e4be9b5d71ce28303e986d818b471f2552ca5f4b99fbb79c5c17be2aff3e4",
+      "format": "asset",
+      "size": 359
+    },
+    {
+      "path": "plugin/mcp.json",
+      "revision": "sha256:60eca68569a2239a3e58b52d3f620158465d9e611b7b26702891d2db0c17805f",
+      "format": "asset",
+      "size": 133
+    },
+    {
+      "path": "plugin/mcp_config.json",
+      "revision": "sha256:ec45deec24f875393e0102e1aae4f3cd3d5a06b829e3f849626452ecac335a35",
+      "format": "asset",
+      "size": 110
+    },
+    {
+      "path": "plugin/skills/kankei-bootstrap/SKILL.md",
+      "revision": "sha256:46317d5e408f2afb892cd64577f7f413dcaf4a71acad72054576f83f9cae34cb",
+      "format": "markdown",
+      "size": 2513
+    },
+    {
+      "path": "plugin/skills/kankei/SKILL.md",
+      "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+      "format": "markdown",
+      "size": 3095
+    },
+    {
+      "path": "skills/kankei-bootstrap/SKILL.md",
+      "revision": "sha256:46317d5e408f2afb892cd64577f7f413dcaf4a71acad72054576f83f9cae34cb",
+      "format": "markdown",
+      "size": 2513
+    },
+    {
+      "path": "skills/kankei/SKILL.md",
+      "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+      "format": "markdown",
+      "size": 3095
+    },
+    {
+      "path": "src/cli.ts",
+      "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+      "format": "typescript",
+      "size": 14352
+    }
+  ],
+  "anchors": [
+    {
+      "id": "a_2a6461ee-dda2-455f-bc4f-a884574c0ae6",
+      "path": "CONTRIBUTING.md",
+      "kind": "selection",
+      "label": "kankei hook",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:96c690e8c164c3993bfd41b516f1fa819cefce8a6ec5208db38c65de570fc80f",
+        "start": 1520,
+        "end": 1531,
+        "exact": "kankei hook",
+        "prefix": "-RPC, and LSP bridge.\n- `src/hook.ts` & `src/install.ts`: Unified agent lifecycle hook runner (`",
+        "suffix": "`) and multi-agent installer/uninstaller (`kankei install` / `kankei uninstall`).\n- `scripts/act"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_2bcf22c9-e4be-4175-b9b1-a918829811d0",
+      "path": "CONTRIBUTING.md",
+      "kind": "selection",
+      "label": "kankei install",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:96c690e8c164c3993bfd41b516f1fa819cefce8a6ec5208db38c65de570fc80f",
+        "start": 1574,
+        "end": 1588,
+        "exact": "kankei install",
+        "prefix": "s`: Unified agent lifecycle hook runner (`kankei hook`) and multi-agent installer/uninstaller (`",
+        "suffix": "` / `kankei uninstall`).\n- `scripts/action.mjs` & `action.yml`: Composite GitHub Action for PR d"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_73776de7-4050-4bc0-be00-b326cf836ae4",
+      "path": "CONTRIBUTING.md",
+      "kind": "selection",
+      "label": "kankei uninstall",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:96c690e8c164c3993bfd41b516f1fa819cefce8a6ec5208db38c65de570fc80f",
+        "start": 1593,
+        "end": 1609,
+        "exact": "kankei uninstall",
+        "prefix": "ifecycle hook runner (`kankei hook`) and multi-agent installer/uninstaller (`kankei install` / `",
+        "suffix": "`).\n- `scripts/action.mjs` & `action.yml`: Composite GitHub Action for PR drift comments and CI "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_0af81450-82ab-48c6-810d-b27a54f2d421",
+      "path": "CONTRIBUTING.md",
+      "kind": "selection",
+      "label": "dist/cli.cjs check",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:96c690e8c164c3993bfd41b516f1fa819cefce8a6ec5208db38c65de570fc80f",
+        "start": 2099,
+        "end": 2117,
+        "exact": "dist/cli.cjs check",
+        "prefix": " opening a pull request, run Kankei's own drift check against `.kankei/links.json`:\n\n```sh\nnode ",
+        "suffix": " --strict\n```\n\nIf your PR updates linked specs or core functions, resolve any flagged drift and "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_dd062a5b-3338-4378-b521-600ce7ff6168",
+      "path": "README.ja.md",
+      "kind": "selection",
+      "label": "kankei mcp",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:231ec0bc995f5b0839ab71760939accebe76bf8cee3761084f790bed3431eeff",
+        "start": 1333,
+        "end": 1343,
+        "exact": "kankei mcp",
+        "prefix": "検知します。\n- **AI コーディングエージェント対応（MCP 標準準拠）**: `",
+        "suffix": "` 経由でエージェントが影響調査・リンク作成・ドリフト修復（`note` 付"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_620964f5-5b90-48cf-9b03-a0155c79c9ea",
+      "path": "README.ja.md",
+      "kind": "selection",
+      "label": "kankei init",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:231ec0bc995f5b0839ab71760939accebe76bf8cee3761084f790bed3431eeff",
+        "start": 1844,
+        "end": 1855,
+        "exact": "kankei init",
+        "prefix": ". リポジトリを初期化（.kankei/links.json 作成・.gitignore 更新・初回索引）\n",
+        "suffix": "\n\n# 2. 仕様書・テスト・画像領域をコードへリンク（元ファイルは無改"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_3053729b-1341-4ef5-81c1-a093c4140bad",
+      "path": "README.ja.md",
+      "kind": "selection",
+      "label": "kankei link",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:231ec0bc995f5b0839ab71760939accebe76bf8cee3761084f790bed3431eeff",
+        "start": 1956,
+        "end": 1967,
+        "exact": "kankei link",
+        "prefix": ". 仕様書・テスト・画像領域をコードへリンク（元ファイルは無改変）\n",
+        "suffix": " 'guide.md::The total includes shipping.' explains 'pricing.py::amount' \\\n  --note '支払いガ"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_4fef934d-19d1-41c0-ac1c-c8f9bd90e937",
+      "path": "README.ja.md",
+      "kind": "selection",
+      "label": "kankei links",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:231ec0bc995f5b0839ab71760939accebe76bf8cee3761084f790bed3431eeff",
+        "start": 2278,
+        "end": 2290,
+        "exact": "kankei links",
+        "prefix": "rates 'guide.md::The total includes shipping.'\n\n# 3. 関数定義から影響箇所を逆引き\n",
+        "suffix": " 'pricing.py::amount' --in\n\n# 4. ドリフト検知（CI・ローカル共通、大規模レポ"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_130b4c6e-1cf8-4fc3-b378-f20f6bac0a16",
+      "path": "README.ja.md",
+      "kind": "selection",
+      "label": "kankei check",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:231ec0bc995f5b0839ab71760939accebe76bf8cee3761084f790bed3431eeff",
+        "start": 2436,
+        "end": 2448,
+        "exact": "kankei check",
+        "prefix": "（CI・ローカル共通、大規模レポは --fast でリンク対象ファイル優先）\n",
+        "suffix": " --strict\nkankei check --fast --strict\nkankei check --format markdown\n```\n\n### 編集後のレ"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_928fb03d-caff-4259-a89a-2202468ad6b3",
+      "path": "README.ja.md",
+      "kind": "selection",
+      "label": "kankei review",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:231ec0bc995f5b0839ab71760939accebe76bf8cee3761084f790bed3431eeff",
+        "start": 2565,
+        "end": 2578,
+        "exact": "kankei review",
+        "prefix": "k --fast --strict\nkankei check --format markdown\n```\n\n### 編集後のレビュー手順\n\n```sh\n",
+        "suffix": "\nkankei accept <ANCHOR_ID> <ANCHOR_TOKEN> 1\nkankei review\nkankei confirm <LINK_ID> <NEW_LINK_TOK"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_1f2a9f1e-9a5c-4ba3-ae8e-f435af04b1c9",
+      "path": "README.ja.md",
+      "kind": "selection",
+      "label": "kankei accept",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:231ec0bc995f5b0839ab71760939accebe76bf8cee3761084f790bed3431eeff",
+        "start": 2579,
+        "end": 2592,
+        "exact": "kankei accept",
+        "prefix": "ict\nkankei check --format markdown\n```\n\n### 編集後のレビュー手順\n\n```sh\nkankei review\n",
+        "suffix": " <ANCHOR_ID> <ANCHOR_TOKEN> 1\nkankei review\nkankei confirm <LINK_ID> <NEW_LINK_TOKEN> --note \""
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_ec523d9b-4fa2-4969-80c2-e9937d265850",
+      "path": "README.ja.md",
+      "kind": "selection",
+      "label": "kankei confirm",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:231ec0bc995f5b0839ab71760939accebe76bf8cee3761084f790bed3431eeff",
+        "start": 2636,
+        "end": 2650,
+        "exact": "kankei confirm",
+        "prefix": "ビュー手順\n\n```sh\nkankei review\nkankei accept <ANCHOR_ID> <ANCHOR_TOKEN> 1\nkankei review\n",
+        "suffix": " <LINK_ID> <NEW_LINK_TOKEN> --note \"送料別の仕様へガイドを更新済み\"\n```\n\n---\n\n## "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_f6b808cd-826c-495b-a3ab-9ed6729919ef",
+      "path": "README.ja.md",
+      "kind": "selection",
+      "label": "kankei install",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:231ec0bc995f5b0839ab71760939accebe76bf8cee3761084f790bed3431eeff",
+        "start": 3515,
+        "end": 3529,
+        "exact": "kankei install",
+        "prefix": "ーン終了時の自動ドリフト検査フックを一括設定（デフォルト global）\n",
+        "suffix": "\n\n# プロジェクトローカルへ配置、Git pre-commit フックも有効にする場合\nk"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_6f13d1cf-d3dc-47ea-b664-ee3288f80516",
+      "path": "README.ja.md",
+      "kind": "selection",
+      "label": "kankei doctor",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:231ec0bc995f5b0839ab71760939accebe76bf8cee3761084f790bed3431eeff",
+        "start": 3996,
+        "end": 4009,
+        "exact": "kankei doctor",
+        "prefix": "スペースの健全性・各エージェント設定・未リンクの docs/tests を診断\n",
+        "suffix": "\n\n# Kankei の設定のみを安全に削除\nkankei uninstall\n```\n\n`.kankei/links.json` が無"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_b4042e24-9c52-4f03-87e8-ded12fe33c95",
+      "path": "README.ja.md",
+      "kind": "selection",
+      "label": "kankei uninstall",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:231ec0bc995f5b0839ab71760939accebe76bf8cee3761084f790bed3431eeff",
+        "start": 4054,
+        "end": 4070,
+        "exact": "kankei uninstall",
+        "prefix": "未リンクの docs/tests を診断\nkankei doctor\n\n# Kankei の設定のみを安全に削除\n",
+        "suffix": "\n```\n\n`.kankei/links.json` が無いリポジトリではフックが即座に無音終了する"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_72608bfe-c5a3-4c44-bea2-3a27178d1ea8",
+      "path": "README.ja.md",
+      "kind": "selection",
+      "label": "dist/cli.cjs index",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:231ec0bc995f5b0839ab71760939accebe76bf8cee3761084f790bed3431eeff",
+        "start": 4966,
+        "end": 4984,
+        "exact": "dist/cli.cjs index",
+        "prefix": "としても利用できます。\n\n## 同梱サンプル（ショップ）を試す\n\n```sh\nnode ",
+        "suffix": " --root examples/shop\nnode dist/cli.cjs import examples/shop/shop.kankei --root examples/shop\nno"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_43a59897-a082-485e-9d7f-eb78d669e43d",
+      "path": "README.ja.md",
+      "kind": "selection",
+      "label": "dist/cli.cjs import",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:231ec0bc995f5b0839ab71760939accebe76bf8cee3761084f790bed3431eeff",
+        "start": 5011,
+        "end": 5030,
+        "exact": "dist/cli.cjs import",
+        "prefix": "ンプル（ショップ）を試す\n\n```sh\nnode dist/cli.cjs index --root examples/shop\nnode ",
+        "suffix": " examples/shop/shop.kankei --root examples/shop\nnode dist/cli.cjs links 'pricing.py::amount' --i"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_161f5c79-0d18-455a-9837-b5bf71a35b28",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei init",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 1936,
+        "end": 1947,
+        "exact": "kankei init",
+        "prefix": "m run build` first (or use `npx kankei` once published).\n\n### 1. Initialize a repository\n\n```sh\n",
+        "suffix": "\n```\n\nThis creates:\n- `.kankei/links.json` — **commit this to Git** (sorted, pretty-printed ca"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_1d426683-8d05-4362-8d63-d8335a9561de",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei link",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 2377,
+        "end": 2388,
+        "exact": "kankei link",
+        "prefix": "nk specs, tests, and screenshots to code\n\n```sh\n# Link a spec sentence to a function definition\n",
+        "suffix": " 'docs/billing.md::Total includes shipping.' explains 'src/pricing.py::amount' \\\n  --note 'Payme"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_2aee7bf5-3487-4bb7-8ad6-8d12b9810413",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei links",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 2923,
+        "end": 2935,
+        "exact": "kankei links",
+        "prefix": "udes shipping.'\n\n# Reverse lookup: what specs, tests, and callers depend on pricing.py::amount?\n",
+        "suffix": " 'src/pricing.py::amount' --in\n```\n\n### 3. Detect drift on every edit and PR\n\n```sh\nkankei check"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_0e9c6641-a9b3-4302-afbc-a7c38ac31932",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei check",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 3019,
+        "end": 3031,
+        "exact": "kankei check",
+        "prefix": "kankei links 'src/pricing.py::amount' --in\n```\n\n### 3. Detect drift on every edit and PR\n\n```sh\n",
+        "suffix": " --strict\n# Large repos: inspect linked files first (falls back to full scan on file moves)\nkank"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_18a4f8ef-ab9f-4d15-8d24-9542e4203678",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei review",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 3566,
+        "end": 3579,
+        "exact": "kankei review",
+        "prefix": "kankei check --format markdown\n```\n\n### 4. Resolve drift (human CLI or AI agent via MCP)\n\n```sh\n",
+        "suffix": "\nkankei accept <ANCHOR_ID> <ANCHOR_TOKEN> 1\nkankei review\nkankei confirm <LINK_ID> <NEW_LINK_TOK"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_793207f8-7060-498e-a874-5962823f1fda",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei accept",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 3580,
+        "end": 3593,
+        "exact": "kankei accept",
+        "prefix": "-format markdown\n```\n\n### 4. Resolve drift (human CLI or AI agent via MCP)\n\n```sh\nkankei review\n",
+        "suffix": " <ANCHOR_ID> <ANCHOR_TOKEN> 1\nkankei review\nkankei confirm <LINK_ID> <NEW_LINK_TOKEN> --note \"Up"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_c754bfe9-b67d-41de-8dd1-5dd056a966e1",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei confirm",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 3637,
+        "end": 3651,
+        "exact": "kankei confirm",
+        "prefix": "AI agent via MCP)\n\n```sh\nkankei review\nkankei accept <ANCHOR_ID> <ANCHOR_TOKEN> 1\nkankei review\n",
+        "suffix": " <LINK_ID> <NEW_LINK_TOKEN> --note \"Updated billing.md for separate shipping fee\"\n```\n\nEvery cur"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_914c9786-f389-4b58-ac9d-4ac3fda810f1",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei install",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 4910,
+        "end": 4924,
+        "exact": "kankei install",
+        "prefix": "LL.md`), and automatic drift-check hooks into all detected coding agents in one command:\n\n```sh\n",
+        "suffix": "\n```\n\nSupported targets: **Claude Code** (`claude`), **Codex CLI** (`codex`), **Cursor** (`curso"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_f7abfebe-0f2c-4039-9509-298e00891adc",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei hook",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 5229,
+        "end": 5240,
+        "exact": "kankei hook",
+        "prefix": "ook` / `--target git`).\n\n- **Automatic end-of-turn drift check (default `--hook stop`)**: Runs `",
+        "suffix": "` when an agent finishes a turn. In repositories without `.kankei/links.json`, the hook exits si"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_852f10d9-d037-4bd2-9fdd-78bf23cda9a8",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei doctor",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 6300,
+        "end": 6313,
+        "exact": "kankei doctor",
+        "prefix": "-print-config claude\n\n  # Diagnose workspace linkbase, agent configs, and unlinked docs/tests\n  ",
+        "suffix": "\n\n  # Cleanly remove only Kankei's entries (preserves other MCP servers & hooks)\n  kankei uninst"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_3a9fa683-3429-492e-8871-3015ab85b341",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei uninstall",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 6396,
+        "end": 6412,
+        "exact": "kankei uninstall",
+        "prefix": "kankei doctor\n\n  # Cleanly remove only Kankei's entries (preserves other MCP servers & hooks)\n  ",
+        "suffix": "\n  ```\n\n- **Native plugin bundle**: The repository also ships multi-agent plugin manifests under"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_7d82904b-a565-47a5-ac7d-53d32fcca427",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei mcp",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 7003,
+        "end": 7013,
+        "exact": "kankei mcp",
+        "prefix": "\n\n### Manual MCP Configuration\n\nIf you prefer manual configuration, Kankei's stdio MCP server (`",
+        "suffix": "`) works with any MCP client:\n\n```json\n{\n  \"mcpServers\": {\n    \"kankei\": {\n      \"command\": \"npx"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_088cf968-afe2-46bf-bfce-21135a6cf57d",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "dist/cli.cjs index",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 8197,
+        "end": 8215,
+        "exact": "dist/cli.cjs index",
+        "prefix": " by `kankei install`.\n\n---\n\n## Try the Bundled Shop Example\n\n```sh\nnpm ci && npm run build\nnode ",
+        "suffix": " --root examples/shop\nnode dist/cli.cjs import examples/shop/shop.kankei --root examples/shop\nno"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_dc071fe4-92c2-4be7-99ad-3f4a01ad989e",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "dist/cli.cjs import",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 8242,
+        "end": 8261,
+        "exact": "dist/cli.cjs import",
+        "prefix": "d Shop Example\n\n```sh\nnpm ci && npm run build\nnode dist/cli.cjs index --root examples/shop\nnode ",
+        "suffix": " examples/shop/shop.kankei --root examples/shop\nnode dist/cli.cjs links 'pricing.py::amount' --i"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_d14db624-1b36-4ff7-a1a6-62f5e753bfb9",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei lsp",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 9650,
+        "end": 9660,
+        "exact": "kankei lsp",
+        "prefix": "ys in sync with `.kankei/links.json`.\n- **Additional integrations**:\n  - Read-only LSP server (`",
+        "suffix": "`) & external LSP reference capture (`kankei capture`)\n  - Kankei JSON-RPC 2.0 server (`kankei s"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_2195ec1e-4225-434c-9db8-54efe2cacc75",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei capture",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 9698,
+        "end": 9712,
+        "exact": "kankei capture",
+        "prefix": "onal integrations**:\n  - Read-only LSP server (`kankei lsp`) & external LSP reference capture (`",
+        "suffix": "`)\n  - Kankei JSON-RPC 2.0 server (`kankei serve`, see [docs/protocol.md](docs/protocol.md))\n  -"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_21bdfa44-ee35-464f-8f92-5e9d52b2c2aa",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei serve",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 9748,
+        "end": 9760,
+        "exact": "kankei serve",
+        "prefix": "nkei lsp`) & external LSP reference capture (`kankei capture`)\n  - Kankei JSON-RPC 2.0 server (`",
+        "suffix": "`, see [docs/protocol.md](docs/protocol.md))\n  - Python stdlib SQLite projector ([tools/kankei_s"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_fba5ccb9-4859-4775-a089-6d9a47e031ed",
+      "path": "README.md",
+      "kind": "selection",
+      "label": "kankei suggest",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "start": 9941,
+        "end": 9955,
+        "exact": "kankei suggest",
+        "prefix": "ls/kankei_sqlite.py](tools/kankei_sqlite.py))\n  - Optional local Ollama relocation candidates (`",
+        "suffix": "`)\n\n---\n\n## Documentation\n\n- [Kankei v0.3 Specification](docs/spec.md) & [JSON Schema](schema/ka"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_029d5cca-eef0-4ddd-8788-df22b931fc89",
+      "path": "SECURITY.md",
+      "kind": "selection",
+      "label": "kankei init",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5ae7150d7d228b202877221b5b3e58c3d2a1fec5bea27916816d39c303e3d480",
+        "start": 741,
+        "end": 752,
+        "exact": "kankei init",
+        "prefix": "arse-cache.json`, `.kankei/write.lock`, `.kankei/.linkbase-sync`, `.kankei/*.tmp`) gitignored (`",
+        "suffix": "` configures this automatically).\n- **Ignore rules & path safety**: Kankei evaluates root and ne"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_b80f80eb-1671-47cd-9ef6-d38a2a26cdec",
+      "path": "SECURITY.md",
+      "kind": "selection",
+      "label": "kankei capture",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5ae7150d7d228b202877221b5b3e58c3d2a1fec5bea27916816d39c303e3d480",
+        "start": 1930,
+        "end": 1944,
+        "exact": "kankei capture",
+        "prefix": ", `serve`, `lsp`) make **zero outbound network requests** and require **no LLM API keys**.\n  - `",
+        "suffix": "` executes the user-specified local LSP binary directly (without a shell) under user permissions"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_decafa75-4f6e-4e7e-8f2d-ae56fdb5c83d",
+      "path": "SECURITY.md",
+      "kind": "selection",
+      "label": "kankei suggest",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5ae7150d7d228b202877221b5b3e58c3d2a1fec5bea27916816d39c303e3d480",
+        "start": 2088,
+        "end": 2102,
+        "exact": "kankei suggest",
+        "prefix": "irectly (without a shell) under user permissions; use only trusted servers and workspaces.\n  - `",
+        "suffix": "` (and explicit Ollama requests in VS Code) sends the old quote and current file text (<= 16 KiB"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_c9d6acdb-a4b7-4622-832d-6faae7e9bd09",
+      "path": "docs/adapters.md",
+      "kind": "selection",
+      "label": "kankei capture",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5e3dfe03e68654c03173aa4b2b3a36fdf8124d81fcd84fa7df4820ed8c72b2fd",
+        "start": 2849,
+        "end": 2863,
+        "exact": "kankei capture",
+        "prefix": "l compilers or language servers. For full type-checked references outside static coverage, use `",
+        "suffix": "` or VS Code's language-provider capture commands.\n\n## Optional Configuration (`kankei.config.js"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_2816e8d0-d82c-4589-b00b-fac7d8aabd7e",
+      "path": "docs/adapters.md",
+      "kind": "selection",
+      "label": "kankei check",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5e3dfe03e68654c03173aa4b2b3a36fdf8124d81fcd84fa7df4820ed8c72b2fd",
+        "start": 4818,
+        "end": 4830,
+        "exact": "kankei check",
+        "prefix": " the same format preserve path and IDs automatically.\n\nFor large repositories and agent hooks, `",
+        "suffix": " --fast` (also used by `kankei hook` and MCP `check_drift({ fast: true })`) inspects only files "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_08368eab-cda8-417f-aced-0cb595252180",
+      "path": "docs/adapters.md",
+      "kind": "selection",
+      "label": "kankei hook",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5e3dfe03e68654c03173aa4b2b3a36fdf8124d81fcd84fa7df4820ed8c72b2fd",
+        "start": 4854,
+        "end": 4865,
+        "exact": "kankei hook",
+        "prefix": "Ds automatically.\n\nFor large repositories and agent hooks, `kankei check --fast` (also used by `",
+        "suffix": "` and MCP `check_drift({ fast: true })`) inspects only files referenced by durable links first"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_10621821-9d15-4c43-8917-b555069a4628",
+      "path": "docs/adapters.md",
+      "kind": "selection",
+      "label": "kankei review",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5e3dfe03e68654c03173aa4b2b3a36fdf8124d81fcd84fa7df4820ed8c72b2fd",
+        "start": 5826,
+        "end": 5839,
+        "exact": "kankei review",
+        "prefix": "rifted Markdown/text anchor (<= 16 KiB), you can explicitly invoke a local Ollama model:\n\n```sh\n",
+        "suffix": "\nkankei suggest <ANCHOR_ID> --model <LOCAL_MODEL>\nkankei review\n```\n\nOnly `suggest` contacts `12"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_4abbcf85-ed6a-40ec-a52b-58b378fb8610",
+      "path": "docs/adapters.md",
+      "kind": "selection",
+      "label": "kankei suggest",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5e3dfe03e68654c03173aa4b2b3a36fdf8124d81fcd84fa7df4820ed8c72b2fd",
+        "start": 5840,
+        "end": 5854,
+        "exact": "kankei suggest",
+        "prefix": "n/text anchor (<= 16 KiB), you can explicitly invoke a local Ollama model:\n\n```sh\nkankei review\n",
+        "suffix": " <ANCHOR_ID> --model <LOCAL_MODEL>\nkankei review\n```\n\nOnly `suggest` contacts `127.0.0.1:11434/a"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_4178025a-a599-40cc-a8b2-e94250ab29dd",
+      "path": "docs/lsp.md",
+      "kind": "selection",
+      "label": "kankei serve",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:087328765e5ded744423a3891895a5ce4c88d5c38f68dc19f25f67d24044497e",
+        "start": 304,
+        "end": 316,
+        "exact": "kankei serve",
+        "prefix": "as Neovim or Helix). Both use standard LSP `Content-Length` framing over stdio, independent of `",
+        "suffix": "` and `kankei mcp`.\n\n## Capturing References from an External Language Server\n\n`kankei capture F"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_5069ea24-4313-425b-bd21-b1c5f11d9c28",
+      "path": "docs/lsp.md",
+      "kind": "selection",
+      "label": "kankei mcp",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:087328765e5ded744423a3891895a5ce4c88d5c38f68dc19f25f67d24044497e",
+        "start": 323,
+        "end": 333,
+        "exact": "kankei mcp",
+        "prefix": ". Both use standard LSP `Content-Length` framing over stdio, independent of `kankei serve` and `",
+        "suffix": "`.\n\n## Capturing References from an External Language Server\n\n`kankei capture FILE LINE:COLUMN -"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_045cadc6-435c-4f05-89ca-bb9b79a1e634",
+      "path": "docs/lsp.md",
+      "kind": "selection",
+      "label": "kankei capture",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:087328765e5ded744423a3891895a5ce4c88d5c38f68dc19f25f67d24044497e",
+        "start": 396,
+        "end": 410,
+        "exact": "kankei capture",
+        "prefix": "of `kankei serve` and `kankei mcp`.\n\n## Capturing References from an External Language Server\n\n`",
+        "suffix": " FILE LINE:COLUMN -- SERVER ARG...` launches a trusted local language server once and queries `t"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_87033865-90d8-4e99-bbd2-b87442c5777a",
+      "path": "docs/lsp.md",
+      "kind": "selection",
+      "label": "dist/cli.cjs links",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:087328765e5ded744423a3891895a5ce4c88d5c38f68dc19f25f67d24044497e",
+        "start": 1060,
+        "end": 1078,
+        "exact": "dist/cli.cjs links",
+        "prefix": "oot examples/lsp -- node ../../node_modules/typescript-language-server/lib/cli.mjs --stdio\nnode ",
+        "suffix": " --root examples/lsp\n```\n\nBecause `cart.total()` is a member call on an arbitrary variable, stat"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_e3482fa3-6c0d-47db-b2d6-1b69459cdc83",
+      "path": "docs/lsp.md",
+      "kind": "selection",
+      "label": "kankei index",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:087328765e5ded744423a3891895a5ce4c88d5c38f68dc19f25f67d24044497e",
+        "start": 1700,
+        "end": 1712,
+        "exact": "kankei index",
+        "prefix": "econd timeout.\n\n## Serving Kankei Links to Any LSP-Capable Editor\n\nAfter indexing a workspace (`",
+        "suffix": "`), configure your editor to start Kankei's read-only LSP server:\n\n```sh\nkankei lsp --root /abso"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_498f0d8d-2fda-46de-b7c3-97a7808a3d77",
+      "path": "docs/lsp.md",
+      "kind": "selection",
+      "label": "kankei lsp",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:087328765e5ded744423a3891895a5ce4c88d5c38f68dc19f25f67d24044497e",
+        "start": 1785,
+        "end": 1795,
+        "exact": "kankei lsp",
+        "prefix": "orkspace (`kankei index`), configure your editor to start Kankei's read-only LSP server:\n\n```sh\n",
+        "suffix": " --root /absolute/path/to/project\n```\n\n- Advertises UTF-16 encoding, full text sync, `definition"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_86f54fac-de88-4b12-ab7e-25a70dd82c14",
+      "path": "docs/plan.md",
+      "kind": "selection",
+      "label": "kankei links",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:900a757f5792af1a3ec654d394160a9c6d85237b2c6ccc5ecf182566039e6d52",
+        "start": 691,
+        "end": 703,
+        "exact": "kankei links",
+        "prefix": "I agent editing logic | Which specs, tests, callers, or screenshots depend on this function? | `",
+        "suffix": " <locator> --in` (or MCP `list_links`) |\n| Pull request CI check | Did this PR change behavior w"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_7ecc1378-1924-488b-b93d-501ea6be3f61",
+      "path": "docs/plan.md",
+      "kind": "selection",
+      "label": "kankei check",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:900a757f5792af1a3ec654d394160a9c6d85237b2c6ccc5ecf182566039e6d52",
+        "start": 856,
+        "end": 868,
+        "exact": "kankei check",
+        "prefix": "I check | Did this PR change behavior without updating linked specs or tests? | GitHub Action (`",
+        "suffix": " --format markdown`) |\n| Spec writer updating documentation | Does this edited rule still match "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_0855960f-d230-4102-9724-0b4a7333556a",
+      "path": "docs/plan.md",
+      "kind": "selection",
+      "label": "kankei review",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:900a757f5792af1a3ec654d394160a9c6d85237b2c6ccc5ecf182566039e6d52",
+        "start": 987,
+        "end": 1000,
+        "exact": "kankei review",
+        "prefix": "| Spec writer updating documentation | Does this edited rule still match the implementation? | `",
+        "suffix": "` → accept location → confirm/retire relation |\n| AI coding agent resolving drift | How do I"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_24bbe6ee-2bed-4105-b430-d9fb7ea3c419",
+      "path": "docs/plan.md",
+      "kind": "selection",
+      "label": "kankei mcp",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:900a757f5792af1a3ec654d394160a9c6d85237b2c6ccc5ecf182566039e6d52",
+        "start": 1324,
+        "end": 1334,
+        "exact": "kankei mcp",
+        "prefix": " Tool author integrating another editor | Can I query links without re-implementing parsers? | `",
+        "suffix": "`, `kankei serve` (JSON-RPC), or `kankei lsp` |\n\n## Core Design Principles\n\n1. **Zero source-fil"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_694ca7d6-875f-420b-8274-3b0e2e1c7175",
+      "path": "docs/plan.md",
+      "kind": "selection",
+      "label": "kankei serve",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:900a757f5792af1a3ec654d394160a9c6d85237b2c6ccc5ecf182566039e6d52",
+        "start": 1338,
+        "end": 1350,
+        "exact": "kankei serve",
+        "prefix": "ntegrating another editor | Can I query links without re-implementing parsers? | `kankei mcp`, `",
+        "suffix": "` (JSON-RPC), or `kankei lsp` |\n\n## Core Design Principles\n\n1. **Zero source-file pollution**: N"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_ddfbfb94-fe89-4c8e-832d-6b385ea76721",
+      "path": "docs/plan.md",
+      "kind": "selection",
+      "label": "kankei lsp",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:900a757f5792af1a3ec654d394160a9c6d85237b2c6ccc5ecf182566039e6d52",
+        "start": 1368,
+        "end": 1378,
+        "exact": "kankei lsp",
+        "prefix": "n I query links without re-implementing parsers? | `kankei mcp`, `kankei serve` (JSON-RPC), or `",
+        "suffix": "` |\n\n## Core Design Principles\n\n1. **Zero source-file pollution**: Never embed magic comment tag"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_1e398150-de8e-4dfa-891b-6ad18c17a105",
+      "path": "docs/plan.md",
+      "kind": "selection",
+      "label": "kankei install",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:900a757f5792af1a3ec654d394160a9c6d85237b2c6ccc5ecf182566039e6d52",
+        "start": 3055,
+        "end": 3069,
+        "exact": "kankei install",
+        "prefix": "ative plugin bundle (`plugin/`, `.claude-plugin/`, `.agents/plugins/`), one-command installer (`",
+        "suffix": "` / `uninstall`), workspace/agent diagnostics (`kankei doctor`), and automatic end-of-turn / pos"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_4e09d746-c9ef-4cf3-a779-25b208aac6cc",
+      "path": "docs/plan.md",
+      "kind": "selection",
+      "label": "`uninstall`",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:900a757f5792af1a3ec654d394160a9c6d85237b2c6ccc5ecf182566039e6d52",
+        "start": 3073,
+        "end": 3084,
+        "exact": "`uninstall`",
+        "prefix": "e (`plugin/`, `.claude-plugin/`, `.agents/plugins/`), one-command installer (`kankei install` / ",
+        "suffix": "), workspace/agent diagnostics (`kankei doctor`), and automatic end-of-turn / post-tool drift-ch"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_e13abbf6-4755-42a9-9dab-7ce1e78d8e8d",
+      "path": "docs/plan.md",
+      "kind": "selection",
+      "label": "kankei doctor",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:900a757f5792af1a3ec654d394160a9c6d85237b2c6ccc5ecf182566039e6d52",
+        "start": 3117,
+        "end": 3130,
+        "exact": "kankei doctor",
+        "prefix": "ugins/`), one-command installer (`kankei install` / `uninstall`), workspace/agent diagnostics (`",
+        "suffix": "`), and automatic end-of-turn / post-tool drift-check hooks (`kankei hook`)\n  - Composite GitHub"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_dc514e63-cd44-4093-891b-a4b46769fa02",
+      "path": "docs/plan.md",
+      "kind": "selection",
+      "label": "kankei hook",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:900a757f5792af1a3ec654d394160a9c6d85237b2c6ccc5ecf182566039e6d52",
+        "start": 3192,
+        "end": 3203,
+        "exact": "kankei hook",
+        "prefix": "/agent diagnostics (`kankei doctor`), and automatic end-of-turn / post-tool drift-check hooks (`",
+        "suffix": "`)\n  - Composite GitHub Action (`action.yml`) with single-comment PR upsert and Warn/Fail mode\n "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_b72cf311-4113-4f75-b8d6-c99fe77fd413",
+      "path": "docs/protocol.md",
+      "kind": "selection",
+      "label": "kankei serve",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:01a834cb1e6914b8a5079e07ccc3ebb1eab6e80f11cf365c08ea96813f2222b1",
+        "start": 84,
+        "end": 96,
+        "exact": "kankei serve",
+        "prefix": "# Kankei 0.3 JSON-RPC & Locators\n\nStart the Kankei JSON-RPC 2.0 server with:\n\n```sh\n",
+        "suffix": " --root examples/shop\n```\n\nThe workspace root is fixed at startup. This is a constrained local J"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_5aed8861-d00c-4b32-a5a2-da1d02ab9419",
+      "path": "docs/protocol.md",
+      "kind": "selection",
+      "label": "kankei mcp",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:01a834cb1e6914b8a5079e07ccc3ebb1eab6e80f11cf365c08ea96813f2222b1",
+        "start": 294,
+        "end": 304,
+        "exact": "kankei mcp",
+        "prefix": "C 2.0 profile for trusted local clients (for AI coding agents, use the standard MCP server via `",
+        "suffix": "` instead).\n\n## Framing and Initialization\n\nNewline-delimited UTF-8 JSON (ndjson): one JSON obje"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_f01f1c70-dfc1-4670-ac9d-58fabeaa0c2c",
+      "path": "docs/spec.md",
+      "kind": "selection",
+      "label": "kankei export",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:9a866654de9b73d841ea32078ba43290a042d3e4ec3e82369d5f5766363467d5",
+        "start": 1567,
+        "end": 1580,
+        "exact": "kankei export",
+        "prefix": "dex.json` containing both durable and auto-generated anchors/links for fast local navigation.\n\n`",
+        "suffix": "` emits a portable subset of durable links and their endpoints in the same JSON format (recommen"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_eb815dcd-6cff-4daa-a946-f940310e06eb",
+      "path": "docs/verification.md",
+      "kind": "selection",
+      "label": "kankei init",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "start": 1186,
+        "end": 1197,
+        "exact": "kankei init",
+        "prefix": "tabs, and interactive JSDOM playback |\n\n## Key Invariant Test Files\n\n- `test/kankei.test.cjs`: `",
+        "suffix": "`, fresh-clone CI check (pure rename vs. body/spec drift without dirtying `.kankei/links.json`),"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_e6711824-0719-4c12-9de5-ed27b25a92e0",
+      "path": "docs/verification.md",
+      "kind": "selection",
+      "label": "kankei install",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "start": 1364,
+        "end": 1378,
+        "exact": "kankei install",
+        "prefix": "ng `.kankei/links.json`), sharded `.kankei/links/*.json`, full MCP stdio workflow, multi-agent `",
+        "suffix": "` / `uninstall` & `kankei hook` (Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Git pre-co"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_42e7b2de-9821-4115-8b73-a93fe7daaae4",
+      "path": "docs/verification.md",
+      "kind": "selection",
+      "label": "`uninstall`",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "start": 1382,
+        "end": 1393,
+        "exact": "`uninstall`",
+        "prefix": "json`), sharded `.kankei/links/*.json`, full MCP stdio workflow, multi-agent `kankei install` / ",
+        "suffix": " & `kankei hook` (Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Git pre-commit), GitHub A"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_970efaf1-a9cc-4a8f-816f-aba937bb0c19",
+      "path": "docs/verification.md",
+      "kind": "selection",
+      "label": "kankei hook",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "start": 1397,
+        "end": 1408,
+        "exact": "kankei hook",
+        "prefix": " `.kankei/links/*.json`, full MCP stdio workflow, multi-agent `kankei install` / `uninstall` & `",
+        "suffix": "` (Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Git pre-commit), GitHub Action PR commen"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_e94dbdab-fdc0-419b-ae44-627aabd7ace3",
+      "path": "docs/verification.md",
+      "kind": "selection",
+      "label": "dist/cli.cjs check",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "start": 2930,
+        "end": 2948,
+        "exact": "dist/cli.cjs check",
+        "prefix": "n every pull request using `.kankei/links.json` and `.github/workflows/kankei.yml`:\n\n```sh\nnode ",
+        "suffix": " --strict --format markdown\n```\n"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_e0adb54d-c9b2-4b1f-b815-171d3e6bfe37",
+      "path": "extension/README.md",
+      "kind": "selection",
+      "label": "kankei mcp",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5996308610231d5432c66fe8b429df256f0ae59ac643cdb878de08f0d7e44b07",
+        "start": 409,
+        "end": 419,
+        "exact": "kankei mcp",
+        "prefix": "dex.json` (gitignored). Edits made in VS Code, CLI (`kankei`), or by AI coding agents via MCP (`",
+        "suffix": "`) automatically stay in sync.\n\n## Try the Bundled Shop Example\n\n1. Open a trusted local workspa"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_ef14919b-7323-4f19-8ce6-6cb9636d0307",
+      "path": "extension/README.md",
+      "kind": "selection",
+      "label": "kankei init",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5996308610231d5432c66fe8b429df256f0ae59ac643cdb878de08f0d7e44b07",
+        "start": 1086,
+        "end": 1097,
+        "exact": "kankei init",
+        "prefix": "n first, then separately confirm or retire the relation.\n\n## Use in Your Own Repository\n\n- Run `",
+        "suffix": "` (or **Kankei: Index Workspace**) in a trusted workspace.\n- Select text, right-click **Set Link"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_fe2e9aa0-2dd4-42c5-880f-4b63321cbc65",
+      "path": "plugin/gemini-extension.json",
+      "kind": "selection",
+      "label": "[\"-y\", \"kankei\", \"mcp\"]",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0ec97d28091a4a176e98f80d28f81aefdf540b99d6cf35d26d9aabd9b067a9fa",
+        "start": 259,
+        "end": 282,
+        "exact": "[\"-y\", \"kankei\", \"mcp\"]",
+        "prefix": "stic drift detection.\",\n  \"mcpServers\": {\n    \"kankei\": {\n      \"command\": \"npx\",\n      \"args\": ",
+        "suffix": "\n    }\n  }\n}\n"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_0025ad78-57bd-40ea-8ca4-b14ea68a2c29",
+      "path": "plugin/hooks/hooks.json",
+      "kind": "selection",
+      "label": "kankei hook",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:532e4be9b5d71ce28303e986d818b471f2552ca5f4b99fbb79c5c17be2aff3e4",
+        "start": 249,
+        "end": 260,
+        "exact": "kankei hook",
+        "prefix": " {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"npx -y ",
+        "suffix": " --agent claude --event stop\",\n            \"timeout\": 30\n          }\n        ]\n      }\n    ]\n  }"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_8ec2e311-7eba-4bc4-8726-44637ba1e69a",
+      "path": "plugin/mcp.json",
+      "kind": "selection",
+      "label": "[\"-y\", \"kankei\", \"mcp\"]",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:60eca68569a2239a3e58b52d3f620158465d9e611b7b26702891d2db0c17805f",
+        "start": 97,
+        "end": 120,
+        "exact": "[\"-y\", \"kankei\", \"mcp\"]",
+        "prefix": "\n  \"mcpServers\": {\n    \"kankei\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": ",
+        "suffix": "\n    }\n  }\n}\n"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_438196a0-3ffe-4fa9-9093-3b91a33b5e60",
+      "path": "plugin/mcp_config.json",
+      "kind": "selection",
+      "label": "[\"-y\", \"kankei\", \"mcp\"]",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:ec45deec24f875393e0102e1aae4f3cd3d5a06b829e3f849626452ecac335a35",
+        "start": 74,
+        "end": 97,
+        "exact": "[\"-y\", \"kankei\", \"mcp\"]",
+        "prefix": "{\n  \"mcpServers\": {\n    \"kankei\": {\n      \"command\": \"npx\",\n      \"args\": ",
+        "suffix": "\n    }\n  }\n}\n"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_4da1c63e-4aaf-4a2e-ab3b-df078f08b297",
+      "path": "plugin/skills/kankei-bootstrap/SKILL.md",
+      "kind": "selection",
+      "label": "kankei doctor --json",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:46317d5e408f2afb892cd64577f7f413dcaf4a71acad72054576f83f9cae34cb",
+        "start": 449,
+        "end": 469,
+        "exact": "kankei doctor --json",
+        "prefix": " or expanding link coverage to undocumented subsystems.\n\n## 1. Diagnose the Repository\n\n1. Run `",
+        "suffix": "` (or `kankei doctor`).\n2. If `workspace.initialized` is `false`, run `kankei init` to create `."
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_499a1b9b-f0b8-48ec-826b-a993fcf36e09",
+      "path": "plugin/skills/kankei-bootstrap/SKILL.md",
+      "kind": "selection",
+      "label": "kankei init",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:46317d5e408f2afb892cd64577f7f413dcaf4a71acad72054576f83f9cae34cb",
+        "start": 540,
+        "end": 551,
+        "exact": "kankei init",
+        "prefix": "Run `kankei doctor --json` (or `kankei doctor`).\n2. If `workspace.initialized` is `false`, run `",
+        "suffix": "` to create `.kankei/links.json` and update `.gitignore` (keeping `.kankei/index.json` ignored a"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_398498ec-8bd9-44ae-a8e7-73632d16a8a0",
+      "path": "plugin/skills/kankei-bootstrap/SKILL.md",
+      "kind": "selection",
+      "label": "kankei link",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:46317d5e408f2afb892cd64577f7f413dcaf4a71acad72054576f83f9cae34cb",
+        "start": 2085,
+        "end": 2096,
+        "exact": "kankei link",
+        "prefix": "i/links/<domain>.json`.\n\n## 4. Create Links & Verify Zero Drift\n\n1. Call MCP `create_link` (or `",
+        "suffix": " ... --owner agent --note \"...\"`) for each approved link.\n2. Always include a concise, PR-review"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_3178d4ce-0724-4b0a-b1d5-de8dacd71b90",
+      "path": "plugin/skills/kankei-bootstrap/SKILL.md",
+      "kind": "selection",
+      "label": "kankei check",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:46317d5e408f2afb892cd64577f7f413dcaf4a71acad72054576f83f9cae34cb",
+        "start": 2292,
+        "end": 2304,
+        "exact": "kankei check",
+        "prefix": " `note` explaining what contract must stay aligned.\n3. Run MCP `check_drift` (`fast: true`) or `",
+        "suffix": " --strict` and verify 0 pending anchors and 0 pending relations.\n4. Remind the user to commit `."
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_7864c210-953b-41d3-a98b-763c973ea0b5",
+      "path": "plugin/skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "kankei init",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+        "start": 2780,
+        "end": 2791,
+        "exact": "kankei init",
+        "prefix": "tly drift. Avoid linking trivial boilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\n",
+        "suffix": "\nkankei check --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_1c620f9a-1c5c-474e-b64b-d7f7764779b6",
+      "path": "plugin/skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "kankei check",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+        "start": 2792,
+        "end": 2804,
+        "exact": "kankei check",
+        "prefix": "void linking trivial boilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\n",
+        "suffix": " --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --b"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_a3e5e075-2c42-4491-acf1-d50de88ef69b",
+      "path": "plugin/skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "kankei review",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+        "start": 2814,
+        "end": 2827,
+        "exact": "kankei review",
+        "prefix": "oilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\n",
+        "suffix": "\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_2b8c8d73-4189-4ed0-957d-514f0391a45e",
+      "path": "plugin/skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "kankei accept",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+        "start": 2828,
+        "end": 2841,
+        "exact": "kankei accept",
+        "prefix": "# CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\nkankei review\n",
+        "suffix": " <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_59098671-ae15-4f76-a5fd-fbbe0024bea6",
+      "path": "plugin/skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "kankei confirm",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+        "start": 2864,
+        "end": 2878,
+        "exact": "kankei confirm",
+        "prefix": "ble)\n\n```sh\nkankei init\nkankei check --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\n",
+        "suffix": " <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for new shipping rule\"\nkankei link \"docs/"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_f82f36d8-8cd6-4f6c-ba38-858fe892eb78",
+      "path": "plugin/skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "kankei link",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+        "start": 2956,
+        "end": 2967,
+        "exact": "kankei link",
+        "prefix": "> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for new shipping rule\"\n",
+        "suffix": " \"docs/spec.md::unique quote\" explains \"src/pricing.py::amount\" --owner agent --note \"Links paym"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_1cb5ba6d-4e4f-4c1f-87cf-7103c976bc81",
+      "path": "skills/kankei-bootstrap/SKILL.md",
+      "kind": "selection",
+      "label": "kankei doctor --json",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:46317d5e408f2afb892cd64577f7f413dcaf4a71acad72054576f83f9cae34cb",
+        "start": 449,
+        "end": 469,
+        "exact": "kankei doctor --json",
+        "prefix": " or expanding link coverage to undocumented subsystems.\n\n## 1. Diagnose the Repository\n\n1. Run `",
+        "suffix": "` (or `kankei doctor`).\n2. If `workspace.initialized` is `false`, run `kankei init` to create `."
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_285f32dd-3a1b-434b-91c2-5ffc7a2906fb",
+      "path": "skills/kankei-bootstrap/SKILL.md",
+      "kind": "selection",
+      "label": "kankei init",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:46317d5e408f2afb892cd64577f7f413dcaf4a71acad72054576f83f9cae34cb",
+        "start": 540,
+        "end": 551,
+        "exact": "kankei init",
+        "prefix": "Run `kankei doctor --json` (or `kankei doctor`).\n2. If `workspace.initialized` is `false`, run `",
+        "suffix": "` to create `.kankei/links.json` and update `.gitignore` (keeping `.kankei/index.json` ignored a"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_2314fac1-ecdc-4b4b-8af7-f87aeabbb95f",
+      "path": "skills/kankei-bootstrap/SKILL.md",
+      "kind": "selection",
+      "label": "kankei link",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:46317d5e408f2afb892cd64577f7f413dcaf4a71acad72054576f83f9cae34cb",
+        "start": 2085,
+        "end": 2096,
+        "exact": "kankei link",
+        "prefix": "i/links/<domain>.json`.\n\n## 4. Create Links & Verify Zero Drift\n\n1. Call MCP `create_link` (or `",
+        "suffix": " ... --owner agent --note \"...\"`) for each approved link.\n2. Always include a concise, PR-review"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_02d4ffc8-24e6-4bab-baf4-773fd90ed4ef",
+      "path": "skills/kankei-bootstrap/SKILL.md",
+      "kind": "selection",
+      "label": "kankei check",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:46317d5e408f2afb892cd64577f7f413dcaf4a71acad72054576f83f9cae34cb",
+        "start": 2292,
+        "end": 2304,
+        "exact": "kankei check",
+        "prefix": " `note` explaining what contract must stay aligned.\n3. Run MCP `check_drift` (`fast: true`) or `",
+        "suffix": " --strict` and verify 0 pending anchors and 0 pending relations.\n4. Remind the user to commit `."
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_d182ebf2-a5b1-4aba-969a-945771388913",
+      "path": "skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "kankei init",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+        "start": 2780,
+        "end": 2791,
+        "exact": "kankei init",
+        "prefix": "tly drift. Avoid linking trivial boilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\n",
+        "suffix": "\nkankei check --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_34996414-b051-4315-8413-9bc18aea7ba9",
+      "path": "skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "kankei check",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+        "start": 2792,
+        "end": 2804,
+        "exact": "kankei check",
+        "prefix": "void linking trivial boilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\n",
+        "suffix": " --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --b"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_09c7c24a-a0b1-431c-802a-c03e6cf3d242",
+      "path": "skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "kankei review",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+        "start": 2814,
+        "end": 2827,
+        "exact": "kankei review",
+        "prefix": "oilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\n",
+        "suffix": "\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_edb80389-15f7-4e11-be8b-23c75094c579",
+      "path": "skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "kankei accept",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+        "start": 2828,
+        "end": 2841,
+        "exact": "kankei accept",
+        "prefix": "# CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\nkankei review\n",
+        "suffix": " <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_834bcd3a-e877-4df0-be44-359db29316a4",
+      "path": "skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "kankei confirm",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+        "start": 2864,
+        "end": 2878,
+        "exact": "kankei confirm",
+        "prefix": "ble)\n\n```sh\nkankei init\nkankei check --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\n",
+        "suffix": " <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for new shipping rule\"\nkankei link \"docs/"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_d9ec2916-6f10-4cf4-9eb3-c38d641417c3",
+      "path": "skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "kankei link",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+        "start": 2956,
+        "end": 2967,
+        "exact": "kankei link",
+        "prefix": "> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for new shipping rule\"\n",
+        "suffix": " \"docs/spec.md::unique quote\" explains \"src/pricing.py::amount\" --owner agent --note \"Links paym"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_f1b7d63d-a1d8-4f62-914f-e43d4382c08d",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "if (cmd === 'hook')",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 5953,
+        "end": 5972,
+        "exact": "if (cmd === 'hook')",
+        "prefix": " if (args.length < n || args.length > max) fail('usage', 'See kankei --help for ' + cmd)\n  }\n\n  ",
+        "suffix": " {\n    arity(0)\n    return runHookCommand({ agent: v.agent, event: v.event, root: v.root })\n  }\n"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_abf6281b-ff6f-41ac-8a9e-9f0c065e2532",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "if (cmd === 'install')",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 6070,
+        "end": 6092,
+        "exact": "if (cmd === 'install')",
+        "prefix": "\n    arity(0)\n    return runHookCommand({ agent: v.agent, event: v.event, root: v.root })\n  }\n  ",
+        "suffix": " {\n    arity(0)\n    const res = await runInstall({\n      target: v.target,\n      scope: v.scope,"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_9c1113fe-d4fa-4b75-ab25-d88e1d677775",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "if (cmd === 'uninstall')",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 6630,
+        "end": 6654,
+        "exact": "if (cmd === 'uninstall')",
+        "prefix": "inted)\n      return\n    }\n    return show(res, () => formatInstallReport('install', res))\n  }\n  ",
+        "suffix": " {\n    arity(0)\n    const res = runUninstall({\n      target: v.target,\n      scope: v.scope,\n   "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_5aa1486d-989c-4064-a92a-2bb8b5550a64",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "if (cmd === 'doctor')",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 6902,
+        "end": 6923,
+        "exact": "if (cmd === 'doctor')",
+        "prefix": "   root: v.root,\n    })\n    return show(res, () => formatInstallReport('uninstall', res))\n  }\n  ",
+        "suffix": " {\n    arity(0)\n    const res = await runDoctor({ scope: v.scope, root: v.root })\n    return sho"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_ae423c3d-6191-4009-b4c7-071e8b650de3",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'init':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 8007,
+        "end": 8019,
+        "exact": "case 'init':",
+        "prefix": "nostics.map((d) => '\\n! ' + d.path + ' ' + d.message).join(''),\n    )\n  }\n\n  switch (cmd) {\n    ",
+        "suffix": " {\n      arity(0)\n      const initResult = initLinkbase(ws)\n      const g = await indexWorkspace"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_eb8dbe34-596d-4a78-bbb0-80f87033a3ed",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'mcp':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 9023,
+        "end": 9034,
+        "exact": "case 'mcp':",
+        "prefix": "me\" --note \"why\"',\n          '  kankei check --strict',\n        ].join('\\n'),\n      )\n    }\n    ",
+        "suffix": "\n      arity(0)\n      return serveMcp(ws)\n    case 'sync':\n      arity(0)\n      return summarize"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_fce95b35-81db-46fa-9616-eb03cf164c76",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'lsp':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 9185,
+        "end": 9196,
+        "exact": "case 'lsp':",
+        "prefix": "c':\n      arity(0)\n      return summarize(await indexWorkspace(ws, { syncLinkbase: true }))\n    ",
+        "suffix": "\n      arity(0)\n      return serveLsp(ws)\n    case 'capture': {\n      const delimiter = process."
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_1aa61a12-26f3-49d8-95a0-36de656a5821",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'capture':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 9242,
+        "end": 9257,
+        "exact": "case 'capture':",
+        "prefix": "space(ws, { syncLinkbase: true }))\n    case 'lsp':\n      arity(0)\n      return serveLsp(ws)\n    ",
+        "suffix": " {\n      const delimiter = process.argv.indexOf('--')\n      if (delimiter < 0 || args.length < 3"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_a21e914c-24ee-4179-915c-6eb23edee6ed",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'serve':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 9621,
+        "end": 9634,
+        "exact": "case 'serve':",
+        "prefix": "second, args.slice(2))\n      writeLinkbase(ws, ws.load())\n      return show(captured)\n    }\n    ",
+        "suffix": "\n      arity(0)\n      return serve(ws)\n    case 'index':\n      arity(0)\n      return summarize(a"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_ee029ffc-08a8-4734-80d0-8d9debad3c12",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'index':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 9677,
+        "end": 9690,
+        "exact": "case 'index':",
+        "prefix": ")\n      return show(captured)\n    }\n    case 'serve':\n      arity(0)\n      return serve(ws)\n    ",
+        "suffix": "\n      arity(0)\n      return summarize(await indexWorkspace(ws))\n    case 'check': {\n      arity"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_9f7f383a-fbec-4175-9975-931f2263ef0f",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'check':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 9759,
+        "end": 9772,
+        "exact": "case 'check':",
+        "prefix": "serve(ws)\n    case 'index':\n      arity(0)\n      return summarize(await indexWorkspace(ws))\n    ",
+        "suffix": " {\n      arity(0)\n      if (v.format && !['text', 'json', 'markdown'].includes(v.format))\n      "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_4d7f525c-86aa-4d75-8ea6-dffcb9ee2793",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'links':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 10637,
+        "end": 10650,
+        "exact": "case 'links':",
+        "prefix": "(list, () => list.map((a) => [a.id, a.status, a.kind, desc(a)].join(' ')).join('\\n'))\n    }\n    ",
+        "suffix": " {\n      arity(0, 1)\n      if ((v.in && v.out) || (!first && (v.in || v.out))) fail('usage', '--"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_54e3dda6-be57-47bb-ad6a-b8354b18d55f",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'link':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 11244,
+        "end": 11256,
+        "exact": "case 'link':",
+        "prefix": "v.rel)\n      return show(list, () => list.map((l) => renderLink(l, byId)).join('\\n'))\n    }\n    ",
+        "suffix": " {\n      arity(3)\n      if (!ws.hasIndex()) await indexWorkspace(ws)\n      const owner: DurableO"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_416a4c7d-9008-45ad-9f07-7eb2d182ffc0",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'review':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 11953,
+        "end": 11967,
+        "exact": "case 'review':",
+        "prefix": "g) => remove(g, first))\n      writeLinkbase(ws, ws.load())\n      return show(removed)\n    }\n    ",
+        "suffix": " {\n      arity(0)\n      const g = ws.load(),\n        r = review(g),\n        map = new Map(g.anch"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_a3634983-c391-467f-b6fc-52c1536f4871",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'accept':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 12976,
+        "end": 12990,
+        "exact": "case 'accept':",
+        "prefix": " map) + '  token ' + token),\n          ].join('\\n') || 'No pending reviews.',\n      )\n    }\n    ",
+        "suffix": "\n    case 'rebind': {\n      arity(3)\n      const updated = await ws.update((g) => {\n        cons"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_571c1829-3f82-48c0-92f6-abca26cf1cdf",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'confirm':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 13365,
+        "end": 13380,
+        "exact": "case 'confirm':",
+        "prefix": "t, second, to)\n      })\n      writeLinkbase(ws, ws.load())\n      return show(updated)\n    }\n    ",
+        "suffix": "\n    case 'retire': {\n      arity(2)\n      const updated = await ws.update((g) =>\n        decide"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_edc13ad0-a67f-467e-bee0-cb8998e2098f",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'suggest':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 13621,
+        "end": 13636,
+        "exact": "case 'suggest':",
+        "prefix": "wedBy: v.by }),\n      )\n      writeLinkbase(ws, ws.load())\n      return show(updated)\n    }\n    ",
+        "suffix": "\n      arity(1)\n      return show(await suggest(ws, first, v.model ?? ''))\n    case 'export': {\n"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_71782451-8cb3-438e-8a68-487aa5b13455",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'export':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 13715,
+        "end": 13729,
+        "exact": "case 'export':",
+        "prefix": "  case 'suggest':\n      arity(1)\n      return show(await suggest(ws, first, v.model ?? ''))\n    ",
+        "suffix": " {\n      arity(0)\n      const g = ws.load()\n      return show(v.all ? g : portable(g))\n    }\n   "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_43aa38d5-1dc7-434b-b44f-0016932e83c6",
+      "path": "src/cli.ts",
+      "kind": "selection",
+      "label": "case 'import':",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0e09306854c97cacc3c8e7d8e2b5fdfddeda07dbe562e5cb3517b40bf239e2c2",
+        "start": 13826,
+        "end": 13840,
+        "exact": "case 'import':",
+        "prefix": "{\n      arity(0)\n      const g = ws.load()\n      return show(v.all ? g : portable(g))\n    }\n    ",
+        "suffix": " {\n      arity(1)\n      if (!ws.hasIndex()) await indexWorkspace(ws)\n      const result = await "
+      },
+      "status": "resolved"
+    }
+  ],
+  "links": [
+    {
+      "id": "l_1254815a-538a-4ad8-9dba-b91bb050e098",
+      "source": "a_2bcf22c9-e4be-4175-b9b1-a918829811d0",
+      "target": "a_abf6281b-ff6f-41ac-8a9e-9f0c065e2532",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Contributing guide documents `kankei install` subcommand"
+    },
+    {
+      "id": "l_37f843b8-b648-4910-8801-5c12d08ef477",
+      "source": "a_73776de7-4050-4bc0-be00-b326cf836ae4",
+      "target": "a_9c1113fe-d4fa-4b75-ab25-d88e1d677775",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Contributing guide documents `kankei uninstall` subcommand"
+    },
+    {
+      "id": "l_83c914b3-b43e-4e4d-aa94-2da6fd957d5a",
+      "source": "a_0af81450-82ab-48c6-810d-b27a54f2d421",
+      "target": "a_9f7f383a-fbec-4175-9975-931f2263ef0f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Contributing guide dogfooding command uses `check` subcommand"
+    },
+    {
+      "id": "l_cfa0a379-a0fc-442e-be61-f295bbeada1b",
+      "source": "a_2a6461ee-dda2-455f-bc4f-a884574c0ae6",
+      "target": "a_f1b7d63d-a1d8-4f62-914f-e43d4382c08d",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Contributing guide documents `kankei hook` subcommand"
+    },
+    {
+      "id": "l_01d7287a-e3b3-45d4-87c2-5980d831c770",
+      "source": "a_ec523d9b-4fa2-4969-80c2-e9937d265850",
+      "target": "a_571c1829-3f82-48c0-92f6-abca26cf1cdf",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README review flow documents `kankei confirm` subcommand"
+    },
+    {
+      "id": "l_04c05f22-11d9-4f5d-be50-32ac982fdf9e",
+      "source": "a_b4042e24-9c52-4f03-87e8-ded12fe33c95",
+      "target": "a_9c1113fe-d4fa-4b75-ab25-d88e1d677775",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README agent setup documents `kankei uninstall` subcommand"
+    },
+    {
+      "id": "l_24b08f5b-8c87-47b4-8be3-f7890607316f",
+      "source": "a_1f2a9f1e-9a5c-4ba3-ae8e-f435af04b1c9",
+      "target": "a_a3634983-c391-467f-b6fc-52c1536f4871",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README review flow documents `kankei accept` subcommand"
+    },
+    {
+      "id": "l_25981ebe-2a29-488f-bae1-674825794dd8",
+      "source": "a_620964f5-5b90-48cf-9b03-a0155c79c9ea",
+      "target": "a_ae423c3d-6191-4009-b4c7-071e8b650de3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README quick start documents `kankei init` subcommand"
+    },
+    {
+      "id": "l_30d8b7f1-c504-44a7-8777-2e58cfdd7a50",
+      "source": "a_72608bfe-c5a3-4c44-bea2-3a27178d1ea8",
+      "target": "a_ee029ffc-08a8-4734-80d0-8d9debad3c12",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README shop example documents `index` subcommand"
+    },
+    {
+      "id": "l_3a338ce7-dbc2-4b25-b5f2-029eb463bb2a",
+      "source": "a_f6b808cd-826c-495b-a3ab-9ed6729919ef",
+      "target": "a_abf6281b-ff6f-41ac-8a9e-9f0c065e2532",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README agent setup documents `kankei install` subcommand"
+    },
+    {
+      "id": "l_3e276c48-ac90-4ee2-9637-b76026db7949",
+      "source": "a_6f13d1cf-d3dc-47ea-b664-ee3288f80516",
+      "target": "a_5aa1486d-989c-4064-a92a-2bb8b5550a64",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README agent setup documents `kankei doctor` subcommand"
+    },
+    {
+      "id": "l_6df2e053-f6b5-4fe4-b99a-4a1403fa7b0e",
+      "source": "a_130b4c6e-1cf8-4fc3-b378-f20f6bac0a16",
+      "target": "a_9f7f383a-fbec-4175-9975-931f2263ef0f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README quick start documents `kankei check` subcommand"
+    },
+    {
+      "id": "l_6faeac4e-1e71-4b40-846f-931b1da7bfaa",
+      "source": "a_43a59897-a082-485e-9d7f-eb78d669e43d",
+      "target": "a_43aa38d5-1dc7-434b-b44f-0016932e83c6",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README shop example documents `import` subcommand"
+    },
+    {
+      "id": "l_b59ac09e-c1f5-41e0-a05b-86aa6c47a3ef",
+      "source": "a_3053729b-1341-4ef5-81c1-a093c4140bad",
+      "target": "a_54e3dda6-be57-47bb-ad6a-b8354b18d55f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README quick start documents `kankei link` subcommand"
+    },
+    {
+      "id": "l_bb8917e0-0614-4e0d-b8f0-4791b784210e",
+      "source": "a_dd062a5b-3338-4378-b521-600ce7ff6168",
+      "target": "a_eb8dbe34-596d-4a78-bbb0-80f87033a3ed",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README documents `kankei mcp` subcommand"
+    },
+    {
+      "id": "l_c67a89a3-b43c-48c9-b7a2-3483e75aeefa",
+      "source": "a_4fef934d-19d1-41c0-ac1c-c8f9bd90e937",
+      "target": "a_4d7f525c-86aa-4d75-8ea6-dffcb9ee2793",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README quick start documents `kankei links` subcommand"
+    },
+    {
+      "id": "l_ebf382d1-0de3-41c0-bfe3-8663f6c2d5d7",
+      "source": "a_928fb03d-caff-4259-a89a-2202468ad6b3",
+      "target": "a_416a4c7d-9008-45ad-9f07-7eb2d182ffc0",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README review flow documents `kankei review` subcommand"
+    },
+    {
+      "id": "l_01921b31-bfa0-4f63-acca-65ddc8ea38e2",
+      "source": "a_dc071fe4-92c2-4be7-99ad-3f4a01ad989e",
+      "target": "a_43aa38d5-1dc7-434b-b44f-0016932e83c6",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README shop example documents `import` subcommand"
+    },
+    {
+      "id": "l_048d9261-9b3b-455b-8b36-c2946df60fc9",
+      "source": "a_914c9786-f389-4b58-ac9d-4ac3fda810f1",
+      "target": "a_abf6281b-ff6f-41ac-8a9e-9f0c065e2532",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README agent setup documents `kankei install` subcommand"
+    },
+    {
+      "id": "l_0f43046e-742c-4d77-b8aa-11a9c674b2d8",
+      "source": "a_21bdfa44-ee35-464f-8f92-5e9d52b2c2aa",
+      "target": "a_a21e914c-24ee-4179-915c-6eb23edee6ed",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README ecosystem section documents `kankei serve` subcommand"
+    },
+    {
+      "id": "l_209213a1-1c91-4db4-be43-23a09a7a2aa2",
+      "source": "a_fba5ccb9-4859-4775-a089-6d9a47e031ed",
+      "target": "a_edc13ad0-a67f-467e-bee0-cb8998e2098f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README ecosystem section documents `kankei suggest` subcommand"
+    },
+    {
+      "id": "l_2b496267-4738-4177-b295-ceb7e37e89a5",
+      "source": "a_c754bfe9-b67d-41de-8dd1-5dd056a966e1",
+      "target": "a_571c1829-3f82-48c0-92f6-abca26cf1cdf",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README quick start documents `kankei confirm` subcommand"
+    },
+    {
+      "id": "l_4258bbc5-4fb2-476b-a400-ce51b2da5dd9",
+      "source": "a_2aee7bf5-3487-4bb7-8ad6-8d12b9810413",
+      "target": "a_4d7f525c-86aa-4d75-8ea6-dffcb9ee2793",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README quick start documents `kankei links` subcommand"
+    },
+    {
+      "id": "l_5e9a3b35-97f4-45e7-8e21-246d2b0f1f62",
+      "source": "a_1d426683-8d05-4362-8d63-d8335a9561de",
+      "target": "a_54e3dda6-be57-47bb-ad6a-b8354b18d55f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README quick start documents `kankei link` subcommand"
+    },
+    {
+      "id": "l_649ac1a1-ecbe-470b-9ff5-2a59016f871f",
+      "source": "a_7d82904b-a565-47a5-ac7d-53d32fcca427",
+      "target": "a_eb8dbe34-596d-4a78-bbb0-80f87033a3ed",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README manual MCP section documents `kankei mcp` subcommand"
+    },
+    {
+      "id": "l_6e5c2806-2f17-4ffc-a181-01f225b0bdf2",
+      "source": "a_0e9c6641-a9b3-4302-afbc-a7c38ac31932",
+      "target": "a_9f7f383a-fbec-4175-9975-931f2263ef0f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README quick start documents `kankei check` subcommand"
+    },
+    {
+      "id": "l_798e2145-a83a-4d8f-b842-411035b782d0",
+      "source": "a_793207f8-7060-498e-a874-5962823f1fda",
+      "target": "a_a3634983-c391-467f-b6fc-52c1536f4871",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README quick start documents `kankei accept` subcommand"
+    },
+    {
+      "id": "l_81388d4f-21cd-4b18-ba88-8195c4906730",
+      "source": "a_852f10d9-d037-4bd2-9fdd-78bf23cda9a8",
+      "target": "a_5aa1486d-989c-4064-a92a-2bb8b5550a64",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README agent setup documents `kankei doctor` subcommand"
+    },
+    {
+      "id": "l_90562c3b-dc8e-44f5-a59d-919e007bbb7a",
+      "source": "a_161f5c79-0d18-455a-9837-b5bf71a35b28",
+      "target": "a_ae423c3d-6191-4009-b4c7-071e8b650de3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README quick start documents `kankei init` subcommand"
+    },
+    {
+      "id": "l_b6dd8b75-edf2-426a-be3a-bd906eaaa80e",
+      "source": "a_18a4f8ef-ab9f-4d15-8d24-9542e4203678",
+      "target": "a_416a4c7d-9008-45ad-9f07-7eb2d182ffc0",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README quick start documents `kankei review` subcommand"
+    },
+    {
+      "id": "l_c25788f7-faa8-446c-813f-6c1d88bd75f2",
+      "source": "a_d14db624-1b36-4ff7-a1a6-62f5e753bfb9",
+      "target": "a_fce95b35-81db-46fa-9616-eb03cf164c76",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README ecosystem section documents `kankei lsp` subcommand"
+    },
+    {
+      "id": "l_d6c59a63-9fdc-483d-ab04-8ffaae1ad4f8",
+      "source": "a_f7abfebe-0f2c-4039-9509-298e00891adc",
+      "target": "a_f1b7d63d-a1d8-4f62-914f-e43d4382c08d",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README agent setup documents `kankei hook` subcommand"
+    },
+    {
+      "id": "l_df3bd641-98df-4ecd-9f8e-cf57687c5abf",
+      "source": "a_2195ec1e-4225-434c-9db8-54efe2cacc75",
+      "target": "a_1aa61a12-26f3-49d8-95a0-36de656a5821",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README ecosystem section documents `kankei capture` subcommand"
+    },
+    {
+      "id": "l_e02a0dde-93be-4fac-8adb-4bd6a7fe7408",
+      "source": "a_088cf968-afe2-46bf-bfce-21135a6cf57d",
+      "target": "a_ee029ffc-08a8-4734-80d0-8d9debad3c12",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README shop example documents `index` subcommand"
+    },
+    {
+      "id": "l_ebeb6d28-7e12-4219-8e4d-575cee4ef4f5",
+      "source": "a_3a9fa683-3429-492e-8871-3015ab85b341",
+      "target": "a_9c1113fe-d4fa-4b75-ab25-d88e1d677775",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "README agent setup documents `kankei uninstall` subcommand"
+    },
+    {
+      "id": "l_8026d643-ac48-471a-9f35-891525b867cc",
+      "source": "a_029d5cca-eef0-4ddd-8788-df22b931fc89",
+      "target": "a_ae423c3d-6191-4009-b4c7-071e8b650de3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Security guide references `kankei init` subcommand"
+    },
+    {
+      "id": "l_cfb0222f-1a98-410b-80b1-1e757bec966d",
+      "source": "a_decafa75-4f6e-4e7e-8f2d-ae56fdb5c83d",
+      "target": "a_edc13ad0-a67f-467e-bee0-cb8998e2098f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Security guide documents `kankei suggest` loopback behavior"
+    },
+    {
+      "id": "l_d8832e93-5f66-456d-bccc-6d65f201e08d",
+      "source": "a_b80f80eb-1671-47cd-9ef6-d38a2a26cdec",
+      "target": "a_1aa61a12-26f3-49d8-95a0-36de656a5821",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Security guide documents `kankei capture` trust model"
+    },
+    {
+      "id": "l_2931a806-98db-406b-bf34-f42809e796a4",
+      "source": "a_4abbcf85-ed6a-40ec-a52b-58b378fb8610",
+      "target": "a_edc13ad0-a67f-467e-bee0-cb8998e2098f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Adapters docs explain `kankei suggest` subcommand"
+    },
+    {
+      "id": "l_36f1beea-2bb8-41aa-bf3d-d4999ea774e2",
+      "source": "a_c9d6acdb-a4b7-4622-832d-6faae7e9bd09",
+      "target": "a_1aa61a12-26f3-49d8-95a0-36de656a5821",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Adapters docs reference `kankei capture` subcommand"
+    },
+    {
+      "id": "l_70efb887-51ea-472a-884f-1c984c0bed49",
+      "source": "a_2816e8d0-d82c-4589-b00b-fac7d8aabd7e",
+      "target": "a_9f7f383a-fbec-4175-9975-931f2263ef0f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Adapters docs explain `kankei check` fast path"
+    },
+    {
+      "id": "l_abca9d0e-cafd-40ff-9fe1-98bf5d13d30f",
+      "source": "a_08368eab-cda8-417f-aced-0cb595252180",
+      "target": "a_f1b7d63d-a1d8-4f62-914f-e43d4382c08d",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Adapters docs reference `kankei hook` subcommand"
+    },
+    {
+      "id": "l_d2d3d6b9-b1ff-46e4-ab8c-e2f62b59bfb6",
+      "source": "a_10621821-9d15-4c43-8917-b555069a4628",
+      "target": "a_416a4c7d-9008-45ad-9f07-7eb2d182ffc0",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Adapters docs Ollama workflow uses `kankei review` subcommand"
+    },
+    {
+      "id": "l_316879af-ca56-4d6e-a5a7-2055e4922fa0",
+      "source": "a_e3482fa3-6c0d-47db-b2d6-1b69459cdc83",
+      "target": "a_ee029ffc-08a8-4734-80d0-8d9debad3c12",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "LSP docs reference `kankei index` subcommand"
+    },
+    {
+      "id": "l_385f9769-f9c7-4b7b-be5d-4e0406e45303",
+      "source": "a_5069ea24-4313-425b-bd21-b1c5f11d9c28",
+      "target": "a_eb8dbe34-596d-4a78-bbb0-80f87033a3ed",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "LSP docs reference `kankei mcp` subcommand"
+    },
+    {
+      "id": "l_40e6da5b-620f-4e6c-8fba-088503e3432a",
+      "source": "a_498f0d8d-2fda-46de-b7c3-97a7808a3d77",
+      "target": "a_fce95b35-81db-46fa-9616-eb03cf164c76",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "LSP docs specify `kankei lsp` subcommand"
+    },
+    {
+      "id": "l_476156dd-893e-4d94-9815-30005322fb9f",
+      "source": "a_4178025a-a599-40cc-a8b2-e94250ab29dd",
+      "target": "a_a21e914c-24ee-4179-915c-6eb23edee6ed",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "LSP docs reference `kankei serve` subcommand"
+    },
+    {
+      "id": "l_7f6bbe8b-48da-44f8-a75e-61bbc4eab5e2",
+      "source": "a_87033865-90d8-4e99-bbd2-b87442c5777a",
+      "target": "a_4d7f525c-86aa-4d75-8ea6-dffcb9ee2793",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "LSP docs example uses `links` subcommand"
+    },
+    {
+      "id": "l_dc90e5d9-62f2-4cb2-890a-b9bf12356014",
+      "source": "a_045cadc6-435c-4f05-89ca-bb9b79a1e634",
+      "target": "a_1aa61a12-26f3-49d8-95a0-36de656a5821",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "LSP docs specify `kankei capture` subcommand"
+    },
+    {
+      "id": "l_21f375b4-a40c-4b4c-a79e-9e6f416f1d9b",
+      "source": "a_86f54fac-de88-4b12-ab7e-25a70dd82c14",
+      "target": "a_4d7f525c-86aa-4d75-8ea6-dffcb9ee2793",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plan workflow table references `kankei links` subcommand"
+    },
+    {
+      "id": "l_24141c80-a714-41ee-a668-ff1e9e669a25",
+      "source": "a_24bbe6ee-2bed-4105-b430-d9fb7ea3c419",
+      "target": "a_eb8dbe34-596d-4a78-bbb0-80f87033a3ed",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plan workflow table references `kankei mcp` subcommand"
+    },
+    {
+      "id": "l_2434fdd9-046f-4e9e-a90a-c314eb07fecf",
+      "source": "a_dc514e63-cd44-4093-891b-a4b46769fa02",
+      "target": "a_f1b7d63d-a1d8-4f62-914f-e43d4382c08d",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plan status references `kankei hook` subcommand"
+    },
+    {
+      "id": "l_2b33a4e0-8797-44e8-aa30-acf883b21043",
+      "source": "a_694ca7d6-875f-420b-8274-3b0e2e1c7175",
+      "target": "a_a21e914c-24ee-4179-915c-6eb23edee6ed",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plan workflow table references `kankei serve` subcommand"
+    },
+    {
+      "id": "l_4826d3f2-a1f2-4b09-970f-8f84055c95db",
+      "source": "a_e13abbf6-4755-42a9-9dab-7ce1e78d8e8d",
+      "target": "a_5aa1486d-989c-4064-a92a-2bb8b5550a64",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plan status references `kankei doctor` subcommand"
+    },
+    {
+      "id": "l_6a78020e-8840-4615-b32c-ceb71fb9706e",
+      "source": "a_4e09d746-c9ef-4cf3-a779-25b208aac6cc",
+      "target": "a_9c1113fe-d4fa-4b75-ab25-d88e1d677775",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plan status references `uninstall` subcommand"
+    },
+    {
+      "id": "l_95616a0f-f319-4a74-a088-0d1098f8d2c2",
+      "source": "a_0855960f-d230-4102-9724-0b4a7333556a",
+      "target": "a_416a4c7d-9008-45ad-9f07-7eb2d182ffc0",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plan workflow table references `kankei review` subcommand"
+    },
+    {
+      "id": "l_cea12b1f-3b87-4028-b4a4-9071648ec12c",
+      "source": "a_ddfbfb94-fe89-4c8e-832d-6b385ea76721",
+      "target": "a_fce95b35-81db-46fa-9616-eb03cf164c76",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plan workflow table references `kankei lsp` subcommand"
+    },
+    {
+      "id": "l_dbbe1826-b8c7-48c6-80fc-cb1d0f961237",
+      "source": "a_7ecc1378-1924-488b-b93d-501ea6be3f61",
+      "target": "a_9f7f383a-fbec-4175-9975-931f2263ef0f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plan workflow table references `kankei check` subcommand"
+    },
+    {
+      "id": "l_eb33a54b-ec85-4a63-9153-8b3a98d9e1ae",
+      "source": "a_1e398150-de8e-4dfa-891b-6ad18c17a105",
+      "target": "a_abf6281b-ff6f-41ac-8a9e-9f0c065e2532",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plan status references `kankei install` subcommand"
+    },
+    {
+      "id": "l_3378c9cd-9cdc-4316-9cef-fb7075dcd19c",
+      "source": "a_b72cf311-4113-4f75-b8d6-c99fe77fd413",
+      "target": "a_a21e914c-24ee-4179-915c-6eb23edee6ed",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Protocol docs specify `kankei serve` subcommand"
+    },
+    {
+      "id": "l_e2bc544a-8fab-4620-93df-df65018d98be",
+      "source": "a_5aed8861-d00c-4b32-a5a2-da1d02ab9419",
+      "target": "a_eb8dbe34-596d-4a78-bbb0-80f87033a3ed",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Protocol docs reference `kankei mcp` subcommand"
+    },
+    {
+      "id": "l_a426c77b-38ba-4376-954e-566f3d60749b",
+      "source": "a_f01f1c70-dfc1-4670-ac9d-58fabeaa0c2c",
+      "target": "a_71782451-8cb3-438e-8a68-487aa5b13455",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Spec documents `kankei export` subcommand"
+    },
+    {
+      "id": "l_1f11e661-5e47-4b1e-9dc7-9eb68c9a5da2",
+      "source": "a_eb815dcd-6cff-4daa-a946-f940310e06eb",
+      "target": "a_ae423c3d-6191-4009-b4c7-071e8b650de3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Verification docs reference `kankei init` subcommand"
+    },
+    {
+      "id": "l_423e0f9b-4bd3-4e70-8e59-a5cdec97b3a3",
+      "source": "a_42e7b2de-9821-4115-8b73-a93fe7daaae4",
+      "target": "a_9c1113fe-d4fa-4b75-ab25-d88e1d677775",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Verification docs reference `uninstall` subcommand"
+    },
+    {
+      "id": "l_50602285-84bd-4ad5-a1d4-a76346c1b620",
+      "source": "a_e6711824-0719-4c12-9de5-ed27b25a92e0",
+      "target": "a_abf6281b-ff6f-41ac-8a9e-9f0c065e2532",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Verification docs reference `kankei install` subcommand"
+    },
+    {
+      "id": "l_5d016a01-2634-46cd-ab38-1b13da55be71",
+      "source": "a_970efaf1-a9cc-4a8f-816f-aba937bb0c19",
+      "target": "a_f1b7d63d-a1d8-4f62-914f-e43d4382c08d",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Verification docs reference `kankei hook` subcommand"
+    },
+    {
+      "id": "l_d26d7b9f-a7f4-4699-bb91-5cd4b199b3cd",
+      "source": "a_e94dbdab-fdc0-419b-ae44-627aabd7ace3",
+      "target": "a_9f7f383a-fbec-4175-9975-931f2263ef0f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Verification docs dogfooding command uses `check` subcommand"
+    },
+    {
+      "id": "l_348fc488-fafb-4e93-8d73-a5aa7200f7eb",
+      "source": "a_e0adb54d-c9b2-4b1f-b815-171d3e6bfe37",
+      "target": "a_eb8dbe34-596d-4a78-bbb0-80f87033a3ed",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Extension README references `kankei mcp` subcommand"
+    },
+    {
+      "id": "l_c2bdeb2c-7b34-47fc-9782-89a55b6a13a1",
+      "source": "a_ef14919b-7323-4f19-8ce6-6cb9636d0307",
+      "target": "a_ae423c3d-6191-4009-b4c7-071e8b650de3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Extension README references `kankei init` subcommand"
+    },
+    {
+      "id": "l_30deed71-6af5-42de-b975-fe04202ce252",
+      "source": "a_fe2e9aa0-2dd4-42c5-880f-4b63321cbc65",
+      "target": "a_eb8dbe34-596d-4a78-bbb0-80f87033a3ed",
+      "owner": "agent",
+      "rel": "calls",
+      "status": "active",
+      "note": "Gemini extension manifest invokes `kankei mcp` subcommand"
+    },
+    {
+      "id": "l_c27e79fa-e3d8-47ba-8300-d4ee36f06eb0",
+      "source": "a_0025ad78-57bd-40ea-8ca4-b14ea68a2c29",
+      "target": "a_f1b7d63d-a1d8-4f62-914f-e43d4382c08d",
+      "owner": "agent",
+      "rel": "calls",
+      "status": "active",
+      "note": "Plugin Stop hook invokes `kankei hook` subcommand"
+    },
+    {
+      "id": "l_348c51e2-e69b-4c4b-9c59-8d016121eae9",
+      "source": "a_8ec2e311-7eba-4bc4-8726-44637ba1e69a",
+      "target": "a_eb8dbe34-596d-4a78-bbb0-80f87033a3ed",
+      "owner": "agent",
+      "rel": "calls",
+      "status": "active",
+      "note": "Plugin MCP manifest invokes `kankei mcp` subcommand"
+    },
+    {
+      "id": "l_44e88281-d2f5-4c2c-a9ec-f1aa0c1221a3",
+      "source": "a_438196a0-3ffe-4fa9-9093-3b91a33b5e60",
+      "target": "a_eb8dbe34-596d-4a78-bbb0-80f87033a3ed",
+      "owner": "agent",
+      "rel": "calls",
+      "status": "active",
+      "note": "Plugin MCP config invokes `kankei mcp` subcommand"
+    },
+    {
+      "id": "l_20315291-b34b-47e6-b66c-840aa6e318d8",
+      "source": "a_499a1b9b-f0b8-48ec-826b-a993fcf36e09",
+      "target": "a_ae423c3d-6191-4009-b4c7-071e8b650de3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plugin bootstrap skill documents `kankei init` subcommand"
+    },
+    {
+      "id": "l_7142baf4-b9cc-4536-893a-f2c7f602e041",
+      "source": "a_4da1c63e-4aaf-4a2e-ab3b-df078f08b297",
+      "target": "a_5aa1486d-989c-4064-a92a-2bb8b5550a64",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plugin bootstrap skill documents `kankei doctor` subcommand"
+    },
+    {
+      "id": "l_b40be41c-3ee5-4965-9250-a53755b28318",
+      "source": "a_398498ec-8bd9-44ae-a8e7-73632d16a8a0",
+      "target": "a_54e3dda6-be57-47bb-ad6a-b8354b18d55f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plugin bootstrap skill documents `kankei link` subcommand"
+    },
+    {
+      "id": "l_c1c2b6ed-dde8-4237-aa0b-90ceffbfdeb5",
+      "source": "a_3178d4ce-0724-4b0a-b1d5-de8dacd71b90",
+      "target": "a_9f7f383a-fbec-4175-9975-931f2263ef0f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plugin bootstrap skill documents `kankei check` subcommand"
+    },
+    {
+      "id": "l_03d08fb4-f52a-4461-90a4-f4d8838a79d4",
+      "source": "a_7864c210-953b-41d3-a98b-763c973ea0b5",
+      "target": "a_ae423c3d-6191-4009-b4c7-071e8b650de3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plugin Kankei skill CLI fallback documents `kankei init` subcommand"
+    },
+    {
+      "id": "l_2c6f5804-d229-490c-8ea3-89ada0affaaa",
+      "source": "a_1c620f9a-1c5c-474e-b64b-d7f7764779b6",
+      "target": "a_9f7f383a-fbec-4175-9975-931f2263ef0f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plugin Kankei skill CLI fallback documents `kankei check` subcommand"
+    },
+    {
+      "id": "l_3558ee00-4ff8-40d7-aaff-92c0f2efbd03",
+      "source": "a_59098671-ae15-4f76-a5fd-fbbe0024bea6",
+      "target": "a_571c1829-3f82-48c0-92f6-abca26cf1cdf",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plugin Kankei skill CLI fallback documents `kankei confirm` subcommand"
+    },
+    {
+      "id": "l_6a30dd09-e108-4d50-bd51-1ac9e97b521e",
+      "source": "a_2b8c8d73-4189-4ed0-957d-514f0391a45e",
+      "target": "a_a3634983-c391-467f-b6fc-52c1536f4871",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plugin Kankei skill CLI fallback documents `kankei accept` subcommand"
+    },
+    {
+      "id": "l_a379927f-7d45-4cf9-88da-38553ab2fcb0",
+      "source": "a_a3e5e075-2c42-4491-acf1-d50de88ef69b",
+      "target": "a_416a4c7d-9008-45ad-9f07-7eb2d182ffc0",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plugin Kankei skill CLI fallback documents `kankei review` subcommand"
+    },
+    {
+      "id": "l_f9a998e7-a09f-47f9-8170-d48b2fa8bdda",
+      "source": "a_f82f36d8-8cd6-4f6c-ba38-858fe892eb78",
+      "target": "a_54e3dda6-be57-47bb-ad6a-b8354b18d55f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Plugin Kankei skill CLI fallback documents `kankei link` subcommand"
+    },
+    {
+      "id": "l_053972b9-2f90-41f4-b7d4-f4a68a5160e0",
+      "source": "a_1cb5ba6d-4e4f-4c1f-87cf-7103c976bc81",
+      "target": "a_5aa1486d-989c-4064-a92a-2bb8b5550a64",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Bootstrap skill documents `kankei doctor` subcommand"
+    },
+    {
+      "id": "l_22c56c34-e5d2-4b28-89ba-bd673e0f95e8",
+      "source": "a_285f32dd-3a1b-434b-91c2-5ffc7a2906fb",
+      "target": "a_ae423c3d-6191-4009-b4c7-071e8b650de3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Bootstrap skill documents `kankei init` subcommand"
+    },
+    {
+      "id": "l_32cf3867-d6b0-47b1-a916-9917e8622e2a",
+      "source": "a_02d4ffc8-24e6-4bab-baf4-773fd90ed4ef",
+      "target": "a_9f7f383a-fbec-4175-9975-931f2263ef0f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Bootstrap skill documents `kankei check` subcommand"
+    },
+    {
+      "id": "l_7088f04a-7eba-40b0-a654-3b82cbfd4706",
+      "source": "a_2314fac1-ecdc-4b4b-8af7-f87aeabbb95f",
+      "target": "a_54e3dda6-be57-47bb-ad6a-b8354b18d55f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Bootstrap skill documents `kankei link` subcommand"
+    },
+    {
+      "id": "l_03deb283-06f6-4a7c-8b34-f3a8a82cb0e3",
+      "source": "a_d9ec2916-6f10-4cf4-9eb3-c38d641417c3",
+      "target": "a_54e3dda6-be57-47bb-ad6a-b8354b18d55f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Kankei skill CLI fallback documents `kankei link` subcommand"
+    },
+    {
+      "id": "l_193cf8d8-d2b9-4c45-b162-b8a1aaa01213",
+      "source": "a_834bcd3a-e877-4df0-be44-359db29316a4",
+      "target": "a_571c1829-3f82-48c0-92f6-abca26cf1cdf",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Kankei skill CLI fallback documents `kankei confirm` subcommand"
+    },
+    {
+      "id": "l_473223f4-0064-4829-9696-54f593a41778",
+      "source": "a_d182ebf2-a5b1-4aba-969a-945771388913",
+      "target": "a_ae423c3d-6191-4009-b4c7-071e8b650de3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Kankei skill CLI fallback documents `kankei init` subcommand"
+    },
+    {
+      "id": "l_70298710-79fa-4136-a595-5977a76a79eb",
+      "source": "a_09c7c24a-a0b1-431c-802a-c03e6cf3d242",
+      "target": "a_416a4c7d-9008-45ad-9f07-7eb2d182ffc0",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Kankei skill CLI fallback documents `kankei review` subcommand"
+    },
+    {
+      "id": "l_b4dfeafa-4040-4d79-a314-dea162b0dc3a",
+      "source": "a_34996414-b051-4315-8413-9bc18aea7ba9",
+      "target": "a_9f7f383a-fbec-4175-9975-931f2263ef0f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Kankei skill CLI fallback documents `kankei check` subcommand"
+    },
+    {
+      "id": "l_c233526f-7080-4788-ab11-941a0fe0a26b",
+      "source": "a_edb80389-15f7-4e11-be8b-23c75094c579",
+      "target": "a_a3634983-c391-467f-b6fc-52c1536f4871",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Kankei skill CLI fallback documents `kankei accept` subcommand"
+    }
+  ],
+  "diagnostics": []
+}
