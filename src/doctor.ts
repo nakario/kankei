@@ -74,21 +74,58 @@ const SKIP_DIRS = new Set([
   '__pycache__',
 ])
 
+function readIgnoreLines(file: string): string[] | null {
+  if (!fs.existsSync(file)) return null
+  try {
+    if (fs.lstatSync(file).isSymbolicLink()) return null
+    return fs
+      .readFileSync(file, 'utf8')
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter((l) => l && !l.startsWith('#'))
+  } catch {
+    return null
+  }
+}
+
 function checkGitignore(root: string): GitignoreStatus {
-  const file = path.join(root, '.gitignore')
-  if (!fs.existsSync(file)) return 'missing'
-  const lines = fs
-    .readFileSync(file, 'utf8')
-    .split(/\r?\n/)
-    .map((l) => l.trim())
-    .filter((l) => l && !l.startsWith('#'))
-  const ignoresDir = lines.some((l) => l === '.kankei' || l === '.kankei/' || l === '/.kankei' || l === '/.kankei/')
-  const unignoresLinks = lines.some((l) => l === '!.kankei/links.json' || l === '!/.kankei/links.json')
-  if (ignoresDir && !unignoresLinks) return 'ignores-linkbase'
-  const ignoresIndex = lines.some(
-    (l) => l === '.kankei/index.json' || l === '/.kankei/index.json' || l === '.kankei/*.json',
-  )
-  return ignoresIndex || ignoresDir ? 'ok' : 'missing-index-ignore'
+  const rootLines = readIgnoreLines(path.join(root, '.gitignore'))
+  const localLines = readIgnoreLines(path.join(root, '.kankei', '.gitignore'))
+
+  if (rootLines) {
+    const ignoresDir = rootLines.some(
+      (l) => l === '.kankei' || l === '.kankei/' || l === '/.kankei' || l === '/.kankei/',
+    )
+    const unignoresLinks = rootLines.some((l) => l === '!.kankei/links.json' || l === '!/.kankei/links.json')
+    if (ignoresDir && !unignoresLinks) return 'ignores-linkbase'
+  }
+
+  if (localLines) {
+    const ignoresAll = localLines.some((l) => l === '*' || l === '/*')
+    const unignoresLinks = localLines.some((l) => l === '!links.json' || l === '!/links.json')
+    if (ignoresAll && !unignoresLinks) return 'ignores-linkbase'
+    const ignoresCache = localLines.some(
+      (l) => l === 'cache' || l === 'cache/' || l === '/cache' || l === '/cache/',
+    )
+    if (ignoresCache || (ignoresAll && unignoresLinks)) return 'ok'
+  }
+
+  if (rootLines) {
+    const ignoresCache = rootLines.some(
+      (l) =>
+        l === '.kankei/cache' ||
+        l === '.kankei/cache/' ||
+        l === '/.kankei/cache' ||
+        l === '/.kankei/cache/' ||
+        l === '.kankei/cache/*',
+    )
+    const ignoresWildcard = rootLines.some((l) => l === '.kankei/*' || l === '/.kankei/*')
+    const unignoresLinks = rootLines.some((l) => l === '!.kankei/links.json' || l === '!/.kankei/links.json')
+    if (ignoresCache || (ignoresWildcard && unignoresLinks)) return 'ok'
+    return 'missing-index-ignore'
+  }
+
+  return localLines ? 'missing-index-ignore' : 'missing'
 }
 
 function isDocCandidate(rel: string): boolean {
@@ -249,14 +286,14 @@ export async function runDoctor(args: RunDoctorArgs = {}): Promise<DoctorReport>
       issues.push('Failed to reconcile linkbase: ' + drift.error)
     }
   } else {
-    nextSteps.push('kankei init                     # Create .kankei/links.json and update .gitignore')
+    nextSteps.push('kankei init                     # Create .kankei/links.json and .kankei/.gitignore')
   }
 
   if (gitignoreStatus === 'ignores-linkbase') {
     issues.push('.gitignore ignores .kankei/ — committed .kankei/links.json will not be tracked in Git.')
-    nextSteps.push('Update .gitignore to ignore .kankei/index.json instead of .kankei/')
-  } else if (initialized && gitignoreStatus === 'missing-index-ignore') {
-    nextSteps.push('Add .kankei/index.json and .kankei/parse-cache.json to .gitignore')
+    nextSteps.push('Remove .kankei/ from root .gitignore and run `kankei init` (local cache is ignored via .kankei/.gitignore)')
+  } else if (initialized && (gitignoreStatus === 'missing-index-ignore' || gitignoreStatus === 'missing')) {
+    nextSteps.push('Run `kankei init` to create .kankei/.gitignore (ignoring .kankei/cache/)')
   }
 
   const targets = inspectAllTargets(scope, env)

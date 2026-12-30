@@ -2,7 +2,7 @@
 
 Navigate and maintain external links across code, Markdown specs, tests, plain text, and PNG image regions without modifying source files.
 
-Links are persisted in `.kankei/links.json` (committed in Git) while the local Tree-sitter symbol index stays in `.kankei/index.json` (gitignored). Edits made in VS Code, CLI (`kankei`), or by AI coding agents via MCP (`kankei mcp`) automatically stay in sync.
+Links are persisted in `.kankei/links.json` (committed in Git) while the local Tree-sitter symbol index stays in `.kankei/cache/index.json` (gitignored via `.kankei/.gitignore`). Edits made in VS Code, CLI (`kankei`), or by AI coding agents via MCP (`kankei mcp`) automatically stay in sync.
 
 ## Try the Bundled Shop Example
 

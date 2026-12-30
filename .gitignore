@@ -4,12 +4,6 @@ dist/
 .vscode-test/
 *.vsix
 *.tgz
-.kankei/index.json
-.kankei/parse-cache.json
-.kankei/write.lock
-.kankei/.linkbase-sync
-.kankei/*.tmp
-.kankei/.*.tmp
 *.log
 .DS_Store
 extension/shop/

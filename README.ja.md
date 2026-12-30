@@ -12,8 +12,8 @@ Kankei はオープンな外部リンク形式（`0.3`）に基づく CLI・MCP 
 
 - **CI に LLM API キー不要・完全決定論的**: ファイルの SHA-256、UTF-8 バイト範囲、前後文脈、Tree-sitter の構文 fingerprint でドリフトを高速・再現可能に検知します。
 - **元ファイルを汚さない 2 層管理**:
-  - **Git 管理する正本**: `.kankei/links.json`（大規模リポ向けに `.kankei/links/*.json` 分割も自動読み込み対応）
-  - **ローカル索引キャッシュ（`.gitignore` 対象）**: `.kankei/index.json`
+  - **Git 管理する正本**: `.kankei/links.json`（大規模リポ向けに `.kankei/links/*.json` 分割も自動読み込み対応）と `.kankei/.gitignore`
+  - **ローカルキャッシュ（`.kankei/.gitignore` で自動除外）**: `.kankei/cache/`（`index.json`・解析キャッシュ・ロックファイル等を集約。ルート `.gitignore` は汚しません）
 - **位置の再確定と意味の承認を分離**: 関数名のリネームには自動追従しつつ、関数本体の変更や仕様文の書き換えでは関連リンクを要確認として検知します。
 - **AI コーディングエージェント対応（MCP 標準準拠）**: `kankei mcp` 経由でエージェントが影響調査・リンク作成・ドリフト修復（`note` 付き）まで行い、人間は Git の PR diff でコード・文書・リンクの根拠をまとめてレビューできます。
 
@@ -24,7 +24,7 @@ Kankei はオープンな外部リンク形式（`0.3`）に基づく CLI・MCP 
 Node.js 20.19 以降が必要です。ソースから試す場合は先に `npm ci && npm run build` を実行してください。
 
 ```sh
-# 1. リポジトリを初期化（.kankei/links.json 作成・.gitignore 更新・初回索引）
+# 1. リポジトリを初期化（.kankei/links.json と .kankei/.gitignore を作成・初回索引）
 kankei init
 
 # 2. 仕様書・テスト・画像領域をコードへリンク（元ファイルは無改変）

@@ -15,21 +15,38 @@ function runCli(root, args, input) {
   return result
 }
 
-test('kankei init sets up .kankei/links.json and .gitignore without ignoring links.json', (t) => {
+test('kankei init sets up .kankei/links.json and .kankei/.gitignore without touching root .gitignore', (t) => {
   const f = fixture(t, {
     'pricing.py': 'def amount(subtotal, shipping):\n    return subtotal + shipping\n',
     'guide.md': '# Guide\n\nTotal includes shipping.\n',
     '.gitignore': 'node_modules/\n',
   })
+  // Seed legacy root-level cache files to verify clean migration into .kankei/cache/.
+  fs.mkdirSync(path.join(f.root, '.kankei'), { recursive: true })
+  fs.writeFileSync(path.join(f.root, '.kankei/index.json'), '{}')
+  fs.writeFileSync(path.join(f.root, '.kankei/parse-cache.json'), '{}')
+  fs.writeFileSync(path.join(f.root, '.kankei/.linkbase-sync'), 'legacy\n')
+
   const res = runCli(f.root, ['init', '--json'])
   assert.equal(res.status, 0, res.stderr)
   const out = JSON.parse(res.stdout)
   assert.equal(out.createdLinksFile, true)
   assert.equal(out.gitignoreUpdated, true)
   assert(fs.existsSync(path.join(f.root, '.kankei/links.json')))
-  const gitignore = fs.readFileSync(path.join(f.root, '.gitignore'), 'utf8')
-  assert(gitignore.includes('.kankei/index.json'))
-  assert(!gitignore.split('\n').some((l) => l.trim() === '.kankei/' || l.trim() === '.kankei'))
+  assert(fs.existsSync(path.join(f.root, '.kankei/cache/index.json')))
+  assert(!fs.existsSync(path.join(f.root, '.kankei/index.json')))
+  assert(!fs.existsSync(path.join(f.root, '.kankei/parse-cache.json')))
+  assert(!fs.existsSync(path.join(f.root, '.kankei/.linkbase-sync')))
+
+  const localGitignore = fs.readFileSync(path.join(f.root, '.kankei/.gitignore'), 'utf8')
+  assert(localGitignore.split(/\r?\n/).some((l) => l.trim() === 'cache/'))
+  // Root .gitignore stays completely untouched.
+  assert.equal(fs.readFileSync(path.join(f.root, '.gitignore'), 'utf8'), 'node_modules/\n')
+
+  // Re-running init is idempotent.
+  const second = JSON.parse(runCli(f.root, ['init', '--json']).stdout)
+  assert.equal(second.createdLinksFile, false)
+  assert.equal(second.gitignoreUpdated, false)
 })
 
 test('Git linkbase round-trip: fresh-clone CI check survives pure rename and catches body/spec drift without dirtying links.json', (t) => {
@@ -63,9 +80,8 @@ test('Git linkbase round-trip: fresh-clone CI check survives pure rename and cat
   assert.equal(parsed.links.length, 1)
   assert.equal(parsed.links[0].note, 'Guide must match amount() pricing logic')
 
-  // Simulate fresh git clone in CI: remove local cache & sync marker.
-  fs.rmSync(path.join(f.root, '.kankei/index.json'))
-  fs.rmSync(path.join(f.root, '.kankei/.linkbase-sync'))
+  // Simulate fresh git clone in CI: remove local cache directory.
+  fs.rmSync(path.join(f.root, '.kankei/cache'), { recursive: true, force: true })
 
   // 1. Clean repo passes strict check.
   const clean = runCli(f.root, ['check', '--strict', '--json'])
@@ -110,8 +126,7 @@ test('sharded .kankei/links/*.json files load and reconcile cleanly across fresh
   assert(fs.existsSync(path.join(f.root, '.kankei/links/auth.json')))
 
   // Drop local cache and verify fresh check sees both shards.
-  fs.rmSync(path.join(f.root, '.kankei/index.json'))
-  fs.rmSync(path.join(f.root, '.kankei/.linkbase-sync'))
+  fs.rmSync(path.join(f.root, '.kankei/cache'), { recursive: true, force: true })
 
   const clean = runCli(f.root, ['check', '--strict', '--json'])
   assert.equal(clean.status, 0, clean.stderr)
@@ -330,11 +345,11 @@ test('incremental parse cache reuses unchanged files and only re-parses modified
   })
   const api = require('../dist/core.cjs')
   await index()
-  const cachePath = path.join(ws.dir, 'parse-cache.json')
+  const cachePath = path.join(ws.cacheDir, 'parse-cache.json')
   assert(fs.existsSync(cachePath))
 
   // Verify loadParseCache hits all 3 files when unchanged.
-  const cache1 = api.loadParseCache(ws.dir)
+  const cache1 = api.loadParseCache(ws.cacheDir)
   const scan1 = ws.scan(new Set(), [])
   const d1 = await api.discover(scan1.docs, ws.config(), scan1.includeAsset, cache1)
   assert.equal(d1.cacheStats.cacheHits, 3)
@@ -915,9 +930,8 @@ test('fast-path check (--fast and MCP check_drift) detects drift, auto-relocates
     0,
   )
 
-  // 1. Fresh-clone zero-parse fast exit (no local index or parse-cache)
-  fs.rmSync(path.join(f.root, '.kankei', 'index.json'), { force: true })
-  fs.rmSync(path.join(f.root, '.kankei', 'parse-cache.json'), { force: true })
+  // 1. Fresh-clone zero-parse fast exit (no local cache directory)
+  fs.rmSync(path.join(f.root, '.kankei', 'cache'), { recursive: true, force: true })
   const cleanFast = runCli(f.root, ['check', '--fast', '--strict', '--json'])
   assert.equal(cleanFast.status, 0, cleanFast.stderr)
   const cleanJson = JSON.parse(cleanFast.stdout)
@@ -1007,6 +1021,8 @@ test('kankei doctor diagnoses workspace health, agent setup, drift, and unlinked
   // 2. Fix .gitignore, init, create a link, and install claude + cursor locally
   f.write('.gitignore', 'node_modules/\n')
   assert.equal(runWithHome(['init']).status, 0)
+  assert.equal(fs.readFileSync(path.join(f.root, '.gitignore'), 'utf8'), 'node_modules/\n')
+  assert(fs.existsSync(path.join(f.root, '.kankei/.gitignore')))
   assert.equal(
     runWithHome([
       'link',
@@ -1049,6 +1065,15 @@ test('kankei doctor diagnoses workspace health, agent setup, drift, and unlinked
   assert.equal(d.workspace.drift.clean, false)
   assert.equal(d.workspace.drift.pendingLinks, 1)
   assert(d.nextSteps.some((s) => s.includes('kankei review')))
+
+  // 4. Verify gitignore diagnostics for .kankei/.gitignore and root .gitignore edge cases
+  f.write('.kankei/.gitignore', '*\n')
+  assert.equal(JSON.parse(runWithHome(['doctor', '--scope', 'local', '--json']).stdout).workspace.gitignoreStatus, 'ignores-linkbase')
+  fs.rmSync(path.join(f.root, '.kankei/.gitignore'))
+  f.write('.gitignore', 'node_modules/\n.kankei/index.json\n')
+  assert.equal(JSON.parse(runWithHome(['doctor', '--scope', 'local', '--json']).stdout).workspace.gitignoreStatus, 'missing-index-ignore')
+  f.write('.gitignore', 'node_modules/\n.kankei/cache/\n')
+  assert.equal(JSON.parse(runWithHome(['doctor', '--scope', 'local', '--json']).stdout).workspace.gitignoreStatus, 'ok')
 
   // Plain text output renders cleanly
   const plain = runWithHome(['doctor', '--scope', 'local'])

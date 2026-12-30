@@ -114,12 +114,14 @@ export function readGraph(file: string) {
 export class Workspace {
   readonly root: string
   readonly dir: string
+  readonly cacheDir: string
   readonly file: string
   constructor(root: string) {
     this.root = fs.realpathSync(root)
     if (!fs.statSync(this.root).isDirectory()) fail('unsafePath', 'Expected a workspace directory')
     this.dir = path.join(this.root, '.kankei')
-    this.file = path.join(this.dir, 'index.json')
+    this.cacheDir = path.join(this.dir, 'cache')
+    this.file = path.join(this.cacheDir, 'index.json')
   }
   absolute(rel: string) {
     assertPath(rel)
@@ -147,11 +149,22 @@ export class Workspace {
   private meta(create = false) {
     if (create)
       try {
-        fs.mkdirSync(this.dir, { mode: 0o700 })
+        fs.mkdirSync(this.dir)
       } catch (e) {
         if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e
       }
     if (!fs.lstatSync(this.dir).isDirectory()) fail('unsafePath', '.kankei must be a real directory')
+    if (create)
+      try {
+        fs.mkdirSync(this.cacheDir, { mode: 0o700 })
+      } catch (e) {
+        if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e
+      }
+    if (!fs.lstatSync(this.cacheDir).isDirectory()) fail('unsafePath', '.kankei/cache must be a real directory')
+  }
+  ensureCacheDir() {
+    this.meta(true)
+    return this.cacheDir
   }
   hasIndex() {
     return fs.existsSync(this.file)
@@ -168,7 +181,7 @@ export class Workspace {
   }
   async update<T>(change: (g: Graph) => T | Promise<T>, init = false) {
     this.meta(true)
-    const lock = path.join(this.dir, 'write.lock')
+    const lock = path.join(this.cacheDir, 'write.lock')
     try {
       fs.writeFileSync(lock, String(process.pid), { flag: 'wx', mode: 0o600 })
     } catch (e) {
@@ -176,7 +189,7 @@ export class Workspace {
         fail('busy', 'Index is locked. Retry after the other writer finishes.')
       throw e
     }
-    const tmp = path.join(this.dir, randomUUID() + '.tmp')
+    const tmp = path.join(this.cacheDir, randomUUID() + '.tmp')
     try {
       const g = this.load(init)
       const result = await change(g)

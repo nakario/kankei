@@ -11,7 +11,7 @@ exports.run = async () => {
   function extPath(p) {
     return require('node:path').join(v.extensions.getExtension('kankei-lab.kankei').extensionPath, p)
   }
-  const graph = () => JSON.parse(fs.readFileSync(uri('.kankei/index.json').fsPath, 'utf8'))
+  const graph = () => JSON.parse(fs.readFileSync(uri('.kankei/cache/index.json').fsPath, 'utf8'))
   async function select(file, quote) {
     const text = await v.workspace.openTextDocument(uri(file))
     const e = await v.window.showTextDocument(text, { preview: false })

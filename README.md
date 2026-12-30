@@ -30,7 +30,7 @@ kankei init
 
 This creates:
 - `.kankei/links.json` — **commit this to Git** (sorted, pretty-printed canonical linkbase; large teams can also split files into `.kankei/links/*.json`)
-- `.gitignore` entries for local ephemeral cache (`.kankei/index.json`, `.kankei/parse-cache.json`, `.kankei/write.lock`, `.kankei/.linkbase-sync`)
+- `.kankei/.gitignore` — **commit this to Git** (ignores `.kankei/cache/` so all local ephemeral files stay untracked without editing your repository root `.gitignore`)
 
 ### 2. Link specs, tests, and screenshots to code
 
@@ -74,7 +74,7 @@ kankei review
 kankei confirm <LINK_ID> <NEW_LINK_TOKEN> --note "Updated billing.md for separate shipping fee"
 ```
 
-Every curation command updates both `.kankei/links.json` (Git canonical linkbase) and `.kankei/index.json` (local cache) automatically.
+Every curation command updates both `.kankei/links.json` (Git canonical linkbase) and `.kankei/cache/index.json` (local cache) automatically.
 
 ---
 
@@ -190,8 +190,8 @@ This connects TypeScript `fetch("/total")` -> Python `get_total` -> `pricing.py:
 
 | Layer | Path | Git | Contents |
 | --- | --- | --- | --- |
-| Canonical linkbase | `.kankei/links.json` (and optional `.kankei/links/*.json`) | **Committed** | Durable links (`human`, `agent`, `lsp`), pinned anchors, review notes, sorted pretty JSON |
-| Local index cache | `.kankei/index.json` | **Gitignored** | Auto-extracted Tree-sitter symbols, calls, Markdown links, HTTP routes |
+| Canonical linkbase | `.kankei/links.json` (plus optional `.kankei/links/*.json` and `.kankei/.gitignore`) | **Committed** | Durable links (`human`, `agent`, `lsp`), pinned anchors, review notes, sorted pretty JSON |
+| Local cache | `.kankei/cache/` (`index.json`, `parse-cache.json`, lockfile) | **Gitignored** (via `.kankei/.gitignore`) | Auto-extracted Tree-sitter symbols, calls, Markdown links, HTTP routes, incremental parse cache |
 
 For large monorepos, pass `--shard <name>` (CLI or MCP `create_link`) to store domain links in `.kankei/links/<name>.json` and avoid cross-team merge conflicts. Kankei automatically loads and reconciles `.kankei/links.json` plus all `.kankei/links/*.json` files.
 
