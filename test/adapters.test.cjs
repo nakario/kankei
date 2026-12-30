@@ -36,7 +36,7 @@ test('multiple HTTP methods are distinguished, and never auto-connected without 
   })
   assert.equal((await index()).links.length, 0)
   const svc = { name: 'shop', clients: ['web.ts'], servers: ['main.py'] }
-  const config = (services) => write('iflp.config.json', JSON.stringify({ services }))
+  const config = (services) => write('kankei.config.json', JSON.stringify({ services }))
   config([svc])
   assert.deepEqual(byOwner(await index(), 'http'), [
     ['GET /pay', 'read'],
@@ -52,7 +52,7 @@ test('ambiguity, shadowed parameters and member calls do not cross-bind', async 
     'x.ts': 'function tax(){} function inline(tax: any){tax()} obj.tax()',
     'y.py': 'def tax(): pass\nx.tax()',
     'readme.txt': 'See `tax`',
-    'iflp.config.json': '{"mentions":true}',
+    'kankei.config.json': '{"mentions":true}',
   })
   const g = await index()
   assert.equal(g.links.length, 0)
@@ -64,7 +64,7 @@ test('TSX and UTF-8 symbols, Markdown anchors, file links, and code fences', asy
     'a b.md': 'Title\n=====\n## 価格一覧\n',
     'guide.md':
       '# 🛍️ Shop\r\n\r\n[一覧](a%20b.md#価格一覧) and [full](a%20b.md) `price`\r\n\r\n```md\r\n[fake](bad) `price`\r\n```',
-    'iflp.config.json': '{"mentions":true}',
+    'kankei.config.json': '{"mentions":true}',
   })
   const g = await index()
   assert(api.validateWorkspace(ws, g))
@@ -106,7 +106,7 @@ test('local Markdown file links can target arbitrary formats but never bypass ig
     'schema.json': '{}',
     'data.bin': Buffer.from([0, 255]),
     'secret.csv': 'secret',
-    '.iflpignore': 'secret.csv\n',
+    '.kankeiignore': 'secret.csv\n',
   })
   const g = await index()
   assert.deepEqual(g.resources.map((r) => r.path).sort(), ['data.bin', 'docs/a.md', 'schema.json'])

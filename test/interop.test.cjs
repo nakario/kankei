@@ -68,7 +68,7 @@ test('CLI handles portable JSON, stale revisions, strict review status and versi
   const cli = (...args) => invoke(f, [...args, '--json'])
   assert.equal(cli('--version').stdout.trim(), '0.3.0')
   assert.equal(JSON.parse(cli('index').stdout).files, 7)
-  assert.equal(JSON.parse(cli('import', 'shop.iflp').stdout).added, 3)
+  assert.equal(JSON.parse(cli('import', 'shop.kankei').stdout).added, 3)
   assert.equal(JSON.parse(cli('links', 'pricing.py::amount', '--in').stdout).length, 3)
   assert.equal(JSON.parse(cli('export').stdout).links.length, 3)
   f.write('guide.md', '書き換え')
@@ -89,7 +89,7 @@ test('invalid snapshots, path traversal, symlinks and concurrent writers fail cl
     'a/../../a',
     '/abs',
     'C:\\secret',
-    'x/.iflp/index.json',
+    'x/.kankei/index.json',
     'x//y',
     'x/.git/something',
     'con',
@@ -109,15 +109,15 @@ test('invalid snapshots, path traversal, symlinks and concurrent writers fail cl
     (o) => o.anchors.push(o.anchors[0]),
     (o) => (o.anchors[0].binding.end = 16),
     (o) => (o.anchors[0].status = 'review'),
-    (o) => (o.iflp = '1.0'),
+    (o) => (o.kankei = '1.0'),
   ]) {
     const invalid = structuredClone(g)
     change(invalid)
     assert.throws(() => api.checkGraph(invalid), { code: 'invalidGraph' })
   }
-  write('.iflp/write.lock', '9999')
+  write('.kankei/write.lock', '9999')
   await assert.rejects(index(), { code: 'busy' })
-  fs.unlinkSync(path.join(root, '.iflp/write.lock'))
+  fs.unlinkSync(path.join(root, '.kankei/write.lock'))
   assert.deepEqual(ws.load(), g)
   await assert.rejects(
     ws.update((o) => {
@@ -135,7 +135,7 @@ test('both ignore files, excluded directories, and malformed inputs produce cont
     '.hidden.txt': 'private',
     'node_modules/d.txt': 'vendor',
     '.gitignore': 'b.txt\n',
-    '.iflpignore': 'c.txt\n',
+    '.kankeiignore': 'c.txt\n',
     'bad.txt': Buffer.from([255, 0]),
   })
   const g = await index()
@@ -144,7 +144,7 @@ test('both ignore files, excluded directories, and malformed inputs produce cont
     ['a.txt'],
   )
   assert.equal(g.diagnostics.length, 1)
-  write('iflp.config.json', '{"services":[{"name":"x"}]}')
+  write('kankei.config.json', '{"services":[{"name":"x"}]}')
   await assert.rejects(index(), { code: 'badConfig' })
   assert.deepEqual(ws.load(), g)
 })

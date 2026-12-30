@@ -2,14 +2,14 @@ import json
 from pathlib import Path
 import sqlite3
 import unittest
-from tools.iflp_sqlite import load, query
+from tools.kankei_sqlite import load, query
 
 
 class ProjectionTest(unittest.TestCase):
     def setUp(self):
         self.db = sqlite3.connect(":memory:")
         self.addCleanup(self.db.close)
-        self.graph = json.loads(Path("examples/shop/shop.iflp").read_text(encoding="utf8"))
+        self.graph = json.loads(Path("examples/shop/shop.kankei").read_text(encoding="utf8"))
 
     def test_backlinks(self):
         load(self.db, self.graph)

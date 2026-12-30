@@ -24,7 +24,7 @@ import { Session, tr, error, message } from './session'
 const title = (a: Anchor) => a.path + ' · ' + a.label
 type Spec = Exclude<Endpoint, string>
 const cmd = (name: string, title: string, ...args: unknown[]): v.Command => ({
-  command: 'iflp.' + name,
+  command: 'kankei.' + name,
   title,
   arguments: args,
 })
@@ -90,7 +90,7 @@ export function activate(context: v.ExtensionContext) {
   )
   const command = (name: string, action: (...args: any[]) => any) => {
     context.subscriptions.push(
-      v.commands.registerCommand('iflp.' + name, async (...args) => {
+      v.commands.registerCommand('kankei.' + name, async (...args) => {
         try {
           return await action(...args)
         } catch (e) {
@@ -103,7 +103,7 @@ export function activate(context: v.ExtensionContext) {
   command('index', async () => {
     const s = active()!
     const result = await v.window.withProgress(
-      { location: v.ProgressLocation.Notification, title: tr('IFLP の索引を更新中', 'Building IFLP index') },
+      { location: v.ProgressLocation.Notification, title: tr('Kankei の索引を更新中', 'Building Kankei index') },
       () => s.index(),
     )
     message(
@@ -147,8 +147,8 @@ export function activate(context: v.ExtensionContext) {
     source = { session: s, endpoint: s.selection(e.document, e.selection) }
     message(
       tr(
-        'リンク元を記録しました。移動先を選び「IFLP: ここへリンク」を実行してください。',
-        'Source captured. Select a destination and run IFLP: Link Here.',
+        'リンク元を記録しました。移動先を選び「Kankei: ここへリンク」を実行してください。',
+        'Source captured. Select a destination and run Kankei: Link Here.',
       ),
     )
     return source.endpoint
@@ -286,7 +286,7 @@ export function activate(context: v.ExtensionContext) {
         )
         if (ok !== yes) return
         const result = await v.window.withProgress(
-          { location: v.ProgressLocation.Notification, title: 'IFLP · Ollama' },
+          { location: v.ProgressLocation.Notification, title: 'Kankei · Ollama' },
           () => suggest(s.ws, anchor.id, model, undefined, { token, revision: file.revision }),
         )
         s.reload()
@@ -329,7 +329,7 @@ export function activate(context: v.ExtensionContext) {
     const files = await v.window.showOpenDialog({
       defaultUri: s.folder.uri,
       canSelectMany: false,
-      filters: { IFLP: ['iflp', 'json'] },
+      filters: { Kankei: ['kankei', 'json'] },
     })
     if (!files) return
     const data = readGraph(files[0].fsPath)
@@ -340,11 +340,11 @@ export function activate(context: v.ExtensionContext) {
     const s = active()!
     const doc = portable(s.requireGraph())
     const uri = await v.window.showSaveDialog({
-      defaultUri: v.Uri.joinPath(s.folder.uri, 'links.iflp'),
-      filters: { IFLP: ['iflp'] },
+      defaultUri: v.Uri.joinPath(s.folder.uri, 'links.kankei'),
+      filters: { Kankei: ['kankei'] },
     })
     if (!uri) return
-    if (uri.scheme !== 'file' || !uri.fsPath.endsWith('.iflp')) throw new Error('Choose a local .iflp file')
+    if (uri.scheme !== 'file' || !uri.fsPath.endsWith('.kankei')) throw new Error('Choose a local .kankei file')
     fs.writeFileSync(uri.fsPath, JSON.stringify(doc, null, 2) + '\n', { mode: 0o600, flag: 'wx' })
     message(
       tr(
@@ -361,11 +361,11 @@ export function activate(context: v.ExtensionContext) {
       openLabel: tr('サンプルの作成先', 'Create sample here'),
     })
     if (!where || where[0].scheme !== 'file') return
-    const root = fs.mkdtempSync(path.join(where[0].fsPath, 'iflp-shop-'))
+    const root = fs.mkdtempSync(path.join(where[0].fsPath, 'kankei-shop-'))
     fs.cpSync(context.asAbsolutePath('shop'), root, { recursive: true })
     const ws = new Workspace(root)
     await indexWorkspace(ws)
-    await ws.update((g) => merge(ws, g, readGraph(path.join(root, 'shop.iflp'))))
+    await ws.update((g) => merge(ws, g, readGraph(path.join(root, 'shop.kankei'))))
     await v.commands.executeCommand('vscode.openFolder', v.Uri.file(root), true)
   })
   let capturing = false
@@ -424,7 +424,7 @@ export function activate(context: v.ExtensionContext) {
       capturing ||
       !s?.graph ||
       doc.isDirty ||
-      !v.workspace.getConfiguration('iflp', doc.uri).get('navigation', true)
+      !v.workspace.getConfiguration('kankei', doc.uri).get('navigation', true)
     )
       return []
     try {
@@ -445,7 +445,7 @@ export function activate(context: v.ExtensionContext) {
       { scheme: 'file' },
       { provideReferences: (d, p) => provide(d, p, 'in') },
     ),
-    v.window.registerTreeDataProvider<v.TreeItem>('iflp.linksView', {
+    v.window.registerTreeDataProvider<v.TreeItem>('kankei.linksView', {
       onDidChangeTreeData: refresh.event,
       getTreeItem: (item) => item,
       getChildren: () => {

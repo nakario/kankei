@@ -1,33 +1,33 @@
-# IFLP 0.3 Exchange Format
+# Kankei 0.3 Exchange Format
 
-Open protocol draft. The keywords **MUST** and **MUST NOT** describe interoperability requirements for this version. IFLP has no dependency on any specific editor, database, or language model. See the machine-readable schema in [`schema/iflp.schema.json`](../schema/iflp.schema.json) (JSON Schema draft-07). Conformant 0.3 readers **MUST** also accept valid `0.2` snapshots.
+Open format draft. The keywords **MUST** and **MUST NOT** describe interoperability requirements for this version. Kankei has no dependency on any specific editor, database, or language model. See the machine-readable schema in [`schema/kankei.schema.json`](../schema/kankei.schema.json) (JSON Schema draft-07).
 
 ## 1. What Is Exchanged
 
-IFLP exchanges a UTF-8 JSON object scoped to a single workspace. The minimal valid document is:
+Kankei exchanges a UTF-8 JSON object scoped to a single workspace. The minimal valid document is:
 
 ```json
-{"iflp":"0.3","resources":[],"anchors":[],"links":[],"diagnostics":[]}
+{"kankei":"0.3","resources":[],"anchors":[],"links":[],"diagnostics":[]}
 ```
 
 | Key | Purpose |
 | --- | --- |
-| `iflp` | Format version (`"0.3"`; readers also accept `"0.2"`). Unknown versions **MUST NOT** be silently overwritten |
+| `kankei` | Format version (`"0.3"`). Unknown versions **MUST NOT** be silently overwritten |
 | `resources` | Workspace-relative path, revision digest, format, and byte size (one entry per path) |
 | `anchors` | Persistent span identity and last confirmed binding per revision |
 | `links` | Directed typed relations between two anchors |
 | `diagnostics` | Warnings such as parse limits, syntax failures, or unresolved local URLs |
 | `policy` | Optional digest of ignore rules and configuration used to build the workspace index |
 
-The reference implementation (**Stayline**) uses two-layer storage:
-- **Canonical Git-tracked linkbase**: `.iflp/links.json` (plus optional sharded `.iflp/links/*.json` files) stored as deterministically sorted, pretty-printed IFLP JSON containing only durable links (`human`, `agent`, `lsp`) and their referenced anchors and resources.
-- **Local index cache (gitignored)**: `.iflp/index.json` containing both durable and auto-generated anchors/links for fast local navigation.
+Kankei uses two-layer storage:
+- **Canonical Git-tracked linkbase**: `.kankei/links.json` (plus optional sharded `.kankei/links/*.json` files) stored as deterministically sorted, pretty-printed Kankei JSON containing only durable links (`human`, `agent`, `lsp`) and their referenced anchors and resources.
+- **Local index cache (gitignored)**: `.kankei/index.json` containing both durable and auto-generated anchors/links for fast local navigation.
 
-`stayline export` emits a portable subset of durable links and their endpoints in the same JSON format (recommended extension `.iflp` or `.json`).
+`kankei export` emits a portable subset of durable links and their endpoints in the same JSON format (recommended extension `.kankei` or `.json`).
 
 ## 2. Resources and Revisions
 
-`path` **MUST** be relative to the workspace root using `/` separators. Absolute paths, empty segments, `.`, `..`, backslashes, control characters, and colons are **MUST NOT** be used. The reference implementation also rejects symlinks, `.git`/`.iflp` directories, and Windows reserved filenames. Consumers **MUST NOT** pass received paths directly to shell commands or execute them as URIs.
+`path` **MUST** be relative to the workspace root using `/` separators. Absolute paths, empty segments, `.`, `..`, backslashes, control characters, and colons are **MUST NOT** be used. The reference implementation also rejects symlinks, `.git`/`.kankei` directories, and Windows reserved filenames. Consumers **MUST NOT** pass received paths directly to shell commands or execute them as URIs.
 
 `revision` is `"sha256:"` followed by the 64-character lowercase hexadecimal SHA-256 digest of the raw file bytes without newline, Unicode, or BOM normalization. `size` is the exact byte length. `format` identifies the parser category (`python`, `typescript`, `tsx`, `javascript`, `go`, `rust`, `java`, `markdown`, `text`, `png`, `asset`). Revisions verify span location validity; they do not establish authorship or provenance trust.
 
@@ -93,11 +93,11 @@ Custom relations matching `^[a-z][a-z0-9._-]{0,63}$` are allowed. `owner` distin
 2. Updaters compute candidates from unchanged file moves, unique quotes, surrounding context, and unique AST fingerprints. Ambiguous matches **MUST** be handed to explicit review. Matching heuristics are outside interoperability requirements.
 3. Active durable links attached to a modified, relocated-with-change, or unconfirmed anchor transition to `review`. Confirming a relocated anchor position and confirming whether the relation still holds **MUST** be separate steps. Returning a link to `active` re-verifies both current endpoints.
 4. `retired` marks an ended relation excluded from navigation and pending review queues (deletion is a separate `unlink` operation). Re-indexing **MUST NOT** silently delete durable links.
-5. The reference implementation uses a single-writer lockfile and atomic temp-file rename in `.iflp/`. Stale review tokens **MUST** be rejected with `revisionMismatch`.
+5. The reference implementation uses a single-writer lockfile and atomic temp-file rename in `.kankei/`. Stale review tokens **MUST** be rejected with `revisionMismatch`.
 
 ## 6. Interoperability
 
-`examples/shop/shop.iflp` is a valid portable linkbase example. Importing it into an existing index maps matching bindings to existing anchor IDs and links endpoints consistently. Conflicting IDs abort the import atomically. Global cross-repository ID uniqueness is not guaranteed.
+`examples/shop/shop.kankei` is a valid portable linkbase example. Importing it into an existing index maps matching bindings to existing anchor IDs and links endpoints consistently. Conflicting IDs abort the import atomically. Global cross-repository ID uniqueness is not guaranteed.
 
 The historical `0.1` test vector file (`scenario.json`) stores step-by-step fixtures rather than a workspace graph; `test/invariants.test.cjs` verifies `0.3` behavior against those vectors.
 

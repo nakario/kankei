@@ -2,6 +2,6 @@ main.ts
 session.ts
 worker.ts
 **/*.map
-**/.iflp/**
+**/.kankei/**
 **/.vscode/**
 node_modules/**

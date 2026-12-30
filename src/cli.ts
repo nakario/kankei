@@ -22,35 +22,35 @@ import { indexWorkspace, reconcileWorkspace } from './relocate'
 import { initLinkbase, writeLinkbase } from './linkbase'
 import { renderMarkdownReport } from './report'
 
-const help = `Stayline ${TOOL_VERSION} (IFLP ${VERSION}) — Keep code, specs, and tests from drifting
+const help = `Kankei ${TOOL_VERSION} (format ${VERSION}) — Keep code, specs, and tests from drifting
 
 Core workflow:
-  stayline init                          Initialize .iflp/links.json, .gitignore & index
-  stayline check [--strict] [--format text|json|markdown] [--no-sync]
-                                         Detect link/spec drift against current files
-  stayline sync                          Flush cleanly relocated durable links to .iflp/links.json
-  stayline mcp                           Start MCP stdio server for AI coding agents
-  stayline index [--strict]              Build or refresh local .iflp/index.json cache
-  stayline status                        Summarize the saved graph
+  kankei init                          Initialize .kankei/links.json, .gitignore & index
+  kankei check [--strict] [--format text|json|markdown] [--no-sync]
+                                       Detect link/spec drift against current files
+  kankei sync                          Flush cleanly relocated durable links to .kankei/links.json
+  kankei mcp                           Start MCP stdio server for AI coding agents
+  kankei index [--strict]              Build or refresh local .kankei/index.json cache
+  kankei status                        Summarize the saved graph
 
 Link & review workflow:
-  stayline anchors [query] [--kind K] [--path FILE]
-  stayline links [ID|LOCATOR] [--in|--out] [--rel RELATION]
-  stayline link FROM RELATION TO [--owner human|agent] [--note TEXT] [--evidence TEXT] [--by NAME] [--shard NAME]
-  stayline unlink LINK_ID                Remove a durable link
-  stayline review                        List pending anchors and relations
-  stayline accept ID TOKEN NUMBER        Accept candidate 1, 2, ...
-  stayline rebind ID TOKEN LOCATOR       Select a replacement span explicitly
-  stayline confirm LINK_ID TOKEN [--note TEXT] [--by NAME]
-  stayline retire LINK_ID TOKEN [--note TEXT] [--by NAME]
+  kankei anchors [query] [--kind K] [--path FILE]
+  kankei links [ID|LOCATOR] [--in|--out] [--rel RELATION]
+  kankei link FROM RELATION TO [--owner human|agent] [--note TEXT] [--evidence TEXT] [--by NAME] [--shard NAME]
+  kankei unlink LINK_ID                Remove a durable link
+  kankei review                        List pending anchors and relations
+  kankei accept ID TOKEN NUMBER        Accept candidate 1, 2, ...
+  kankei rebind ID TOKEN LOCATOR       Select a replacement span explicitly
+  kankei confirm LINK_ID TOKEN [--note TEXT] [--by NAME]
+  kankei retire LINK_ID TOKEN [--note TEXT] [--by NAME]
 
 Exchange & integrations:
-  stayline export [--all]                Output portable IFLP JSON to stdout
-  stayline import FILE                   Import curated IFLP JSON and sync .iflp/links.json
-  stayline suggest ID --model NAME       Ask local Ollama for relocation candidates
-  stayline lsp                           Read-only LSP over stdio (Content-Length)
-  stayline capture FILE LINE:COL -- SERVER [ARGS...]
-  stayline serve                         IFLP JSON-RPC 2.0 over stdio (ndjson)
+  kankei export [--all]                Output portable Kankei JSON to stdout
+  kankei import FILE                   Import curated Kankei JSON and sync .kankei/links.json
+  kankei suggest ID --model NAME       Ask local Ollama for relocation candidates
+  kankei lsp                           Read-only LSP over stdio (Content-Length)
+  kankei capture FILE LINE:COL -- SERVER [ARGS...]
+  kankei serve                         Kankei JSON-RPC 2.0 over stdio (ndjson)
 
 LOCATOR = anchor ID, path, path::unique quote, path::L10-L20, path::#heading,
           path::bytes=START,END, or image.png::xywh=X,Y,W,H. Quote arguments in your shell.
@@ -113,7 +113,7 @@ async function main() {
   const show = (data: unknown, plain?: () => string) =>
     console.log(v.json || !plain ? JSON.stringify(data, null, 2) : plain())
   const arity = (n: number, max = n) => {
-    if (args.length < n || args.length > max) fail('usage', 'See stayline --help for ' + cmd)
+    if (args.length < n || args.length > max) fail('usage', 'See kankei --help for ' + cmd)
   }
   const [first, second, third] = args
   const summarize = (g: Graph) => {
@@ -149,19 +149,19 @@ async function main() {
       const s = stats(g)
       return show({ ...initResult, ...s }, () =>
         [
-          'Initialized Stayline (IFLP ' + VERSION + ') in ' + ws.root,
+          'Initialized Kankei (' + VERSION + ') in ' + ws.root,
           initResult.createdLinksFile
-            ? '  + Created .iflp/links.json (commit this file to Git)'
-            : '  · Using existing linkbase in .iflp/',
+            ? '  + Created .kankei/links.json (commit this file to Git)'
+            : '  · Using existing linkbase in .kankei/',
           initResult.gitignoreUpdated
-            ? '  + Updated .gitignore to ignore local cache (.iflp/index.json)'
+            ? '  + Updated .gitignore to ignore local cache (.kankei/index.json)'
             : '  · .gitignore unchanged',
           '  · Indexed ' + s.files + ' files, ' + s.anchors + ' anchors, ' + s.links + ' active links',
           '',
           'Next steps:',
-          '  stayline link "docs/spec.md::unique quote" explains "src/app.ts::fnName" --note "why"',
-          '  stayline check --strict',
-          '  stayline mcp   # Connect to Claude Code, Cursor, Codex, or Antigravity via MCP',
+          '  kankei link "docs/spec.md::unique quote" explains "src/app.ts::fnName" --note "why"',
+          '  kankei check --strict',
+          '  kankei mcp   # Connect to Claude Code, Cursor, Codex, or Antigravity via MCP',
         ].join('\n'),
       )
     }
@@ -319,7 +319,7 @@ async function main() {
       return show(result)
     }
     default:
-      fail('usage', 'Unknown command. See stayline --help.')
+      fail('usage', 'Unknown command. See kankei --help.')
   }
 }
 

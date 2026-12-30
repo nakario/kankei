@@ -1,10 +1,10 @@
-# Stayline (IFLP v0.3) — 日本語ガイド
+# Kankei (v0.3) — 日本語ガイド
 
 **元のファイルに手を加えず、コード・仕様書・テスト・画像の対応関係とドリフト（乖離）を Git と CI で守るツール。**
 
-Stayline はオープン規格 **IFLP (Inter-File Link Protocol) v0.3** に基づく CLI・MCP サーバー・GitHub Action・VS Code 拡張のスイートです。CLI は `stayline` と互換エイリアス `iflp` の両方が使えます。
+Kankei はオープンな外部リンク形式（`0.3`）に基づく CLI・MCP サーバー・GitHub Action・VS Code 拡張のスイートです。
 
-[English README](README.md) · [IFLP v0.3 仕様書](docs/spec.md) · [JSON Schema](schema/iflp.schema.json) · [エージェント用スキル](skills/stayline/SKILL.md)
+[English README](README.md) · [Kankei v0.3 仕様書](docs/spec.md) · [JSON Schema](schema/kankei.schema.json) · [エージェント用スキル](skills/kankei/SKILL.md)
 
 ---
 
@@ -12,10 +12,10 @@ Stayline はオープン規格 **IFLP (Inter-File Link Protocol) v0.3** に基�
 
 - **CI に LLM API キー不要・完全決定論的**: ファイルの SHA-256、UTF-8 バイト範囲、前後文脈、Tree-sitter の構文 fingerprint でドリフトを高速・再現可能に検知します。
 - **元ファイルを汚さない 2 層管理**:
-  - **Git 管理する正本**: `.iflp/links.json`（大規模リポ向けに `.iflp/links/*.json` 分割も自動読み込み対応）
-  - **ローカル索引キャッシュ（`.gitignore` 対象）**: `.iflp/index.json`
+  - **Git 管理する正本**: `.kankei/links.json`（大規模リポ向けに `.kankei/links/*.json` 分割も自動読み込み対応）
+  - **ローカル索引キャッシュ（`.gitignore` 対象）**: `.kankei/index.json`
 - **位置の再確定と意味の承認を分離**: 関数名のリネームには自動追従しつつ、関数本体の変更や仕様文の書き換えでは関連リンクを要確認として検知します。
-- **AI コーディングエージェント対応（MCP 標準準拠）**: `stayline mcp` 経由でエージェントが影響調査・リンク作成・ドリフト修復（`note` 付き）まで行い、人間は Git の PR diff でコード・文書・リンクの根拠をまとめてレビューできます。
+- **AI コーディングエージェント対応（MCP 標準準拠）**: `kankei mcp` 経由でエージェントが影響調査・リンク作成・ドリフト修復（`note` 付き）まで行い、人間は Git の PR diff でコード・文書・リンクの根拠をまとめてレビューできます。
 
 ---
 
@@ -24,29 +24,29 @@ Stayline はオープン規格 **IFLP (Inter-File Link Protocol) v0.3** に基�
 Node.js 20.19 以降が必要です。ソースから試す場合は先に `npm ci && npm run build` を実行してください。
 
 ```sh
-# 1. リポジトリを初期化（.iflp/links.json 作成・.gitignore 更新・初回索引）
-stayline init
+# 1. リポジトリを初期化（.kankei/links.json 作成・.gitignore 更新・初回索引）
+kankei init
 
 # 2. 仕様書・テスト・画像領域をコードへリンク（元ファイルは無改変）
-stayline link 'guide.md::合計額には送料を含みます。' explains 'pricing.py::amount' \
+kankei link 'guide.md::The total includes shipping.' explains 'pricing.py::amount' \
   --note '支払いガイドの記述が amount() の計算仕様と一致すること'
-stayline link 'checkout.png::xywh=48,280,624,96' illustrates 'guide.md::合計額には送料を含みます。'
+kankei link 'checkout.png::xywh=48,280,624,96' illustrates 'guide.md::The total includes shipping.'
 
 # 3. 関数定義から影響箇所を逆引き
-stayline links 'pricing.py::amount' --in
+kankei links 'pricing.py::amount' --in
 
 # 4. ドリフト検知（CI・ローカル共通）
-stayline check --strict
-stayline check --format markdown
+kankei check --strict
+kankei check --format markdown
 ```
 
 ### 編集後のレビュー手順
 
 ```sh
-stayline review
-stayline accept <ANCHOR_ID> <ANCHOR_TOKEN> 1
-stayline review
-stayline confirm <LINK_ID> <NEW_LINK_TOKEN> --note "送料別の仕様へガイドを更新済み"
+kankei review
+kankei accept <ANCHOR_ID> <ANCHOR_TOKEN> 1
+kankei review
+kankei confirm <LINK_ID> <NEW_LINK_TOKEN> --note "送料別の仕様へガイドを更新済み"
 ```
 
 ---
@@ -54,7 +54,7 @@ stayline confirm <LINK_ID> <NEW_LINK_TOKEN> --note "送料別の仕様へガイ�
 ## GitHub Action（PR コメント自動投稿 & CI ゲート）
 
 ```yaml
-name: Stayline Drift Check
+name: Kankei Drift Check
 on:
   pull_request:
 
@@ -67,7 +67,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: nakario/iflp@v0.3.0
+      - uses: nakario/kankei@v0.3.0
         with:
           fail-on-drift: 'false' # まずは警告モード。厳格運用なら 'true'
           comment: 'true'
@@ -80,21 +80,21 @@ jobs:
 ```json
 {
   "mcpServers": {
-    "stayline": {
+    "kankei": {
       "command": "npx",
-      "args": ["-y", "stayline", "mcp"]
+      "args": ["-y", "kankei", "mcp"]
     }
   }
 }
 ```
 
-エージェント向けの運用ガイドは [skills/stayline/SKILL.md](skills/stayline/SKILL.md) に同梱しています。
+エージェント向けの運用ガイドは [skills/kankei/SKILL.md](skills/kankei/SKILL.md) に同梱しています。
 
 ## 同梱サンプル（ショップ）を試す
 
 ```sh
 node dist/cli.cjs index --root examples/shop
-node dist/cli.cjs import examples/shop/shop.iflp --root examples/shop
+node dist/cli.cjs import examples/shop/shop.kankei --root examples/shop
 node dist/cli.cjs links 'pricing.py::amount' --in --root examples/shop
 node dist/cli.cjs check --strict --root examples/shop
 ```

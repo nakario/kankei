@@ -29,13 +29,13 @@ jobs:
           TAG="${GITHUB_REF_NAME}"
           VERSION="${TAG#v}"
           ASSETS=(
-            "artifacts/stayline-${VERSION}.vsix"
-            "artifacts/stayline-${VERSION}.zip"
-            "artifacts/stayline-cli-${VERSION}.tgz"
+            "artifacts/kankei-${VERSION}.vsix"
+            "artifacts/kankei-${VERSION}.zip"
+            "artifacts/kankei-cli-${VERSION}.tgz"
             "artifacts/SHA256SUMS"
           )
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${ASSETS[@]}" --clobber
           else
-            gh release create "$TAG" "${ASSETS[@]}" --title "Stayline ${TAG}" --generate-notes
+            gh release create "$TAG" "${ASSETS[@]}" --title "Kankei ${TAG}" --generate-notes
           fi

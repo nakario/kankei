@@ -1,4 +1,4 @@
-name: Stayline Drift Check
+name: Kankei Drift Check
 
 on:
   pull_request:

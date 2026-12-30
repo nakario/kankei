@@ -74,13 +74,13 @@ test('live sample: definition, guide, PNG, rename, rewrite, separate review, res
     click('[data-tool="' + tab + '"]')
     assert(!$('#' + tab).hidden)
   }
-  assert.equal(w.IFLP.base.links.length, 8)
+  assert.equal(w.KANKEI.base.links.length, 8)
 })
 test('each file is interactive in each scenario', () => {
   const { w, $, click } = start()
   for (const mode of ['base', 'renamed', 'changed']) {
     click('[data-mode="' + mode + '"]')
-    for (const file of Object.keys(w.IFLP.base.files)) {
+    for (const file of Object.keys(w.KANKEI.base.files)) {
       click('[data-path="' + file + '"]')
       assert($('#fileHead').textContent.includes(file))
       assert($('#links button'))

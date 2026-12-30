@@ -2,7 +2,7 @@ import { createHash, randomUUID } from 'node:crypto'
 
 export const VERSION = '0.3'
 export const TOOL_VERSION = '0.3.0'
-export type SupportedVersion = '0.2' | '0.3'
+export type SupportedVersion = typeof VERSION
 export type AnchorKind =
   | 'definition'
   | 'use'
@@ -48,7 +48,7 @@ export type Link = {
 export type Resource = { path: string; revision: string; format: string; size: number }
 export type Diagnostic = { path: string; message: string }
 export type Graph = {
-  iflp: SupportedVersion
+  kankei: SupportedVersion
   policy?: string
   resources: Resource[]
   anchors: Anchor[]
@@ -61,7 +61,7 @@ export type Config = {
 }
 export type Endpoint = string | { path: string; revision: string; selector: Selector }
 export function empty(): Graph {
-  return { iflp: VERSION, resources: [], anchors: [], links: [], diagnostics: [] }
+  return { kankei: VERSION, resources: [], anchors: [], links: [], diagnostics: [] }
 }
 export function fail(code: string, message: string): never {
   throw Object.assign(new Error(message), { code })

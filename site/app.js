@@ -1,7 +1,7 @@
 'use strict'
 const $ = (sel) => document.querySelector(sel)
 const $$ = (sel) => Array.from(document.querySelectorAll(sel))
-const db = window.IFLP
+const db = window.KANKEI
 const files = ['pricing.py', 'server.py', 'client.ts', 'guide.md', 'shipping.md', 'notes.txt', 'checkout.png']
 const ext = (p) => p.split('.').pop()
 function element(tag, cls = '', text = '') {

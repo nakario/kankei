@@ -7,7 +7,7 @@ test('before/after vectors from the original 0.1 proposal survive conversion to 
   const scenario = require('../scenario.json')
   const { index, ws, write, link } = fixture(t, scenario.files)
   write(
-    'iflp.config.json',
+    'kankei.config.json',
     JSON.stringify({ services: [{ name: 'shop', clients: ['client.ts'], servers: ['server.py'] }] }),
   )
   await index()
@@ -44,7 +44,7 @@ test('check detects extra files and changed scope even when existing files match
   write('x.md', 'Hello')
   assert.throws(() => api.validateWorkspace(ws, before), { code: 'revisionMismatch' })
   const g = await index()
-  write('iflp.config.json', '{"mentions":true}')
+  write('kankei.config.json', '{"mentions":true}')
   assert.throws(() => api.validateWorkspace(ws, g), { code: 'revisionMismatch' })
   assert(api.validateWorkspace(ws, await index()))
 })

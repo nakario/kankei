@@ -6,26 +6,27 @@ import MarkdownIt from 'markdown-it'
 
 const api = createRequire(import.meta.url)('../dist/core.cjs')
 const out = 'artifacts/site'
+fs.rmSync(out, { recursive: true, force: true })
 fs.mkdirSync(out, { recursive: true })
 for (const file of fs.readdirSync('site'))
   if (!file.endsWith('.tpl')) fs.copyFileSync('site/' + file, out + '/' + file)
 const version = JSON.parse(fs.readFileSync('package.json', 'utf8')).version
-for (const file of [`stayline-${version}.vsix`, `stayline-${version}.zip`, `stayline-cli-${version}.tgz`, 'SHA256SUMS'])
+for (const file of [`kankei-${version}.vsix`, `kankei-${version}.zip`, `kankei-cli-${version}.tgz`, 'SHA256SUMS'])
   fs.copyFileSync('artifacts/' + file, out + '/' + file)
 for (const file of [
   'assets/mark.svg',
   'examples/shop/checkout.png',
-  'examples/shop/shop.iflp',
-  'schema/iflp.schema.json',
+  'examples/shop/shop.kankei',
+  'schema/kankei.schema.json',
 ])
   fs.copyFileSync(file, path.join(out, path.basename(file)))
 
 const temp = fs.mkdtempSync('artifacts/work-')
 try {
-  fs.cpSync('examples/shop', temp, { recursive: true, filter: (f) => path.basename(f) !== '.iflp' })
+  fs.cpSync('examples/shop', temp, { recursive: true, filter: (f) => path.basename(f) !== '.kankei' })
   const ws = new api.Workspace(temp)
   await api.indexWorkspace(ws)
-  await ws.update((g) => api.merge(ws, g, api.readGraph(temp + '/shop.iflp')))
+  await ws.update((g) => api.merge(ws, g, api.readGraph(temp + '/shop.kankei')))
   const scenarios = {}
   function snapshot(key) {
     const graph = ws.load()
@@ -67,7 +68,7 @@ try {
   assert(decision)
   await ws.update((g) => api.decide(ws, g, decision.link.id, decision.token, 'retire'))
   snapshot('retired')
-  fs.writeFileSync(out + '/snapshots.js', 'window.IFLP=' + JSON.stringify(scenarios) + ';\n')
+  fs.writeFileSync(out + '/snapshots.js', 'window.KANKEI=' + JSON.stringify(scenarios) + ';\n')
 } finally {
   fs.rmSync(temp, { recursive: true, force: true })
 }
@@ -75,7 +76,7 @@ try {
 const md = new MarkdownIt({ html: false, linkify: false })
 const pages = [
   ['skill', 'MCP Agent Skill'],
-  ['spec', 'IFLP v0.3 Spec'],
+  ['spec', 'Kankei v0.3 Spec'],
   ['protocol', 'JSON-RPC'],
   ['adapters', 'Adapters'],
   ['lsp', 'LSP Bridge'],
@@ -88,7 +89,7 @@ for (const [page, name] of pages) {
     page === 'security'
       ? 'SECURITY.md'
       : page === 'skill'
-        ? 'skills/stayline/SKILL.md'
+        ? 'skills/kankei/SKILL.md'
         : 'docs/' + page + '.md'
   let raw = fs.readFileSync(src, 'utf8')
   if (page === 'skill') raw = raw.replace(/^---[\s\S]*?---\r?\n/, '')
@@ -97,7 +98,7 @@ for (const [page, name] of pages) {
     .replaceAll('<table>', '<div class="overflow"><table>')
     .replaceAll('</table>', '</table></div>')
     .replace(/href="(spec|protocol|adapters|lsp|plan|verification)\.md(#[^"]*)?"/g, 'href="$1.html$2"')
-    .replace(/href="\.\.\/schema\/iflp\.schema\.json"/g, 'href="iflp.schema.json"')
+    .replace(/href="\.\.\/schema\/kankei\.schema\.json"/g, 'href="kankei.schema.json"')
   const nav = pages
     .map(([p, n]) => `<a href="${p}.html" ${p === page ? 'aria-current="page"' : ''}>${n}</a>`)
     .join('')

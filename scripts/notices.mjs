@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const notices = ['Third-party notices for Stayline 0.3.0 (IFLP 0.3)\n']
+const notices = ['Third-party notices for Kankei 0.3.0\n']
 const packages = [
   '@vscode/tree-sitter-wasm',
   'vscode-jsonrpc',

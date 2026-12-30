@@ -11,7 +11,7 @@
   "export": "Export Links to New File",
   "demo": "Create Shop Example",
   "auto": "Refresh after file changes once an index has been created.",
-  "nav": "Include IFLP links in Go to Definition and Find All References.",
+  "nav": "Include Kankei links in Go to Definition and Find All References.",
   "usages": "Capture Usages from Language Provider",
   "notify": "Notify when automatic indexing finds additional relations needing review."
 }

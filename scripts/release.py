@@ -13,10 +13,10 @@ root = Path(__file__).resolve().parents[1]
 artifacts = root / "artifacts"
 artifacts.mkdir(exist_ok=True)
 version = json.loads((root / "package.json").read_text())["version"]
-name = "stayline-" + version
+name = "kankei-" + version
 vsix = artifacts / (name + ".vsix")
 full = artifacts / (name + ".zip")
-npm = artifacts / ("stayline-cli-" + version + ".tgz")
+npm = artifacts / ("kankei-cli-" + version + ".tgz")
 
 with zipfile.ZipFile(vsix) as z:
     assert z.testzip() is None
@@ -27,15 +27,15 @@ with zipfile.ZipFile(vsix) as z:
     for wasm in (root / "dist/wasm").glob("*"):
         assert z.read("extension/dist/wasm/" + wasm.name) == wasm.read_bytes()
     assert "extension/dist/worker.cjs" in names
-    assert not any("/.iflp/" in x for x in names)
+    assert not any("/.kankei/" in x for x in names)
     assert json.loads(z.read("extension/package.json"))["version"] == version
 
 manifest = {
-    "name": "stayline", "version": version,
-    "description": "Keep code, specs, tests, and screenshots from drifting — powered by IFLP",
+    "name": "kankei", "version": version,
+    "description": "Keep code, specs, tests, and screenshots from drifting — standoff linkbase & drift detection for humans and AI agents",
     "license": "MIT",
     "engines": {"node": ">=20.19"},
-    "bin": {"stayline": "./dist/cli.cjs", "iflp": "./dist/cli.cjs"},
+    "bin": {"kankei": "./dist/cli.cjs"},
     "main": "dist/core.cjs",
 }
 with tarfile.open(npm, "w:gz", format=tarfile.PAX_FORMAT) as tar:
@@ -49,19 +49,19 @@ with tarfile.open(npm, "w:gz", format=tarfile.PAX_FORMAT) as tar:
     for file in sorted((root / "dist").rglob("*")):
         if file.is_file():
             add(file.relative_to(root).as_posix(), file.read_bytes())
-    for filename in ["README.md", "README.ja.md", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt", "schema/iflp.schema.json", "action.yml", "scripts/action.mjs", "skills/stayline/SKILL.md"]:
+    for filename in ["README.md", "README.ja.md", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt", "schema/kankei.schema.json", "action.yml", "scripts/action.mjs", "skills/kankei/SKILL.md"]:
         add(filename, (root / filename).read_bytes())
 
 paths = [root / s for s in [
     ".gitattributes", ".gitignore", ".prettierrc", "package.json", "package-lock.json",
     "tsconfig.json", "scenario.json", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt",
-    "CONTRIBUTING.md", "README.md", "README.ja.md", "CHANGELOG.md", "IFLP.md", "SECURITY.md", "action.yml",
+    "CONTRIBUTING.md", "README.md", "README.ja.md", "CHANGELOG.md", "KANKEI.md", "SECURITY.md", "action.yml",
 ]]
 for folder in ["src", "docs", "dist", "examples", "assets", "schema", "licenses", "test",
                "tools", "extension", "site", "scripts", "skills", ".vscode"]:
     for p in sorted((root / folder).rglob("*")):
         rel = p.relative_to(root)
-        if any(q in rel.parts for q in (".iflp", "__pycache__", "node_modules", ".git", ".env")):
+        if any(q in rel.parts for q in (".kankei", "__pycache__", "node_modules", ".git", ".env")):
             continue
         if rel.as_posix().startswith(("extension/shop/", "extension/dist/")):
             continue
@@ -88,7 +88,7 @@ with tempfile.TemporaryDirectory() as temp:
         )
         return json.loads(p.stdout)
     assert cli("index")["links"] == 5
-    assert cli("import", "examples/shop/shop.iflp")["added"] == 3
+    assert cli("import", "examples/shop/shop.kankei")["added"] == 3
     assert cli("check", "--strict")["links"] == 8
     assert len(cli("links", "pricing.py::amount", "--in")) == 3
 

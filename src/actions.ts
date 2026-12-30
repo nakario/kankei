@@ -379,7 +379,7 @@ export function resolveLocator(ws: Workspace, g: Graph, input: string) {
   const found = g.anchors.filter(
     (a) => a.path === s.path && a.status === 'resolved' && isDeepStrictEqual(binding, a.binding),
   )
-  if (!found.length) fail('notFound', 'Not an indexed anchor. Use iflp anchors.')
+  if (!found.length) fail('notFound', 'Not an indexed anchor. Use kankei anchors.')
   if (found.length > 1) fail('ambiguous', 'Multiple anchors match. Use an ID.')
   return found[0].id
 }

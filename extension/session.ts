@@ -18,9 +18,9 @@ import {
 
 export const jp = vscode.env.language.startsWith('ja')
 export const tr = (ja: string, en: string) => (jp ? ja : en)
-export const message = (s: string) => vscode.window.showInformationMessage('Stayline (IFLP) · ' + s)
+export const message = (s: string) => vscode.window.showInformationMessage('Kankei · ' + s)
 export const error = (e: unknown) =>
-  vscode.window.showErrorMessage('Stayline (IFLP) · ' + (e instanceof Error ? e.message : String(e)))
+  vscode.window.showErrorMessage('Kankei · ' + (e instanceof Error ? e.message : String(e)))
 export const saved = tr('先にファイルを保存してください。', 'Save the file first.')
 function runWorker(root: string) {
   return new Promise<ReturnType<typeof stats>>((resolve, reject) => {
@@ -28,7 +28,7 @@ function runWorker(root: string) {
     worker.on('message', (m) => (m.error ? reject(new Error(m.error)) : resolve(m.summary)))
     worker.on('error', reject)
     worker.on('exit', (code) => {
-      if (code) reject(new Error('Stayline worker exited with ' + code))
+      if (code) reject(new Error('Kankei worker exited with ' + code))
     })
   })
 }
@@ -54,13 +54,13 @@ export class Session implements vscode.Disposable {
         rel
           .split('/')
           .some((part) =>
-            ['node_modules', 'vendor', 'target', 'dist', 'build', '.git', '.iflp', '__pycache__'].includes(
+            ['node_modules', 'vendor', 'target', 'dist', 'build', '.git', '.kankei', '__pycache__'].includes(
               part,
             ),
           )
       )
         return
-      if (this.graph && vscode.workspace.getConfiguration('iflp', folder.uri).get('autoIndex', true)) {
+      if (this.graph && vscode.workspace.getConfiguration('kankei', folder.uri).get('autoIndex', true)) {
         clearTimeout(this.timer)
         this.timer = setTimeout(async () => {
           const last = this.graph ? stats(this.graph).pendingLinks : 0
@@ -68,18 +68,18 @@ export class Session implements vscode.Disposable {
             const summary = await this.index()
             if (
               summary.pendingLinks > last &&
-              vscode.workspace.getConfiguration('iflp', folder.uri).get('notifyOnReview', true)
+              vscode.workspace.getConfiguration('kankei', folder.uri).get('notifyOnReview', true)
             ) {
               const open = tr('変更を確認', 'Review Changes')
               const action = await vscode.window.showInformationMessage(
-                'Stayline · ' +
+                'Kankei · ' +
                   folder.name +
                   ' · ' +
                   summary.pendingLinks +
                   tr(' 件のリンクが要確認です。', ' links need review.'),
                 open,
               )
-              if (action === open) await vscode.commands.executeCommand('iflp.review', folder.uri.toString())
+              if (action === open) await vscode.commands.executeCommand('kankei.review', folder.uri.toString())
             }
           } catch (e) {
             error(e)
@@ -91,7 +91,7 @@ export class Session implements vscode.Disposable {
     this.watch.onDidCreate(schedule)
     this.watch.onDidDelete(schedule)
     this.indexWatch = vscode.workspace.createFileSystemWatcher(
-      new vscode.RelativePattern(folder, '.iflp/index.json'),
+      new vscode.RelativePattern(folder, '.kankei/index.json'),
     )
     for (const event of [
       this.indexWatch.onDidCreate,
@@ -101,11 +101,11 @@ export class Session implements vscode.Disposable {
       event(() => this.reload())
 
     this.linkbaseWatch = vscode.workspace.createFileSystemWatcher(
-      new vscode.RelativePattern(folder, '.iflp/{links.json,links/*.json}'),
+      new vscode.RelativePattern(folder, '.kankei/{links.json,links/*.json}'),
     )
     const onLinkbaseChange = () => {
       if (this.busy) return
-      if (vscode.workspace.getConfiguration('iflp', folder.uri).get('autoIndex', true)) {
+      if (vscode.workspace.getConfiguration('kankei', folder.uri).get('autoIndex', true)) {
         clearTimeout(this.timer)
         this.timer = setTimeout(() => {
           this.index().catch(error)
@@ -116,7 +116,7 @@ export class Session implements vscode.Disposable {
     this.linkbaseWatch.onDidChange(onLinkbaseChange)
     this.linkbaseWatch.onDidDelete(onLinkbaseChange)
 
-    // On a fresh clone with committed .iflp/links.json and no local index yet, hydrate automatically.
+    // On a fresh clone with committed .kankei/links.json and no local index yet, hydrate automatically.
     if (!this.graph && listLinkbaseFiles(this.ws).length) {
       this.index().catch(error)
     }
@@ -139,7 +139,7 @@ export class Session implements vscode.Disposable {
   }
   requireGraph() {
     if (!this.graph)
-      throw new Error(tr('「IFLP: 索引を更新」を実行してください。', 'Run IFLP: Index Workspace first.'))
+      throw new Error(tr('「Kankei: 索引を更新」を実行してください。', 'Run Kankei: Index Workspace first.'))
     return this.graph
   }
   async index(): Promise<ReturnType<typeof stats>> {
@@ -214,7 +214,7 @@ export class Session implements vscode.Disposable {
       const w = bytes.readUInt32BE(16),
         h = bytes.readUInt32BE(20)
       const { x, y, width, height } = a.binding
-      const panel = vscode.window.createWebviewPanel('iflp.rect', a.path, vscode.ViewColumn.Active, {
+      const panel = vscode.window.createWebviewPanel('kankei.rect', a.path, vscode.ViewColumn.Active, {
         enableScripts: false,
         localResourceRoots: [],
       })

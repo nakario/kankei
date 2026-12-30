@@ -21,7 +21,7 @@ export const MCP_TOOLS = [
   {
     name: 'index_workspace',
     description:
-      'Re-index the workspace, reconcile committed .iflp/links.json against current files, and return graph statistics.',
+      'Re-index the workspace, reconcile committed .kankei/links.json against current files, and return graph statistics.',
     inputSchema: {
       type: 'object',
       properties: {},
@@ -99,7 +99,7 @@ export const MCP_TOOLS = [
   {
     name: 'create_link',
     description:
-      'Create a durable external link between two spans across files without modifying source files, and persist to .iflp/links.json.',
+      'Create a durable external link between two spans across files without modifying source files, and persist to .kankei/links.json.',
     inputSchema: {
       type: 'object',
       required: ['from', 'rel', 'to'],
@@ -119,7 +119,7 @@ export const MCP_TOOLS = [
         owner: {
           type: 'string',
           enum: ['agent', 'human'],
-          description: 'Link owner recorded in .iflp/links.json (default agent).',
+          description: 'Link owner recorded in .kankei/links.json (default agent).',
         },
         note: {
           type: 'string',
@@ -129,7 +129,7 @@ export const MCP_TOOLS = [
         reviewedBy: { type: 'string', description: 'Optional reviewer identifier (e.g. agent or username).' },
         shard: {
           type: 'string',
-          description: 'Optional shard filename stem under .iflp/links/<shard>.json for large repositories.',
+          description: 'Optional shard filename stem under .kankei/links/<shard>.json for large repositories.',
         },
       },
       additionalProperties: false,
@@ -137,7 +137,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'remove_link',
-    description: 'Delete a durable link by ID and update .iflp/links.json.',
+    description: 'Delete a durable link by ID and update .kankei/links.json.',
     inputSchema: {
       type: 'object',
       required: ['id'],
@@ -160,7 +160,7 @@ export const MCP_TOOLS = [
   {
     name: 'accept_anchor',
     description:
-      'Resolve a drifted anchor by accepting a candidate index (0-based) or providing an explicit replacement locator, and persist to .iflp/links.json.',
+      'Resolve a drifted anchor by accepting a candidate index (0-based) or providing an explicit replacement locator, and persist to .kankei/links.json.',
     inputSchema: {
       type: 'object',
       required: ['id', 'token'],
@@ -183,7 +183,7 @@ export const MCP_TOOLS = [
   {
     name: 'decide_link',
     description:
-      'Confirm or retire a pending relation after verifying both endpoints, recording an optional review note in .iflp/links.json for PR diff review.',
+      'Confirm or retire a pending relation after verifying both endpoints, recording an optional review note in .kankei/links.json for PR diff review.',
     inputSchema: {
       type: 'object',
       required: ['id', 'token', 'decision'],
@@ -200,7 +200,7 @@ export const MCP_TOOLS = [
   {
     name: 'sync_links',
     description:
-      'Re-index the workspace and write cleanly relocated durable links back to .iflp/links.json.',
+      'Re-index the workspace and write cleanly relocated durable links back to .kankei/links.json.',
     inputSchema: {
       type: 'object',
       properties: {},
@@ -360,7 +360,7 @@ export async function handleMcpMessage(ws: Workspace, line: string) {
           result: {
             protocolVersion: requested || DEFAULT_PROTOCOL_VERSION,
             capabilities: { tools: {} },
-            serverInfo: { name: 'stayline', version: TOOL_VERSION, iflp: VERSION },
+            serverInfo: { name: 'kankei', version: TOOL_VERSION, kankei: VERSION },
           },
         }
       }

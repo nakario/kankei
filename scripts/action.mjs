@@ -4,14 +4,14 @@ import path from 'node:path'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
-const MARKER = '<!-- stayline-drift-report -->'
+const MARKER = '<!-- kankei-drift-report -->'
 const actionRoot = fileURLToPath(new URL('..', import.meta.url))
 const bundledCli = path.join(actionRoot, 'dist', 'cli.cjs')
 
 function githubHeaders(token, accept = 'application/vnd.github+json') {
   const headers = {
     Accept: accept,
-    'User-Agent': 'stayline-action',
+    'User-Agent': 'kankei-action',
     'X-GitHub-Api-Version': '2022-11-28',
   }
   if (token) headers.Authorization = 'Bearer ' + token
@@ -27,7 +27,7 @@ export async function downloadReleaseCli({
   fetchImpl = fetch,
   extractTar = (tgzPath, destDir) => execFileSync('tar', ['-xzf', tgzPath, '-C', destDir]),
 }) {
-  const targetDir = path.join(cacheDir, 'stayline-' + tag.replace(/[^a-zA-Z0-9._-]/g, '_'))
+  const targetDir = path.join(cacheDir, 'kankei-' + tag.replace(/[^a-zA-Z0-9._-]/g, '_'))
   const cliPath = path.join(targetDir, 'package', 'dist', 'cli.cjs')
   if (fs.existsSync(cliPath)) return cliPath
 
@@ -38,8 +38,8 @@ export async function downloadReleaseCli({
     throw new Error(`Release ${repo}@${tag} not found (${relRes.status})`)
   }
   const release = await relRes.json()
-  const asset = (release.assets ?? []).find((a) => /^stayline-cli-.*\.tgz$/.test(a.name ?? ''))
-  if (!asset) throw new Error(`No stayline-cli-*.tgz asset attached to ${repo}@${tag}`)
+  const asset = (release.assets ?? []).find((a) => /^kankei-cli-.*\.tgz$/.test(a.name ?? ''))
+  if (!asset) throw new Error(`No kankei-cli-*.tgz asset attached to ${repo}@${tag}`)
 
   const assetRes = await fetchImpl(asset.url, {
     headers: githubHeaders(token, 'application/octet-stream'),
@@ -70,7 +70,7 @@ export async function resolveCliInvocation({
     return { cmd: process.execPath, prefixArgs: [cliPath] }
   }
 
-  // 2. Tagged GitHub Action release -> fetch verified stayline-cli-*.tgz from GitHub Releases.
+  // 2. Tagged GitHub Action release -> fetch verified kankei-cli-*.tgz from GitHub Releases.
   if (actionRepo && /^v\d+\.\d+\.\d+/.test(actionRef)) {
     try {
       const downloaded = await downloadReleaseCli({
@@ -99,14 +99,14 @@ export async function resolveCliInvocation({
   }
 
   // 4. Published npm fallback.
-  return { cmd: 'npx', prefixArgs: ['--yes', 'stayline'] }
+  return { cmd: 'npx', prefixArgs: ['--yes', 'kankei'] }
 }
 
 function runCli(invocation, args) {
   const res = spawnSync(invocation.cmd, [...invocation.prefixArgs, ...args], { encoding: 'utf8' })
   if (res.error) throw res.error
   if (res.status !== 0 && res.status !== 2) {
-    throw new Error((res.stderr || res.stdout || 'stayline check failed').trim())
+    throw new Error((res.stderr || res.stdout || 'kankei check failed').trim())
   }
   return res
 }
@@ -195,7 +195,7 @@ async function main() {
           body: markdown,
           drifted: !!summary.drifted,
         })
-        console.error(`Stayline PR comment ${res.action}.`)
+        console.error(`Kankei PR comment ${res.action}.`)
       } catch (err) {
         console.error(`Warning: could not update PR comment: ${err.message}`)
       }
@@ -209,7 +209,7 @@ async function main() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main().catch((err) => {
-    console.error('Stayline action error:', err.message)
+    console.error('Kankei action error:', err.message)
     process.exitCode = 1
   })
 }

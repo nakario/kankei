@@ -9,9 +9,9 @@ exports.run = async () => {
   const uri = (p) => v.Uri.joinPath(folder, p)
   assert(fs.existsSync(extPath('shop/client.ts')))
   function extPath(p) {
-    return require('node:path').join(v.extensions.getExtension('iflp-lab.iflp').extensionPath, p)
+    return require('node:path').join(v.extensions.getExtension('kankei-lab.kankei').extensionPath, p)
   }
-  const graph = () => JSON.parse(fs.readFileSync(uri('.iflp/index.json').fsPath, 'utf8'))
+  const graph = () => JSON.parse(fs.readFileSync(uri('.kankei/index.json').fsPath, 'utf8'))
   async function select(file, quote) {
     const text = await v.workspace.openTextDocument(uri(file))
     const e = await v.window.showTextDocument(text, { preview: false })
@@ -20,17 +20,17 @@ exports.run = async () => {
     e.selection = new v.Selection(text.positionAt(start), text.positionAt(start + quote.length))
     return e
   }
-  const ext = v.extensions.getExtension('iflp-lab.iflp')
+  const ext = v.extensions.getExtension('kankei-lab.kankei')
   assert(ext)
   await ext.activate()
-  console.log('IFLP activated', v.version)
-  const result = await cmd('iflp.index')
+  console.log('Kankei activated', v.version)
+  const result = await cmd('kankei.index')
   assert.equal(result?.links, 5, 'index worker')
   const source = await select('guide.md', 'The total includes shipping.')
-  const from = await cmd('iflp.source')
+  const from = await cmd('kankei.source')
   assert.equal(from.path, 'guide.md')
   const target = await select('pricing.py', 'amount')
-  const link = await cmd('iflp.target', 'explains')
+  const link = await cmd('kankei.target', 'explains')
   assert.equal(link.rel, 'explains')
   assert.equal(graph().links.length, 6)
   const defs = await cmd('vscode.executeDefinitionProvider', source.document.uri, source.selection.start)
@@ -49,7 +49,7 @@ exports.run = async () => {
     http.some((l) => (l.uri ?? l.targetUri).fsPath === uri('server.py').fsPath),
     'cross-language HTTP route',
   )
-  await cmd('iflp.open', link.source)
+  await cmd('kankei.open', link.source)
   assert.equal(
     v.window.activeTextEditor.document.getText(v.window.activeTextEditor.selection),
     'The total includes shipping.',
@@ -61,7 +61,7 @@ exports.run = async () => {
     },
   )
   const plain = await select('notes.txt', 'Verify the order total')
-  assert.equal(await cmd('iflp.capture'), 1)
+  assert.equal(await cmd('kankei.capture'), 1)
   provider.dispose()
   assert(graph().links.some((l) => l.owner === 'lsp'))
   const usages = v.languages.registerReferenceProvider(
@@ -71,7 +71,7 @@ exports.run = async () => {
     },
   )
   await select('pricing.py', 'amount')
-  assert.equal(await cmd('iflp.usages'), 1)
+  assert.equal(await cmd('kankei.usages'), 1)
   usages.dispose()
   const edited = await select('guide.md', 'The total includes shipping.')
   await edited.edit((b) => b.replace(edited.selection, 'Shipping is billed separately.'))
@@ -82,6 +82,6 @@ exports.run = async () => {
   }
   assert.equal(graph().links.find((l) => l.id === link.id).status, 'review', 'auto index on save')
   console.log(
-    'IFLP PASS · index · create · definitions · references · HTTP · open · provider capture · auto review',
+    'KANKEI PASS · index · create · definitions · references · HTTP · open · provider capture · auto review',
   )
 }
