@@ -15,6 +15,7 @@ import {
   shape,
   shortLabel,
   durable,
+  isCoreBinding,
   pendingAnchors,
 } from './model'
 import { Workspace, reviewKey, checkGraph } from './storage'
@@ -40,7 +41,7 @@ function cleanMeta(value: string | undefined, max: number, field: string) {
 export function verify(ws: Workspace, a: Anchor) {
   if (a.status !== 'resolved') fail('needsReview', 'Confirm the anchor location first: ' + a.id)
   const doc = ws.current(a.path, a.binding.revision)
-  if (!isDeepStrictEqual(doc.bind(a.binding), a.binding))
+  if (isCoreBinding(a.binding) && !isDeepStrictEqual(doc.bind(a.binding), a.binding))
     fail('invalidGraph', 'Binding does not match the file: ' + a.id)
   return doc
 }
@@ -138,7 +139,14 @@ function updateBinding(a: Anchor, doc: Document, b: Binding, replace: boolean) {
   a.path = doc.path
   a.binding = b
   a.status = 'resolved'
-  a.label = b.kind === 'text' ? shortLabel(b.exact) : b.kind === 'file' ? doc.path : shape(b)
+  a.label =
+    b.kind === 'text'
+      ? shortLabel(b.exact)
+      : b.kind === 'file'
+        ? doc.path
+        : b.kind === 'rect'
+          ? shape(b)
+          : a.label || String(b.kind)
   if (replace) {
     a.kind = b.kind === 'text' ? 'selection' : b.kind === 'file' ? 'file' : 'region'
     delete a.fingerprint
@@ -160,7 +168,8 @@ export function accept(
     const c = a.candidates?.[choice]
     if (!c || !Number.isInteger(choice)) fail('badChoice', 'Unknown candidate')
     const doc = ws.current(a.path, c.binding.revision)
-    if (!isDeepStrictEqual(doc.bind(c.binding), c.binding)) fail('invalidGraph', 'Invalid proposed location')
+    if (isCoreBinding(c.binding) && !isDeepStrictEqual(doc.bind(c.binding), c.binding))
+      fail('invalidGraph', 'Invalid proposed location')
     updateBinding(a, doc, c.binding, true)
   } else {
     if (!choice || typeof choice !== 'object' || !choice.selector)
@@ -264,11 +273,13 @@ export function validateWorkspace(ws: Workspace, g: Graph) {
       fail('revisionMismatch', 'Workspace file list changed. Index again.')
   }
   for (const a of g.anchors) {
+    const doc = docs.get(a.path)
     for (const b of [
       ...(a.status === 'resolved' ? [a.binding] : []),
       ...(a.candidates ?? []).map((c) => c.binding),
     ]) {
-      if (!isDeepStrictEqual(docs.get(a.path)?.bind(b), b)) fail('invalidGraph', 'Invalid selection ' + a.id)
+      if (!doc || doc.info.revision !== b.revision) fail('invalidGraph', 'Invalid selection ' + a.id)
+      if (isCoreBinding(b) && !isDeepStrictEqual(doc.bind(b), b)) fail('invalidGraph', 'Invalid selection ' + a.id)
     }
   }
   return true

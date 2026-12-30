@@ -26,3 +26,18 @@ class ProjectionTest(unittest.TestCase):
         next(a for a in self.graph["anchors"] if a["path"] == "guide.md")["binding"]["start"] += 1
         with self.assertRaises(ValueError):
             load(self.db, self.graph)
+
+    def test_extension_binding_preserved(self):
+        region = next(a for a in self.graph["anchors"] if a["kind"] == "region")
+        region["binding"] = {
+            "kind": "pdf-rect",
+            "revision": region["binding"]["revision"],
+            "page": 3,
+            "x": 10,
+            "y": 20,
+            "width": 100,
+            "height": 40,
+        }
+        load(self.db, self.graph)
+        row = self.db.execute("SELECT selector FROM anchors WHERE id = ?", (region["id"],)).fetchone()
+        self.assertEqual(json.loads(row[0]), region["binding"])

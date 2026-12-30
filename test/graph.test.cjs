@@ -182,3 +182,119 @@ test('local Ollama adapter accepts only an existing line, keeps it pending, refu
     { code: 'revisionMismatch' },
   )
 })
+test('unknown extension binding kinds preserve fields across moves, reject invalid pairings, and require review on edits', async (t) => {
+  const { ws, index, write, root } = fixture(t, {
+    'spec.pdf': Buffer.from('%PDF-1.7\n1 0 obj\n<<>>\nendobj\n'),
+    'transcript.txt': '00:01:00 Pricing rules overview\n',
+    'code.py': 'def price(): return 100\n',
+  })
+  const base = await index()
+  const pdf = ws.read('spec.pdf').info
+  const transcript = base.resources.find((r) => r.path === 'transcript.txt')
+  const code = base.resources.find((r) => r.path === 'code.py')
+  const defAnchor = base.anchors.find((a) => a.path === 'code.py' && a.kind === 'definition')
+  const pdfBinding = {
+    kind: 'pdf-rect',
+    revision: pdf.revision,
+    page: 2,
+    x: 12,
+    y: 34,
+    width: 240,
+    height: 48,
+  }
+  const timeBinding = {
+    kind: 'time-range',
+    revision: transcript.revision,
+    startMs: 60000,
+    endMs: 95000,
+  }
+  const incoming = {
+    kankei: '0.3',
+    resources: [pdf, transcript, code],
+    anchors: [
+      {
+        id: 'a_pdf_region',
+        path: 'spec.pdf',
+        kind: 'region',
+        label: 'p2 pricing table',
+        status: 'resolved',
+        binding: pdfBinding,
+      },
+      {
+        id: 'a_time_sel',
+        path: 'transcript.txt',
+        kind: 'selection',
+        label: '01:00-01:35 pricing overview',
+        status: 'resolved',
+        binding: timeBinding,
+      },
+      defAnchor,
+    ],
+    links: [
+      {
+        id: 'l_pdf_spec',
+        source: 'a_pdf_region',
+        target: defAnchor.id,
+        rel: 'specifies',
+        owner: 'human',
+        status: 'active',
+      },
+      {
+        id: 'l_time_explains',
+        source: 'a_time_sel',
+        target: defAnchor.id,
+        rel: 'explains',
+        owner: 'human',
+        status: 'active',
+      },
+    ],
+    diagnostics: [],
+  }
+
+  // Extension bindings are rejected on incompatible anchor kinds or invalid binding kind names.
+  assert.throws(
+    () =>
+      api.checkGraph({
+        ...incoming,
+        anchors: [{ ...incoming.anchors[0], kind: 'file' }, incoming.anchors[1], defAnchor],
+      }),
+    { code: 'invalidGraph' },
+  )
+  assert.throws(
+    () =>
+      api.checkGraph({
+        ...incoming,
+        anchors: [{ ...incoming.anchors[0], binding: { ...pdfBinding, kind: 'PDF_RECT' } }, incoming.anchors[1], defAnchor],
+      }),
+    { code: 'invalidGraph' },
+  )
+
+  // Lossless import, validation, navigation, re-index, and portable export.
+  await ws.update((g) => api.merge(ws, g, incoming))
+  const afterMerge = await index()
+  assert.equal(api.validateWorkspace(ws, afterMerge), true)
+  assert.deepEqual(api.findAnchor(afterMerge, 'a_pdf_region').binding, pdfBinding)
+  assert.deepEqual(api.findAnchor(afterMerge, 'a_time_sel').binding, timeBinding)
+  assert.equal(api.related(ws, afterMerge, 'a_pdf_region', 'out').length, 1)
+  assert.deepEqual(api.portable(afterMerge).anchors.find((a) => a.id === 'a_pdf_region').binding, pdfBinding)
+
+  // Unchanged file move preserves extension binding and resolved status.
+  fs.renameSync(path.join(root, 'transcript.txt'), path.join(root, 'notes-transcript.txt'))
+  const moved = await index()
+  const movedAnchor = api.findAnchor(moved, 'a_time_sel')
+  assert.equal(movedAnchor.path, 'notes-transcript.txt')
+  assert.equal(movedAnchor.status, 'resolved')
+  assert.deepEqual(movedAnchor.binding, timeBinding)
+  assert.equal(api.findLink(moved, 'l_time_explains').status, 'active')
+
+  // File content change does not carry over unknown coordinates: anchor becomes unresolved and link goes to review.
+  write('spec.pdf', Buffer.from('%PDF-1.7\n1 0 obj\n<< /Pages 2 0 R >>\nendobj\n'))
+  const edited = await index()
+  const drifted = api.findAnchor(edited, 'a_pdf_region')
+  assert.equal(drifted.status, 'unresolved')
+  assert.deepEqual(drifted.binding, pdfBinding)
+  assert.match(drifted.issue, /pdf-rect/)
+  assert.equal(api.findLink(edited, 'l_pdf_spec').status, 'review')
+  const md = api.renderMarkdownReport(edited)
+  assert.match(md, /pdf-rect: p2 pricing table/)
+})

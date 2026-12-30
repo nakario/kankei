@@ -222,6 +222,16 @@ export class Session implements vscode.Disposable {
       return
     }
     if (a.binding.kind === 'file') return vscode.commands.executeCommand('vscode.open', loc.uri)
+    if (a.binding.kind !== 'text') {
+      const kind = String(a.binding.kind)
+      message(
+        tr(
+          '部分表示に未対応のバインディング (' + kind + ') のためファイル全体を開きます。',
+          'Unsupported sub-file binding (' + kind + '); opening file.',
+        ),
+      )
+      return vscode.commands.executeCommand('vscode.open', loc.uri)
+    }
     const text = await vscode.workspace.openTextDocument(loc.uri)
     if (text.isDirty || text.getText(loc.range) !== a.binding.exact)
       throw new Error(tr('位置が変わりました。索引を更新してください。', 'Position changed. Index again.'))

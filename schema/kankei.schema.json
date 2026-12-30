@@ -75,6 +75,19 @@
             "width": { "type": "integer", "minimum": 1 },
             "height": { "type": "integer", "minimum": 1 }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["kind", "revision"],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+              "not": { "enum": ["text", "file", "rect"] }
+            },
+            "revision": { "$ref": "#/definitions/revision" }
+          }
         }
       ]
     },
