@@ -11,7 +11,12 @@ fs.mkdirSync(out, { recursive: true })
 for (const file of fs.readdirSync('site'))
   if (!file.endsWith('.tpl')) fs.copyFileSync('site/' + file, out + '/' + file)
 const version = JSON.parse(fs.readFileSync('package.json', 'utf8')).version
-for (const file of [`kankei-${version}.vsix`, `kankei-${version}.zip`, `kankei-cli-${version}.tgz`, 'SHA256SUMS'])
+for (const file of [
+  `kankei-${version}.vsix`,
+  `kankei-${version}.zip`,
+  `kankei-cli-${version}.tgz`,
+  'SHA256SUMS',
+])
   fs.copyFileSync('artifacts/' + file, out + '/' + file)
 for (const file of [
   'assets/mark.svg',
@@ -75,6 +80,7 @@ try {
 
 const md = new MarkdownIt({ html: false, linkify: false })
 const pages = [
+  ['comparison', 'Comparison & SDD'],
   ['skill', 'MCP Agent Skill'],
   ['spec', 'Kankei v0.3 Spec'],
   ['protocol', 'JSON-RPC'],
@@ -86,18 +92,17 @@ const pages = [
 ]
 for (const [page, name] of pages) {
   const src =
-    page === 'security'
-      ? 'SECURITY.md'
-      : page === 'skill'
-        ? 'skills/kankei/SKILL.md'
-        : 'docs/' + page + '.md'
+    page === 'security' ? 'SECURITY.md' : page === 'skill' ? 'skills/kankei/SKILL.md' : 'docs/' + page + '.md'
   let raw = fs.readFileSync(src, 'utf8')
   if (page === 'skill') raw = raw.replace(/^---[\s\S]*?---\r?\n/, '')
   const html = md
     .render(raw)
     .replaceAll('<table>', '<div class="overflow"><table>')
     .replaceAll('</table>', '</table></div>')
-    .replace(/href="(spec|protocol|adapters|lsp|plan|verification)\.md(#[^"]*)?"/g, 'href="$1.html$2"')
+    .replace(
+      /href="(comparison|spec|protocol|adapters|lsp|plan|verification)\.md(#[^"]*)?"/g,
+      'href="$1.html$2"',
+    )
     .replace(/href="\.\.\/schema\/kankei\.schema\.json"/g, 'href="kankei.schema.json"')
   const nav = pages
     .map(([p, n]) => `<a href="${p}.html" ${p === page ? 'aria-current="page"' : ''}>${n}</a>`)

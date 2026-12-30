@@ -208,9 +208,27 @@ For large monorepos, pass `--shard <name>` (CLI or MCP `create_link`) to store d
 
 ---
 
+## How Kankei Compares & Fits Your Stack
+
+Kankei focuses on the **boundaries between code and non-code artifacts** — keeping specs, tests, runbooks, and UI screenshots aligned with implementation without modifying source files, calling an LLM in CI, or running cloud databases.
+
+| Category / Tool | Primary Scope | Modifies Source/Docs? | Deterministic CI (No LLM) | How It Relates to Kankei |
+| --- | --- | --- | --- | --- |
+| **Kankei (v0.4.0)** | Code ↔ Specs ↔ Tests ↔ HTTP ↔ **PNG regions** | **No** (`.kankei/links.json`) | **Yes** (`--fast` < 5 ms on 5k files) | Standoff spans, separated location/meaning approval, 5-agent MCP + hooks |
+| **Deterministic Drift CLIs** (`fiberplane/drift`, `artgraph`, `ContextGit`) | Code ↔ Markdown / Requirement IDs | Yes (frontmatter or `// @impl` tags) | Yes | Closest peers; Kankei avoids source pollution, adds PNG rects, location/meaning split, and 5-agent hooks |
+| **Code-Graph MCPs** (`Google SpannerCG`, `SCIP`, `Serena`, `GitNexus`) | **Code ↔ Code** (up to 35+ langs, multi-repo) | Minimal / None | N/A (read-only code graph) | **Complementary**: use SpannerCG/SCIP for cross-repo call graphs, Kankei for zero-infra spec/test/UI drift gates |
+| **Spec-Driven Dev (SDD)** (`Spec Kit`, `Kiro`, `OpenSpec`, `Tessl`) | Spec → Plan → Tasks → Code (**front half**) | Spec templates | Mostly LLM prompts for drift | **Complementary**: Kankei provides the deterministic **back-half** drift gate after implementation |
+| **LLM Drift SaaS** (`DeepDocs`, `Moxie Docs`, `DocDrift`, `Dosu`) & **Post-Swimm** | Code ↔ Docs / External wikis | Opens doc PRs | No (LLM token/seat cost) | Kankei gives a free, MIT-licensed, reproducible CI gate while local agents update docs via MCP |
+
+See **[docs/comparison.md](docs/comparison.md)** for the full matrix, a **3-minute SDD integration recipe** (Spec Kit / Kiro / OpenSpec), and our roadmap for optional **SCIP** index import alongside Tree-sitter.
+
+---
+
 ## Documentation
 
 - [Kankei v0.3 Specification](docs/spec.md) & [JSON Schema](schema/kankei.schema.json)
+- [Comparison, SDD Recipe & Stack Fit](docs/comparison.md)
+- [Roadmap & Design Plan](docs/plan.md)
 - [AI Agent Skill Template](skills/kankei/SKILL.md)
 - [Supported Languages & Adapters](docs/adapters.md)
 - [JSON-RPC & Locators](docs/protocol.md)

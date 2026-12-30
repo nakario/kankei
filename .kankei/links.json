@@ -3,9 +3,9 @@
   "resources": [
     {
       "path": "README.md",
-      "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+      "revision": "sha256:cce65a0dbf45a21dcb4549028087c0f88f8ca5e8dde1136c677a5b0582536401",
       "format": "markdown",
-      "size": 10402
+      "size": 12464
     },
     {
       "path": "docs/adapters.md",
@@ -113,7 +113,7 @@
       "label": "GitHub Action (PR Drift Comments & CI Gate)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "revision": "sha256:cce65a0dbf45a21dcb4549028087c0f88f8ca5e8dde1136c677a5b0582536401",
         "start": 3883,
         "end": 3926,
         "exact": "GitHub Action (PR Drift Comments & CI Gate)",
@@ -129,7 +129,7 @@
       "label": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0a25ef3c023713e243333334b99644b937ea465fe83ffc7224d3a8f255c7b873",
+        "revision": "sha256:cce65a0dbf45a21dcb4549028087c0f88f8ca5e8dde1136c677a5b0582536401",
         "start": 4714,
         "end": 4769,
         "exact": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
