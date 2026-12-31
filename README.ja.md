@@ -125,7 +125,7 @@ node dist/cli.cjs links 'pricing.py::amount' --in --root examples/shop
 node dist/cli.cjs check --strict --root examples/shop
 ```
 
-TypeScript の `fetch("/total")` → Python の `get_total` → `pricing.py::amount` ← `guide.md` ← `checkout.png` の画像領域 + `notes.txt` の確認リストが双方向に繋がっている様子を確認できます。
+TypeScript の `fetch("/total")` → Python の `get_total` → `pricing.py::amount` ← `guide.md` ← `checkout.png` の画像領域 + `checklist.txt` の確認リストが双方向に繋がっている様子を確認できます。
 
 ---
 

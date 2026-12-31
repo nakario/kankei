@@ -65,7 +65,7 @@ exports.run = async () => {
       provideDefinition: () => new v.Location(target.document.uri, target.selection),
     },
   )
-  const plain = await select('notes.txt', 'Verify the order total')
+  const plain = await select('checklist.txt', 'Verify the order total')
   assert.equal(await cmd('kankei.capture'), 1)
   provider.dispose()
   assert(graph().links.some((l) => l.owner === 'lsp'))

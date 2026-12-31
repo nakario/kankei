@@ -28,7 +28,7 @@ const copy = {
         badge: 'Step 2 of 4 · Drift',
         toggle: 'Show Step 2/4',
         title: 'Drift caught — update guide.md',
-        body: 'guide.md and notes.txt are now flagged for review. Jump to guide.md via Linked Items and update the spec.',
+        body: 'guide.md and checklist.txt are now flagged for review. Jump to guide.md via Linked Items and update the spec.',
         action: 'Jump & update guide.md →',
       },
       spec_updated: {
@@ -56,11 +56,11 @@ const copy = {
     notes: (defId) => ({
       base: [
         'Code linked to spec, checklist, and caller',
-        'pricing.py::amount has 3 incoming links (server.py, guide.md, notes.txt). Follow Step 1 to change its logic and see drift detection.',
+        'pricing.py::amount has 3 incoming links (server.py, guide.md, checklist.txt). Follow Step 1 to change its logic and see drift detection.',
       ],
       code_changed: [
         'Drift detected — spec & checklist need review',
-        'pricing.py no longer adds shipping, so Kankei flagged guide.md (explains) and notes.txt (verifies). Click Step 2 to jump to guide.md and update it.',
+        'pricing.py no longer adds shipping, so Kankei flagged guide.md (explains) and checklist.txt (verifies). Click Step 2 to jump to guide.md and update it.',
       ],
       spec_updated: [
         'Spec updated — confirm to restore green status',
@@ -103,7 +103,7 @@ const copy = {
         badge: 'ステップ 2 / 4 · ドリフト検知',
         toggle: 'ステップ 2/4 を表示',
         title: 'ドリフト検知 — guide.md を修正',
-        body: 'guide.md と notes.txt に要確認が点灯しました。関連リンクから guide.md へ移動し、仕様文を修正します。',
+        body: 'guide.md と checklist.txt に要確認が点灯しました。関連リンクから guide.md へ移動し、仕様文を修正します。',
         action: 'guide.md を修正 →',
       },
       spec_updated: {
@@ -131,11 +131,11 @@ const copy = {
     notes: (defId) => ({
       base: [
         'コードが仕様書・確認リスト・呼び出し元に紐づいています',
-        'pricing.py の amount には 3 件の被参照リンク（server.py・guide.md・notes.txt）があります。ステップ 1 でロジックを変更してドリフト検知を体験しましょう。',
+        'pricing.py の amount には 3 件の被参照リンク（server.py・guide.md・checklist.txt）があります。ステップ 1 でロジックを変更してドリフト検知を体験しましょう。',
       ],
       code_changed: [
         'ドリフトを検知 — 仕様書と確認リストに確認が必要',
-        'pricing.py が送料を加算しなくなったため、guide.md（explains）と notes.txt（verifies）が要確認になりました。ステップ 2 で guide.md へ移動して修正します。',
+        'pricing.py が送料を加算しなくなったため、guide.md（explains）と checklist.txt（verifies）が要確認になりました。ステップ 2 で guide.md へ移動して修正します。',
       ],
       spec_updated: [
         '仕様書を修正 — 確認して整合性 OK に戻します',
@@ -156,7 +156,7 @@ const copy = {
     copyFallback: 'Ctrl/Cmd+C で選択中のコマンドをコピーしてください。',
   },
 }[lang]
-const files = ['pricing.py', 'server.py', 'client.ts', 'guide.md', 'shipping.md', 'notes.txt', 'checkout.png']
+const files = ['pricing.py', 'server.py', 'client.ts', 'guide.md', 'shipping.md', 'checklist.txt', 'checkout.png']
 const ext = (p) => p.split('.').pop()
 function element(tag, cls = '', text = '') {
   const el = document.createElement(tag)
