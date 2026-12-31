@@ -20,6 +20,7 @@ import { Document } from './document'
 import { Workspace, checkGraph } from './storage'
 import { discover, loadParseCache, saveParseCache } from './adapters'
 import { isStructuredFile, parseStructuredSections } from './structured'
+import { extractWebSectionIdFromText, isWebPageFile, parseWebSections } from './webpage'
 import {
   cleanupLegacyCache,
   hydrateGraph,
@@ -138,6 +139,28 @@ function relocateSelection(a: Anchor, doc: Document): Anchor {
           fallbackCandidates.push({
             binding: doc.range(sec.start, sec.end),
             reason: 'updated structured section "' + sec.key + '"',
+          })
+        } catch {}
+      }
+    }
+  } else if (isWebPageFile(doc.path)) {
+    const secId = extractWebSectionIdFromText(old.exact)
+    if (secId) {
+      const oldKind = /^\s*case\s+/.test(old.exact)
+        ? 'case'
+        : /^\s*\{\s*id\s*:/.test(old.exact)
+          ? 'entry'
+          : /^\s*<h[1-6]\b/i.test(old.exact)
+            ? 'heading'
+            : 'element'
+      const matching = parseWebSections(doc)
+        .filter((s) => s.id.toLowerCase() === secId.toLowerCase() && Buffer.byteLength(s.exact) <= 16384)
+        .sort((a, b) => (a.kind === oldKind ? -1 : 0) - (b.kind === oldKind ? -1 : 0))
+      for (const sec of matching.slice(0, 2)) {
+        try {
+          fallbackCandidates.push({
+            binding: doc.range(sec.start, sec.end),
+            reason: 'updated web section "#' + sec.id + '"',
           })
         } catch {}
       }

@@ -20,6 +20,7 @@ import {
   detectSddPresets,
   extractRequirements,
 } from './sdd'
+import { formatWebSectionLocators, hasRenderedWebCopy, isWebPageFile } from './webpage'
 
 export type DiscoveryLayer = 'tokens' | 'references' | 'git-cochange'
 
@@ -61,6 +62,13 @@ export type DetectedAgentSummary = {
   configured: boolean
 }
 
+export type WebPageSummary = {
+  path: string
+  totalSections: number
+  sampleLocator: string
+  sampleSections: string[]
+}
+
 export type DiscoverReport = {
   mode: 'starter' | 'expand'
   preset?: SddPreset
@@ -72,6 +80,7 @@ export type DiscoverReport = {
   sddPresets: SddPresetSummary[]
   candidates: DiscoverCandidate[]
   detectedAgents: DetectedAgentSummary[]
+  webPages: WebPageSummary[]
 }
 
 const CODE_FORMATS = new Set(['python', 'typescript', 'tsx', 'javascript', 'go', 'rust', 'java'])
@@ -80,7 +89,7 @@ const MANIFEST_NAMES = new Set(['pom.xml', 'pyproject.toml', 'package.json', 'ca
 
 // Minimal hard exclusions: release-history snapshots, legal/meta files, and test fixtures/snapshots.
 // Translations, templates, and legacy versioned docs are NOT hard-excluded; they are ranked via priority weights.
-const EXCLUDED_DOC_DIR_RE = /(^|\/)(?:changelogs?|changelog_unreleased|release[-_]?notes)\//i
+const EXCLUDED_DOC_DIR_RE = /(^|\/)(?:changelogs?|changelog_unreleased|release[-_]?notes|\.(?:agents|claude|codex|cursor|gemini))\//i
 const EXCLUDED_DOC_FILE_RE =
   /(^|\/)(?:[^/]*changelog[^/]*|changes|history|releases|release[-_]?notes|news|license|copying|third[-_]?party[-_]?notices|notice|authors|code_of_conduct|contributing|pull_request_template|issue_template)(\.[^/]*)?$/i
 const EXCLUDED_FIXTURE_RE =
@@ -1961,6 +1970,35 @@ export async function discoverLinkCandidates(
       }
     })
 
+  // Detect web pages and UI components (.tsx/.jsx/.html/.htm) with rendered copy.
+  // Discover intentionally does not guess semantic links for UI copy; instead it surfaces
+  // a summary so configured AI agents can link them semantically or humans get a CLI section-link hint.
+  const webPages: WebPageSummary[] = []
+  for (const rel of [...repoLayout.files].sort()) {
+    if (!isWebPageFile(rel)) continue
+    if (isTestFile(rel) || EXCLUDED_CODE_RE.test(rel) || EXCLUDED_FIXTURE_RE.test(rel)) continue
+    if (prefix && !matchesPrefix(rel, prefix)) continue
+    let doc: Document
+    try {
+      doc = ws.read(rel)
+    } catch {
+      continue
+    }
+    if (!hasRenderedWebCopy(doc)) continue
+    const locators = formatWebSectionLocators(doc)
+    const sampleSections = locators.slice(0, 5).map((x) => x.locator)
+    const fallbackEnd = Math.min(doc.lines.length, 25)
+    const sampleLocator =
+      sampleSections[0] ?? (fallbackEnd > 1 ? `${rel}::L1-L${fallbackEnd}` : rel)
+    webPages.push({
+      path: rel,
+      totalSections: locators.length,
+      sampleLocator,
+      sampleSections,
+    })
+  }
+  webPages.sort((a, b) => b.totalSections - a.totalSections || a.path.localeCompare(b.path))
+
   return {
     mode: durableLinks.length === 0 ? 'starter' : 'expand',
     ...(preset ? { preset } : {}),
@@ -1972,6 +2010,29 @@ export async function discoverLinkCandidates(
     sddPresets,
     candidates: selected,
     detectedAgents,
+    webPages,
+  }
+}
+
+function appendWebPageHint(lines: string[], report: DiscoverReport) {
+  if (!report.webPages.length) return
+  const rep = report.webPages[0]
+  const hasConfiguredAgent = report.detectedAgents.some((a) => a.configured)
+  lines.push('')
+  if (hasConfiguredAgent) {
+    lines.push(
+      `Web pages / UI components detected (${report.webPages.length} file(s), e.g. ${rep.path}):`,
+    )
+    lines.push(
+      `  • Ask your AI agent to link rendered UI/page copy to implementation using section locators (e.g. \`find_anchors\` on \`${rep.path}\` -> \`${rep.sampleLocator}\`).`,
+    )
+  } else {
+    lines.push(
+      `Web pages / UI components detected (${report.webPages.length} file(s), e.g. ${rep.path}) — link a page or section directly:`,
+    )
+    lines.push(
+      `  kankei link '${rep.sampleLocator}' explains '<target-file>::<symbol>' --note 'Keep UI copy aligned with implementation'`,
+    )
   }
 }
 
@@ -1998,6 +2059,7 @@ export function formatDiscoverReport(report: DiscoverReport, options?: { applied
   if (!report.candidates.length) {
     lines.push('No additional high-confidence candidates matched the current filters.')
     lines.push('Tip: lower --min-score, scope with --path <dir>, or ask your AI coding agent to propose semantic links via `kankei-bootstrap`.')
+    appendWebPageHint(lines, report)
     return lines.join('\n')
   }
 
@@ -2037,6 +2099,7 @@ export function formatDiscoverReport(report: DiscoverReport, options?: { applied
         `  • ${report.totalCandidates - report.candidates.length} more candidate(s) available later — start small and run \`kankei discover\` again once these prove useful.`,
       )
     }
+    appendWebPageHint(lines, report)
   }
 
   return lines.join('\n')

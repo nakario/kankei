@@ -26,6 +26,7 @@ import { parseProse, slug } from './prose'
 import { EXPLICIT_REQ_ID_RE, KNOWN_REQ_ID_RE, findRequirementSpan, isProseDoc } from './sdd'
 import { canonicalize } from './linkbase'
 import { findStructuredSection, isStructuredFile } from './structured'
+import { findWebSection, isWebPageFile } from './webpage'
 
 export type LinkMeta = {
   evidence?: string
@@ -543,9 +544,25 @@ export function locate(ws: Workspace, g: Graph, input: string): Endpoint {
       const sec = findStructuredSection(doc, fragment)
       if (!sec) fail('notFound', 'Section not found in ' + p + ': ' + value)
       selector = { kind: 'text', start: doc.byte(sec.start), end: doc.byte(sec.end) }
+    } else if (isWebPageFile(doc.path)) {
+      const res = findWebSection(doc, fragment)
+      if (res.ambiguous?.length) {
+        const hints = res.ambiguous.slice(0, 4).map((s) => `#${s.id}@L${s.startLine}`).join(', ')
+        fail('ambiguous', `Multiple web sections match ${value} in ${p}. Disambiguate with ${hints}.`)
+      }
+      if (!res.section) fail('notFound', 'Web section not found in ' + p + ': ' + value)
+      if (Buffer.byteLength(res.section.exact) > 16384)
+        fail(
+          'badRange',
+          `Web section ${value} in ${p} exceeds 16,384 bytes; use L${res.section.startLine}-L${res.section.endLine} or a nested section.`,
+        )
+      selector = { kind: 'text', start: doc.byte(res.section.start), end: doc.byte(res.section.end) }
     } else {
       if (doc.info.format !== 'markdown' && !/\.(rst|adoc|asciidoc)$/i.test(doc.path))
-        fail('badSelector', 'Heading locator (#...) requires a Markdown, reStructuredText, AsciiDoc, JSON, YAML, or TOML file')
+        fail(
+          'badSelector',
+          'Heading/section locator (#...) requires a Markdown, reStructuredText, AsciiDoc, JSON, YAML, TOML, HTML, TSX, or JSX file',
+        )
       const facts = new Facts(doc)
       parseProse(facts, false)
       const target = facts.headings.get(fragment.toLowerCase()) ?? facts.headings.get(slug(fragment))

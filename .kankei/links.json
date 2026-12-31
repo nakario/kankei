@@ -45,15 +45,15 @@
     },
     {
       "path": "skills/kankei-bootstrap/SKILL.md",
-      "revision": "sha256:feccc2939f3f4a48570c17208417c26c95bce5f850c0f0a4e3fefae28de147e4",
+      "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
       "format": "markdown",
-      "size": 6220
+      "size": 6736
     },
     {
       "path": "skills/kankei/SKILL.md",
-      "revision": "sha256:895b5a171dcaf10bd587c4e3b77982df9f3fe80272cb850f962f4bae3da00e85",
+      "revision": "sha256:4bbb88cf8808f1ecd922f33b7e04223c911af7d4c478b4c4e047cff93cef0f8b",
       "format": "markdown",
-      "size": 4792
+      "size": 5451
     },
     {
       "path": "src/code.ts",
@@ -63,9 +63,9 @@
     },
     {
       "path": "src/discover.ts",
-      "revision": "sha256:ccff9f16585ab5579e1409299436daa0d23c7844fc6130d53f2ff215fc2b1513",
+      "revision": "sha256:f43f24625ccc5911cb89bd80151b6c3052162f83ed820f8c21fcbf7b37e70470",
       "format": "typescript",
-      "size": 67635
+      "size": 70118
     },
     {
       "path": "src/doctor.ts",
@@ -99,15 +99,15 @@
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:d004c0813270734e45531b2e282f07950775475ed03628f4d313890271288926",
+      "revision": "sha256:d44c8c9a46719c05e6f74b6675ef9851d96517e21ec0d3f0582e24614a6292d7",
       "format": "typescript",
-      "size": 28951
+      "size": 29963
     },
     {
       "path": "src/relocate.ts",
-      "revision": "sha256:13d7eb19db00fd7243f6ae079849b5eccb51fa8f552070ff155b3dc2728d66ee",
+      "revision": "sha256:412aae72313544b4acad7734b9a3734e3f1ac4f76abc8f1210a247bef3bcf502",
       "format": "typescript",
-      "size": 23486
+      "size": 24410
     },
     {
       "path": "src/rpc.ts",
@@ -123,9 +123,9 @@
     },
     {
       "path": "test/kankei.test.cjs",
-      "revision": "sha256:208913a2d136996786eaf026512dfdd80a5428324a9f6bedba6a62fd4d5fc61a",
+      "revision": "sha256:a8262f3dc11da92ddeb79e322a91206f4820258b6d61e626b00caf1cb9e44c68",
       "format": "javascript",
-      "size": 107491
+      "size": 114517
     }
   ],
   "anchors": [
@@ -357,7 +357,7 @@
       "label": "1. Diagnose the Repository",
       "binding": {
         "kind": "text",
-        "revision": "sha256:feccc2939f3f4a48570c17208417c26c95bce5f850c0f0a4e3fefae28de147e4",
+        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
         "start": 744,
         "end": 770,
         "exact": "1. Diagnose the Repository",
@@ -374,14 +374,14 @@
       "label": "2. Run Deterministic Discovery (discover_links) & Semantically Review Candidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:feccc2939f3f4a48570c17208417c26c95bce5f850c0f0a4e3fefae28de147e4",
+        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
         "start": 1383,
         "end": 1465,
         "exact": "2. Run Deterministic Discovery (`discover_links`) & Semantically Review Candidates",
         "prefix": " 5–8 unlinked invariants (optionally scoped to a user-chosen subsystem via `pathPrefix`).\n\n## ",
         "suffix": "\n\n1. Call MCP `discover_links` (default `limit: 8`) — or run `kankei discover --json` — to g"
       },
-      "fingerprint": "sha256:042a9fc6f078e7147d02df3f9ab6f56fbea653e1bcf3f8793f9d16510b897103"
+      "fingerprint": "sha256:f2bb0179f2debe134506900f87dcf13460122312df04949bc2ec92233665359d"
     },
     {
       "id": "a_f048e00c-a463-4f6d-8fb2-dd18d6cbfbfb",
@@ -391,7 +391,7 @@
       "label": "2. After Editing (Detect & Resolve Drift)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:895b5a171dcaf10bd587c4e3b77982df9f3fe80272cb850f962f4bae3da00e85",
+        "revision": "sha256:4bbb88cf8808f1ecd922f33b7e04223c911af7d4c478b4c4e047cff93cef0f8b",
         "start": 1225,
         "end": 1266,
         "exact": "2. After Editing (Detect & Resolve Drift)",
@@ -425,14 +425,14 @@
       "label": "discoverLinkCandidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ccff9f16585ab5579e1409299436daa0d23c7844fc6130d53f2ff215fc2b1513",
-        "start": 41101,
-        "end": 41123,
+        "revision": "sha256:f43f24625ccc5911cb89bd80151b6c3052162f83ed820f8c21fcbf7b37e70470",
+        "start": 41382,
+        "end": 41404,
         "exact": "discoverLinkCandidates",
         "prefix": "atch {\n        return undefined\n      }\n    }\n    return undefined\n  }\n}\n\nexport async function ",
         "suffix": "(\n  ws: Workspace,\n  options: DiscoverOptions = {},\n): Promise<DiscoverReport> {\n  const limit ="
       },
-      "fingerprint": "sha256:71da14887592e18472b2f2989c9ca426a905289f45923005a99f6bb779117e3a"
+      "fingerprint": "sha256:098caa1cb0cde372e3e4959e1a5fbd3bbd90b1865a9ac00017523972d4cc324a"
     },
     {
       "id": "a_837de79d-1236-4c75-a3c7-80c08f24b7f9",
@@ -544,14 +544,14 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:d004c0813270734e45531b2e282f07950775475ed03628f4d313890271288926",
-        "start": 10913,
-        "end": 10924,
+        "revision": "sha256:d44c8c9a46719c05e6f74b6675ef9851d96517e21ec0d3f0582e24614a6292d7",
+        "start": 11023,
+        "end": 11034,
         "exact": "callMcpTool",
         "prefix": "tializedWorkspace(ws)) fail('notInitialized', NOT_INITIALIZED_MESSAGE)\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
       },
-      "fingerprint": "sha256:e9be2a93434b92168672e63fd00f9c8f06adcc7d821508d7e1a5e526a23ff8f1"
+      "fingerprint": "sha256:55b21ce71f629ef1a744b75b2f18e661ae80c2a48fe641f0537ab919a3a5d4d8"
     },
     {
       "id": "a_8f3f1d3d-33dd-478f-91ef-8dbfd3a8a8bd",
@@ -561,9 +561,9 @@
       "label": "handleMcpMessage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:d004c0813270734e45531b2e282f07950775475ed03628f4d313890271288926",
-        "start": 22979,
-        "end": 22995,
+        "revision": "sha256:d44c8c9a46719c05e6f74b6675ef9851d96517e21ec0d3f0582e24614a6292d7",
+        "start": 23991,
+        "end": 24007,
         "exact": "handleMcpMessage",
         "prefix": "03,\n        message: e.message ?? 'Internal error',\n      },\n    }\n  }\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, line: string) {\n  let msg: any\n  try {\n    msg = JSON.parse(line)\n  } catch {\n  "
@@ -578,9 +578,9 @@
       "label": "reconcileGraph",
       "binding": {
         "kind": "text",
-        "revision": "sha256:13d7eb19db00fd7243f6ae079849b5eccb51fa8f552070ff155b3dc2728d66ee",
-        "start": 10707,
-        "end": 10721,
+        "revision": "sha256:412aae72313544b4acad7734b9a3734e3f1ac4f76abc8f1210a247bef3bcf502",
+        "start": 11631,
+        "end": 11645,
         "exact": "reconcileGraph",
         "prefix": "d\n  const [dest] = destinations\n  return allDirs.has(dest) ? dest : undefined\n}\n\nasync function ",
         "suffix": "(ws: Workspace, g: Graph, writeCache = false): Promise<Graph> {\n  const cfg = ws.config()\n  cons"
@@ -628,7 +628,7 @@
       "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:208913a2d136996786eaf026512dfdd80a5428324a9f6bedba6a62fd4d5fc61a"
+        "revision": "sha256:a8262f3dc11da92ddeb79e322a91206f4820258b6d61e626b00caf1cb9e44c68"
       },
       "status": "resolved"
     }
@@ -791,7 +791,7 @@
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "Updated kankei-bootstrap skill and discoverLinkCandidates for manifest sections, npm scripts, dir::entries catalogs, and explicit file path references",
+      "note": "discoverLinkCandidates detects webPages (.tsx/.jsx/.html) with agent/CLI section-link hints and excludes dot-agent skill dirs; kankei-bootstrap updated",
       "reviewedBy": "agent"
     },
     {
@@ -811,7 +811,7 @@
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "MCP find_anchors surfaces structured manifest sections and accept_anchor documents dir::entries and file::section; daily drift workflow unchanged",
+      "note": "MCP find_anchors surfaces HTML/TSX/JSX #section locators and accept_anchor documents file::#section; kankei skill updated",
       "reviewedBy": "agent"
     },
     {
@@ -821,7 +821,7 @@
       "owner": "human",
       "rel": "verifies",
       "status": "active",
-      "note": "Added tests for structured manifest sections, directory entry-list anchors, and discover script/catalog matching in test/kankei.test.cjs",
+      "note": "Added test for web page/UI component #section locators, disambiguation, relocation, MCP find_anchors, and discover hints",
       "reviewedBy": "agent"
     }
   ],

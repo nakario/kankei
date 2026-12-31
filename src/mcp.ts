@@ -19,6 +19,7 @@ import { renderMarkdownReport } from './report'
 import { discoverLinkCandidates } from './discover'
 import { isStructuredFile, parseStructuredSections } from './structured'
 import { SddPreset, isSddPreset } from './sdd'
+import { formatWebSectionLocators, isWebPageFile } from './webpage'
 
 const DEFAULT_PROTOCOL_VERSION = '2025-03-26'
 
@@ -194,7 +195,7 @@ export const MCP_TOOLS = [
         locator: {
           type: 'string',
           description:
-            'Explicit replacement locator (path, path::path, dir/, dir::entries or dir/*, file::section for JSON/YAML/TOML, path::quote, path::L10-L20, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
+            'Explicit replacement locator (path, path::path, dir/, dir::entries or dir/*, file::section for JSON/YAML/TOML, file::#section for Markdown/HTML/TSX/JSX, path::quote, path::L10-L20, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
         },
       },
       additionalProperties: false,
@@ -352,6 +353,31 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
               locator: `${doc.path}::${s.key}`,
               startLine: s.startLine,
               endLine: s.endLine,
+            }))
+          return [...matches, ...sections]
+        } catch {
+          return matches
+        }
+      }
+      if (args.path && isWebPageFile(args.path) && (!args.kind || args.kind === 'section') && matches.length < limit) {
+        try {
+          const doc = ws.read(args.path)
+          const sections = formatWebSectionLocators(doc)
+            .filter(
+              ({ section }) =>
+                !query ||
+                section.id.toLowerCase().includes(query) ||
+                section.label.toLowerCase().includes(query),
+            )
+            .slice(0, limit - matches.length)
+            .map(({ section, locator }) => ({
+              path: doc.path,
+              kind: 'section',
+              sectionKind: section.kind,
+              label: section.label,
+              locator,
+              startLine: section.startLine,
+              endLine: section.endLine,
             }))
           return [...matches, ...sections]
         } catch {
