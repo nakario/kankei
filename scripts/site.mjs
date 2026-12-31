@@ -20,81 +20,141 @@ for (const file of [
 for (const file of [
   'assets/mark.svg',
   'examples/shop/checkout.png',
+  'assets/checkout-updated.png',
   'examples/shop/shop.kankei',
   'schema/kankei.schema.json',
 ])
   fs.copyFileSync(file, path.join(out, path.basename(file)))
 
-const temp = fs.mkdtempSync('artifacts/work-')
+const scenarios = {}
+const baseTemp = fs.mkdtempSync('artifacts/work-base-')
 try {
-  fs.cpSync('examples/shop', temp, { recursive: true, filter: (f) => path.basename(f) !== '.kankei' })
-  const ws = new api.Workspace(temp)
-  await api.indexWorkspace(ws)
-  await ws.update((g) => api.merge(ws, g, api.readGraph(temp + '/shop.kankei')))
-  const scenarios = {}
-  function snapshot(key) {
-    const graph = ws.load()
-    api.validateWorkspace(ws, graph)
-    const files = Object.fromEntries(
-      graph.resources.map((r) => [
-        r.path,
-        r.format === 'png' ? null : fs.readFileSync(temp + '/' + r.path, 'utf8'),
-      ]),
-    )
-    const manual = graph.links.find((l) => l.rel === 'explains')
-    const anchors = Object.fromEntries(graph.anchors.map((a) => [a.id, a]))
-    scenarios[key] = { files, anchors, links: graph.links, definition: manual.target, rule: manual.source }
-    return graph
+  fs.cpSync('examples/shop', baseTemp, { recursive: true, filter: (f) => path.basename(f) !== '.kankei' })
+  const baseWs = new api.Workspace(baseTemp)
+  await api.indexWorkspace(baseWs)
+  await baseWs.update((g) => api.merge(baseWs, g, api.readGraph(baseTemp + '/shop.kankei')))
+
+  function makeSnapshotter(dir, ws) {
+    return function snapshot(key, imageSrc = 'checkout.png') {
+      const graph = ws.load()
+      api.validateWorkspace(ws, graph)
+      const files = Object.fromEntries(
+        graph.resources.map((r) => [
+          r.path,
+          r.format === 'png' ? null : fs.readFileSync(dir + '/' + r.path, 'utf8'),
+        ]),
+      )
+      const manual = graph.links.find((l) => l.rel === 'explains')
+      const illus = graph.links.find((l) => l.rel === 'illustrates')
+      const anchors = Object.fromEntries(graph.anchors.map((a) => [a.id, a]))
+      scenarios[key] = {
+        files,
+        anchors,
+        links: graph.links,
+        definition: manual.target,
+        rule: manual.source,
+        screenshot: illus.source,
+        imageSrc,
+      }
+      return graph
+    }
   }
-  const base = snapshot('base')
+
+  const base = makeSnapshotter(baseTemp, baseWs)('base')
   assert.equal(base.links.length, 8)
-  // Step 1: change pricing.py logic (return subtotal + shipping -> return subtotal)
-  fs.writeFileSync(
-    temp + '/pricing.py',
-    fs.readFileSync(temp + '/pricing.py', 'utf8').replace('subtotal + shipping', 'subtotal'),
-  )
-  await api.indexWorkspace(ws)
-  const codeChanged = snapshot('code_changed')
-  assert.equal(
-    codeChanged.links.filter((l) => l.status === 'review').length,
-    2,
-    'expected guide.md explains and checklist.txt verifies links to require review',
-  )
-  // Step 2: update guide.md spec wording to match the new code
-  fs.writeFileSync(
-    temp + '/guide.md',
-    fs
-      .readFileSync(temp + '/guide.md', 'utf8')
-      .replace('The total includes shipping.', 'Shipping is billed separately.'),
-  )
-  await api.indexWorkspace(ws)
-  const specUpdated = snapshot('spec_updated')
-  const relocated = api.review(specUpdated).anchors[0]
-  assert.equal(relocated.anchor.candidates[0].binding.exact, 'Shipping is billed separately.')
-  // Step 3: accept relocated spec span and confirm reviewed links (back to 0 pending)
-  await ws.update((g) => api.accept(ws, g, relocated.anchor.id, relocated.token, 0))
-  for (const item of api.review(ws.load()).links) {
+
+  async function withClonedWorkspace(fn) {
+    const temp = fs.mkdtempSync('artifacts/work-')
+    try {
+      fs.cpSync(baseTemp, temp, { recursive: true })
+      const ws = new api.Workspace(temp)
+      await fn(temp, ws, makeSnapshotter(temp, ws))
+    } finally {
+      fs.rmSync(temp, { recursive: true, force: true })
+    }
+  }
+
+  // Scenario 1: Drift & Fix (code -> spec -> screenshot drag & drop -> confirm)
+  await withClonedWorkspace(async (temp, ws, snapshot) => {
+    fs.writeFileSync(
+      temp + '/pricing.py',
+      fs.readFileSync(temp + '/pricing.py', 'utf8').replace('subtotal + shipping', 'subtotal'),
+    )
+    await api.indexWorkspace(ws)
+    const codeChanged = snapshot('code_changed')
+    assert.equal(codeChanged.links.filter((l) => l.status === 'review').length, 2)
+
+    fs.writeFileSync(
+      temp + '/guide.md',
+      fs
+        .readFileSync(temp + '/guide.md', 'utf8')
+        .replace('The total includes shipping.', 'Shipping is billed separately.'),
+    )
+    await api.indexWorkspace(ws)
+    const specUpdated = snapshot('spec_updated')
+    assert.equal(
+      api.review(specUpdated).anchors[0].anchor.candidates[0].binding.exact,
+      'Shipping is billed separately.',
+    )
+
+    fs.copyFileSync('assets/checkout-updated.png', temp + '/checkout.png')
+    await api.indexWorkspace(ws)
+    const imageUpdated = snapshot('image_updated', 'checkout-updated.png')
+    assert(api.review(imageUpdated).anchors.length >= 1)
+
+    for (const r of api.review(ws.load()).anchors) {
+      await ws.update((g) => api.accept(ws, g, r.anchor.id, r.token, 0))
+    }
+    for (const item of api.review(ws.load()).links) {
+      await ws.update((g) =>
+        api.decide(ws, g, item.link.id, item.token, 'confirm', {
+          note: 'Pricing, guide, and checkout screenshot updated for separate shipping',
+        }),
+      )
+    }
+    const confirmed = snapshot('confirmed', 'checkout-updated.png')
+    assert.equal(confirmed.links.filter((l) => l.status === 'review').length, 0)
+  })
+
+  // Scenario 2: Safe Refactor (rename amount -> order_amount with zero false positives)
+  await withClonedWorkspace(async (temp, ws, snapshot) => {
+    for (const file of ['pricing.py', 'server.py']) {
+      const p = temp + '/' + file
+      fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('amount', 'order_amount'))
+    }
+    await api.indexWorkspace(ws)
+    const renamed = snapshot('renamed')
+    assert.equal(scenarios.renamed.definition, scenarios.base.definition)
+    assert.equal(renamed.links.filter((l) => l.status === 'review').length, 0)
+    assert.deepEqual(renamed.links.map((l) => l.id).sort(), scenarios.base.links.map((l) => l.id).sort())
+  })
+
+  // Scenario 3: Retire Obsolete Link (spec wording changes without code change -> retire stale link)
+  await withClonedWorkspace(async (temp, ws, snapshot) => {
+    fs.writeFileSync(
+      temp + '/guide.md',
+      fs
+        .readFileSync(temp + '/guide.md', 'utf8')
+        .replace('The total includes shipping.', 'Shipping is billed separately.'),
+    )
+    await api.indexWorkspace(ws)
+    const retireSpec = snapshot('retire_spec')
+    const reloc = api.review(retireSpec).anchors[0]
+    assert.equal(reloc.anchor.candidates[0].binding.exact, 'Shipping is billed separately.')
+    await ws.update((g) => api.accept(ws, g, reloc.anchor.id, reloc.token, 0))
+    const decision = api.review(ws.load()).links.find((x) => x.link.rel === 'explains')
+    assert(decision)
     await ws.update((g) =>
-      api.decide(ws, g, item.link.id, item.token, 'confirm', {
-        note: 'Pricing logic and guide updated for separate shipping',
+      api.decide(ws, g, decision.link.id, decision.token, 'retire', {
+        note: 'Guide now describes separate shipping; pricing.py link retired',
       }),
     )
-  }
-  const confirmed = snapshot('confirmed')
-  assert.equal(confirmed.links.filter((l) => l.status === 'review').length, 0)
-  // Step 4: rename amount -> order_amount (AST fingerprint tracks with zero drift)
-  for (const file of ['pricing.py', 'server.py']) {
-    const p = temp + '/' + file
-    fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('amount', 'order_amount'))
-  }
-  await api.indexWorkspace(ws)
-  const renamed = snapshot('renamed')
-  assert.equal(scenarios.renamed.definition, scenarios.base.definition)
-  assert.equal(renamed.links.filter((l) => l.status === 'review').length, 0)
-  assert.deepEqual(renamed.links.map((l) => l.id).sort(), confirmed.links.map((l) => l.id).sort())
+    snapshot('retired')
+  })
+
   fs.writeFileSync(out + '/snapshots.js', 'window.KANKEI=' + JSON.stringify(scenarios) + ';\n')
 } finally {
-  fs.rmSync(temp, { recursive: true, force: true })
+  fs.rmSync(baseTemp, { recursive: true, force: true })
 }
 
 function slugify(text) {

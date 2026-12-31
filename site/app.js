@@ -11,70 +11,154 @@ const copy = {
     counts: (active) => '7 files · ' + active + ' active links',
     statusOk: '✓ All links verified',
     statusReview: (n) => '⚠ ' + n + ' pending review',
+    dropPrompt: 'Drop to replace checkout.png',
     review: 'review',
     outgoing: 'outgoing',
     incoming: 'incoming',
     retiredEmpty: 'This relation has been retired.',
     selectOthers: 'Select any underlined span to jump.',
-    steps: {
-      base: {
-        badge: 'Step 1 of 4',
-        toggle: 'Show Step 1/4',
-        title: 'Edit pricing logic in pricing.py',
-        body: 'Change return subtotal + shipping to return subtotal. Watch Kankei flag the affected spec and checklist.',
-        action: 'Edit pricing.py →',
+    scenarios: {
+      fix: {
+        intro:
+          'Change pricing code, watch Kankei flag the affected spec and screenshot, update both (with drag-and-drop image replacement), and confirm sync.',
+        labels: ['Edit code', 'Update spec', 'Drop screenshot', 'Confirm sync'],
+        steps: {
+          base: {
+            badge: 'Step 1 of 4',
+            toggle: 'Show Step 1/4',
+            title: 'Edit pricing logic in pricing.py',
+            body: 'Change return subtotal + shipping to return subtotal. Watch Kankei flag the affected spec and checklist.',
+            action: 'Edit pricing.py →',
+          },
+          code_changed: {
+            badge: 'Step 2 of 4 · Drift',
+            toggle: 'Show Step 2/4',
+            title: 'Drift caught — update guide.md',
+            body: 'guide.md and checklist.txt are flagged for review. Jump to guide.md via Linked Items and update the spec.',
+            action: 'Jump & update guide.md →',
+          },
+          spec_updated: {
+            badge: 'Step 3 of 4 · Image Drift',
+            toggle: 'Show Step 3/4',
+            title: 'Update checkout.png screenshot',
+            body: 'checkout.png still shows "Total (incl. shipping)". Drag and drop the updated screenshot to replace it.',
+            action: 'Drop updated screenshot →',
+          },
+          image_updated: {
+            badge: 'Step 4 of 4 · Confirm',
+            toggle: 'Show Step 4/4',
+            title: 'Click Confirm to clear review',
+            body: 'Code, spec, and screenshot all match now. Click Confirm Sync in the review panel to restore green status.',
+            action: 'Click Confirm Sync →',
+          },
+          confirmed: {
+            badge: 'Complete',
+            toggle: 'Show Summary',
+            title: 'All files in sync — verified',
+            body: 'All 8 links remain active and verified without touching source files. Try the Safe Refactor or Retire Link tabs above.',
+            action: 'Start Over',
+          },
+        },
+        reviewBar: {
+          image_updated: {
+            kind: 'confirm',
+            hint: 'Code, spec, and screenshot are updated. Confirm to record verification in .kankei/links.json.',
+            label: '✓ Confirm Sync',
+          },
+        },
       },
-      code_changed: {
-        badge: 'Step 2 of 4 · Drift',
-        toggle: 'Show Step 2/4',
-        title: 'Drift caught — update guide.md',
-        body: 'guide.md and checklist.txt are now flagged for review. Jump to guide.md via Linked Items and update the spec.',
-        action: 'Jump & update guide.md →',
+      refactor: {
+        intro:
+          'Rename a function across files and watch Tree-sitter AST fingerprints keep every link intact with zero CI false positives.',
+        labels: ['Rename function'],
+        steps: {
+          base: {
+            badge: 'Step 1 of 1',
+            toggle: 'Show Step 1/1',
+            title: 'Rename amount → order_amount',
+            body: 'Refactor amount in pricing.py & server.py. Kankei matches the AST fingerprint so links stay verified.',
+            action: 'Rename to order_amount →',
+          },
+          renamed: {
+            badge: 'Complete',
+            toggle: 'Show Summary',
+            title: 'Zero drift on rename',
+            body: 'Anchor ID stayed identical and all 8 links remain verified with zero CI false positives.',
+            action: 'Replay Rename',
+          },
+        },
+        reviewBar: {},
       },
-      spec_updated: {
-        badge: 'Step 3 of 4 · Confirm',
-        toggle: 'Show Step 3/4',
-        title: 'Confirm code & spec are in sync',
-        body: 'guide.md now matches pricing.py (and checkout.png was flagged too). Confirm the updated links to clear review.',
-        action: 'Confirm Sync →',
-      },
-      confirmed: {
-        badge: 'Step 4 of 4 · No Noise',
-        toggle: 'Show Step 4/4',
-        title: 'Now try a refactor: rename amount',
-        body: 'Back to all green! Rename amount → order_amount in pricing.py to see AST tracking avoid false positives.',
-        action: 'Rename to order_amount →',
-      },
-      renamed: {
-        badge: 'Complete',
-        toggle: 'Show Summary',
-        title: 'Zero false positives — complete',
-        body: 'Anchor ID stayed intact and all 8 links remain verified. Explore any file or click any step above to replay.',
-        action: 'Start Over',
+      retire: {
+        intro:
+          'When a spec intentionally diverges and an old link no longer applies, retire it cleanly in .kankei/links.json without mutating source files.',
+        labels: ['Edit spec', 'Retire link'],
+        steps: {
+          base: {
+            badge: 'Step 1 of 2',
+            toggle: 'Show Step 1/2',
+            title: 'Rewrite spec wording in guide.md',
+            body: 'Change "The total includes shipping." to "Shipping is billed separately." without changing pricing.py.',
+            action: 'Edit guide.md →',
+          },
+          retire_spec: {
+            badge: 'Step 2 of 2 · Retire',
+            toggle: 'Show Step 2/2',
+            title: 'Retire the obsolete pricing.py link',
+            body: 'pricing.py still adds shipping, so this explains relation is obsolete. Click Retire Link in the panel.',
+            action: 'Click Retire Link →',
+          },
+          retired: {
+            badge: 'Complete',
+            toggle: 'Show Summary',
+            title: 'Obsolete relation retired',
+            body: 'The stale link was retired in .kankei/links.json with a review note, leaving guide.md and pricing.py untouched.',
+            action: 'Start Over',
+          },
+        },
+        reviewBar: {
+          retire_spec: {
+            kind: 'retire',
+            hint: 'pricing.py still adds shipping. Retire the obsolete explains link without editing source files.',
+            label: '✕ Retire Stale Link',
+          },
+        },
       },
     },
     notes: (defId) => ({
       base: [
-        'Code linked to spec, checklist, and caller',
-        'pricing.py::amount has 3 incoming links (server.py, guide.md, checklist.txt). Follow Step 1 to change its logic and see drift detection.',
+        'Code linked to specs, checklist, and screenshot',
+        'pricing.py::amount connects to server.py, guide.md, and checklist.txt — and guide.md links to checkout.png. Follow Step 1 to see drift detection.',
       ],
       code_changed: [
         'Drift detected — spec & checklist need review',
-        'pricing.py no longer adds shipping, so Kankei flagged guide.md (explains) and checklist.txt (verifies). Click Step 2 to jump to guide.md and update it.',
+        'pricing.py no longer adds shipping, so Kankei flagged guide.md (explains) and checklist.txt (verifies). Click Step 2 to jump to guide.md.',
       ],
       spec_updated: [
-        'Spec updated — confirm to restore green status',
-        'guide.md now says "Shipping is billed separately.", and its linked checkout.png screenshot is also surfaced. Confirm the review to mark all links verified.',
+        'Spec updated — linked screenshot still shows old total',
+        'guide.md now says "Shipping is billed separately.", while checkout.png still shows "Total (incl. shipping)". Drop the updated screenshot in Step 3.',
+      ],
+      image_updated: [
+        'Screenshot updated — ready to confirm sync',
+        'checkout.png now shows "Total (excl. shipping) $48.00" with the same highlighted region. Click Confirm Sync in the right panel to clear review.',
       ],
       confirmed: [
         'All links verified — zero drift, zero source pollution',
-        'The updated pricing.py ↔ guide.md link stays active in .kankei/links.json. Next, try Step 4 to see a harmless rename produce zero CI noise.',
+        'Code, spec, and screenshot are back in sync, and all 8 links stay active in .kankei/links.json. Try the other scenario tabs above!',
       ],
       renamed: [
         'Zero drift after renaming amount → order_amount',
         'Anchor ID ' +
           defId +
           ' stayed intact via AST fingerprint matching. All 8 links remain verified with zero CI false positives.',
+      ],
+      retire_spec: [
+        'Drift detected — decide whether to update or retire',
+        'guide.md changed while pricing.py still adds shipping. Click Retire Stale Link in the right panel to retire the obsolete explains relation.',
+      ],
+      retired: [
+        'Relation retired without touching source files',
+        'The obsolete pricing.py link was retired in .kankei/links.json while checkout.png remains independently tracked.',
       ],
     }),
     copied: 'Copied to clipboard.',
@@ -86,64 +170,140 @@ const copy = {
     counts: (active) => '7 ファイル · 有効なリンク ' + active + ' 件',
     statusOk: '✓ 整合性 OK',
     statusReview: (n) => '⚠ 要確認 ' + n + ' 件',
+    dropPrompt: 'ドロップして checkout.png を差し替え',
     review: '要確認',
     outgoing: '参照先',
     incoming: '被参照',
     retiredEmpty: 'この関係は終了（retire）されました。',
     selectOthers: '下線付きの範囲をクリックして移動できます。',
-    steps: {
-      base: {
-        badge: 'ステップ 1 / 4',
-        toggle: 'ステップ 1/4 を表示',
-        title: 'pricing.py の計算ロジックを変更',
-        body: 'return subtotal + shipping を return subtotal に書き換えます。関連する仕様書とチェックリストが検知されます。',
-        action: 'pricing.py を変更 →',
+    scenarios: {
+      fix: {
+        intro:
+          '価格計算コードを変更し、仕様書とスクリーンショットの更新漏れを検知 → 修正・画像ドラッグ＆ドロップ差替え → 確認ボタンで整合性を回復します。',
+        labels: ['コード変更', '仕様を修正', '画像を差替え', '整合を確認'],
+        steps: {
+          base: {
+            badge: 'ステップ 1 / 4',
+            toggle: 'ステップ 1/4 を表示',
+            title: 'pricing.py の計算ロジックを変更',
+            body: 'return subtotal + shipping を return subtotal に書き換えます。関連する仕様書とチェックリストが検知されます。',
+            action: 'pricing.py を変更 →',
+          },
+          code_changed: {
+            badge: 'ステップ 2 / 4 · ドリフト検知',
+            toggle: 'ステップ 2/4 を表示',
+            title: 'ドリフト検知 — guide.md を修正',
+            body: 'guide.md と checklist.txt に要確認が点灯しました。関連リンクから guide.md へ移動し、仕様文を修正します。',
+            action: 'guide.md を修正 →',
+          },
+          spec_updated: {
+            badge: 'ステップ 3 / 4 · 画像ドリフト',
+            toggle: 'ステップ 3/4 を表示',
+            title: 'checkout.png の画像を差し替え',
+            body: 'checkout.png はまだ「Total (incl. shipping)」のままです。新しいスクリーンショットをドラッグ＆ドロップで差し替えます。',
+            action: '新しい画像をドロップ →',
+          },
+          image_updated: {
+            badge: 'ステップ 4 / 4 · 整合を確認',
+            toggle: 'ステップ 4/4 を表示',
+            title: '確認ボタンを押してレビュー完了',
+            body: 'コード・仕様書・画像がすべて揃いました。右パネルの「整合を確認して完了」ボタンを押して検証済みにします。',
+            action: '確認ボタンを押す →',
+          },
+          confirmed: {
+            badge: '完了',
+            toggle: '完了サマリーを表示',
+            title: 'すべて整合性 OK に回復しました',
+            body: '元ファイルを汚さず全 8 件のリンクを維持しました。上のタブから「リネーム自動追従」や「不要リンクの終了」も試せます。',
+            action: '最初からやり直す',
+          },
+        },
+        reviewBar: {
+          image_updated: {
+            kind: 'confirm',
+            hint: 'コード・仕様書・画像が揃いました。確認ボタンを押すと .kankei/links.json に検証済みを記録します。',
+            label: '✓ 整合を確認して完了',
+          },
+        },
       },
-      code_changed: {
-        badge: 'ステップ 2 / 4 · ドリフト検知',
-        toggle: 'ステップ 2/4 を表示',
-        title: 'ドリフト検知 — guide.md を修正',
-        body: 'guide.md と checklist.txt に要確認が点灯しました。関連リンクから guide.md へ移動し、仕様文を修正します。',
-        action: 'guide.md を修正 →',
+      refactor: {
+        intro:
+          '関数リネームなどのリファクタリングでは、Tree-sitter の AST フィンガープリント照合により誤検知ゼロで自動追従します。',
+        labels: ['関数をリネーム'],
+        steps: {
+          base: {
+            badge: 'ステップ 1 / 1',
+            toggle: 'ステップ 1/1 を表示',
+            title: 'amount → order_amount にリネーム',
+            body: 'pricing.py と server.py で関数名を変更します。AST フィンガープリントで自動追従し、要確認は増えません。',
+            action: 'order_amount にリネーム →',
+          },
+          renamed: {
+            badge: '完了',
+            toggle: '完了サマリーを表示',
+            title: 'リネームでもドリフトゼロ',
+            body: 'アンカー ID は変わらず、全 8 件のリンクは有効なまま維持されました（CI 誤検知ゼロ）。',
+            action: 'もう一度試す',
+          },
+        },
+        reviewBar: {},
       },
-      spec_updated: {
-        badge: 'ステップ 3 / 4 · 整合を確認',
-        toggle: 'ステップ 3/4 を表示',
-        title: '修正を確認して整合性を回復',
-        body: 'guide.md を修正しました（連動する checkout.png も検知されています）。更新を確認してリンクを健全な状態に戻します。',
-        action: '整合を確認 →',
-      },
-      confirmed: {
-        badge: 'ステップ 4 / 4 · 誤検知ゼロ',
-        toggle: 'ステップ 4/4 を表示',
-        title: 'リネームでは誤検知しないことを確認',
-        body: 'すべて整合性 OK に戻りました！最後に pricing.py で amount → order_amount にリネームして誤検知ゼロを確認します。',
-        action: 'order_amount にリネーム →',
-      },
-      renamed: {
-        badge: '完了',
-        toggle: '完了サマリーを表示',
-        title: '誤検知ゼロで自動追従 — 完了',
-        body: 'アンカー ID は変わらず、全 8 件のリンクは有効なまま維持されました。自由にファイル探索やステップ移動ができます。',
-        action: '最初からやり直す',
+      retire: {
+        intro:
+          '仕様が変わり古いリンクが不要になった場合は、元ファイルを変更せずに .kankei/links.json 側で関係を終了（retire）できます。',
+        labels: ['仕様を変更', '関係を終了'],
+        steps: {
+          base: {
+            badge: 'ステップ 1 / 2',
+            toggle: 'ステップ 1/2 を表示',
+            title: 'guide.md の仕様文を書き換え',
+            body: 'pricing.py は変えずに "The total includes shipping." を送料別へ書き換えます。',
+            action: 'guide.md を編集 →',
+          },
+          retire_spec: {
+            badge: 'ステップ 2 / 2 · 関係終了',
+            toggle: 'ステップ 2/2 を表示',
+            title: '古くなった pricing.py リンクを終了',
+            body: 'pricing.py は送料加算のままのため explains 関係が古くなりました。右パネルの終了ボタンを押します。',
+            action: '終了ボタンを押す →',
+          },
+          retired: {
+            badge: '完了',
+            toggle: '完了サマリーを表示',
+            title: '不要な関係を終了しました',
+            body: 'guide.md も pricing.py も汚さずに .kankei/links.json 側で古いリンクを終了しました。',
+            action: '最初からやり直す',
+          },
+        },
+        reviewBar: {
+          retire_spec: {
+            kind: 'retire',
+            hint: 'pricing.py は送料加算のままです。元ファイルを触らず古くなった explains 関係を終了します。',
+            label: '✕ 古い関係を終了',
+          },
+        },
       },
     },
     notes: (defId) => ({
       base: [
-        'コードが仕様書・確認リスト・呼び出し元に紐づいています',
-        'pricing.py の amount には 3 件の被参照リンク（server.py・guide.md・checklist.txt）があります。ステップ 1 でロジックを変更してドリフト検知を体験しましょう。',
+        'コードが仕様書・確認リスト・スクリーンショットに紐づいています',
+        'pricing.py の amount は server.py・guide.md・checklist.txt と繋がり、guide.md は checkout.png と繋がっています。ステップ 1 で変更を試しましょう。',
       ],
       code_changed: [
         'ドリフトを検知 — 仕様書と確認リストに確認が必要',
-        'pricing.py が送料を加算しなくなったため、guide.md（explains）と checklist.txt（verifies）が要確認になりました。ステップ 2 で guide.md へ移動して修正します。',
+        'pricing.py が送料を加算しなくなったため、guide.md（explains）と checklist.txt（verifies）が要確認になりました。ステップ 2 で guide.md を修正します。',
       ],
       spec_updated: [
-        '仕様書を修正 — 確認して整合性 OK に戻します',
-        'guide.md を「送料別」に更新しました。連動するスクリーンショット（checkout.png）も右ペインで検知されています。確認を完了して整合性を回復しましょう。',
+        '仕様書を修正 — 連動する画像もまだ古い表記のまま',
+        'guide.md は「送料別」になりましたが、checkout.png はまだ「Total (incl. shipping)」のままです。ステップ 3 で新しい画像をドロップして差し替えます。',
+      ],
+      image_updated: [
+        '画像を差し替えました — 確認ボタンを押して完了',
+        'checkout.png が「Total (excl. shipping) $48.00」に更新されました。右パネルの「整合を確認して完了」ボタンで全リンクを検証済みに戻します。',
       ],
       confirmed: [
-        '整合性 OK — 元ファイルを汚さずリンクを維持',
-        'pricing.py ↔ guide.md の関係は切らずに有効なまま更新されました。次はステップ 4 で、関数リネームが誤検知ゼロで追従することを確認できます。',
+        '整合性 OK — コード・仕様書・画像がすべて一致',
+        '全 8 件のリンクは切らずに有効なまま更新されました。上のタブから「リネーム自動追従」「不要リンクの終了」も試せます。',
       ],
       renamed: [
         'amount → order_amount のリネームでもドリフトゼロ',
@@ -151,12 +311,49 @@ const copy = {
           defId +
           ' は AST フィンガープリント照合により自動追従しました。全 8 件のリンクは有効なままで、CI の誤検知はゼロです。',
       ],
+      retire_spec: [
+        'ドリフトを検知 — 修正するか関係を終了するか選択',
+        'guide.md だけ変更され pricing.py と乖離しました。右パネルの「古い関係を終了」ボタンで explains リンクを終了します。',
+      ],
+      retired: [
+        '元ファイルを一切変更せずに関係を終了',
+        '古い pricing.py へのリンクを .kankei/links.json 側で終了しました。checkout.png 側のリンクは独立して維持されます。',
+      ],
     }),
     copied: 'クリップボードにコピーしました。',
     copyFallback: 'Ctrl/Cmd+C で選択中のコマンドをコピーしてください。',
   },
 }[lang]
-const files = ['pricing.py', 'server.py', 'client.ts', 'guide.md', 'shipping.md', 'checklist.txt', 'checkout.png']
+
+const SCENARIOS = {
+  fix: {
+    modes: ['base', 'code_changed', 'spec_updated', 'image_updated', 'confirmed'],
+    focus: (m, g) =>
+      m === 'spec_updated'
+        ? g.rule
+        : ['image_updated', 'confirmed'].includes(m)
+          ? g.screenshot
+          : g.definition,
+  },
+  refactor: {
+    modes: ['base', 'renamed'],
+    focus: (_m, g) => g.definition,
+  },
+  retire: {
+    modes: ['base', 'retire_spec', 'retired'],
+    focus: (_m, g) => g.rule,
+  },
+}
+
+const files = [
+  'pricing.py',
+  'server.py',
+  'client.ts',
+  'guide.md',
+  'shipping.md',
+  'checklist.txt',
+  'checkout.png',
+]
 const ext = (p) => p.split('.').pop()
 function element(tag, cls = '', text = '') {
   const el = document.createElement(tag)
@@ -174,7 +371,6 @@ function button(cls, label, fn) {
   b.addEventListener('click', fn)
   return b
 }
-const stepOrder = ['base', 'code_changed', 'spec_updated', 'confirmed', 'renamed']
 const supportsPopover =
   typeof HTMLElement !== 'undefined' && typeof HTMLElement.prototype.showPopover === 'function'
 const supportsAnchor =
@@ -182,7 +378,8 @@ const supportsAnchor =
   typeof CSS.supports === 'function' &&
   CSS.supports('position-area: block-end') &&
   CSS.supports('position-visibility: anchors-visible')
-let mode = 'base',
+let scenario = 'fix',
+  mode = 'base',
   current = db?.base?.definition,
   tourDismissed = false,
   demoInView = typeof IntersectionObserver !== 'function',
@@ -201,6 +398,7 @@ function showFile(file) {
   const preferred = {
     'pricing.py': g.definition,
     'guide.md': g.rule,
+    'checkout.png': g.screenshot,
     'server.py': anchors.find((a) => a.label === 'get_total')?.id,
     'client.ts': anchors.find((a) => a.kind === 'request')?.id,
   }[file]
@@ -242,7 +440,7 @@ function codePanel(g, a) {
     const preview = element('figure', 'preview')
     const img = element('img')
     img.alt = copy.screenshotAlt
-    img.src = assetBase + file
+    img.src = assetBase + (g.imageSrc || file)
     const overlay = element('span')
     Object.assign(overlay.style, {
       left: (b.x * 100) / 720 + '%',
@@ -260,6 +458,7 @@ function codePanel(g, a) {
   const changedLine = {
     code_changed: file === 'pricing.py' ? 2 : 0,
     spec_updated: file === 'guide.md' ? 5 : 0,
+    retire_spec: file === 'guide.md' ? 5 : 0,
     renamed: file === 'pricing.py' ? 1 : 0,
   }[mode]
   const lines = g.files[file].trimEnd().split('\n')
@@ -308,55 +507,82 @@ function isNarrow() {
 }
 function stepConfig(g) {
   const narrow = isNarrow()
-  const configs = {
-    base: {
-      ...copy.steps.base,
-      next: 'code_changed',
-      tone: 'default',
-      findTarget: () => {
-        const tok = $(`#code .token[data-anchor-id="${g.definition}"]`)
-        if (tok) return { el: tok, side: 'bottom' }
-        return { el: $('#files [data-path="pricing.py"]'), side: narrow ? 'bottom' : 'right' }
-      },
-    },
-    code_changed: {
-      ...copy.steps.code_changed,
-      next: 'spec_updated',
-      tone: 'review',
-      findTarget: () => {
-        const item = $('#links button[data-path="guide.md"]')
-        if (item) return { el: item, side: narrow ? 'bottom' : 'left' }
-        return { el: $('#files [data-path="pricing.py"]'), side: narrow ? 'bottom' : 'right' }
-      },
-    },
-    spec_updated: {
-      ...copy.steps.spec_updated,
-      next: 'confirmed',
-      tone: 'review',
-      findTarget: () => {
-        const tok = $(`#code .token[data-anchor-id="${g.rule}"]`)
-        if (tok) return { el: tok, side: 'bottom' }
-        return { el: $('#files [data-path="guide.md"]'), side: narrow ? 'bottom' : 'right' }
-      },
-    },
-    confirmed: {
-      ...copy.steps.confirmed,
-      next: 'renamed',
-      tone: 'default',
-      findTarget: () => {
-        const tok = $(`#code .token[data-anchor-id="${g.definition}"]`)
-        if (tok) return { el: tok, side: 'bottom' }
-        return { el: $('#files [data-path="pricing.py"]'), side: narrow ? 'bottom' : 'right' }
-      },
-    },
-    renamed: {
-      ...copy.steps.renamed,
-      next: 'base',
-      tone: 'default',
-      findTarget: () => ({ el: $('#reset'), side: 'bottom-end' }),
-    },
+  const scCopy = copy.scenarios[scenario]
+  const scDef = SCENARIOS[scenario]
+  const modes = scDef.modes
+  const idx = modes.indexOf(mode)
+  const next = idx >= 0 && idx < modes.length - 1 ? modes[idx + 1] : 'base'
+  const text = scCopy.steps[mode]
+  if (!text) return null
+  const isReview = ['code_changed', 'spec_updated', 'image_updated', 'retire_spec'].includes(mode)
+  const findTarget = () => {
+    if (idx === modes.length - 1) return { el: $('#reset'), side: 'bottom-end' }
+    if (mode === 'code_changed') {
+      const item = $('#links button[data-path="guide.md"]')
+      if (item) return { el: item, side: narrow ? 'bottom' : 'left' }
+      return { el: $('#files [data-path="pricing.py"]'), side: narrow ? 'bottom' : 'right' }
+    }
+    if (mode === 'spec_updated') {
+      const item = $('#links button[data-path="checkout.png"]')
+      if (item) return { el: item, side: narrow ? 'bottom' : 'left' }
+      return { el: $('#files [data-path="checkout.png"]'), side: narrow ? 'bottom' : 'right' }
+    }
+    if (mode === 'image_updated' || mode === 'retire_spec') {
+      const btn = $('#reviewActionBtn')
+      if (btn) return { el: btn, side: narrow ? 'bottom' : 'left' }
+      return { el: $('#files [data-path="checkout.png"]'), side: narrow ? 'bottom' : 'right' }
+    }
+    if (scenario === 'retire') {
+      const tok = $(`#code .token[data-anchor-id="${g.rule}"]`)
+      if (tok) return { el: tok, side: 'bottom' }
+      return { el: $('#files [data-path="guide.md"]'), side: narrow ? 'bottom' : 'right' }
+    }
+    const tok = $(`#code .token[data-anchor-id="${g.definition}"]`)
+    if (tok) return { el: tok, side: 'bottom' }
+    return { el: $('#files [data-path="pricing.py"]'), side: narrow ? 'bottom' : 'right' }
   }
-  return configs[mode]
+  return { ...text, next, tone: isReview ? 'review' : 'default', findTarget }
+}
+function renderStepTrack() {
+  const track = $('#stepTrack')
+  if (!track) return
+  const scCopy = copy.scenarios[scenario]
+  const modes = SCENARIOS[scenario].modes
+  track.replaceChildren()
+  scCopy.labels.forEach((label, i) => {
+    const stepMode = modes[i]
+    const li = element('li')
+    li.dataset.step = stepMode
+    const btn = button('', '', () => {
+      cancelAnimation()
+      tourDismissed = false
+      setMode(stepMode)
+    })
+    btn.dataset.goto = stepMode
+    btn.append(element('span', 'stepNum', String(i + 1)), label)
+    li.append(btn)
+    track.append(li)
+  })
+}
+function renderReviewBar() {
+  const bar = $('#reviewBar')
+  if (!bar) return
+  const cfg = copy.scenarios[scenario].reviewBar[mode]
+  if (!cfg) {
+    bar.hidden = true
+    bar.replaceChildren()
+    return
+  }
+  const nextMode = mode === 'image_updated' ? 'confirmed' : 'retired'
+  bar.hidden = false
+  const hint = element('span', 'reviewHint', cfg.hint)
+  const btn = button('reviewActionBtn', cfg.label, () => {
+    tourDismissed = false
+    runStepTransition(nextMode)
+  })
+  btn.id = 'reviewActionBtn'
+  btn.dataset.kind = cfg.kind
+  bar.replaceChildren(hint, btn)
 }
 function openPopover(el) {
   if (supportsPopover) {
@@ -441,7 +667,8 @@ function updateTour(g) {
   $$('.tourTarget').forEach((el) => el.classList.remove('tourTarget', 'reviewTarget'))
   activeTarget = null
   if (!pop || !step) return
-  const idx = stepOrder.indexOf(mode)
+  const modes = SCENARIOS[scenario].modes
+  const idx = modes.indexOf(mode)
   $$('#stepTrack li').forEach((li, i) => {
     const state = i < idx ? 'done' : i === idx ? 'current' : 'upcoming'
     li.dataset.state = state
@@ -472,6 +699,7 @@ function updateTour(g) {
   const actionBtn = $('#tourAction')
   actionBtn.textContent = step.action
   actionBtn.dataset.nextMode = step.next
+  pop.dataset.scenario = scenario
   pop.dataset.step = mode
   pop.dataset.tone = step.tone
   pop.dataset.side = activeSide
@@ -531,18 +759,34 @@ function render() {
   }
   if (!rows.length) list.append(element('p', '', copy.retiredEmpty))
   if (visible(g, a.path).length > 1) list.append(element('p', 'others', copy.selectOthers))
+  renderReviewBar()
   const stage = $('#stage')
   const notes = copy.notes(g.definition.slice(0, 10))
   const [title, detail] = notes[mode],
     wrap = element('div')
   wrap.append(element('strong', '', title), element('p', '', detail))
   stage.replaceChildren(wrap)
-  stage.classList.toggle('review', ['code_changed', 'spec_updated'].includes(mode))
+  stage.classList.toggle(
+    'review',
+    ['code_changed', 'spec_updated', 'image_updated', 'retire_spec'].includes(mode),
+  )
   updateTour(g)
 }
 function setMode(next) {
   mode = next
-  show(['spec_updated', 'confirmed'].includes(mode) ? db[mode].rule : db[mode].definition)
+  show(SCENARIOS[scenario].focus(mode, db[mode]))
+}
+function setScenario(nextScenario) {
+  cancelAnimation()
+  scenario = nextScenario
+  tourDismissed = false
+  $$('#scenarioTabs [data-scenario]').forEach((b) =>
+    b.setAttribute('aria-selected', String(b.dataset.scenario === scenario)),
+  )
+  const intro = $('#scenarioIntro')
+  if (intro) intro.textContent = copy.scenarios[scenario].intro
+  renderStepTrack()
+  setMode('base')
 }
 function ensureCursor() {
   const wb = $('.workbench')
@@ -577,8 +821,12 @@ function cancelAnimation() {
   animSeq++
   if (!animating) return
   animating = false
-  const cur = $('.workbench .demoCursor')
+  const wb = $('.workbench')
+  const cur = wb?.querySelector('.demoCursor')
   if (cur) cur.classList.remove('visible', 'clicking')
+  wb?.querySelector('.dragGhost')?.remove()
+  $('.preview.dropActive')?.classList.remove('dropActive', 'dropFlash')
+  $('.dropOverlay')?.remove()
   const actionBtn = $('#tourAction')
   if (actionBtn) actionBtn.disabled = false
 }
@@ -628,6 +876,56 @@ async function animateTextEdit(el, newText, charMs, seq) {
     if (!(await wait(charMs, seq))) return false
   }
   return wait(280, seq)
+}
+async function animateImageDrop(cur, seq) {
+  const wb = $('.workbench'),
+    preview = $('#code .preview')
+  if (!wb || !preview) return true
+  const wr = wb.getBoundingClientRect(),
+    pr = preview.getBoundingClientRect()
+  if (pr.width === 0 || pr.height === 0) return true
+  const startX = Math.max(16, Math.round(wr.width - 120))
+  const startY = 24
+  const dropX = Math.round(pr.left - wr.left + pr.width * 0.5)
+  const dropY = Math.round(pr.top - wr.top + pr.height * 0.52)
+
+  const ghost = element('div', 'dragGhost')
+  ghost.setAttribute('aria-hidden', 'true')
+  const thumb = element('img')
+  thumb.src = assetBase + 'checkout-updated.png'
+  thumb.alt = ''
+  ghost.append(thumb, element('span', '', 'checkout-updated.png'))
+  ghost.style.transition = 'none'
+  ghost.style.transform = `translate3d(${startX - 40}px, ${startY}px, 0) scale(0.92)`
+  wb.append(ghost)
+
+  const prevCurTrans = cur.style.transition
+  cur.style.transition = 'none'
+  cur.style.transform = `translate3d(${startX}px, ${startY + 24}px, 0)`
+  ghost.getBoundingClientRect()
+  ghost.style.transition = ''
+  cur.style.transition = prevCurTrans
+  ghost.classList.add('visible')
+  if (!(await wait(120, seq))) return false
+
+  preview.classList.add('dropActive')
+  const overlay = element('div', 'dropOverlay', copy.dropPrompt)
+  preview.append(overlay)
+  cur.style.transform = `translate3d(${dropX}px, ${dropY}px, 0)`
+  ghost.style.transform = `translate3d(${dropX - 74}px, ${dropY - 46}px, 0) scale(1)`
+  if (!(await wait(620, seq))) return false
+
+  if (!(await clickCursor(cur, seq))) return false
+  ghost.classList.remove('visible')
+  overlay.remove()
+  preview.classList.remove('dropActive')
+  preview.classList.add('dropFlash')
+  const img = preview.querySelector('img')
+  if (img) img.src = assetBase + 'checkout-updated.png'
+  const ok = await wait(420, seq)
+  ghost.remove()
+  preview.classList.remove('dropFlash')
+  return ok
 }
 function wrapInlineTarget(lineNum, substring) {
   const line = $(`#code .line:nth-child(${lineNum})`)
@@ -694,21 +992,25 @@ async function runStepTransition(next) {
       if (!(await clickCursor(cur, seq))) return
       if (!(await animateTextEdit(target, 'subtotal', 55, seq))) return
     }
-  } else if (next === 'spec_updated') {
-    if (!(await ensureFile(cur, 'guide.md', seq, 650, true))) return
+  } else if (next === 'spec_updated' || next === 'retire_spec') {
+    if (!(await ensureFile(cur, 'guide.md', seq, 650, next === 'spec_updated'))) return
     const tok = $(`#code .token[data-anchor-id="${db[mode].rule}"]`)
     if (tok) {
       if (!(await moveCursorTo(cur, tok, seq))) return
       if (!(await clickCursor(cur, seq))) return
       if (!(await animateTextEdit(tok, 'Shipping is billed separately.', 26, seq))) return
     }
-  } else if (next === 'confirmed') {
-    if (!(await ensureFile(cur, 'guide.md', seq, 420))) return
-    const target =
-      $('#links button[data-rel="explains"]') || $(`#code .token[data-anchor-id="${db[mode].rule}"]`)
-    if (target) {
-      if (!(await moveCursorTo(cur, target, seq))) return
+  } else if (next === 'image_updated') {
+    if (!(await ensureFile(cur, 'checkout.png', seq, 650, true))) return
+    if (!(await animateImageDrop(cur, seq))) return
+  } else if (next === 'confirmed' || next === 'retired') {
+    const btn = $('#reviewActionBtn')
+    if (btn) {
+      if (!(await moveCursorTo(cur, btn, seq))) return
+      btn.classList.add('pressed')
       if (!(await clickCursor(cur, seq))) return
+      if (!(await wait(240, seq))) return
+      btn.classList.remove('pressed')
     }
   } else if (next === 'renamed') {
     if (!(await ensureFile(cur, 'pricing.py', seq, 650))) return
@@ -736,11 +1038,9 @@ for (const path of files) {
   b.append(badge(path), path)
   $('#files').append(b)
 }
-$$('#stepTrack [data-goto]').forEach((btn) =>
-  btn.addEventListener('click', () => {
-    cancelAnimation()
-    tourDismissed = false
-    setMode(btn.dataset.goto)
+$$('#scenarioTabs [data-scenario]').forEach((tab) =>
+  tab.addEventListener('click', () => {
+    if (tab.dataset.scenario !== scenario) setScenario(tab.dataset.scenario)
   }),
 )
 $$('[data-file]').forEach((el) =>
@@ -807,4 +1107,4 @@ $('#copyBtn').addEventListener('click', async () => {
     $('#copyStatus').textContent = copy.copyFallback
   }
 })
-if (db) setMode('base')
+if (db) setScenario('fix')
