@@ -200,7 +200,7 @@ export class Session implements vscode.Disposable {
     const uri = vscode.Uri.joinPath(this.folder.uri, ...a.path.split('/'))
     if (vscode.workspace.textDocuments.some((d) => d.uri.toString() === uri.toString() && d.isDirty))
       throw new Error(saved)
-    if (a.binding.kind !== 'text') return new vscode.Location(uri, new vscode.Position(0, 0))
+    if (a.binding.kind !== 'text' || !doc) return new vscode.Location(uri, new vscode.Position(0, 0))
     const pos = (byte: number) => {
       const { line, character } = doc.position(byte)
       return new vscode.Position(line, Math.max(0, character))
@@ -211,7 +211,7 @@ export class Session implements vscode.Disposable {
     const a = findAnchor(this.requireGraph(), id)
     const loc = this.location(a)
     if (a.binding.kind === 'rect') {
-      const bytes = verify(this.ws, a).data
+      const bytes = verify(this.ws, a)!.data
       const image = inspectImage(bytes)
       if (!image) throw new Error(tr('未対応の画像形式です。', 'Unsupported image format.'))
       const { width: w, height: h, mime, format } = image
@@ -223,7 +223,10 @@ export class Session implements vscode.Disposable {
       panel.webview.html = `<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"><style>figure{position:relative;margin:2rem auto;width:min(100%,${w}px)}img{display:block;width:100%}div{position:absolute;box-sizing:border-box;outline:3px solid #f97316;background:#ff92091a}</style></head><body><figure><img src="data:${mime};base64,${bytes.toString('base64')}" alt="${format.toUpperCase()}"><div style="left:${(x * 100) / w}%;top:${(y * 100) / h}%;width:${(width * 100) / w}%;height:${(height * 100) / h}%"></div></figure><p>xywh = ${x}, ${y}, ${width}, ${height}</p></body></html>`
       return
     }
-    if (a.binding.kind === 'file') return vscode.commands.executeCommand('vscode.open', loc.uri)
+    if (a.binding.kind === 'file' || a.binding.kind === 'path')
+      return vscode.commands.executeCommand('vscode.open', loc.uri)
+    if (a.binding.kind === 'directory')
+      return vscode.commands.executeCommand('revealInExplorer', loc.uri)
     if (a.binding.kind !== 'text') {
       const kind = String(a.binding.kind)
       message(

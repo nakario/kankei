@@ -437,3 +437,165 @@ test('unknown extension binding kinds preserve fields across moves, reject inval
   const md = api.renderMarkdownReport(edited)
   assert.match(md, /pdf-rect: p2 pricing table/)
 })
+
+test('path (file existence) and directory anchors ignore content edits and review renames, moves, and deletions', async (t) => {
+  const { root, ws, write, index } = fixture(t, {
+    'docs/arch.md': '# Architecture\n\nAuth code lives in `src/auth/` and `src/auth/login.ts`.\n',
+    'src/auth/login.ts': 'export function login() { return true }\n',
+    'src/auth/session.ts': 'export function session() { return 1 }\n',
+    'src/other/keep.ts': 'export const ok = 1\n',
+  })
+
+  await index()
+
+  // Create a file-path link (existence only), a traditional whole-file link (content-bound), and a directory link.
+  const { pathLink, fileLink, dirLink } = await ws.update((g) => {
+    const heading = api.locate(ws, g, 'docs/arch.md::#architecture')
+    const pLink = api.createLink(ws, g, heading, api.locate(ws, g, 'src/auth/login.ts::path'), 'explains', 'agent', {
+      note: 'Doc references login.ts path',
+    })
+    const fLink = api.createLink(ws, g, heading, api.locate(ws, g, 'src/auth/login.ts'), 'references', 'agent', {
+      note: 'Doc tracks login.ts contents',
+    })
+    const dLink = api.createLink(ws, g, heading, api.locate(ws, g, 'src/auth/'), 'explains', 'agent', {
+      note: 'Doc references src/auth directory',
+    })
+    return { pathLink: pLink, fileLink: fLink, dirLink: dLink }
+  })
+  api.writeLinkbase(ws, ws.load())
+
+  let g = await index()
+  assert.equal(api.validateWorkspace(ws, g), true)
+  const pathAnchor = api.findAnchor(g, pathLink.target)
+  const dirAnchor = api.findAnchor(g, dirLink.target)
+  assert.equal(pathAnchor.kind, 'path')
+  assert.deepEqual(pathAnchor.binding, { kind: 'path' })
+  assert.equal(dirAnchor.kind, 'directory')
+  assert.equal(dirAnchor.path, 'src/auth')
+  assert.equal(dirAnchor.label, 'src/auth/')
+  assert.deepEqual(dirAnchor.binding, { kind: 'directory' })
+
+  // Directory locator variants resolve to the same anchor; invalid combos are rejected.
+  assert.equal(api.resolveLocator(ws, g, 'src/auth'), dirAnchor.id)
+  assert.equal(api.resolveLocator(ws, g, 'src/auth/'), dirAnchor.id)
+  assert.equal(api.resolveLocator(ws, g, 'src/auth::dir'), dirAnchor.id)
+  assert.equal(api.resolveLocator(ws, g, 'src/auth/login.ts::path'), pathAnchor.id)
+  assert.throws(() => api.locate(ws, g, 'src/auth/login.ts::dir'), { code: 'badSelector' })
+  assert.throws(() => api.locate(ws, g, 'src/auth::L1'), { code: 'badSelector' })
+  assert.throws(() => api.locate(ws, g, 'src/auth::path'), { code: 'badSelector' })
+
+  // Editing file contents and adding/removing files inside the directory must NOT drift path or directory links,
+  // while the traditional content-bound `file` link DOES drift.
+  write('src/auth/login.ts', 'export function login() { return "updated" }\n')
+  write('src/auth/extra.ts', 'export const extra = 2\n')
+
+  const fastAfterEdit = await api.reconcileWorkspace(ws, { fast: true })
+  assert.equal(api.findLink(fastAfterEdit, pathLink.id).status, 'active')
+  assert.equal(api.findLink(fastAfterEdit, dirLink.id).status, 'active')
+  assert.equal(api.findLink(fastAfterEdit, fileLink.id).status, 'review')
+
+  g = await index()
+  assert.equal(api.findAnchor(g, pathAnchor.id).status, 'resolved')
+  assert.equal(api.findLink(g, pathLink.id).status, 'active')
+  assert.equal(api.findAnchor(g, dirAnchor.id).status, 'resolved')
+  assert.equal(api.findLink(g, dirLink.id).status, 'active')
+  assert.equal(api.findLink(g, fileLink.id).status, 'review')
+
+  // Remove the content-bound fileLink so remaining checks focus purely on existence links.
+  await ws.update((gr) => api.remove(gr, fileLink.id))
+  api.writeLinkbase(ws, ws.load())
+  g = await index()
+  assert.equal(api.stats(g).pendingAnchors, 0)
+  assert.equal(api.stats(g).pendingLinks, 0)
+
+  // Fast-path check stays clean after another edit to login.ts.
+  write('src/auth/login.ts', 'export function login() { return "v3" }\n')
+  const fastClean = await api.reconcileWorkspace(ws, { fast: true })
+  assert.equal(api.stats(fastClean).pendingAnchors, 0)
+  assert.equal(api.stats(fastClean).pendingLinks, 0)
+  g = await index()
+  api.writeLinkbase(ws, g)
+
+  // Renaming login.ts (identical content) puts the path anchor in review with the moved path as a candidate.
+  fs.renameSync(path.join(root, 'src/auth/login.ts'), path.join(root, 'src/auth/signin.ts'))
+  const fastRenamed = await api.reconcileWorkspace(ws, { fast: true })
+  assert.equal(api.findAnchor(fastRenamed, pathAnchor.id).status, 'review')
+  assert.equal(api.findLink(fastRenamed, pathLink.id).status, 'review')
+
+  g = await index()
+  const movedPathAnchor = api.findAnchor(g, pathAnchor.id)
+  assert.equal(movedPathAnchor.status, 'review')
+  assert.equal(movedPathAnchor.path, 'src/auth/login.ts')
+  assert.equal(movedPathAnchor.issue, 'File moved or renamed')
+  assert.deepEqual(movedPathAnchor.candidates, [
+    { path: 'src/auth/signin.ts', binding: { kind: 'path' }, reason: 'moved file (identical content)' },
+  ])
+  assert.equal(api.findLink(g, pathLink.id).status, 'review')
+  assert.match(api.renderMarkdownReport(g), /src\/auth\/signin\.ts/)
+
+  // Accept candidate #0 and confirm the relation.
+  let q = api.review(g)
+  const pathReview = q.anchors.find((x) => x.anchor.id === pathAnchor.id)
+  await ws.update((gr) => api.accept(ws, gr, pathAnchor.id, pathReview.token, 0))
+  q = api.review(ws.load())
+  const pathLinkReview = q.links.find((x) => x.link.id === pathLink.id)
+  await ws.update((gr) => api.decide(ws, gr, pathLink.id, pathLinkReview.token, 'confirm', { note: 'Updated doc path' }))
+  api.writeLinkbase(ws, ws.load())
+
+  g = await index()
+  assert.equal(api.findAnchor(g, pathAnchor.id).path, 'src/auth/signin.ts')
+  assert.equal(api.findLink(g, pathLink.id).status, 'active')
+  assert.equal(api.stats(g).pendingLinks, 0)
+
+  // Renaming the directory src/auth -> src/identity puts the directory anchor in review with candidate src/identity.
+  fs.renameSync(path.join(root, 'src/auth'), path.join(root, 'src/identity'))
+  g = await index()
+  const movedDirAnchor = api.findAnchor(g, dirAnchor.id)
+  assert.equal(movedDirAnchor.status, 'review')
+  assert.equal(movedDirAnchor.path, 'src/auth')
+  assert.equal(movedDirAnchor.issue, 'Directory moved or renamed')
+  assert.deepEqual(movedDirAnchor.candidates, [
+    { path: 'src/identity', binding: { kind: 'directory' }, reason: 'moved directory (matching files)' },
+  ])
+  assert.equal(api.findLink(g, dirLink.id).status, 'review')
+  assert.match(api.renderMarkdownReport(g), /src\/identity\//)
+
+  // Accept the moved directory candidate and confirm the link.
+  q = api.review(g)
+  const dirReview = q.anchors.find((x) => x.anchor.id === dirAnchor.id)
+  await ws.update((gr) => api.accept(ws, gr, dirAnchor.id, dirReview.token, 0))
+  q = api.review(ws.load())
+  const dirLinkReview = q.links.find((x) => x.link.id === dirLink.id)
+  await ws.update((gr) => api.decide(ws, gr, dirLink.id, dirLinkReview.token, 'confirm', { note: 'Updated dir path' }))
+  api.writeLinkbase(ws, ws.load())
+
+  g = await index()
+  assert.equal(api.findAnchor(g, dirAnchor.id).path, 'src/identity')
+  assert.equal(api.findAnchor(g, dirAnchor.id).label, 'src/identity/')
+  assert.equal(api.findLink(g, dirLink.id).status, 'active')
+  assert.equal(api.related(ws, g, dirAnchor.id, 'in').length, 1)
+
+  // Deleting the directory makes the anchor unresolved and the link review; explicit rebind recovers it.
+  fs.rmSync(path.join(root, 'src/identity'), { recursive: true, force: true })
+  g = await index()
+  assert.equal(api.findAnchor(g, dirAnchor.id).status, 'unresolved')
+  assert.equal(api.findLink(g, dirLink.id).status, 'review')
+
+  q = api.review(g)
+  const missingDirReview = q.anchors.find((x) => x.anchor.id === dirAnchor.id)
+  await ws.update((gr) => api.accept(ws, gr, dirAnchor.id, missingDirReview.token, api.locate(ws, gr, 'src/other/')))
+  q = api.review(ws.load())
+  const reboundLinkReview = q.links.find((x) => x.link.id === dirLink.id)
+  await ws.update((gr) => api.decide(ws, gr, dirLink.id, reboundLinkReview.token, 'confirm'))
+  api.writeLinkbase(ws, ws.load())
+
+  g = await index()
+  assert.equal(api.findAnchor(g, dirAnchor.id).path, 'src/other')
+  assert.equal(api.findLink(g, dirLink.id).status, 'active')
+
+  // Portable export / linkbase round-trip preserves path and directory anchors cleanly.
+  const exported = api.portable(g)
+  api.checkGraph(exported)
+  assert.ok(exported.anchors.some((a) => a.kind === 'directory' && a.path === 'src/other'))
+})
+

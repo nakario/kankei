@@ -37,7 +37,7 @@ When asked to connect existing specs/docs/tests to code:
    - `specifies`: requirement/ADR -> implementation
    - `verifies`: test/checklist -> code definition or requirement
    - `illustrates`: screenshot region (`image.png::xywh=x,y,w,h`) -> doc paragraph or UI code
-4. Use human-readable locators: `path::symbol` (unique definition), `path::#heading-slug` (Markdown heading), `path::L10-L20` (line range), `path::unique quote`, or `image.png::xywh=x,y,w,h`.
+4. Use human-readable locators: `path::symbol` (unique definition), `path::#heading-slug` (Markdown heading), `path::L10-L20` (line range), `path::unique quote`, `path::path` (file existence without content drift), `dir/` (directory existence), or `image.png::xywh=x,y,w,h`.
 5. Keep link counts focused on invariants that must not silently drift. Avoid linking trivial boilerplate.
 
 ## CLI Fallback (when MCP is unavailable)

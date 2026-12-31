@@ -27,15 +27,15 @@
     },
     {
       "path": "docs/protocol.md",
-      "revision": "sha256:63a87e0e321441d51ff7d059d28cb8532f09fe0e0b21fb5a091efdc2a303de04",
+      "revision": "sha256:784a25eea1a425087e464a2750181ae375f8e0c9d50efaf1b7d021f286974300",
       "format": "markdown",
-      "size": 4221
+      "size": 4603
     },
     {
       "path": "docs/spec.md",
-      "revision": "sha256:d677713ab4de038a4bfde805d7d835410e9066d360b9da6da91c682292835d0a",
+      "revision": "sha256:4290dc111631f3baf8d6899a7b2a3dc67d6dbe66706864b78c387b6a7133be3b",
       "format": "markdown",
-      "size": 13014
+      "size": 13757
     },
     {
       "path": "scripts/action.mjs",
@@ -51,9 +51,9 @@
     },
     {
       "path": "skills/kankei/SKILL.md",
-      "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+      "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
       "format": "markdown",
-      "size": 3095
+      "size": 3178
     },
     {
       "path": "src/code.ts",
@@ -75,15 +75,15 @@
     },
     {
       "path": "src/document.ts",
-      "revision": "sha256:b769cdbe40827e6ad9f177ee8358b7e3e637feb616f6d8a3351dfdc08ed0e769",
+      "revision": "sha256:1147f49bf85128b1f3c59e93c808d24936f64d5d3cea4cab77be8ce761436cd3",
       "format": "typescript",
-      "size": 10667
+      "size": 10822
     },
     {
       "path": "src/hook.ts",
-      "revision": "sha256:2be5b0776910c21eb3050df8e4d879cb203caabc83a07ce49c78760b59646c6a",
+      "revision": "sha256:565ed9eb45a0338a6439959ab81eee41a6ec7872d2662e7563f6166a7387815a",
       "format": "typescript",
-      "size": 10747
+      "size": 10885
     },
     {
       "path": "src/install.ts",
@@ -93,21 +93,21 @@
     },
     {
       "path": "src/linkbase.ts",
-      "revision": "sha256:eaac4bb930d2b6d44ecb144343d1c9c240e0465b87531919ec119b7a2c424f49",
+      "revision": "sha256:50fb00277a44e20e124b89081a0913daf8ed184cbb147ca17360bb7a1fc1ad74",
       "format": "typescript",
-      "size": 11208
+      "size": 11336
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:a335bdd9366d75fd4fa7f5758bdf6d4d76b20d93400da8f89ca6e128f1f743fb",
+      "revision": "sha256:cab0e9b7a15260d011ac2a45db3fecf60a43a5cc1add2540055a0fdcf7c099ef",
       "format": "typescript",
-      "size": 17156
+      "size": 17348
     },
     {
       "path": "src/relocate.ts",
-      "revision": "sha256:654db129ba45fd9bf5b1be67cbb4d5fcc2abc92243f66861ac594d15b8738bc9",
+      "revision": "sha256:2cc226e7687fa9074419d6a81b26767437fb05adff406b0aaa363391654ab462",
       "format": "typescript",
-      "size": 17828
+      "size": 21437
     },
     {
       "path": "src/rpc.ts",
@@ -117,9 +117,9 @@
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:00497ead8372b14b2be1e97f0951318a9632c6a8b582a303e34aeeda5dac8db8",
+      "revision": "sha256:bc9b32cdd6a2e1fd657dfc9a21ceac4261139c50841c17a51cd2fb1ebf790a3b",
       "format": "typescript",
-      "size": 15172
+      "size": 17614
     },
     {
       "path": "test/kankei.test.cjs",
@@ -272,7 +272,7 @@
       "label": "Methods",
       "binding": {
         "kind": "text",
-        "revision": "sha256:63a87e0e321441d51ff7d059d28cb8532f09fe0e0b21fb5a091efdc2a303de04",
+        "revision": "sha256:784a25eea1a425087e464a2750181ae375f8e0c9d50efaf1b7d021f286974300",
         "start": 1020,
         "end": 1027,
         "exact": "Methods",
@@ -289,7 +289,7 @@
       "label": "1. What Is Exchanged",
       "binding": {
         "kind": "text",
-        "revision": "sha256:d677713ab4de038a4bfde805d7d835410e9066d360b9da6da91c682292835d0a",
+        "revision": "sha256:4290dc111631f3baf8d6899a7b2a3dc67d6dbe66706864b78c387b6a7133be3b",
         "start": 477,
         "end": 497,
         "exact": "1. What Is Exchanged",
@@ -306,14 +306,14 @@
       "label": "3. Anchors",
       "binding": {
         "kind": "text",
-        "revision": "sha256:d677713ab4de038a4bfde805d7d835410e9066d360b9da6da91c682292835d0a",
-        "start": 2863,
-        "end": 2873,
+        "revision": "sha256:4290dc111631f3baf8d6899a7b2a3dc67d6dbe66706864b78c387b6a7133be3b",
+        "start": 2982,
+        "end": 2992,
         "exact": "3. Anchors",
         "prefix": "isions verify span location validity; they do not establish authorship or provenance trust.\n\n## ",
         "suffix": "\n\n`id` is a persistent identifier within a workspace graph that is preserved across renames and "
       },
-      "fingerprint": "sha256:47071eb8f4e81c0b5a13fed4ae3a36cca74130934fac0b8ecde89528fe3d7aed"
+      "fingerprint": "sha256:79de3fb98c07903517aaa87caf98022e22670573d9a2e3148263118654cb3822"
     },
     {
       "id": "a_2932bdc2-54d0-49f5-a3b1-453712d974c8",
@@ -323,9 +323,9 @@
       "label": "5. State Transitions and Consistency",
       "binding": {
         "kind": "text",
-        "revision": "sha256:d677713ab4de038a4bfde805d7d835410e9066d360b9da6da91c682292835d0a",
-        "start": 8464,
-        "end": 8500,
+        "revision": "sha256:4290dc111631f3baf8d6899a7b2a3dc67d6dbe66706864b78c387b6a7133be3b",
+        "start": 9207,
+        "end": 9243,
         "exact": "5. State Transitions and Consistency",
         "prefix": "tc.)\n\n`owner` and `reviewedBy` are informational labels, not cryptographic identity proofs.\n\n## ",
         "suffix": "\n\n1. Readers **MUST** limit normal navigation to `active` links whose endpoints are both `resolv"
@@ -391,7 +391,7 @@
       "label": "2. After Editing (Detect & Resolve Drift)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+        "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
         "start": 882,
         "end": 923,
         "exact": "2. After Editing (Detect & Resolve Drift)",
@@ -459,14 +459,14 @@
       "label": "Document",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b769cdbe40827e6ad9f177ee8358b7e3e637feb616f6d8a3351dfdc08ed0e769",
+        "revision": "sha256:1147f49bf85128b1f3c59e93c808d24936f64d5d3cea4cab77be8ce761436cd3",
         "start": 6477,
         "end": 6485,
         "exact": "Document",
         "prefix": " offsets are bytes in the original file. Tree-sitter JS and VS Code use UTF-16. */\nexport class ",
         "suffix": " {\n  readonly info: Resource\n  readonly text: string\n  readonly lines: number[] = [0]\n  private "
       },
-      "fingerprint": "sha256:d79ff0fb9351eb48bbc391f84b16d1c90745996c409f451184d2c7551d5820f9"
+      "fingerprint": "sha256:5f266a9d95294e87efaea707f7aae8b0019daf5bc50ea7356959b3f77b3b3a76"
     },
     {
       "id": "a_2cd17e08-75d5-4a1b-b1bf-e43678076994",
@@ -476,9 +476,9 @@
       "label": "evaluateHook",
       "binding": {
         "kind": "text",
-        "revision": "sha256:2be5b0776910c21eb3050df8e4d879cb203caabc83a07ce49c78760b59646c6a",
-        "start": 6734,
-        "end": 6746,
+        "revision": "sha256:565ed9eb45a0338a6439959ab81eee41a6ec7872d2662e7563f6166a7387815a",
+        "start": 6872,
+        "end": 6884,
         "exact": "evaluateHook",
         "prefix": "stdout: string\n  stderr?: string\n  drifted: boolean\n  skipped?: string\n}\n\nexport async function ",
         "suffix": "(\n  payload: Record<string, any>,\n  opts?: { agent?: string; event?: string; root?: string; cwd?"
@@ -510,14 +510,14 @@
       "label": "canonicalize",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eaac4bb930d2b6d44ecb144343d1c9c240e0465b87531919ec119b7a2c424f49",
+        "revision": "sha256:50fb00277a44e20e124b89081a0913daf8ed184cbb147ca17360bb7a1fc1ad74",
         "start": 687,
         "end": 699,
         "exact": "canonicalize",
         "prefix": "tion compareText(a: string, b: string) {\n  return a < b ? -1 : a > b ? 1 : 0\n}\n\nexport function ",
         "suffix": "(g: Graph, filter?: (l: Link) => boolean): Graph {\n  const links = g.links.filter((l) => durable"
       },
-      "fingerprint": "sha256:d778de5e41d8ebb2821f398852f1ccc0ad486736ad128511b676bd8621fb27b6"
+      "fingerprint": "sha256:b03a5a44145979fbe55a5fa783791e116316e2e731d58b3e585d47225203f96d"
     },
     {
       "id": "a_b7a9d861-9935-46e3-888d-41dd46bb9ffe",
@@ -527,9 +527,9 @@
       "label": "initLinkbase",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eaac4bb930d2b6d44ecb144343d1c9c240e0465b87531919ec119b7a2c424f49",
-        "start": 9406,
-        "end": 9418,
+        "revision": "sha256:50fb00277a44e20e124b89081a0913daf8ed184cbb147ca17360bb7a1fc1ad74",
+        "start": 9534,
+        "end": 9546,
         "exact": "initLinkbase",
         "prefix": " const digest = linkbaseDigest(ws)\n  if (digest) writeSyncMarker(ws, digest)\n}\n\nexport function ",
         "suffix": "(ws: Workspace): { createdLinksFile: boolean; gitignoreUpdated: boolean } {\n  const cacheDir = w"
@@ -544,9 +544,9 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a335bdd9366d75fd4fa7f5758bdf6d4d76b20d93400da8f89ca6e128f1f743fb",
-        "start": 9146,
-        "end": 9157,
+        "revision": "sha256:cab0e9b7a15260d011ac2a45db3fecf60a43a5cc1add2540055a0fdcf7c099ef",
+        "start": 9338,
+        "end": 9349,
         "exact": "callMcpTool",
         "prefix": "ndexed(ws: Workspace): Promise<Graph> {\n  return ensureSyncedIndex(ws)\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
@@ -561,9 +561,9 @@
       "label": "handleMcpMessage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a335bdd9366d75fd4fa7f5758bdf6d4d76b20d93400da8f89ca6e128f1f743fb",
-        "start": 14526,
-        "end": 14542,
+        "revision": "sha256:cab0e9b7a15260d011ac2a45db3fecf60a43a5cc1add2540055a0fdcf7c099ef",
+        "start": 14718,
+        "end": 14734,
         "exact": "handleMcpMessage",
         "prefix": "default:\n      fail('methodNotFound', 'Unknown MCP tool: ' + name)\n  }\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, line: string) {\n  let msg: any\n  try {\n    msg = JSON.parse(line)\n  } catch {\n  "
@@ -578,14 +578,14 @@
       "label": "reconcileGraph",
       "binding": {
         "kind": "text",
-        "revision": "sha256:654db129ba45fd9bf5b1be67cbb4d5fcc2abc92243f66861ac594d15b8738bc9",
-        "start": 8154,
-        "end": 8168,
+        "revision": "sha256:2cc226e7687fa9074419d6a81b26767437fb05adff406b0aaa363391654ab462",
+        "start": 9795,
+        "end": 9809,
         "exact": "reconcileGraph",
-        "prefix": "hanged.add(a.id)\n      }\n      result.push(updated)\n    }\n  }\n  return result\n}\n\nasync function ",
+        "prefix": "d\n  const [dest] = destinations\n  return allDirs.has(dest) ? dest : undefined\n}\n\nasync function ",
         "suffix": "(ws: Workspace, g: Graph, writeCache = false): Promise<Graph> {\n  const cfg = ws.config()\n  cons"
       },
-      "fingerprint": "sha256:da1bde2dedb2ae05fad6ecd9e1671b512bad1e43104614f33c63444f61d91f52"
+      "fingerprint": "sha256:13be4e71235e459d0d1eaf19fa6d59f2b4be22e752919c5dc5496d2488b4e3c2"
     },
     {
       "id": "a_f7199e9c-9f5e-4b07-b510-1f389831b265",
@@ -612,14 +612,14 @@
       "label": "Workspace",
       "binding": {
         "kind": "text",
-        "revision": "sha256:00497ead8372b14b2be1e97f0951318a9632c6a8b582a303e34aeeda5dac8db8",
-        "start": 4101,
-        "end": 4110,
+        "revision": "sha256:bc9b32cdd6a2e1fd657dfc9a21ceac4261139c50841c17a51cd2fb1ebf790a3b",
+        "start": 5504,
+        "end": 5513,
         "exact": "Workspace",
         "prefix": "ON.parse(readFile(file, MAX_GRAPH).toString('utf8'))\n  checkGraph(g)\n  return g\n}\n\nexport class ",
         "suffix": " {\n  readonly root: string\n  readonly dir: string\n  readonly cacheDir: string\n  readonly file: s"
       },
-      "fingerprint": "sha256:3c3380544b308b5aa9839c6c472e49a58f82d210a5dbf26c91af0481a026f75b"
+      "fingerprint": "sha256:2130b5f714929315871a0deadb3591160ef4de24a904d66e93565384d5f62ad1"
     },
     {
       "id": "a_749ba951-cb47-47e0-a5b8-fd8e9204f33f",
@@ -751,7 +751,7 @@
       "owner": "human",
       "rel": "specifies",
       "status": "active",
-      "note": "Spec section 3 and Document.bind() both define and validate UTF-8 byte-range and PNG/JPEG/WebP rect bindings",
+      "note": "Updated spec section 3 and Document.bind() for path and directory existence bindings",
       "reviewedBy": "agent"
     },
     {
@@ -761,7 +761,7 @@
       "owner": "human",
       "rel": "specifies",
       "status": "active",
-      "note": "Spec section 1 defines two-layer .kankei/links.json canonical format",
+      "note": "canonicalize() preserves candidate target paths while keeping canonical two-layer format",
       "reviewedBy": "agent"
     },
     {
@@ -771,7 +771,7 @@
       "owner": "human",
       "rel": "specifies",
       "status": "active",
-      "note": "Moved parse cache, lockfile, and temp files under .kankei/cache/ and updated docs/spec.md section 5 accordingly",
+      "note": "reconcileGraph() preserves existence bindings on edits and proposes review candidates on moves",
       "reviewedBy": "agent"
     },
     {
@@ -781,7 +781,7 @@
       "owner": "agent",
       "rel": "specifies",
       "status": "active",
-      "note": "Workspace .kankei/cache/ two-layer storage layout unchanged; scan() now includes JPEG and WebP alongside PNG",
+      "note": "Workspace adds directory helpers and pinned directory scanning while keeping .kankei/cache/ layout",
       "reviewedBy": "agent"
     },
     {

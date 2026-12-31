@@ -1,3 +1,4 @@
+import fs from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
 import { randomBytes } from 'node:crypto'
@@ -1174,8 +1175,9 @@ async function renderCenter() {
     .map((a) => ({ a, b: bindingOf(a) }))
     .sort((x, y) => x.b.start - y.b.start || x.b.end - y.b.end)
 
-  if (activeAnchor && bindingOf(activeAnchor).kind === 'file') {
-    const banner = el('div', 'card', tr('fileAnchor') + ': ' + filePath)
+  if (activeAnchor && ['file', 'path', 'directory'].includes(bindingOf(activeAnchor).kind)) {
+    const k = bindingOf(activeAnchor).kind
+    const banner = el('div', 'card', (k === 'directory' ? 'directory' : tr('fileAnchor')) + ': ' + filePath + (k === 'directory' ? '/' : ''))
     banner.style.margin = '10px 14px 0'
     body.append(banner)
   }
@@ -1318,7 +1320,15 @@ function renderInspector() {
     card.append(el('div', 'item-title', tr('pendingAnchor')))
     if (a.issue) card.append(el('div', 'item-sub', a.issue))
     for (const [idx, c] of (a.candidates || []).entries()) {
-      const cand = el('div', 'snippet', c.binding.kind === 'text' ? (c.binding.prefix + '【' + c.binding.exact + '】' + c.binding.suffix) : JSON.stringify(c.binding))
+      const cand = el(
+        'div',
+        'snippet',
+        c.binding.kind === 'text'
+          ? c.binding.prefix + '【' + c.binding.exact + '】' + c.binding.suffix
+          : c.path
+            ? c.path + (c.binding.kind === 'directory' ? '/' : '')
+            : JSON.stringify(c.binding),
+      )
       const btn = el('button', 'btn primary', tr('acceptCandidate') + ' #' + (idx + 1) + ' (' + c.reason + ')')
       btn.type = 'button'
       btn.disabled = state.busy
@@ -1606,6 +1616,25 @@ export async function startWebServer(ws: Workspace, options: WebServerOptions = 
       }
       if (method === 'GET' && pathname.startsWith('/raw/')) {
         const rel = decodeRawPath(pathname)
+        if (ws.statKind(rel) === 'directory') {
+          const dirFull = ws.absolute(rel)
+          const entries = fs
+            .readdirSync(dirFull, { withFileTypes: true })
+            .filter((e) => !e.name.startsWith('.') && !e.isSymbolicLink())
+            .sort((a, b) => (a.name < b.name ? -1 : 1))
+            .map((e) => e.name + (e.isDirectory() ? '/' : ''))
+          const listing = Buffer.from(entries.length ? entries.join('\n') + '\n' : '(empty directory)\n', 'utf8')
+          res.writeHead(200, {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Content-Length': String(listing.length),
+            'Cache-Control': 'no-store',
+            'X-Content-Type-Options': 'nosniff',
+            'Referrer-Policy': 'no-referrer',
+            'X-Frame-Options': 'DENY',
+          })
+          res.end(listing)
+          return
+        }
         const doc = ws.read(rel)
         const img = inspectImage(doc.data)
         if (img) {

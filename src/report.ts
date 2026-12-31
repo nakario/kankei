@@ -12,6 +12,8 @@ function quoteOf(a: Anchor) {
   if (a.binding.kind === 'rect')
     return `rect(${a.binding.x},${a.binding.y},${a.binding.width}x${a.binding.height})`
   if (a.binding.kind === 'file') return '(whole file)'
+  if (a.binding.kind === 'path') return '(file path)'
+  if (a.binding.kind === 'directory') return '(directory)'
   return `${String(a.binding.kind)}: ${a.label}`
 }
 
@@ -49,7 +51,9 @@ export function renderMarkdownReport(g: Graph): string {
       const cand = top
         ? top.binding.kind === 'text'
           ? `\`${escapeMd(top.binding.exact)}\` (${escapeMd(top.reason)})`
-          : `\`${escapeMd(JSON.stringify(top.binding))}\` (${escapeMd(top.reason)})`
+          : top.path
+            ? `\`${escapeMd(top.path + (top.binding.kind === 'directory' ? '/' : ''))}\` (${escapeMd(top.reason)})`
+            : `\`${escapeMd(JSON.stringify(top.binding))}\` (${escapeMd(top.reason)})`
         : '_No automatic candidate — rebind manually_'
       lines.push(
         `| \`${escapeMd(anchor.path)}\` | \`${escapeMd(quoteOf(anchor))}\` | ${escapeMd(anchor.issue ?? anchor.status)} | ${cand} |`,

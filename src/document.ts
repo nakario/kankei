@@ -265,6 +265,8 @@ export class Document {
   bind(sel: Selector): Binding {
     const revision = this.info.revision
     if (sel.kind === 'file') return { kind: 'file', revision }
+    if (sel.kind === 'path') return { kind: 'path' }
+    if (sel.kind === 'directory') fail('badSelector', 'Directory selector requires a directory path')
     if (sel.kind === 'rect') {
       const { x, y, width, height } = sel
       const image = inspectImage(this.data)

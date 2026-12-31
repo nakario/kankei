@@ -69,8 +69,9 @@ Exchange & integrations:
   kankei capture FILE LINE:COL -- SERVER [ARGS...]
   kankei serve                         Kankei JSON-RPC 2.0 over stdio (ndjson)
 
-LOCATOR = anchor ID, path, path::unique quote, path::L10-L20, path::#heading,
-          path::bytes=START,END, or image.png::xywh=X,Y,W,H. Quote arguments in your shell.
+LOCATOR = anchor ID, path (file content), path::path (file existence), dir/ (directory),
+          path::unique quote, path::L10-L20, path::#heading, path::bytes=START,END,
+          or image.png::xywh=X,Y,W,H. Quote arguments in your shell.
 Options: --root DIR   --json   --help   --version
 Install options: --target auto|all|claude,codex,cursor,gemini,antigravity,git
                  --scope global|local   --hook stop|post-tool|both|none
@@ -410,7 +411,11 @@ async function main() {
                       '\n  ' +
                       (i + 1) +
                       ' ' +
-                      (c.binding.kind === 'text' ? c.binding.exact : JSON.stringify(c.binding)) +
+                      (c.binding.kind === 'text'
+                        ? c.binding.exact
+                        : c.path
+                          ? c.path + (c.binding.kind === 'directory' ? '/' : '')
+                          : JSON.stringify(c.binding)) +
                       ' (' +
                       c.reason +
                       ')',

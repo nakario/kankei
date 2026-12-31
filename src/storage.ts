@@ -2,7 +2,19 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 import ignore from 'ignore'
-import { Config, Diagnostic, Graph, empty, fail, hash, isCoreBinding, pair, Binding } from './model'
+import {
+  Config,
+  Diagnostic,
+  DIRECTORY_REVISION,
+  Graph,
+  Resource,
+  empty,
+  fail,
+  hash,
+  isCoreBinding,
+  pair,
+  Binding,
+} from './model'
 import { Document, formatOf, isImageFormat, MAX_ASSET, MAX_TEXT } from './document'
 
 // Generated from the distributed schema at build time, no dynamic compilation at runtime.
@@ -24,6 +36,9 @@ const excluded = new Set([
   'out',
 ])
 const isMissing = (e: unknown) => ['ENOENT', 'ENOTDIR'].includes((e as NodeJS.ErrnoException).code ?? '')
+export function normalizePath(p: string) {
+  return p.length > 1 ? p.replace(/\/+$/, '') : p
+}
 export function assertPath(p: string) {
   if (
     typeof p !== 'string' ||
@@ -66,12 +81,25 @@ export function checkGraph(value: unknown): asserts value is Graph {
     new Set(g.links.map(pair)).size !== g.links.length
   )
     fail('invalidGraph', 'Duplicate resource, anchor or link')
-  for (const file of g.resources) assertPath(file.path)
+  for (const file of g.resources) {
+    assertPath(file.path)
+    if (file.format === 'directory' && (file.revision !== DIRECTORY_REVISION || file.size !== 0))
+      fail('invalidGraph', 'Invalid directory resource ' + file.path)
+  }
   for (const anchor of g.anchors) {
     assertPath(anchor.path)
     const file = r.get(anchor.path)
     validateBinding(anchor.binding)
-    const expectedKind = anchor.kind === 'region' ? 'rect' : anchor.kind === 'file' ? 'file' : 'text'
+    const expectedKind =
+      anchor.kind === 'region'
+        ? 'rect'
+        : anchor.kind === 'file'
+          ? 'file'
+          : anchor.kind === 'path'
+            ? 'path'
+            : anchor.kind === 'directory'
+              ? 'directory'
+              : 'text'
     if (isCoreBinding(anchor.binding)) {
       if (anchor.binding.kind !== expectedKind) fail('invalidGraph', 'Mismatched selector ' + anchor.id)
     } else if (anchor.kind !== 'region' && anchor.kind !== 'selection') {
@@ -79,16 +107,31 @@ export function checkGraph(value: unknown): asserts value is Graph {
     }
     if ((anchor.status === 'review') !== !!anchor.candidates?.length)
       fail('invalidGraph', 'Candidate list does not match status ' + anchor.id)
-    if (
-      anchor.status === 'resolved' &&
-      (!file ||
+    if (anchor.status === 'resolved') {
+      if (anchor.binding.kind === 'directory') {
+        if (!file || file.format !== 'directory') fail('invalidGraph', 'Invalid current binding ' + anchor.id)
+      } else if (anchor.binding.kind === 'path') {
+        if (!file || file.format === 'directory') fail('invalidGraph', 'Invalid current binding ' + anchor.id)
+      } else if (
+        !file ||
+        file.format === 'directory' ||
         file.revision !== anchor.binding.revision ||
-        (anchor.binding.kind === 'text' && anchor.binding.end > file.size))
-    )
-      fail('invalidGraph', 'Invalid current binding ' + anchor.id)
+        (anchor.binding.kind === 'text' && anchor.binding.end > file.size)
+      ) {
+        fail('invalidGraph', 'Invalid current binding ' + anchor.id)
+      }
+    }
     for (const c of anchor.candidates ?? []) {
+      if (c.path !== undefined) assertPath(c.path)
       validateBinding(c.binding)
-      if (c.binding.revision !== file?.revision) fail('invalidGraph', 'Outdated candidate ' + anchor.id)
+      const targetFile = r.get(c.path ?? anchor.path)
+      if (c.binding.kind === 'directory') {
+        if (!targetFile || targetFile.format !== 'directory') fail('invalidGraph', 'Outdated candidate ' + anchor.id)
+      } else if (c.binding.kind === 'path') {
+        if (!targetFile || targetFile.format === 'directory') fail('invalidGraph', 'Outdated candidate ' + anchor.id)
+      } else if (!targetFile || targetFile.format === 'directory' || c.binding.revision !== targetFile.revision) {
+        fail('invalidGraph', 'Outdated candidate ' + anchor.id)
+      }
     }
   }
   for (const l of g.links) {
@@ -135,14 +178,35 @@ export class Workspace {
   read(rel: string) {
     return new Document(rel, readFile(this.absolute(rel), MAX_ASSET))
   }
-  current(rel: string, revision: string) {
-    let doc: Document
+  statKind(rel: string): 'file' | 'directory' {
+    const st = fs.lstatSync(this.absolute(rel))
+    if (st.isDirectory()) return 'directory'
+    if (st.isFile()) return 'file'
+    fail('unsupportedFile', 'Expected a regular file or directory: ' + rel)
+  }
+  readDirectory(rel: string): Resource {
+    const st = fs.lstatSync(this.absolute(rel))
+    if (!st.isDirectory()) fail('unsupportedFile', 'Expected a directory: ' + rel)
+    return { path: rel, revision: DIRECTORY_REVISION, format: 'directory', size: 0 }
+  }
+  currentFile(rel: string) {
     try {
-      doc = this.read(rel)
+      return this.read(rel)
     } catch (e) {
       if (isMissing(e)) fail('revisionMismatch', 'File missing: ' + rel)
       throw e
     }
+  }
+  currentDirectory(rel: string) {
+    try {
+      return this.readDirectory(rel)
+    } catch (e) {
+      if (isMissing(e)) fail('revisionMismatch', 'Directory missing: ' + rel)
+      throw e
+    }
+  }
+  current(rel: string, revision: string) {
+    const doc = this.currentFile(rel)
     if (doc.info.revision !== revision) fail('revisionMismatch', 'File changed. Index again: ' + rel)
     return doc
   }
@@ -344,6 +408,8 @@ export class Workspace {
   scan(extra: Set<string>, diagnostics: Diagnostic[], cfg?: Config) {
     const limits = this.resolvedLimits(cfg)
     const docs = new Map<string, Document>()
+    const dirs = new Map<string, Resource>()
+    const allDirs = new Set<string>()
     const stamps = new Map<string, { mtimeMs: number; size: number }>()
     let bytes = 0,
       entries = 0
@@ -405,6 +471,8 @@ export class Workspace {
           continue
         }
         if (entry.isDirectory()) {
+          allDirs.add(p)
+          if (extra.has(p)) dirs.set(p, { path: p, revision: DIRECTORY_REVISION, format: 'directory', size: 0 })
           visit(p + '/', nextChain)
           continue
         }
@@ -414,7 +482,13 @@ export class Workspace {
       }
     }
     visit('', [])
-    return { docs, stamps, includeAsset: (p: string) => (assets.delete(p) ? include(p) : undefined) }
+    return {
+      docs,
+      dirs,
+      allDirs,
+      stamps,
+      includeAsset: (p: string) => (assets.delete(p) ? include(p) : undefined),
+    }
   }
 }
 export function reviewKey(item: unknown) {

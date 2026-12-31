@@ -142,9 +142,11 @@ export function formatDriftReason(g: Graph): string {
     const cand =
       top && top.binding.kind === 'text'
         ? ` -> candidate "${top.binding.exact}" (${top.reason})`
-        : top
-          ? ` -> candidate (${top.reason})`
-          : ' -> rebind manually'
+        : top && top.path
+          ? ` -> candidate \`${top.path}${top.binding.kind === 'directory' ? '/' : ''}\` (${top.reason})`
+          : top
+            ? ` -> candidate (${top.reason})`
+            : ' -> rebind manually'
     lines.push(`- Pending anchor: \`${anchor.path}\` (${anchor.label}) [${anchor.issue ?? anchor.status}]${cand}`)
   }
   if (q.anchors.length > maxItems) {

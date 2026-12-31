@@ -53,11 +53,13 @@ On the wire, `source` and `target` accept either an anchor ID string or `{ path,
 }
 ```
 
-`selector` may also be `{"kind":"file"}` or `{"kind":"rect","x":48,"y":280,"width":624,"height":96}`.
+`selector` may also be `{"kind":"file"}`, `{"kind":"path"}`, `{"kind":"directory"}`, or `{"kind":"rect","x":48,"y":280,"width":624,"height":96}` (`revision` may be omitted for `path` and `directory` selectors).
 
 In the CLI (`kankei`) and MCP (`kankei mcp`), human-readable locators are resolved to wire selectors automatically:
 - `ANCHOR_ID` — existing anchor ID
-- `path` — whole file
+- `path` — whole file (content-bound; drifts when file bytes change)
+- `path::path` — file path/existence only (ignores content edits; drifts on rename, move, or deletion)
+- `dir/` or `dir` or `dir::dir` — directory path/existence (ignores edits inside; drifts on rename, move, or deletion)
 - `path::symbol` — unique quote or unique `definition` anchor in `path`
 - `path::L10` or `path::L10-L20` — 1-based inclusive line or line range
 - `path::#heading-slug` — Markdown heading by slug

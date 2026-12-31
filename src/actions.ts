@@ -2,6 +2,7 @@ import { isDeepStrictEqual } from 'node:util'
 import {
   Anchor,
   Binding,
+  DIRECTORY_REVISION,
   DurableOwner,
   Endpoint,
   Graph,
@@ -18,7 +19,7 @@ import {
   isCoreBinding,
   pendingAnchors,
 } from './model'
-import { Workspace, reviewKey, checkGraph } from './storage'
+import { Workspace, reviewKey, checkGraph, normalizePath } from './storage'
 import { Document } from './document'
 import { Facts } from './facts'
 import { parseProse, slug } from './prose'
@@ -38,8 +39,15 @@ function cleanMeta(value: string | undefined, max: number, field: string) {
   return trimmed
 }
 
-export function verify(ws: Workspace, a: Anchor) {
+export function verify(ws: Workspace, a: Anchor): Document | undefined {
   if (a.status !== 'resolved') fail('needsReview', 'Confirm the anchor location first: ' + a.id)
+  if (a.binding.kind === 'directory') {
+    ws.currentDirectory(a.path)
+    return undefined
+  }
+  if (a.binding.kind === 'path') {
+    return ws.currentFile(a.path)
+  }
   const doc = ws.current(a.path, a.binding.revision)
   if (isCoreBinding(a.binding) && !isDeepStrictEqual(doc.bind(a.binding), a.binding))
     fail('invalidGraph', 'Binding does not match the file: ' + a.id)
@@ -52,13 +60,65 @@ export function endpoint(ws: Workspace, g: Graph, spec: Endpoint) {
     return a
   }
   if (!spec || !spec.selector) fail('badSelector', 'Expected anchor ID or path, revision and selector')
-  const doc = ws.current(spec.path, spec.revision)
+  const targetPath = normalizePath(spec.path)
+  if (spec.selector.kind === 'directory') {
+    const info = ws.currentDirectory(targetPath)
+    const resource = g.resources.find((r) => r.path === targetPath)
+    if (resource && resource.format !== 'directory')
+      fail('revisionMismatch', 'Path changed between file and directory. Index again: ' + targetPath)
+    if (!resource) g.resources.push(info)
+    const b: Binding = { kind: 'directory' }
+    const match = g.anchors.find(
+      (a) => a.path === targetPath && a.status === 'resolved' && shape(a.binding) === shape(b),
+    )
+    if (match) {
+      verify(ws, match)
+      return match
+    }
+    const a: Anchor = {
+      id: fresh('a'),
+      path: targetPath,
+      kind: 'directory',
+      label: targetPath + '/',
+      binding: b,
+      status: 'resolved',
+    }
+    g.anchors.push(a)
+    return a
+  }
+  if (spec.selector.kind === 'path') {
+    const doc = ws.currentFile(targetPath)
+    const resource = g.resources.find((r) => r.path === targetPath)
+    if (resource && resource.format === 'directory')
+      fail('revisionMismatch', 'Path changed between directory and file. Index again: ' + targetPath)
+    if (!resource) g.resources.push(doc.info)
+    const b: Binding = { kind: 'path' }
+    const match = g.anchors.find(
+      (a) => a.path === targetPath && a.status === 'resolved' && shape(a.binding) === shape(b),
+    )
+    if (match) {
+      verify(ws, match)
+      return match
+    }
+    const a: Anchor = {
+      id: fresh('a'),
+      path: targetPath,
+      kind: 'path',
+      label: targetPath,
+      binding: b,
+      status: 'resolved',
+    }
+    g.anchors.push(a)
+    return a
+  }
+  if (!spec.revision) fail('badSelector', 'Expected revision for ' + spec.selector.kind + ' selector')
+  const doc = ws.current(targetPath, spec.revision)
   const b = doc.bind(spec.selector)
-  const resource = g.resources.find((r) => r.path === spec.path)
+  const resource = g.resources.find((r) => r.path === targetPath)
   if (resource && resource.revision !== spec.revision) fail('revisionMismatch', 'Index the saved files first')
   if (!resource) g.resources.push(doc.info)
   const match = g.anchors.find(
-    (a) => a.path === spec.path && a.status === 'resolved' && shape(a.binding) === shape(b),
+    (a) => a.path === targetPath && a.status === 'resolved' && shape(a.binding) === shape(b),
   )
   if (match) {
     verify(ws, match)
@@ -66,9 +126,9 @@ export function endpoint(ws: Workspace, g: Graph, spec: Endpoint) {
   }
   const a: Anchor = {
     id: fresh('a'),
-    path: spec.path,
+    path: targetPath,
     kind: b.kind === 'text' ? 'selection' : b.kind === 'file' ? 'file' : 'region',
-    label: b.kind === 'text' ? shortLabel(b.exact) : b.kind === 'file' ? spec.path : shape(b),
+    label: b.kind === 'text' ? shortLabel(b.exact) : b.kind === 'file' ? targetPath : shape(b),
     binding: b,
     status: 'resolved',
   }
@@ -163,20 +223,31 @@ function expectToken(actual: string, wanted: string) {
   if (actual !== wanted)
     fail('revisionMismatch', 'Review changed. Reload the queue and inspect the latest version.')
 }
-function updateBinding(a: Anchor, doc: Document, b: Binding, replace: boolean) {
-  a.path = doc.path
+function updateBinding(a: Anchor, targetPath: string, b: Binding, replace: boolean) {
+  a.path = targetPath
   a.binding = b
   a.status = 'resolved'
   a.label =
     b.kind === 'text'
       ? shortLabel(b.exact)
-      : b.kind === 'file'
-        ? doc.path
-        : b.kind === 'rect'
-          ? shape(b)
-          : a.label || String(b.kind)
+      : b.kind === 'file' || b.kind === 'path'
+        ? targetPath
+        : b.kind === 'directory'
+          ? targetPath + '/'
+          : b.kind === 'rect'
+            ? shape(b)
+            : a.label || String(b.kind)
   if (replace) {
-    a.kind = b.kind === 'text' ? 'selection' : b.kind === 'file' ? 'file' : 'region'
+    a.kind =
+      b.kind === 'text'
+        ? 'selection'
+        : b.kind === 'file'
+          ? 'file'
+          : b.kind === 'path'
+            ? 'path'
+            : b.kind === 'directory'
+              ? 'directory'
+              : 'region'
     delete a.fingerprint
   }
   delete a.candidates
@@ -195,18 +266,46 @@ export function accept(
   if (typeof choice === 'number') {
     const c = a.candidates?.[choice]
     if (!c || !Number.isInteger(choice)) fail('badChoice', 'Unknown candidate')
-    const doc = ws.current(a.path, c.binding.revision)
-    if (isCoreBinding(c.binding) && !isDeepStrictEqual(doc.bind(c.binding), c.binding))
-      fail('invalidGraph', 'Invalid proposed location')
-    updateBinding(a, doc, c.binding, true)
+    const targetPath = c.path ?? a.path
+    if (c.binding.kind === 'directory') {
+      const info = ws.currentDirectory(targetPath)
+      if (!g.resources.some((r) => r.path === targetPath)) g.resources.push(info)
+      updateBinding(a, targetPath, c.binding, true)
+    } else if (c.binding.kind === 'path') {
+      const doc = ws.currentFile(targetPath)
+      if (!g.resources.some((r) => r.path === targetPath)) g.resources.push(doc.info)
+      updateBinding(a, targetPath, c.binding, true)
+    } else {
+      const doc = ws.current(targetPath, c.binding.revision)
+      if (isCoreBinding(c.binding) && !isDeepStrictEqual(doc.bind(c.binding), c.binding))
+        fail('invalidGraph', 'Invalid proposed location')
+      if (!g.resources.some((r) => r.path === targetPath)) g.resources.push(doc.info)
+      updateBinding(a, targetPath, c.binding, true)
+    }
   } else {
     if (!choice || typeof choice !== 'object' || !choice.selector)
       fail('badChoice', 'Provide a candidate or selector')
-    const doc = ws.current(choice.path, choice.revision)
-    const r = g.resources.find((r) => r.path === doc.path)
-    if (!r) g.resources.push(doc.info)
-    else if (r.revision !== doc.info.revision) fail('revisionMismatch', 'Index the saved files first')
-    updateBinding(a, doc, doc.bind(choice.selector), true)
+    const targetPath = normalizePath(choice.path)
+    if (choice.selector.kind === 'directory') {
+      const info = ws.currentDirectory(targetPath)
+      const r = g.resources.find((r) => r.path === targetPath)
+      if (!r) g.resources.push(info)
+      else if (r.format !== 'directory') fail('revisionMismatch', 'Index the saved files first')
+      updateBinding(a, targetPath, { kind: 'directory' }, true)
+    } else if (choice.selector.kind === 'path') {
+      const doc = ws.currentFile(targetPath)
+      const r = g.resources.find((r) => r.path === targetPath)
+      if (!r) g.resources.push(doc.info)
+      else if (r.format === 'directory') fail('revisionMismatch', 'Index the saved files first')
+      updateBinding(a, targetPath, { kind: 'path' }, true)
+    } else {
+      if (!choice.revision) fail('badChoice', 'Expected revision for ' + choice.selector.kind + ' selector')
+      const doc = ws.current(targetPath, choice.revision)
+      const r = g.resources.find((r) => r.path === doc.path)
+      if (!r) g.resources.push(doc.info)
+      else if (r.revision !== doc.info.revision) fail('revisionMismatch', 'Index the saved files first')
+      updateBinding(a, doc.path, doc.bind(choice.selector), true)
+    }
   }
   // Keep the reviewed ID if the replacement has an unpinned, generated twin.
   // Redirect generated edges as well, so a lookup by the new quote stays unique.
@@ -262,7 +361,8 @@ export function remove(g: Graph, id: string) {
   const attached = new Set(g.links.flatMap((e) => [e.source, e.target]))
   g.anchors = g.anchors.filter(
     (a) =>
-      attached.has(a.id) || (a.status === 'resolved' && !['selection', 'region', 'file'].includes(a.kind)),
+      attached.has(a.id) ||
+      (a.status === 'resolved' && !['selection', 'region', 'file', 'path', 'directory'].includes(a.kind)),
   )
   return l
 }
@@ -292,20 +392,44 @@ export function validateWorkspace(ws: Workspace, g: Graph) {
   checkGraph(g)
   if (g.policy && g.policy !== ws.policy())
     fail('revisionMismatch', 'Configuration or ignore rules changed. Index again.')
-  const docs = new Map(g.resources.map((r) => [r.path, ws.current(r.path, r.revision)]))
-  for (const r of g.resources)
-    if (docs.get(r.path)!.data.length !== r.size) fail('invalidGraph', 'Incorrect size for ' + r.path)
+  const docs = new Map<string, Document>()
+  const dirs = new Set<string>()
+  for (const r of g.resources) {
+    if (r.format === 'directory') {
+      ws.currentDirectory(r.path)
+      if (r.revision !== DIRECTORY_REVISION || r.size !== 0)
+        fail('invalidGraph', 'Invalid directory resource ' + r.path)
+      dirs.add(r.path)
+    } else {
+      const doc = ws.current(r.path, r.revision)
+      if (doc.data.length !== r.size) fail('invalidGraph', 'Incorrect size for ' + r.path)
+      docs.set(r.path, doc)
+    }
+  }
   if (g.policy) {
-    const current = ws.scan(new Set(docs.keys()), []).docs
-    if (current.size !== docs.size || [...current.keys()].some((p) => !docs.has(p)))
+    const scanned = ws.scan(new Set([...docs.keys(), ...dirs]), [])
+    if (
+      scanned.docs.size !== docs.size ||
+      [...scanned.docs.keys()].some((p) => !docs.has(p)) ||
+      [...dirs].some((p) => !scanned.dirs.has(p))
+    )
       fail('revisionMismatch', 'Workspace file list changed. Index again.')
   }
   for (const a of g.anchors) {
-    const doc = docs.get(a.path)
-    for (const b of [
-      ...(a.status === 'resolved' ? [a.binding] : []),
-      ...(a.candidates ?? []).map((c) => c.binding),
-    ]) {
+    const checks: { path: string; binding: Binding }[] = [
+      ...(a.status === 'resolved' ? [{ path: a.path, binding: a.binding }] : []),
+      ...(a.candidates ?? []).map((c) => ({ path: c.path ?? a.path, binding: c.binding })),
+    ]
+    for (const { path: targetPath, binding: b } of checks) {
+      if (b.kind === 'directory') {
+        if (!dirs.has(targetPath)) fail('invalidGraph', 'Invalid selection ' + a.id)
+        continue
+      }
+      const doc = docs.get(targetPath)
+      if (b.kind === 'path') {
+        if (!doc) fail('invalidGraph', 'Invalid selection ' + a.id)
+        continue
+      }
       if (!doc || doc.info.revision !== b.revision) fail('invalidGraph', 'Invalid selection ' + a.id)
       if (isCoreBinding(b) && !isDeepStrictEqual(doc.bind(b), b)) fail('invalidGraph', 'Invalid selection ' + a.id)
     }
@@ -355,11 +479,20 @@ export function merge(ws: Workspace, g: Graph, input: Graph) {
 export function locate(ws: Workspace, g: Graph, input: string): Endpoint {
   if (g.anchors.some((a) => a.id === input)) return input
   const i = input.indexOf('::'),
-    p = i === -1 ? input : input.slice(0, i)
-  const doc = ws.read(p)
+    p = normalizePath(i === -1 ? input : input.slice(0, i))
   const value = i === -1 ? '' : input.slice(i + 2)
+  const entryKind = ws.statKind(p)
+  if (entryKind === 'directory') {
+    if (i === -1 || value === 'dir' || value === 'directory')
+      return { path: p, revision: DIRECTORY_REVISION, selector: { kind: 'directory' } }
+    fail('badSelector', 'Directory locator supports path, path/, or path::dir')
+  }
+  if (value === 'dir' || value === 'directory')
+    fail('badSelector', 'Directory locator requires a directory: ' + p)
+  const doc = ws.read(p)
   let selector: Selector
   if (i === -1) selector = { kind: 'file' }
+  else if (value === 'path') selector = { kind: 'path' }
   else if (/^xywh=\d+,\d+,\d+,\d+$/.test(value)) {
     const [x, y, width, height] = value.slice(5).split(',').map(Number)
     selector = { kind: 'rect', x, y, width, height }
@@ -422,6 +555,7 @@ export function locate(ws: Workspace, g: Graph, input: string): Endpoint {
             a.status === 'resolved' &&
             a.kind === 'definition' &&
             a.label === text &&
+            a.binding.kind === 'text' &&
             a.binding.revision === doc.info.revision,
         )
         if (defs.length === 1) return defs[0].id
@@ -435,7 +569,12 @@ export function locate(ws: Workspace, g: Graph, input: string): Endpoint {
 export function resolveLocator(ws: Workspace, g: Graph, input: string) {
   const s = locate(ws, g, input)
   if (typeof s === 'string') return s
-  const binding = ws.current(s.path, s.revision).bind(s.selector)
+  const binding: Binding =
+    s.selector.kind === 'directory'
+      ? { kind: 'directory' }
+      : s.selector.kind === 'path'
+        ? { kind: 'path' }
+        : ws.current(s.path, s.revision!).bind(s.selector)
   const found = g.anchors.filter(
     (a) => a.path === s.path && a.status === 'resolved' && isDeepStrictEqual(binding, a.binding),
   )

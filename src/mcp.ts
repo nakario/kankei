@@ -70,6 +70,8 @@ export const MCP_TOOLS = [
             'request',
             'selection',
             'file',
+            'path',
+            'directory',
             'region',
           ],
         },
@@ -89,7 +91,7 @@ export const MCP_TOOLS = [
         locator: {
           type: 'string',
           description:
-            'Anchor ID, path, path::unique quote, path::L10-L20, path::#heading, path::bytes=start,end, or image.png::xywh=x,y,w,h. Omit to list all links.',
+            'Anchor ID, path, path::path (file existence), dir/ (directory), path::unique quote, path::L10-L20, path::#heading, path::bytes=start,end, or image.png::xywh=x,y,w,h. Omit to list all links.',
         },
         direction: {
           type: 'string',
@@ -104,14 +106,15 @@ export const MCP_TOOLS = [
   {
     name: 'create_link',
     description:
-      'Create a durable external link between two spans across files without modifying source files, and persist to .kankei/links.json.',
+      'Create a durable external link between two spans, files, or directories without modifying source files, and persist to .kankei/links.json.',
     inputSchema: {
       type: 'object',
       required: ['from', 'rel', 'to'],
       properties: {
         from: {
           type: 'string',
-          description: 'Source locator (anchor ID, path, path::unique quote, path::L10-L20, path::#heading, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
+          description:
+            'Source locator (anchor ID, path, path::path, dir/, path::unique quote, path::L10-L20, path::#heading, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
         },
         rel: {
           type: 'string',
@@ -119,7 +122,8 @@ export const MCP_TOOLS = [
         },
         to: {
           type: 'string',
-          description: 'Target locator (anchor ID, path, path::unique quote, path::L10-L20, path::#heading, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
+          description:
+            'Target locator (anchor ID, path, path::path, dir/, path::unique quote, path::L10-L20, path::#heading, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
         },
         owner: {
           type: 'string',
@@ -179,7 +183,8 @@ export const MCP_TOOLS = [
         },
         locator: {
           type: 'string',
-          description: 'Explicit replacement locator (path, path::quote, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
+          description:
+            'Explicit replacement locator (path, path::path, dir/, path::quote, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
         },
       },
       additionalProperties: false,
