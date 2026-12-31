@@ -3,7 +3,7 @@ const fs = require('node:fs'),
   path = require('node:path')
 const api = require('../dist/core.cjs')
 function fixture(t, files = {}) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'kankei-test-'))
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'kankei-test-')))
   t.after(() => fs.rmSync(root, { recursive: true, force: true }))
   const write = (p, contents) => {
     fs.mkdirSync(path.dirname(path.join(root, p)), { recursive: true })
