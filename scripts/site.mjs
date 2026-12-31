@@ -48,14 +48,6 @@ try {
   }
   const base = snapshot('base')
   assert.equal(base.links.length, 8)
-  for (const file of ['pricing.py', 'server.py']) {
-    const p = temp + '/' + file
-    fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('amount', 'order_amount'))
-  }
-  await api.indexWorkspace(ws)
-  const renamed = snapshot('renamed')
-  assert.equal(scenarios.renamed.definition, scenarios.base.definition)
-  assert.deepEqual(renamed.links.map((l) => l.id).sort(), base.links.map((l) => l.id).sort())
   fs.writeFileSync(
     temp + '/guide.md',
     fs
@@ -71,7 +63,15 @@ try {
   const decision = api.review(accepted).links.find((x) => x.link.rel === 'explains')
   assert(decision)
   await ws.update((g) => api.decide(ws, g, decision.link.id, decision.token, 'retire'))
-  snapshot('retired')
+  const retired = snapshot('retired')
+  for (const file of ['pricing.py', 'server.py']) {
+    const p = temp + '/' + file
+    fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('amount', 'order_amount'))
+  }
+  await api.indexWorkspace(ws)
+  const renamed = snapshot('renamed')
+  assert.equal(scenarios.renamed.definition, scenarios.base.definition)
+  assert.deepEqual(renamed.links.map((l) => l.id).sort(), retired.links.map((l) => l.id).sort())
   fs.writeFileSync(out + '/snapshots.js', 'window.KANKEI=' + JSON.stringify(scenarios) + ';\n')
 } finally {
   fs.rmSync(temp, { recursive: true, force: true })

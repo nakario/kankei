@@ -619,6 +619,7 @@ h2 {
   font-size: 1.05rem;
 }
 .workbench {
+  position: relative;
   border-radius: 16px;
   border: 1px solid #cedae2;
   overflow: hidden;
@@ -906,6 +907,91 @@ h2 {
   50% {
     box-shadow: 0 0 0 6px #d9770600;
   }
+}
+.demoCursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
+  will-change: transform, opacity;
+}
+.demoCursor.visible {
+  opacity: 1;
+}
+.demoCursor svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 3px 6px #0f172a45);
+  transition: transform 0.12s ease;
+}
+.demoCursor.clicking svg {
+  transform: scale(0.86);
+}
+.demoCursor .clickRing {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0;
+  transform: scale(0.35);
+}
+.demoCursor.clicking .clickRing {
+  animation: cursorRipple 0.36s ease-out;
+}
+@keyframes cursorRipple {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+.token.selecting {
+  background: #c8ddff;
+  box-shadow: 0 0 0 2px #c8ddff;
+  color: #143269;
+  border-bottom-color: transparent;
+}
+.token.editing {
+  background: #fff3c4;
+  box-shadow: 0 0 0 2px #f2c96b;
+  color: #142035;
+  border-bottom-color: transparent;
+}
+.editCaret {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  vertical-align: -0.18em;
+  margin-left: 1px;
+  background: #0d5e52;
+  animation: caretBlink 0.7s steps(1) infinite;
+}
+@keyframes caretBlink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+.tourAction:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 .tourPopover {
   position: fixed;
