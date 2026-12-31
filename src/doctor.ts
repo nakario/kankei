@@ -202,7 +202,7 @@ function findUnlinkedCandidates(root: string, linkedPaths: Set<string>, limit = 
 }
 
 export async function runDoctor(args: RunDoctorArgs = {}): Promise<DoctorReport> {
-  const scopeRaw = args.scope ?? 'global'
+  const scopeRaw = args.scope ?? 'local'
   if (scopeRaw !== 'global' && scopeRaw !== 'local') fail('usage', 'Expected --scope global or local')
   const scope: InstallScope = scopeRaw
   const root = path.resolve(args.root ?? '.')

@@ -1515,19 +1515,24 @@ export async function discoverLinkCandidates(
   // Detect installed AI coding agents so the CLI can encourage agent-assisted review & expansion.
   const platform = options.platform ?? process.platform
   const homeDir = options.homeDir ?? process.env.KANKEI_HOME ?? os.homedir()
-  const targets = inspectAllTargets('global', {
+  const installEnv = {
     homeDir,
     cwd: ws.root,
     platform,
     command: resolveCommandSpec(undefined, platform),
-  })
-  const detectedAgents: DetectedAgentSummary[] = targets
+  }
+  const localTargets = inspectAllTargets('local', installEnv)
+  const globalTargets = new Map(inspectAllTargets('global', installEnv).map((t) => [t.id, t]))
+  const detectedAgents: DetectedAgentSummary[] = localTargets
     .filter((t) => t.id !== 'git' && t.installed)
-    .map((t) => ({
-      id: t.id,
-      displayName: t.displayName,
-      configured: !!(t.mcp && t.skill),
-    }))
+    .map((t) => {
+      const g = globalTargets.get(t.id)
+      return {
+        id: t.id,
+        displayName: t.displayName,
+        configured: !!(t.mcp && t.skill) || !!(g?.mcp && g?.skill),
+      }
+    })
 
   return {
     mode: durableLinks.length === 0 ? 'starter' : 'expand',
