@@ -13,7 +13,7 @@ function quoteOf(a: Anchor) {
     return `rect(${a.binding.x},${a.binding.y},${a.binding.width}x${a.binding.height})`
   if (a.binding.kind === 'file') return '(whole file)'
   if (a.binding.kind === 'path') return '(file path)'
-  if (a.binding.kind === 'directory') return '(directory)'
+  if (a.binding.kind === 'directory') return a.binding.revision ? '(directory entries)' : '(directory)'
   return `${String(a.binding.kind)}: ${a.label}`
 }
 

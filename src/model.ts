@@ -18,20 +18,20 @@ export type AnchorKind =
   | 'region'
 export type Range = { kind: 'text'; start: number; end: number }
 export type Rect = { kind: 'rect'; x: number; y: number; width: number; height: number }
-export type Selector = Range | Rect | { kind: 'file' } | { kind: 'path' } | { kind: 'directory' }
+export type Selector = Range | Rect | { kind: 'file' } | { kind: 'path' } | { kind: 'directory'; entries?: boolean }
 export type TextBinding = Range & { revision: string; exact: string; prefix: string; suffix: string }
 export type FileBinding = { kind: 'file'; revision: string }
 export type RectBinding = Rect & { revision: string }
 export type PathBinding = { kind: 'path' }
-export type DirectoryBinding = { kind: 'directory' }
+export type DirectoryBinding = { kind: 'directory'; revision?: string }
 export type CoreBinding = TextBinding | FileBinding | RectBinding | PathBinding | DirectoryBinding
 // Unique-symbol brand keeps Binding a strict discriminated union for core kinds; at runtime kind is a validated string.
 declare const extensionBindingKind: unique symbol
 export type ExtensionBindingKind = typeof extensionBindingKind
 export type ExtensionBinding = { kind: ExtensionBindingKind; revision: string; [key: string]: unknown }
 export type Binding = CoreBinding | ExtensionBinding
-export const isExistenceBinding = (b: { kind: string | symbol }): b is PathBinding | DirectoryBinding =>
-  b.kind === 'path' || b.kind === 'directory'
+export const isExistenceBinding = (b: { kind: string | symbol; revision?: unknown }): b is PathBinding | DirectoryBinding =>
+  b.kind === 'path' || (b.kind === 'directory' && !b.revision)
 export const isCoreBinding = (b: { kind: string | symbol }): b is CoreBinding =>
   b.kind === 'text' || b.kind === 'file' || b.kind === 'rect' || b.kind === 'path' || b.kind === 'directory'
 export type Candidate = { path?: string; binding: Binding; reason: string }
@@ -111,7 +111,10 @@ export function shape(b: Selector | Binding): string {
   if (b.kind === 'rect') return 'r' + [b.x, b.y, b.width, b.height].join(',')
   if (b.kind === 'file') return 'f'
   if (b.kind === 'path') return 'p'
-  if (b.kind === 'directory') return 'd'
+  if (b.kind === 'directory') {
+    const tracked = ('entries' in b && !!b.entries) || ('revision' in b && !!b.revision)
+    return tracked ? 'de' : 'd'
+  }
   const rest = Object.fromEntries(Object.entries(b).filter(([k]) => k !== 'kind' && k !== 'revision'))
   return 'x:' + String(b.kind) + ':' + stableJson(rest)
 }

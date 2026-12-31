@@ -19,6 +19,7 @@ import {
 import { Document } from './document'
 import { Workspace, checkGraph } from './storage'
 import { discover, loadParseCache, saveParseCache } from './adapters'
+import { isStructuredFile, parseStructuredSections } from './structured'
 import {
   cleanupLegacyCache,
   hydrateGraph,
@@ -123,7 +124,30 @@ function relocateSelection(a: Anchor, doc: Document): Anchor {
     choices.length === 1 ? choices[0] : choices.length < 10 ? uniqueContext(old, choices) : undefined
   if (picked && a.status === 'resolved' && a.kind === 'selection') return { ...a, binding: picked.binding }
   if (choices.length) return pending(a, 'Confirm the intended occurrence', choices)
-  return pending(a, 'Original text no longer found', similarLines(doc, old))
+  const fallbackCandidates: Candidate[] = []
+  if (isStructuredFile(doc.path)) {
+    const keyMatch =
+      /^\s*"([^"]+)"\s*:/.exec(old.exact) ??
+      /^\s*\[\[?\s*([^\]#]+?)\s*\]?\]/.exec(old.exact) ??
+      /^\s*([A-Za-z0-9_.-]+)\s*[:=]/.exec(old.exact)
+    if (keyMatch) {
+      const targetKey = keyMatch[1].trim()
+      const sec = parseStructuredSections(doc).find((s) => s.key === targetKey || s.key.endsWith('.' + targetKey))
+      if (sec && Buffer.byteLength(sec.exact) <= 16384) {
+        try {
+          fallbackCandidates.push({
+            binding: doc.range(sec.start, sec.end),
+            reason: 'updated structured section "' + sec.key + '"',
+          })
+        } catch {}
+      }
+    }
+  }
+  for (const c of similarLines(doc, old)) {
+    if (fallbackCandidates.length >= 4) break
+    fallbackCandidates.push(c)
+  }
+  return pending(a, 'Original text no longer found', fallbackCandidates)
 }
 
 function proseBlockContext(b: TextBinding) {
@@ -340,7 +364,23 @@ async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Prom
   for (const a of g.anchors) {
     if (a.binding.kind !== 'directory' || !pinned.has(a.id)) continue
     if (dirs.has(a.path)) {
-      if (a.status === 'resolved') {
+      if (a.binding.revision) {
+        const current = ws.readDirectoryEntries(a.path)
+        if (a.status === 'resolved' && a.binding.revision === current.revision) {
+          anchors.push(a)
+        } else {
+          const issue = a.status === 'unresolved' ? 'Directory reappeared' : 'Directory entries changed'
+          anchors.push(
+            pending(a, issue, [
+              {
+                binding: { kind: 'directory', revision: current.revision },
+                reason: `updated directory entries (${current.entries.length} items)`,
+              },
+            ]),
+          )
+          changed.add(a.id)
+        }
+      } else if (a.status === 'resolved') {
         anchors.push(a)
       } else {
         anchors.push(pending(a, 'Directory reappeared', [{ binding: { kind: 'directory' }, reason: 'same path' }]))
@@ -350,9 +390,12 @@ async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Prom
       const dest = inferMovedDirectory(a.path, moved, allDirs)
       if (dest) {
         dirResources.set(dest, { path: dest, revision: DIRECTORY_REVISION, format: 'directory', size: 0 })
+        const movedBinding: Binding = a.binding.revision
+          ? { kind: 'directory', revision: ws.readDirectoryEntries(dest).revision }
+          : { kind: 'directory' }
         anchors.push(
           pending(a, 'Directory moved or renamed', [
-            { path: dest, binding: { kind: 'directory' }, reason: 'moved directory (matching files)' },
+            { path: dest, binding: movedBinding, reason: 'moved directory (matching files)' },
           ]),
         )
       } else {
@@ -427,8 +470,18 @@ async function reconcileLinkedFast(ws: Workspace, base: Graph): Promise<Graph | 
     const expectsFile = groupAnchors.some((a) => a.binding.kind !== 'directory')
     if (expectsDir && expectsFile) return undefined
     try {
-      if (expectsDir) dirs.set(p, ws.readDirectory(p))
-      else docs.set(p, ws.read(p))
+      if (expectsDir) {
+        dirs.set(p, ws.readDirectory(p))
+        for (const a of groupAnchors) {
+          if (a.binding.kind === 'directory' && a.binding.revision) {
+            if (a.status !== 'resolved' || ws.readDirectoryEntries(p).revision !== a.binding.revision) {
+              return undefined
+            }
+          }
+        }
+      } else {
+        docs.set(p, ws.read(p))
+      }
     } catch {
       // Missing or unreadable linked entry -> fall back to full scan for move detection.
       return undefined

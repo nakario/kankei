@@ -211,6 +211,36 @@ export class Workspace {
     if (!st.isDirectory()) fail('unsupportedFile', 'Expected a directory: ' + rel)
     return { path: rel, revision: DIRECTORY_REVISION, format: 'directory', size: 0 }
   }
+  readDirectoryEntries(rel: string): { entries: string[]; revision: string } {
+    const abs = this.absolute(rel)
+    const st = fs.lstatSync(abs)
+    if (!st.isDirectory()) fail('unsupportedFile', 'Expected a directory: ' + rel)
+    // Build ignore chain from workspace root down to this directory.
+    let chain = this.collectIgnoreChain('', [])
+    const segs = rel.split('/')
+    let prefix = ''
+    for (const seg of segs) {
+      prefix += seg + '/'
+      chain = this.collectIgnoreChain(prefix, chain)
+    }
+    const entries: string[] = []
+    for (const entry of fs
+      .readdirSync(abs, { withFileTypes: true })
+      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+      if (entry.name.startsWith('.') || excluded.has(entry.name) || entry.isSymbolicLink()) continue
+      const isDir = entry.isDirectory()
+      if (!isDir && !entry.isFile()) continue
+      const childRel = rel + '/' + entry.name
+      if (this.isIgnored(childRel, isDir, chain)) continue
+      try {
+        assertPath(childRel)
+      } catch {
+        continue
+      }
+      entries.push(isDir ? entry.name + '/' : entry.name)
+    }
+    return { entries, revision: hash('directory-entries\n' + entries.join('\n')) }
+  }
   currentFile(rel: string) {
     try {
       return this.read(rel)

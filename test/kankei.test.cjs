@@ -1948,6 +1948,217 @@ test('CLI links and MCP list_links exclude syntax and lsp code-to-code links by 
   assert(mcpLocatorAll.some((x) => x.link.owner === 'lsp'))
 })
 
+test('structured manifest sections (JSON/YAML/TOML) bind whole blocks, detect edits, and propose updated section candidates', async (t) => {
+  const api = require('../dist/core.cjs')
+  const f = fixture(t, {
+    'README.md':
+      '# App\n\n## Development\n\n```sh\nnpm test\nnpm run lint\nnpm run format:check\nnpm run build\n```\n\n## Action\n\nPass `fail-on-drift` to the workflow.\n\n## Crate\n\nUses `serde`.\n',
+    'package.json': JSON.stringify(
+      {
+        name: 'demo',
+        version: '1.0.0',
+        scripts: {
+          dev: 'vite',
+          test: 'vitest run',
+          lint: 'eslint .',
+          'format:check': 'prettier --check .',
+          build: 'vite build',
+        },
+        dependencies: { react: '19.0.0' },
+      },
+      null,
+      2,
+    ),
+    'action.yml': 'name: Demo\ninputs:\n  fail-on-drift:\n    default: "false"\nruns:\n  using: node20\n',
+    'Cargo.toml': '[package]\nname = "demo"\nversion = "0.1.0"\n\n[dependencies]\nserde = "1.0"\n',
+  })
+
+  assert.equal(runCli(f.root, ['init']).status, 0)
+
+  // Link to JSON, YAML, and TOML sections using bare section names and #section syntax.
+  assert.equal(runCli(f.root, ['link', 'README.md::#development', 'specifies', 'package.json::scripts']).status, 0)
+  assert.equal(runCli(f.root, ['link', 'README.md::#action', 'explains', 'action.yml::#inputs']).status, 0)
+  assert.equal(runCli(f.root, ['link', 'README.md::#crate', 'explains', 'Cargo.toml::dependencies']).status, 0)
+  assert.equal(runCli(f.root, ['check', '--strict']).status, 0)
+
+  // MCP find_anchors surfaces structured section locators for package.json.
+  const sections = await api.callMcpTool(f.ws, 'find_anchors', { path: 'package.json' })
+  assert(sections.some((s) => s.locator === 'package.json::scripts'))
+
+  // Editing an unrelated section in package.json (dependencies) produces zero drift.
+  f.write(
+    'package.json',
+    JSON.stringify(
+      {
+        name: 'demo',
+        version: '1.0.0',
+        scripts: {
+          dev: 'vite',
+          test: 'vitest run',
+          lint: 'eslint .',
+          'format:check': 'prettier --check .',
+          build: 'vite build',
+        },
+        dependencies: { react: '19.1.0' },
+      },
+      null,
+      2,
+    ),
+  )
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+
+  // Adding a script inside package.json::scripts triggers drift and proposes the updated scripts block as candidate 1.
+  f.write(
+    'package.json',
+    JSON.stringify(
+      {
+        name: 'demo',
+        version: '1.0.0',
+        scripts: {
+          dev: 'vite',
+          test: 'vitest run',
+          lint: 'eslint .',
+          'format:check': 'prettier --check .',
+          build: 'vite build',
+          typecheck: 'tsc --noEmit',
+        },
+        dependencies: { react: '19.1.0' },
+      },
+      null,
+      2,
+    ),
+  )
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 2)
+  assert.equal(runCli(f.root, ['index']).status, 0)
+  const q1 = JSON.parse(runCli(f.root, ['review', '--json']).stdout)
+  assert.equal(q1.anchors.length, 1)
+  assert(q1.anchors[0].anchor.candidates[0].reason.includes('updated structured section "scripts"'))
+  assert(q1.anchors[0].anchor.candidates[0].binding.exact.includes('"typecheck"'))
+
+  // Accept candidate 1 and confirm the link -> back to zero drift.
+  assert.equal(runCli(f.root, ['accept', q1.anchors[0].anchor.id, q1.anchors[0].token, '1']).status, 0)
+  const q2 = JSON.parse(runCli(f.root, ['review', '--json']).stdout)
+  assert.equal(runCli(f.root, ['confirm', q2.links[0].link.id, q2.links[0].token, '--note', 'Updated scripts']).status, 0)
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+})
+
+test('directory entry-list anchors (dir::entries / dir/*) drift on added/removed files while dir/ remains existence-only', async (t) => {
+  const f = fixture(t, {
+    'README.md': '# Demo\n\n## Examples\n\nSee `examples/` for sample programs.\n\n## Layout\n\nDirectory `examples/` holds samples.\n',
+    'examples/01-hello.ope': '1 ! 72\n',
+    'examples/02-echo.ope': '0 ? 1\n',
+  })
+
+  assert.equal(runCli(f.root, ['init']).status, 0)
+  // Coexistence: `examples/*` (entry-list) and `examples/` (existence-only) can both exist in the same graph.
+  assert.equal(runCli(f.root, ['link', 'README.md::#examples', 'explains', 'examples/*']).status, 0)
+  assert.equal(runCli(f.root, ['link', 'README.md::#layout', 'explains', 'examples/']).status, 0)
+  assert.equal(runCli(f.root, ['check', '--strict']).status, 0)
+
+  // Editing file contents inside examples/ must NOT drift either examples/* or examples/.
+  f.write('examples/01-hello.ope', '1 ! 72, 105\n')
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+
+  // Adding a file inside examples/ MUST drift examples/* (both --fast and full) while leaving examples/ resolved.
+  f.write('examples/03-new.ope', '42\n')
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 2)
+  assert.equal(runCli(f.root, ['index']).status, 0)
+  const q1 = JSON.parse(runCli(f.root, ['review', '--json']).stdout)
+  assert.equal(q1.anchors.length, 1)
+  assert.equal(q1.anchors[0].anchor.path, 'examples')
+  assert.equal(q1.anchors[0].anchor.issue, 'Directory entries changed')
+  assert.equal(q1.links.length, 1)
+  assert.equal(q1.links[0].source.label, 'Examples')
+
+  // Accept updated entries and confirm -> zero drift.
+  assert.equal(runCli(f.root, ['accept', q1.anchors[0].anchor.id, q1.anchors[0].token, '1']).status, 0)
+  const q2 = JSON.parse(runCli(f.root, ['review', '--json']).stdout)
+  assert.equal(runCli(f.root, ['confirm', q2.links[0].link.id, q2.links[0].token, '--note', 'Added 03-new.ope']).status, 0)
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+
+  // Deleting a file also triggers drift.
+  fs.unlinkSync(path.join(f.root, 'examples/02-echo.ope'))
+  assert.equal(runCli(f.root, ['check', '--strict']).status, 2)
+})
+
+test('kankei discover matches npm scripts to package.json::scripts and doc file catalogs to dir::entries and custom-extension files', async (t) => {
+  const f = fixture(t, {
+    'README.md': [
+      '# Opelang',
+      '',
+      '## Example programs',
+      '',
+      'The `examples` directory includes commented programs:',
+      '',
+      '| # | File |',
+      '| - | ---- |',
+      '| 1 | `01-variables.ope` |',
+      '| 2 | `02-swap.ope` |',
+      '| 3 | `echo.ope` |',
+      '',
+      '```sh',
+      'npm run ope -- examples/01-variables.ope',
+      '```',
+      '',
+      '## Development',
+      '',
+      '```sh',
+      'npm run dev',
+      'npm test',
+      'npm run lint',
+      'npm run format:check',
+      'npm run build',
+      '```',
+      '',
+    ].join('\n'),
+    'package.json': JSON.stringify(
+      {
+        name: 'opelang',
+        scripts: {
+          dev: 'vite',
+          build: 'vite build',
+          ope: 'node dist/cli.js',
+          test: 'vitest run',
+          lint: 'eslint .',
+          'format:check': 'prettier --check .',
+        },
+      },
+      null,
+      2,
+    ),
+    'examples/01-variables.ope': 'x = 1\n',
+    'examples/02-swap.ope': 'a = 1\n',
+    'examples/echo.ope': '0 ? 1\n',
+  })
+
+  const os = require('node:os')
+  const fakeHome = fs.mkdtempSync(path.join(os.tmpdir(), 'kankei-discover-home2-'))
+  t.after(() => fs.rmSync(fakeHome, { recursive: true, force: true }))
+  const env = { ...process.env, HOME: fakeHome, KANKEI_HOME: fakeHome }
+
+  assert.equal(runCli(f.root, ['init']).status, 0)
+
+  const res = runCliWithEnv(f.root, ['discover', '--no-git', '--limit', '8', '--json'], env)
+  assert.equal(res.status, 0, res.stderr)
+  const report = JSON.parse(res.stdout)
+
+  const scriptsCand = report.candidates.find((c) => c.to === 'package.json::scripts')
+  assert(scriptsCand, `Expected package.json::scripts candidate, got: ${JSON.stringify(report.candidates)}`)
+  assert.equal(scriptsCand.from, 'README.md::#development')
+  assert(scriptsCand.reasons.some((r) => r.includes('format:check') && r.includes('lint')))
+
+  const dirCand = report.candidates.find((c) => c.to === 'examples::entries')
+  assert(dirCand, `Expected examples::entries candidate, got: ${JSON.stringify(report.candidates)}`)
+  assert.equal(dirCand.from, 'README.md::#example-programs')
+
+  // Scoped --path examples surfaces individual custom-extension .ope files as well.
+  const scoped = JSON.parse(runCliWithEnv(f.root, ['discover', '--no-git', '--path', 'examples', '--limit', '8', '--json'], env).stdout)
+  assert(scoped.candidates.some((c) => c.to === 'examples/01-variables.ope'))
+  assert(scoped.candidates.some((c) => c.to === 'examples/02-swap.ope'))
+  assert(scoped.candidates.some((c) => c.to === 'examples/echo.ope'))
+})
+
+
 
 
 
