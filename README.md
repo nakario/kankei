@@ -140,7 +140,7 @@ kankei install
 Supported targets: **Claude Code** (`claude`), **Codex CLI** (`codex`), **Cursor** (`cursor`), **Gemini CLI** (`gemini`), **Antigravity** (`antigravity`), plus an optional **Git `pre-commit` hook** (`--git-hook` / `--target git`).
 
 - **Automatic end-of-turn drift check (default `--hook stop`)**: Runs `kankei hook` when an agent finishes a turn. In repositories without `.kankei/links.json`, it exits silently with zero overhead. If unreviewed drift remains in a Kankei-enabled repo, it feeds a concise summary back to the agent once (with built-in infinite-loop guards) so the agent updates docs and resolves drift before handing off.
-- **Global by default (`--scope global`)**: Install once and every repository with `.kankei/links.json` is automatically covered. Pass `--scope local` to write shareable project-level configs instead.
+- **Project-local by default (`--scope local`)**: Writes shareable project-level configs (`.mcp.json`, `.codex/config.toml`, `.cursor/mcp.json`, `.gemini/settings.json`, `.agents/plugins/kankei/`) so Kankei never interferes with unrelated repositories. Pass `--scope global` to install once across your machine (all global hooks, skills, and MCP tools stay dormant in repositories without `.kankei/links.json`).
 
 Common agent setup and maintenance commands:
 

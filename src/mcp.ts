@@ -12,7 +12,7 @@ import {
   review,
 } from './actions'
 import { ensureSyncedIndex, indexWorkspace, reconcileWorkspace } from './relocate'
-import { writeLinkbase } from './linkbase'
+import { listLinkbaseFiles, writeLinkbase } from './linkbase'
 import { renderMarkdownReport } from './report'
 import { discoverLinkCandidates } from './discover'
 
@@ -267,13 +267,31 @@ async function ensureIndexed(ws: Workspace): Promise<Graph> {
   return ensureSyncedIndex(ws)
 }
 
+const NOT_INITIALIZED_MESSAGE =
+  'Kankei is not initialized in this workspace (.kankei/links.json not found). Run `kankei init` to enable.'
+
+function isInitializedWorkspace(ws: Workspace): boolean {
+  return listLinkbaseFiles(ws).length > 0
+}
+
+function requireInitialized(ws: Workspace) {
+  if (!isInitializedWorkspace(ws)) fail('notInitialized', NOT_INITIALIZED_MESSAGE)
+}
+
 export async function callMcpTool(ws: Workspace, name: string, args: Record<string, any>) {
   switch (name) {
     case 'index_workspace': {
+      requireInitialized(ws)
       const g = await indexWorkspace(ws)
       return { ...stats(g), diagnostics: g.diagnostics }
     }
     case 'check_drift': {
+      if (!isInitializedWorkspace(ws)) {
+        if (args.format === 'markdown') {
+          return { initialized: false, drifted: false, message: NOT_INITIALIZED_MESSAGE, markdown: NOT_INITIALIZED_MESSAGE + '\n' }
+        }
+        return { initialized: false, drifted: false, message: NOT_INITIALIZED_MESSAGE }
+      }
       const g = args.fast ? await reconcileWorkspace(ws, { fast: true }) : await indexWorkspace(ws)
       const s = stats(g)
       const q = review(g)
@@ -284,6 +302,9 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
       return { drifted, summary: s, review: q, diagnostics: g.diagnostics }
     }
     case 'find_anchors': {
+      if (!isInitializedWorkspace(ws)) {
+        return { initialized: false, anchors: [], message: NOT_INITIALIZED_MESSAGE }
+      }
       const g = await ensureIndexed(ws)
       if (args.byte !== undefined) {
         if (!Number.isSafeInteger(args.byte) || args.byte < 0) fail('badParams', 'Invalid byte offset')
@@ -305,6 +326,9 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
         .slice(0, limit)
     }
     case 'list_links': {
+      if (!isInitializedWorkspace(ws)) {
+        return { initialized: false, links: [], message: NOT_INITIALIZED_MESSAGE }
+      }
       const g = await ensureIndexed(ws)
       const keep = (l: Link) => !!args.includeCodeLinks || !isLspOrSyntax(l)
       if (args.locator) {
@@ -321,6 +345,7 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
         }))
     }
     case 'create_link': {
+      requireInitialized(ws)
       await ensureIndexed(ws)
       const owner: DurableOwner = args.owner === 'human' ? 'human' : 'agent'
       let createdId = ''
@@ -339,16 +364,21 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
       return link
     }
     case 'remove_link': {
+      requireInitialized(ws)
       await ensureIndexed(ws)
       const removed = await ws.update((g) => remove(g, requireStr(args.id, 'id')))
       writeLinkbase(ws, ws.load())
       return removed
     }
     case 'list_reviews': {
+      if (!isInitializedWorkspace(ws)) {
+        return { initialized: false, anchors: [], links: [], message: NOT_INITIALIZED_MESSAGE }
+      }
       const g = await indexWorkspace(ws)
       return review(g)
     }
     case 'accept_anchor': {
+      requireInitialized(ws)
       const id = requireStr(args.id, 'id')
       const token = requireStr(args.token, 'token')
       const hasIdx = args.candidateIndex !== undefined
@@ -363,6 +393,7 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
       return updated
     }
     case 'decide_link': {
+      requireInitialized(ws)
       const id = requireStr(args.id, 'id')
       const token = requireStr(args.token, 'token')
       const decision = args.decision
@@ -378,10 +409,14 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
       return updated
     }
     case 'sync_links': {
+      requireInitialized(ws)
       const g = await indexWorkspace(ws, { syncLinkbase: true })
       return { synced: true, ...stats(g), diagnostics: g.diagnostics }
     }
     case 'discover_links': {
+      if (!isInitializedWorkspace(ws)) {
+        return { initialized: false, candidates: [], message: NOT_INITIALIZED_MESSAGE }
+      }
       const limit = args.limit !== undefined ? Number(args.limit) : undefined
       if (limit !== undefined && (!Number.isInteger(limit) || limit < 1 || limit > 50))
         fail('badParams', 'limit must be an integer between 1 and 50')

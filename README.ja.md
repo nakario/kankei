@@ -140,7 +140,7 @@ kankei install
 対応対象: **Claude Code**（`claude`）、**Codex CLI**（`codex`）、**Cursor**（`cursor`）、**Gemini CLI**（`gemini`）、**Antigravity**（`antigravity`）、および任意の **Git `pre-commit` フック**（`--git-hook` / `--target git`）。
 
 - **ターン終了時の自動ドリフト検査（デフォルト `--hook stop`）**: エージェントのターン終了時に `kankei hook` が自動実行されます。`.kankei/links.json` が無いリポジトリでは即座に無音終了するため他プロジェクトに影響しません。未解消のドリフトが残っている場合のみ、無限ループ防止ガード付きで 1 回だけエージェントへ差し戻し、ドキュメント更新やドリフト解消を促します。
-- **デフォルトはグローバル設定（`--scope global`）**: 一度導入すれば、`.kankei/links.json` を持つすべてのリポジトリで自動的に機能します。チーム共有用にリポジトリ内へ設定を置きたい場合は `--scope local` を指定します。
+- **デフォルトはプロジェクトローカル設定（`--scope local`）**: リポジトリ内に共有可能な設定（`.mcp.json`、`.codex/config.toml`、`.cursor/mcp.json`、`.gemini/settings.json`、`.agents/plugins/kankei/`）を書き出すため、Kankei 未導入の他プロジェクトに影響しません。マシン全体で一括利用したい場合は `--scope global` を指定できます（グローバル導入時も、`.kankei/links.json` が無いリポジトリではフック・スキル・MCP すべてが休眠し、副作用を起こしません）。
 
 よく使う設定・運用コマンド：
 

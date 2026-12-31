@@ -147,6 +147,9 @@ test('MCP stdio server handles initialize, tools/list, create_link, drift detect
   const rpcMsg = (id, method, params) => JSON.stringify({ jsonrpc: '2.0', id, method, params })
   const callTool = (id, name, args = {}) => rpcMsg(id, 'tools/call', { name, arguments: args })
 
+  // Initialize the workspace before running MCP tools.
+  assert.equal(runCli(f.root, ['init']).status, 0)
+
   // Session 1: initialize, list tools, index, and create link via agent.
   const s1Input =
     [
@@ -623,7 +626,11 @@ test('kankei install / uninstall manages MCP, skills, permissions, and Stop/Post
   const env = { KANKEI_HOME: home }
 
   // 1. Auto-detect should discover installed agents (claude, codex, cursor, antigravity) without touching git.
-  const first = runCliWithEnv(repo, ['install', '--target', 'auto', '--command', 'kankei', '--yes', '--json'], env)
+  const first = runCliWithEnv(
+    repo,
+    ['install', '--scope', 'global', '--target', 'auto', '--command', 'kankei', '--yes', '--json'],
+    env,
+  )
   assert.equal(first.status, 0, first.stderr)
   const firstOut = JSON.parse(first.stdout)
   assert.equal(firstOut.scope, 'global')
@@ -632,7 +639,11 @@ test('kankei install / uninstall manages MCP, skills, permissions, and Stop/Post
   assert.deepEqual(installedIds, ['antigravity', 'claude', 'codex', 'cursor'])
 
   // Also install gemini explicitly.
-  const gem = runCliWithEnv(repo, ['install', '--target', 'gemini', '--command', 'kankei', '--yes', '--json'], env)
+  const gem = runCliWithEnv(
+    repo,
+    ['install', '--scope', 'global', '--target', 'gemini', '--command', 'kankei', '--yes', '--json'],
+    env,
+  )
   assert.equal(gem.status, 0, gem.stderr)
 
   // Verify Claude Code config + sibling preservation.
@@ -673,7 +684,7 @@ test('kankei install / uninstall manages MCP, skills, permissions, and Stop/Post
   // 2. Idempotent re-run reports every file as unchanged.
   const second = runCliWithEnv(
     repo,
-    ['install', '--target', 'claude,codex,cursor,gemini,antigravity', '--command', 'kankei', '--yes', '--json'],
+    ['install', '--scope', 'global', '--target', 'claude,codex,cursor,gemini,antigravity', '--command', 'kankei', '--yes', '--json'],
     env,
   )
   assert.equal(second.status, 0, second.stderr)
@@ -685,7 +696,7 @@ test('kankei install / uninstall manages MCP, skills, permissions, and Stop/Post
 
   // 3. Switching hook mode to `both` then `none` cleans up Kankei hooks while preserving sibling hooks.
   assert.equal(
-    runCliWithEnv(repo, ['install', '--target', 'claude', '--hook', 'both', '--command', 'kankei', '--yes'], env).status,
+    runCliWithEnv(repo, ['install', '--scope', 'global', '--target', 'claude', '--hook', 'both', '--command', 'kankei', '--yes'], env).status,
     0,
   )
   assert.equal(
@@ -693,7 +704,7 @@ test('kankei install / uninstall manages MCP, skills, permissions, and Stop/Post
     1,
   )
   assert.equal(
-    runCliWithEnv(repo, ['install', '--target', 'claude', '--hook', 'none', '--command', 'kankei', '--yes'], env).status,
+    runCliWithEnv(repo, ['install', '--scope', 'global', '--target', 'claude', '--hook', 'none', '--command', 'kankei', '--yes'], env).status,
     0,
   )
   const claudeAfterNone = JSON.parse(fs.readFileSync(path.join(home, '.claude', 'settings.json'), 'utf8'))
@@ -740,28 +751,86 @@ test('kankei install --scope local --git-hook and --print-config work cleanly wi
   assert(printed.stdout.includes('.mcp.json'))
   assert(!fs.existsSync(path.join(repo, '.mcp.json')))
 
-  // Local install with --git-hook.
+  // Local install is the default scope (no --scope flag needed), supports Codex & Antigravity local MCP, and preserves existing pre-commit hooks.
   const res = runCliWithEnv(
     repo,
-    ['install', '--scope', 'local', '--target', 'claude,cursor,antigravity', '--git-hook', '--command', 'kankei', '--yes', '--json'],
+    ['install', '--target', 'claude,codex,cursor,antigravity', '--git-hook', '--command', 'kankei', '--yes', '--json'],
     env,
   )
   assert.equal(res.status, 0, res.stderr)
+  const parsedRes = JSON.parse(res.stdout)
+  assert.equal(parsedRes.scope, 'local')
   assert(fs.existsSync(path.join(repo, '.mcp.json')))
+  assert(fs.existsSync(path.join(repo, '.codex', 'config.toml')))
+  assert(fs.readFileSync(path.join(repo, '.codex', 'config.toml'), 'utf8').includes('[mcp_servers.kankei]'))
+  assert(fs.existsSync(path.join(repo, '.codex', 'hooks.json')))
   assert(fs.existsSync(path.join(repo, '.cursor', 'rules', 'kankei.mdc')))
-  assert(fs.existsSync(path.join(repo, '.agents', 'hooks.json')))
-  assert(fs.existsSync(path.join(repo, '.agents', 'skills', 'kankei', 'SKILL.md')))
+  assert(fs.existsSync(path.join(repo, '.agents', 'plugins', 'kankei', 'plugin.json')))
+  assert(fs.existsSync(path.join(repo, '.agents', 'plugins', 'kankei', 'mcp_config.json')))
+  assert(fs.existsSync(path.join(repo, '.agents', 'plugins', 'kankei', 'hooks.json')))
+  assert(fs.existsSync(path.join(repo, '.agents', 'plugins', 'kankei', 'skills', 'kankei', 'SKILL.md')))
   const hookBody = fs.readFileSync(preCommit, 'utf8')
   assert(hookBody.includes('echo existing-check'))
   assert(hookBody.includes('kankei check --strict'))
 
-  // Uninstall removes Kankei block but keeps existing pre-commit hook intact.
-  const un = runCliWithEnv(repo, ['uninstall', '--scope', 'local', '--target', 'claude,cursor,antigravity,git', '--json'], env)
+  // Uninstall removes Kankei block and local configs cleanly while keeping existing pre-commit hook intact.
+  const un = runCliWithEnv(repo, ['uninstall', '--target', 'claude,codex,cursor,antigravity,git', '--json'], env)
   assert.equal(un.status, 0, un.stderr)
   const hookAfter = fs.readFileSync(preCommit, 'utf8')
   assert(hookAfter.includes('echo existing-check'))
   assert(!hookAfter.includes('kankei check --strict'))
+  assert(!fs.existsSync(path.join(repo, '.codex', 'config.toml')))
   assert(!fs.existsSync(path.join(repo, '.cursor', 'rules', 'kankei.mdc')))
+  assert(!fs.existsSync(path.join(repo, '.agents', 'plugins', 'kankei', 'mcp_config.json')))
+})
+
+test('MCP tools stay dormant without creating .kankei/ in uninitialized workspaces', async (t) => {
+  const { callMcpTool } = require('../dist/core.cjs')
+  const f = fixture(t, {
+    'docs/guide.md': '# Guide\n\nTotal sums all item prices.\n',
+    'src/calc.py': 'def total(items):\n    return sum(items)\n',
+  })
+
+  // Read-only MCP tools return initialized: false without side effects.
+  const drift = await callMcpTool(f.ws, 'check_drift', {})
+  assert.equal(drift.initialized, false)
+  assert.equal(drift.drifted, false)
+  const driftMd = await callMcpTool(f.ws, 'check_drift', { format: 'markdown' })
+  assert.equal(driftMd.initialized, false)
+  assert.equal(driftMd.drifted, false)
+  assert(typeof driftMd.markdown === 'string')
+  const anchors = await callMcpTool(f.ws, 'find_anchors', { query: 'total' })
+  assert.equal(anchors.initialized, false)
+  assert.deepEqual(anchors.anchors, [])
+  const links = await callMcpTool(f.ws, 'list_links', {})
+  assert.equal(links.initialized, false)
+  assert.deepEqual(links.links, [])
+  const reviews = await callMcpTool(f.ws, 'list_reviews', {})
+  assert.equal(reviews.initialized, false)
+  assert.deepEqual(reviews.anchors, [])
+  assert.deepEqual(reviews.links, [])
+  const discovered = await callMcpTool(f.ws, 'discover_links', {})
+  assert.equal(discovered.initialized, false)
+  assert.deepEqual(discovered.candidates, [])
+
+  // Mutating MCP tools fail with notInitialized.
+  for (const [tool, args] of [
+    ['index_workspace', {}],
+    ['sync_links', {}],
+    ['create_link', { from: 'docs/guide.md', rel: 'explains', to: 'src/calc.py' }],
+    ['remove_link', { id: 'l_none' }],
+    ['accept_anchor', { id: 'a_none', token: 't', candidateIndex: 0 }],
+    ['decide_link', { id: 'l_none', token: 't', decision: 'confirm' }],
+  ]) {
+    await assert.rejects(
+      () => callMcpTool(f.ws, tool, args),
+      (err) => err && err.code === 'notInitialized',
+      `Expected notInitialized error for ${tool}`,
+    )
+  }
+
+  // Crucially, none of the calls above should have created .kankei/ in the uninitialized workspace.
+  assert.equal(fs.existsSync(path.join(f.root, '.kankei')), false)
 })
 
 test('kankei hook stays silent outside Kankei repos, reports drift in each agent JSON contract, and enforces loop guards', (t) => {

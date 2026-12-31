@@ -3,15 +3,15 @@
   "resources": [
     {
       "path": "README.ja.md",
-      "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+      "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
       "format": "markdown",
-      "size": 18196
+      "size": 18490
     },
     {
       "path": "README.md",
-      "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+      "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
       "format": "markdown",
-      "size": 15041
+      "size": 15252
     },
     {
       "path": "SECURITY.md",
@@ -51,9 +51,9 @@
     },
     {
       "path": "skills/kankei/SKILL.md",
-      "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
+      "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
       "format": "markdown",
-      "size": 3178
+      "size": 3521
     },
     {
       "path": "src/code.ts",
@@ -63,15 +63,15 @@
     },
     {
       "path": "src/discover.ts",
-      "revision": "sha256:c9c3e28c3dc8980d6fd8e784df2d97f5bf96330f6143c69cdb86c53b72784e20",
+      "revision": "sha256:1fe113de848b2460eefe65b8f41ade4f332014ad157854836d5a49f19a578a4e",
       "format": "typescript",
-      "size": 52137
+      "size": 52366
     },
     {
       "path": "src/doctor.ts",
-      "revision": "sha256:25325eff92e73f02031f46884dd7649345dcfdbf4c6b44e1f7b82c35e008ef35",
+      "revision": "sha256:24d43e7d560aed46a288fe222aa34e7212200710c6965f61da89271557a3b663",
       "format": "typescript",
-      "size": 12957
+      "size": 12956
     },
     {
       "path": "src/document.ts",
@@ -87,9 +87,9 @@
     },
     {
       "path": "src/install.ts",
-      "revision": "sha256:014108a46551125f4784bd63096bb7f915f6c112fb0f4d8693cf6bee520a8e86",
+      "revision": "sha256:012b25cdb93c48acf68f8598a187f681fb0de0230f5f9094b5c8d805a4d94d99",
       "format": "typescript",
-      "size": 56651
+      "size": 60366
     },
     {
       "path": "src/linkbase.ts",
@@ -99,9 +99,9 @@
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:a8a8e6b55229a7df3c5c0f3451f63c0d9c8b0f1ea3d617ca7ee3eefbb260beea",
+      "revision": "sha256:d2026160d5764c8a05a50740df82dd90f4f33625e41aaff8cc9a1a087126ddf4",
       "format": "typescript",
-      "size": 17749
+      "size": 19187
     },
     {
       "path": "src/relocate.ts",
@@ -123,9 +123,9 @@
     },
     {
       "path": "test/kankei.test.cjs",
-      "revision": "sha256:01851fe6cb3e1437897f77c53220cc173ec6e1e77851a0854a7c644266bd7b45",
+      "revision": "sha256:2f89a0efbeb1e96ad24af9c7eb56c2aa040969dbfddef0c87d73228c1e25c20e",
       "format": "javascript",
-      "size": 86314
+      "size": 89518
     }
   ],
   "anchors": [
@@ -137,14 +137,14 @@
       "label": "AI コーディングエージェント連携",
       "binding": {
         "kind": "text",
-        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
         "start": 8217,
         "end": 8262,
         "exact": "AI コーディングエージェント連携",
         "prefix": "txt` の確認リストが双方向に繋がっている様子を確認できます。\n\n---\n\n## ",
         "suffix": "\n\n次の 1 コマンドで、環境内にあるコーディングエージェントへ MCP サ"
       },
-      "fingerprint": "sha256:aee8426dacfacd87d6498281283f399b4cb662e1eb3f3dcb77c858f981c768f3"
+      "fingerprint": "sha256:a4aa6dccb8cfc7fa3d77a308db9d7520ebdee28fb1d4532284d7383f233bf5d3"
     },
     {
       "id": "a_b34e841e-f8ec-4a9f-bed3-92bb81943672",
@@ -154,9 +154,9 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
-        "start": 11995,
-        "end": 12008,
+        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
+        "start": 12289,
+        "end": 12302,
         "exact": "GitHub Action",
         "prefix": "| `sync_links` | 自動追従した永続リンクを `.kankei/links.json` へ反映 |\n\n---\n\n## ",
         "suffix": "\n\n`.github/workflows/kankei.yml` を追加すると、Pull Request ごとに `.kankei/links.json"
@@ -171,9 +171,9 @@
       "label": "リポジトリに作成されるファイル",
       "binding": {
         "kind": "text",
-        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
-        "start": 13756,
-        "end": 13801,
+        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
+        "start": 14050,
+        "end": 14095,
         "exact": "リポジトリに作成されるファイル",
         "prefix": "よる移動候補提案（`kankei suggest`）— [docs/adapters.md](docs/adapters.md)\n\n---\n\n## ",
         "suffix": "\n\nKankei は「Git 管理する永続リンク正本」と「ローカル専用キャッシュ"
@@ -188,14 +188,14 @@
       "label": "AI Coding Agents",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
         "start": 6480,
         "end": 6496,
         "exact": "AI Coding Agents",
         "prefix": "amount` ← `guide.md` ← `checkout.png` region + `notes.txt` verification checklist.\n\n---\n\n## ",
         "suffix": "\n\nWire Kankei's MCP server, bundled agent workflow skills, and automatic drift-check hooks into "
       },
-      "fingerprint": "sha256:9812f6e216d0646492eb1df5dd093f8b071c13637625320f7cadce530da5d48c"
+      "fingerprint": "sha256:f2ff1456c2482cd6ebe9b4cdf4df8f4550217cfe2ce696e520554da23c03a68c"
     },
     {
       "id": "a_1ec28a21-019a-48a1-bf39-4d6c68e78d19",
@@ -205,9 +205,9 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
-        "start": 9650,
-        "end": 9663,
+        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
+        "start": 9861,
+        "end": 9874,
         "exact": "GitHub Action",
         "prefix": "te` |\n| `sync_links` | Flush cleanly relocated durable links to `.kankei/links.json` |\n\n---\n\n## ",
         "suffix": "\n\nAdd `.github/workflows/kankei.yml` to check links on every pull request. Kankei reconciles `.k"
@@ -222,9 +222,9 @@
       "label": "What Kankei Stores in Your Repository",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
-        "start": 11237,
-        "end": 11274,
+        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
+        "start": 11448,
+        "end": 11485,
         "exact": "What Kankei Stores in Your Repository",
         "prefix": "relocation suggestions (`kankei suggest`) — see [docs/adapters.md](docs/adapters.md)\n\n---\n\n## ",
         "suffix": "\n\nKankei separates durable links (committed to Git) from local index caches (automatically ignor"
@@ -391,9 +391,9 @@
       "label": "2. After Editing (Detect & Resolve Drift)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
-        "start": 882,
-        "end": 923,
+        "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
+        "start": 1225,
+        "end": 1266,
         "exact": "2. After Editing (Detect & Resolve Drift)",
         "prefix": "ection: \"in\"`).\n2. Read the linked specs, tests, and docs before making behavioral changes.\n\n## ",
         "suffix": "\n\n1. Call MCP `check_drift` (or run `kankei check --strict`).\n2. If any anchors or relations are"
@@ -425,14 +425,14 @@
       "label": "discoverLinkCandidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c9c3e28c3dc8980d6fd8e784df2d97f5bf96330f6143c69cdb86c53b72784e20",
+        "revision": "sha256:1fe113de848b2460eefe65b8f41ade4f332014ad157854836d5a49f19a578a4e",
         "start": 32855,
         "end": 32877,
         "exact": "discoverLinkCandidates",
         "prefix": "atch {\n        return undefined\n      }\n    }\n    return undefined\n  }\n}\n\nexport async function ",
         "suffix": "(\n  ws: Workspace,\n  options: DiscoverOptions = {},\n): Promise<DiscoverReport> {\n  const limit ="
       },
-      "fingerprint": "sha256:cd79e9368291ef91fafe85c595a692e6e37fe6a3d73fcacd6e3b05e4b062baf6"
+      "fingerprint": "sha256:274e3b18f68e794df0070f7694781edd0f50565524d689c8f49e2e65559f1119"
     },
     {
       "id": "a_837de79d-1236-4c75-a3c7-80c08f24b7f9",
@@ -442,14 +442,14 @@
       "label": "runDoctor",
       "binding": {
         "kind": "text",
-        "revision": "sha256:25325eff92e73f02031f46884dd7649345dcfdbf4c6b44e1f7b82c35e008ef35",
+        "revision": "sha256:24d43e7d560aed46a288fe222aa34e7212200710c6965f61da89271557a3b663",
         "start": 5975,
         "end": 5984,
         "exact": "runDoctor",
         "prefix": "s: docs.slice(0, limit),\n    unlinkedTests: tests.slice(0, limit),\n  }\n}\n\nexport async function ",
-        "suffix": "(args: RunDoctorArgs = {}): Promise<DoctorReport> {\n  const scopeRaw = args.scope ?? 'global'\n  "
+        "suffix": "(args: RunDoctorArgs = {}): Promise<DoctorReport> {\n  const scopeRaw = args.scope ?? 'local'\n  i"
       },
-      "fingerprint": "sha256:3d0002a1419ca4b55f89e7c549dbbb23518d95b8d6320f6a0a1ac666ee9f29b8"
+      "fingerprint": "sha256:85c26c8819c0bf6d15a93a46bc62b3061563085407ef2f925eab6e6aa2788527"
     },
     {
       "id": "a_a1d58f5f-6446-463a-8e8d-d564ec51ff3d",
@@ -493,14 +493,14 @@
       "label": "installTarget",
       "binding": {
         "kind": "text",
-        "revision": "sha256:014108a46551125f4784bd63096bb7f915f6c112fb0f4d8693cf6bee520a8e86",
-        "start": 24173,
-        "end": 24186,
+        "revision": "sha256:012b25cdb93c48acf68f8598a187f681fb0de0230f5f9094b5c8d805a4d94d99",
+        "start": 26177,
+        "end": 26190,
         "exact": "installTarget",
         "prefix": "tatus[] {\n  return ALL_TARGET_IDS.map((id) => inspectTarget(id, scope, env))\n}\n\nexport function ",
         "suffix": "(id: TargetId, opts: InstallOptions): TargetOutcome {\n  const { scope, hookMode, skill, permissi"
       },
-      "fingerprint": "sha256:19b579a38223579a853a4c6a102507bea7cd42fa7dae1d255beedbcba520368b"
+      "fingerprint": "sha256:d3f04f98ccf93341289f5ba28a140837eb45831c0006e8e88bc3380b105c2b2c"
     },
     {
       "id": "a_0c039959-1c60-47da-b568-6876591d9108",
@@ -544,14 +544,14 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a8a8e6b55229a7df3c5c0f3451f63c0d9c8b0f1ea3d617ca7ee3eefbb260beea",
-        "start": 9621,
-        "end": 9632,
+        "revision": "sha256:d2026160d5764c8a05a50740df82dd90f4f33625e41aaff8cc9a1a087126ddf4",
+        "start": 10016,
+        "end": 10027,
         "exact": "callMcpTool",
-        "prefix": "ndexed(ws: Workspace): Promise<Graph> {\n  return ensureSyncedIndex(ws)\n}\n\nexport async function ",
+        "prefix": "tializedWorkspace(ws)) fail('notInitialized', NOT_INITIALIZED_MESSAGE)\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
       },
-      "fingerprint": "sha256:2f42f1c714035e06271ce8e6e2f631324486583bd37616583d334893c626b891"
+      "fingerprint": "sha256:e04209416164b0b24387eced41ce2864c5896f4d32a1cf1c34024dbdc827cb01"
     },
     {
       "id": "a_8f3f1d3d-33dd-478f-91ef-8dbfd3a8a8bd",
@@ -561,9 +561,9 @@
       "label": "handleMcpMessage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a8a8e6b55229a7df3c5c0f3451f63c0d9c8b0f1ea3d617ca7ee3eefbb260beea",
-        "start": 15119,
-        "end": 15135,
+        "revision": "sha256:d2026160d5764c8a05a50740df82dd90f4f33625e41aaff8cc9a1a087126ddf4",
+        "start": 16557,
+        "end": 16573,
         "exact": "handleMcpMessage",
         "prefix": "default:\n      fail('methodNotFound', 'Unknown MCP tool: ' + name)\n  }\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, line: string) {\n  let msg: any\n  try {\n    msg = JSON.parse(line)\n  } catch {\n  "
@@ -628,7 +628,7 @@
       "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:01851fe6cb3e1437897f77c53220cc173ec6e1e77851a0854a7c644266bd7b45"
+        "revision": "sha256:2f89a0efbeb1e96ad24af9c7eb56c2aa040969dbfddef0c87d73228c1e25c20e"
       },
       "status": "resolved"
     }
@@ -651,7 +651,7 @@
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "Japanese README agent hook behavior must stay aligned with evaluateHook (co-linked with README.md)",
+      "note": "README.ja.md updated for --scope local default and global dormancy; evaluateHook unchanged",
       "reviewedBy": "agent"
     },
     {
@@ -661,7 +661,7 @@
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "Japanese README agent install commands must stay aligned with installTarget (co-linked with README.md)",
+      "note": "README.ja.md and installTarget updated to default to --scope local with local MCP for Codex and Antigravity",
       "reviewedBy": "agent"
     },
     {
@@ -691,7 +691,7 @@
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "Added kankei discover CLI and discover_links MCP tool under AI Coding Agents section in README.md; evaluateHook unchanged",
+      "note": "README.md updated for --scope local default and global dormancy; evaluateHook unchanged",
       "reviewedBy": "agent"
     },
     {
@@ -701,7 +701,7 @@
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "Added kankei discover under AI Coding Agents section in README.md; installTarget unchanged",
+      "note": "README.md and installTarget updated to default to --scope local with local MCP for Codex and Antigravity",
       "reviewedBy": "agent"
     },
     {
@@ -791,7 +791,7 @@
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "Bootstrap skill workflow must match discoverLinkCandidates starter/expand discovery behavior",
+      "note": "discoverLinkCandidates now checks both local and global agent configs; bootstrap workflow unchanged",
       "reviewedBy": "agent"
     },
     {
@@ -801,7 +801,7 @@
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "Updated runDoctor nextSteps and kankei-bootstrap skill section 1 for starter/expand discovery workflow",
+      "note": "runDoctor now defaults to --scope local; kankei-bootstrap section 1 remains accurate",
       "reviewedBy": "agent"
     },
     {
@@ -811,7 +811,7 @@
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "list_links defaults to excluding syntax/lsp code-to-code links (opt-in via includeCodeLinks); daily drift workflow unchanged",
+      "note": "Added uninitialized workspace guards to callMcpTool and prerequisite guard to skills/kankei/SKILL.md",
       "reviewedBy": "agent"
     },
     {
@@ -821,7 +821,7 @@
       "owner": "human",
       "rel": "verifies",
       "status": "active",
-      "note": "Added CLI links and MCP list_links default exclusion test for syntax/lsp links",
+      "note": "Added MCP uninitialized workspace dormancy tests in test/kankei.test.cjs",
       "reviewedBy": "agent"
     }
   ],

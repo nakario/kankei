@@ -1,9 +1,11 @@
 ---
 name: kankei
-description: Maintain and verify cross-file links between code, specs, docs, tests, and screenshots using Kankei. Use when editing code or documentation, checking impact before refactoring, bootstrapping initial links, or resolving CI drift reports.
+description: Maintain and verify cross-file links between code, specs, docs, tests, and screenshots using Kankei. Use ONLY in repositories that have `.kankei/links.json` (or `.kankei/links/`), or when the user explicitly asks to initialize, bootstrap, or troubleshoot Kankei.
 ---
 
 # Kankei Agent Workflow
+
+> **Prerequisite:** Before invoking any Kankei MCP tool or CLI command, verify that `.kankei/links.json` or `.kankei/links/` exists in the current repository. If neither exists and the user did not explicitly ask to initialize or bootstrap Kankei, **do not activate this workflow and do not call Kankei MCP tools**.
 
 Kankei stores standoff links in `.kankei/links.json` (committed in Git) without modifying your source files. When code, docs, tests, or images change, Kankei deterministically detects drift using file hashes, UTF-8 byte spans, and AST fingerprints.
 
