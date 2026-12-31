@@ -2,7 +2,7 @@
 
 **Keep code, specs, tests, and screenshots from drifting — without modifying source files or calling an LLM in CI.**
 
-When code changes, the docs, tests, and screenshots that describe it quietly go out of date. **Kankei** links exact spans across your repository — functions, spec sentences, Markdown headings, tests, and screenshot regions — and automatically detects when a linked item changes, without putting magic comments or tags into your source files.
+When code changes, the docs, tests, and screenshots that describe it quietly go out of date. **Kankei** (from Japanese *関係*, "relationship") links exact spans across your repository — functions, spec sentences, Markdown headings, tests, and screenshot regions — and automatically detects when a linked item changes, without putting magic comments or tags into your source files.
 
 Links live in a clean, PR-reviewable `.kankei/links.json` file that works across the CLI, GitHub Actions, VS Code, and AI coding agents (via MCP).
 

@@ -3,15 +3,15 @@
   "resources": [
     {
       "path": "README.ja.md",
-      "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
+      "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
       "format": "markdown",
-      "size": 18158
+      "size": 18196
     },
     {
       "path": "README.md",
-      "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
+      "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
       "format": "markdown",
-      "size": 15000
+      "size": 15041
     },
     {
       "path": "SECURITY.md",
@@ -137,9 +137,9 @@
       "label": "AI コーディングエージェント連携",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 8179,
-        "end": 8224,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 8217,
+        "end": 8262,
         "exact": "AI コーディングエージェント連携",
         "prefix": "txt` の確認リストが双方向に繋がっている様子を確認できます。\n\n---\n\n## ",
         "suffix": "\n\n次の 1 コマンドで、環境内にあるコーディングエージェントへ MCP サ"
@@ -154,9 +154,9 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 11957,
-        "end": 11970,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 11995,
+        "end": 12008,
         "exact": "GitHub Action",
         "prefix": "| `sync_links` | 自動追従した永続リンクを `.kankei/links.json` へ反映 |\n\n---\n\n## ",
         "suffix": "\n\n`.github/workflows/kankei.yml` を追加すると、Pull Request ごとに `.kankei/links.json"
@@ -171,9 +171,9 @@
       "label": "リポジトリに作成されるファイル",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 13718,
-        "end": 13763,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 13756,
+        "end": 13801,
         "exact": "リポジトリに作成されるファイル",
         "prefix": "よる移動候補提案（`kankei suggest`）— [docs/adapters.md](docs/adapters.md)\n\n---\n\n## ",
         "suffix": "\n\nKankei は「Git 管理する永続リンク正本」と「ローカル専用キャッシュ"
@@ -188,9 +188,9 @@
       "label": "AI Coding Agents",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 6439,
-        "end": 6455,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 6480,
+        "end": 6496,
         "exact": "AI Coding Agents",
         "prefix": "amount` ← `guide.md` ← `checkout.png` region + `notes.txt` verification checklist.\n\n---\n\n## ",
         "suffix": "\n\nWire Kankei's MCP server, bundled agent workflow skills, and automatic drift-check hooks into "
@@ -205,9 +205,9 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 9609,
-        "end": 9622,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 9650,
+        "end": 9663,
         "exact": "GitHub Action",
         "prefix": "te` |\n| `sync_links` | Flush cleanly relocated durable links to `.kankei/links.json` |\n\n---\n\n## ",
         "suffix": "\n\nAdd `.github/workflows/kankei.yml` to check links on every pull request. Kankei reconciles `.k"
@@ -222,9 +222,9 @@
       "label": "What Kankei Stores in Your Repository",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 11196,
-        "end": 11233,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 11237,
+        "end": 11274,
         "exact": "What Kankei Stores in Your Repository",
         "prefix": "relocation suggestions (`kankei suggest`) — see [docs/adapters.md](docs/adapters.md)\n\n---\n\n## ",
         "suffix": "\n\nKankei separates durable links (committed to Git) from local index caches (automatically ignor"
