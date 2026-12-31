@@ -702,9 +702,10 @@ const T = {
     review: '要確認',
     searchPlaceholder: 'パス・シンボル・メモで検索…',
     allRelations: 'すべての関係',
-    allOwners: 'すべての作成者',
-    durableOnly: '手動・エージェント・LSP',
-    generatedOnly: '自動抽出 (syntax/http/md)',
+    focusOwners: 'ドキュメント等 (LSP/構文除外)',
+    curatedOwners: '手動・エージェント (human/agent)',
+    codeOwners: 'コード間 (LSP/tree-sitter)',
+    allOwners: 'すべて (LSP/構文を含む)',
     allStatuses: 'すべての状態',
     back: '← 戻る',
     forward: '進む →',
@@ -741,9 +742,10 @@ const T = {
     review: 'Review',
     searchPlaceholder: 'Search path, label, note…',
     allRelations: 'All relations',
-    allOwners: 'All owners',
-    durableOnly: 'Durable (human/agent/lsp)',
-    generatedOnly: 'Generated (syntax/http/md)',
+    focusOwners: 'Docs & curated (no LSP/syntax)',
+    curatedOwners: 'Curated (human/agent)',
+    codeOwners: 'Code-to-code (LSP/syntax)',
+    allOwners: 'All owners (incl. LSP/syntax)',
     allStatuses: 'All statuses',
     back: '← Back',
     forward: 'Forward →',
@@ -785,7 +787,7 @@ const state = {
   tab: 'links',
   query: '',
   rel: '',
-  owner: 'all',
+  owner: 'focus',
   status: 'non-retired',
   selectedAnchorId: null,
   selectedFile: null,
@@ -812,8 +814,56 @@ function showToast(msg) {
   toastTimer = setTimeout(() => t.classList.add('hidden'), 2800)
 }
 
-function isDurable(l) {
-  return l.owner === 'human' || l.owner === 'agent' || l.owner === 'lsp'
+function isCodeAuto(l) {
+  return l.owner === 'syntax' || l.owner === 'lsp'
+}
+
+function isCurated(l) {
+  return l.owner === 'human' || l.owner === 'agent'
+}
+
+function matchesOwnerScope(l) {
+  if (state.owner === 'focus') return !isCodeAuto(l)
+  if (state.owner === 'curated') return isCurated(l)
+  if (state.owner === 'code') return isCodeAuto(l)
+  return true
+}
+
+function scopedLinks() {
+  return (state.data?.links ?? []).filter((l) => matchesOwnerScope(l))
+}
+
+function scopedActiveLinks() {
+  return scopedLinks().filter((l) => l.status !== 'retired')
+}
+
+function visibleAnchorIds() {
+  const d = state.data
+  const ids = new Set()
+  if (!d) return ids
+  const links = state.status === 'all' ? scopedLinks() : scopedActiveLinks()
+  for (const l of links) {
+    ids.add(l.source)
+    ids.add(l.target)
+  }
+  for (const item of d.review.anchors) ids.add(item.anchor.id)
+  if (state.selectedAnchorId) ids.add(state.selectedAnchorId)
+  return ids
+}
+
+function scopedResources() {
+  const d = state.data
+  if (!d) return []
+  const byId = anchorMap()
+  const paths = new Set()
+  for (const l of scopedActiveLinks()) {
+    const s = byId.get(l.source)
+    const t = byId.get(l.target)
+    if (s) paths.add(s.path)
+    if (t) paths.add(t.path)
+  }
+  for (const item of d.review.anchors) paths.add(item.anchor.path)
+  return d.resources.filter((r) => paths.has(r.path))
 }
 
 function anchorMap() {
@@ -883,9 +933,11 @@ function navigateToAnchor(anchorId, pushHistory = true) {
 
 function navigateToFile(filePath) {
   state.selectedFile = filePath
+  const visible = visibleAnchorIds()
   const anchorsInFile = (state.data?.anchors ?? []).filter((a) => a.path === filePath)
-  if (anchorsInFile.length) {
-    navigateToAnchor(anchorsInFile[0].id, true)
+  const preferred = anchorsInFile.find((a) => visible.has(a.id)) || anchorsInFile[0]
+  if (preferred) {
+    navigateToAnchor(preferred.id, true)
   } else {
     state.selectedAnchorId = null
     renderAll()
@@ -901,8 +953,7 @@ function filteredLinks() {
     if (state.status === 'non-retired' && l.status === 'retired') return false
     if (state.status !== 'all' && state.status !== 'non-retired' && l.status !== state.status) return false
     if (state.rel && l.rel !== state.rel) return false
-    if (state.owner === 'durable' && !isDurable(l)) return false
-    if (state.owner === 'generated' && isDurable(l)) return false
+    if (!matchesOwnerScope(l)) return false
     if (!q) return true
     const s = byId.get(l.source)
     const t = byId.get(l.target)
@@ -917,9 +968,11 @@ function renderTopbar() {
   const statsBox = $('#statsBox')
   statsBox.replaceChildren()
   if (d) {
+    const visibleFiles = scopedResources().length
+    const visibleActiveLinks = scopedLinks().filter((l) => l.status === 'active').length
     statsBox.append(
-      el('span', 'pill', tr('fileCount', d.stats.files)),
-      el('span', 'pill', tr('linkCount', d.stats.links)),
+      el('span', 'pill', tr('fileCount', visibleFiles)),
+      el('span', 'pill', tr('linkCount', visibleActiveLinks)),
     )
     const pending = d.review.anchors.length + d.review.links.length
     if (pending > 0) {
@@ -971,27 +1024,31 @@ function renderBreadcrumbs() {
 function renderLeft() {
   const d = state.data
   if (!d) return
+  const activeScoped = scopedActiveLinks()
+  const visibleResources = scopedResources()
   const pendingCount = d.review.anchors.length + d.review.links.length
-  $('#tabLinks').textContent = tr('links') + ' (' + d.links.filter((l) => l.status !== 'retired').length + ')'
-  $('#tabFiles').textContent = tr('files') + ' (' + d.resources.length + ')'
+  $('#tabLinks').textContent = tr('links') + ' (' + activeScoped.length + ')'
+  $('#tabFiles').textContent = tr('files') + ' (' + visibleResources.length + ')'
   $('#tabReview').textContent = tr('review') + (pendingCount ? ' (' + pendingCount + ')' : '')
   $('#tabLinks').setAttribute('aria-selected', String(state.tab === 'links'))
   $('#tabFiles').setAttribute('aria-selected', String(state.tab === 'files'))
   $('#tabReview').setAttribute('aria-selected', String(state.tab === 'review'))
   $('#searchInput').placeholder = tr('searchPlaceholder')
 
-  // Populate relation filter options
+  // Populate relation filter options from links in the active owner scope
   const relSel = $('#relFilter')
-  const prevRel = state.rel
-  const rels = Array.from(new Set(d.links.map((l) => l.rel))).sort()
+  const rels = Array.from(new Set(scopedLinks().map((l) => l.rel))).sort()
+  if (state.rel && !rels.includes(state.rel)) state.rel = ''
   relSel.replaceChildren(new Option(tr('allRelations'), ''))
   for (const r of rels) relSel.append(new Option(r, r))
-  relSel.value = prevRel
+  relSel.value = state.rel
 
   const ownerSel = $('#ownerFilter')
-  ownerSel.options[0].text = tr('allOwners')
-  ownerSel.options[1].text = tr('durableOnly')
-  ownerSel.options[2].text = tr('generatedOnly')
+  ownerSel.options[0].text = tr('focusOwners')
+  ownerSel.options[1].text = tr('curatedOwners')
+  ownerSel.options[2].text = tr('codeOwners')
+  ownerSel.options[3].text = tr('allOwners')
+  ownerSel.value = state.owner
 
   const statusSel = $('#statusFilter')
   statusSel.options[0].text = lang === 'ja' ? '有効・要確認' : 'Active + Review'
@@ -1032,8 +1089,7 @@ function renderLeft() {
     const q = state.query.trim().toLowerCase()
     const counts = new Map()
     const pendingByFile = new Map()
-    for (const l of d.links) {
-      if (l.status === 'retired') continue
+    for (const l of activeScoped) {
       const s = byId.get(l.source), t = byId.get(l.target)
       for (const a of [s, t]) {
         if (!a) continue
@@ -1043,7 +1099,7 @@ function renderLeft() {
         }
       }
     }
-    const files = d.resources
+    const files = visibleResources
       .filter((r) => !q || r.path.toLowerCase().includes(q))
       .sort((a, b) => (pendingByFile.get(b.path) || 0) - (pendingByFile.get(a.path) || 0) || a.path.localeCompare(b.path))
     if (!files.length) {
@@ -1139,7 +1195,8 @@ async function renderCenter() {
   if (state.selectedFile !== filePath) return
 
   body.replaceChildren()
-  const fileAnchors = d.anchors.filter((a) => a.path === filePath)
+  const visibleIds = visibleAnchorIds()
+  const fileAnchors = d.anchors.filter((a) => a.path === filePath && visibleIds.has(a.id))
 
   if (raw.kind === 'image') {
     const stage = el('div', 'image-stage')
@@ -1338,9 +1395,13 @@ function renderInspector() {
     box.append(card)
   }
 
-  // Related links
-  const outgoing = d.links.filter((l) => l.status !== 'retired' && l.source === a.id)
-  const incoming = d.links.filter((l) => l.status !== 'retired' && l.target === a.id)
+  // Related links (respecting active owner scope while always showing pending reviews)
+  const outgoing = d.links.filter(
+    (l) => l.status !== 'retired' && l.source === a.id && (l.status === 'review' || matchesOwnerScope(l)),
+  )
+  const incoming = d.links.filter(
+    (l) => l.status !== 'retired' && l.target === a.id && (l.status === 'review' || matchesOwnerScope(l)),
+  )
 
   const renderLinkSection = (heading, links, dir) => {
     const sec = el('section')
@@ -1452,8 +1513,8 @@ async function init() {
     }
   })
   $('#relFilter').addEventListener('change', (e) => { state.rel = e.target.value; renderLeft() })
-  $('#ownerFilter').addEventListener('change', (e) => { state.owner = e.target.value; renderLeft() })
-  $('#statusFilter').addEventListener('change', (e) => { state.status = e.target.value; renderLeft() })
+  $('#ownerFilter').addEventListener('change', (e) => { state.owner = e.target.value; renderAll() })
+  $('#statusFilter').addEventListener('change', (e) => { state.status = e.target.value; renderAll() })
 
   $('#btnBack').addEventListener('click', () => {
     if (state.historyIdx > 0) {
@@ -1493,10 +1554,10 @@ async function init() {
       const first = state.data.review.anchors[0]?.anchor.id || state.data.review.links[0]?.source.id
       if (first) navigateToAnchor(first, true)
       else renderAll()
-    } else if (state.data.links.length) {
-      navigateToAnchor(state.data.links[0].source, true)
     } else {
-      renderAll()
+      const firstLink = filteredLinks()[0] || state.data.links[0]
+      if (firstLink) navigateToAnchor(firstLink.source, true)
+      else renderAll()
     }
   } catch (e) {
     showToast(String(e.message || e))
@@ -1546,9 +1607,10 @@ function renderIndexHtml(token: string) {
           <div class="filter-row">
             <select id="relFilter" class="select" aria-label="Relation filter"><option value="">All relations</option></select>
             <select id="ownerFilter" class="select" aria-label="Owner filter">
-              <option value="all">All owners</option>
-              <option value="durable">Durable</option>
-              <option value="generated">Generated</option>
+              <option value="focus" selected>Docs &amp; curated (no LSP/syntax)</option>
+              <option value="curated">Curated (human/agent)</option>
+              <option value="code">Code-to-code (LSP/syntax)</option>
+              <option value="all">All owners (incl. LSP/syntax)</option>
             </select>
             <select id="statusFilter" class="select" aria-label="Status filter">
               <option value="non-retired">Active + Review</option>

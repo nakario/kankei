@@ -16,5 +16,6 @@
   "notify": "自動索引で要確認のリンクが増えたときに通知します。",
   "allLinks": "リポジトリ全体のリンクを一覧表示",
   "codeLens": "リンクされた箇所にクリックで移動できる CodeLens を表示します。",
-  "decorations": "エディター上でリンクされた範囲をハイライト装飾します。"
+  "decorations": "エディター上でリンクされた範囲をハイライト装飾します。",
+  "includeCodeLinks": "tree-sitter (syntax) や LSP から取り込んだコード間リンクも一覧・CodeLens・装飾・ナビゲーションに含めます。"
 }

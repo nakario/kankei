@@ -1,6 +1,6 @@
 import readline from 'node:readline'
 import { Workspace } from './storage'
-import { DurableOwner, Graph, TOOL_VERSION, VERSION, anchorAt, fail, stats } from './model'
+import { DurableOwner, Graph, Link, TOOL_VERSION, VERSION, anchorAt, fail, isLspOrSyntax, stats } from './model'
 import {
   accept,
   createLink,
@@ -99,6 +99,11 @@ export const MCP_TOOLS = [
           description: 'Direction relative to locator (default both).',
         },
         rel: { type: 'string', description: 'Filter by relation name (e.g. explains, verifies, illustrates, calls).' },
+        includeCodeLinks: {
+          type: 'boolean',
+          description:
+            'Include code-to-code links extracted by tree-sitter (syntax) or captured from LSP (default false, focusing on doc↔code, cross-boundary, and curated links).',
+        },
       },
       additionalProperties: false,
     },
@@ -301,13 +306,14 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
     }
     case 'list_links': {
       const g = await ensureIndexed(ws)
+      const keep = (l: Link) => !!args.includeCodeLinks || !isLspOrSyntax(l)
       if (args.locator) {
         const id = resolveLocator(ws, g, requireStr(args.locator, 'locator'))
-        return related(ws, g, id, args.direction ?? 'both', args.rel)
+        return related(ws, g, id, args.direction ?? 'both', args.rel).filter((x) => keep(x.link))
       }
       const byId = new Map(g.anchors.map((a) => [a.id, a]))
       return g.links
-        .filter((l) => !args.rel || l.rel === args.rel)
+        .filter((l) => keep(l) && (!args.rel || l.rel === args.rel))
         .map((link) => ({
           link,
           source: byId.get(link.source),
