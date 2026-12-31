@@ -15,9 +15,9 @@
     },
     {
       "path": "SECURITY.md",
-      "revision": "sha256:190cfdf88ef6957972a8faba05f8ecfaf438738db46c90d8a383c9f53b56119e",
+      "revision": "sha256:1988e13864091b4aa7a6b595eec89008f914499ebfed431844fa9679d690a629",
       "format": "markdown",
-      "size": 2978
+      "size": 3515
     },
     {
       "path": "docs/adapters.md",
@@ -69,9 +69,9 @@
     },
     {
       "path": "src/doctor.ts",
-      "revision": "sha256:24d43e7d560aed46a288fe222aa34e7212200710c6965f61da89271557a3b663",
+      "revision": "sha256:c7e476201c245499ac6dc2a687bc182fbd89bb4c35bd62ea926e43fa907aa44e",
       "format": "typescript",
-      "size": 12956
+      "size": 12855
     },
     {
       "path": "src/document.ts",
@@ -117,15 +117,15 @@
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:bc9b32cdd6a2e1fd657dfc9a21ceac4261139c50841c17a51cd2fb1ebf790a3b",
+      "revision": "sha256:ba1f94a5a998669fd92ca374ed774f42c8078f16e8d4b46d4be5b8128949e583",
       "format": "typescript",
-      "size": 17614
+      "size": 17839
     },
     {
       "path": "test/kankei.test.cjs",
-      "revision": "sha256:2f89a0efbeb1e96ad24af9c7eb56c2aa040969dbfddef0c87d73228c1e25c20e",
+      "revision": "sha256:aaae03cab1ba3e8801d1e47dd1f59cf4079a28627f791fd6eaacd4ec0f182bfc",
       "format": "javascript",
-      "size": 89518
+      "size": 91644
     }
   ],
   "anchors": [
@@ -238,7 +238,7 @@
       "label": "Two-layer Git hygiene",
       "binding": {
         "kind": "text",
-        "revision": "sha256:190cfdf88ef6957972a8faba05f8ecfaf438738db46c90d8a383c9f53b56119e",
+        "revision": "sha256:1988e13864091b4aa7a6b595eec89008f914499ebfed431844fa9679d690a629",
         "start": 438,
         "end": 459,
         "exact": "Two-layer Git hygiene",
@@ -442,9 +442,9 @@
       "label": "runDoctor",
       "binding": {
         "kind": "text",
-        "revision": "sha256:24d43e7d560aed46a288fe222aa34e7212200710c6965f61da89271557a3b663",
-        "start": 5975,
-        "end": 5984,
+        "revision": "sha256:c7e476201c245499ac6dc2a687bc182fbd89bb4c35bd62ea926e43fa907aa44e",
+        "start": 5874,
+        "end": 5883,
         "exact": "runDoctor",
         "prefix": "s: docs.slice(0, limit),\n    unlinkedTests: tests.slice(0, limit),\n  }\n}\n\nexport async function ",
         "suffix": "(args: RunDoctorArgs = {}): Promise<DoctorReport> {\n  const scopeRaw = args.scope ?? 'local'\n  i"
@@ -612,14 +612,14 @@
       "label": "Workspace",
       "binding": {
         "kind": "text",
-        "revision": "sha256:bc9b32cdd6a2e1fd657dfc9a21ceac4261139c50841c17a51cd2fb1ebf790a3b",
-        "start": 5504,
-        "end": 5513,
+        "revision": "sha256:ba1f94a5a998669fd92ca374ed774f42c8078f16e8d4b46d4be5b8128949e583",
+        "start": 5809,
+        "end": 5818,
         "exact": "Workspace",
         "prefix": "ON.parse(readFile(file, MAX_GRAPH).toString('utf8'))\n  checkGraph(g)\n  return g\n}\n\nexport class ",
         "suffix": " {\n  readonly root: string\n  readonly dir: string\n  readonly cacheDir: string\n  readonly file: s"
       },
-      "fingerprint": "sha256:2130b5f714929315871a0deadb3591160ef4de24a904d66e93565384d5f62ad1"
+      "fingerprint": "sha256:bcd0d851e6ffee1c8ad5d6ec6293bf686df5a5e9749f362a0b6b41568ff6bad0"
     },
     {
       "id": "a_749ba951-cb47-47e0-a5b8-fd8e9204f33f",
@@ -628,7 +628,7 @@
       "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:2f89a0efbeb1e96ad24af9c7eb56c2aa040969dbfddef0c87d73228c1e25c20e"
+        "revision": "sha256:aaae03cab1ba3e8801d1e47dd1f59cf4079a28627f791fd6eaacd4ec0f182bfc"
       },
       "status": "resolved"
     }
@@ -781,7 +781,7 @@
       "owner": "agent",
       "rel": "specifies",
       "status": "active",
-      "note": "Workspace adds directory helpers and pinned directory scanning while keeping .kankei/cache/ layout",
+      "note": "Workspace traverses dot-prefixed dirs/files (e.g. .github/workflows) via excluded set + ignore files while preserving .kankei/cache/ layout",
       "reviewedBy": "agent"
     },
     {
@@ -821,7 +821,7 @@
       "owner": "human",
       "rel": "verifies",
       "status": "active",
-      "note": "Added MCP uninitialized workspace dormancy tests in test/kankei.test.cjs",
+      "note": "Added dot-prefixed directory scan/link/exclude test in test/kankei.test.cjs; existing handleMcpMessage tests unchanged and passing",
       "reviewedBy": "agent"
     }
   ],

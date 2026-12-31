@@ -10,7 +10,7 @@ import {
   stats,
 } from './model'
 import { inspectImage } from './document'
-import { Workspace, assertPath } from './storage'
+import { Workspace, assertPath, excluded } from './storage'
 import { accept, decide, review } from './actions'
 import { ensureSyncedIndex, indexWorkspace } from './relocate'
 import { writeLinkbase } from './linkbase'
@@ -1802,7 +1802,7 @@ export async function startWebServer(ws: Workspace, options: WebServerOptions = 
           const dirFull = ws.absolute(rel)
           const entries = fs
             .readdirSync(dirFull, { withFileTypes: true })
-            .filter((e) => !e.name.startsWith('.') && !e.isSymbolicLink())
+            .filter((e) => !excluded.has(e.name) && !e.isSymbolicLink())
             .sort((a, b) => (a.name < b.name ? -1 : 1))
             .map((e) => e.name + (e.isDirectory() ? '/' : ''))
           const listing = Buffer.from(entries.length ? entries.join('\n') + '\n' : '(empty directory)\n', 'utf8')

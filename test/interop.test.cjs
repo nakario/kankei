@@ -133,7 +133,11 @@ test('both ignore files, excluded directories, and malformed inputs produce cont
     'a.txt': 'Visible',
     'b.txt': 'Ignored',
     'c.txt': 'Ignored',
-    '.hidden.txt': 'private',
+    '.github/guide.md': '# CI Guide\n\nSee [ci](workflows/ci.yml).\n',
+    '.github/workflows/ci.yml': 'name: CI\n',
+    '.venv/e.txt': 'virtualenv',
+    '.cache/f.txt': 'cache',
+    '.env': 'SECRET=1\n',
     'node_modules/d.txt': 'vendor',
     '.gitignore': 'b.txt\n',
     '.kankeiignore': 'c.txt\n',
@@ -141,8 +145,8 @@ test('both ignore files, excluded directories, and malformed inputs produce cont
   })
   const g = await index()
   assert.deepEqual(
-    g.resources.map((r) => r.path),
-    ['a.txt'],
+    g.resources.map((r) => r.path).sort(),
+    ['.github/guide.md', '.github/workflows/ci.yml', 'a.txt'],
   )
   assert.equal(g.diagnostics.length, 1)
   write('kankei.config.json', '{"services":[{"name":"x"}]}')

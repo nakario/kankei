@@ -21,9 +21,9 @@
     },
     {
       "path": "SECURITY.md",
-      "revision": "sha256:190cfdf88ef6957972a8faba05f8ecfaf438738db46c90d8a383c9f53b56119e",
+      "revision": "sha256:1988e13864091b4aa7a6b595eec89008f914499ebfed431844fa9679d690a629",
       "format": "markdown",
-      "size": 2978
+      "size": 3515
     },
     {
       "path": "docs/adapters.md",
@@ -706,7 +706,7 @@
       "label": "kankei init",
       "binding": {
         "kind": "text",
-        "revision": "sha256:190cfdf88ef6957972a8faba05f8ecfaf438738db46c90d8a383c9f53b56119e",
+        "revision": "sha256:1988e13864091b4aa7a6b595eec89008f914499ebfed431844fa9679d690a629",
         "start": 804,
         "end": 815,
         "exact": "kankei init",
@@ -722,9 +722,9 @@
       "label": "kankei capture",
       "binding": {
         "kind": "text",
-        "revision": "sha256:190cfdf88ef6957972a8faba05f8ecfaf438738db46c90d8a383c9f53b56119e",
-        "start": 2027,
-        "end": 2041,
+        "revision": "sha256:1988e13864091b4aa7a6b595eec89008f914499ebfed431844fa9679d690a629",
+        "start": 2564,
+        "end": 2578,
         "exact": "kankei capture",
         "prefix": ", `serve`, `lsp`) make **zero outbound network requests** and require **no LLM API keys**.\n  - `",
         "suffix": "` executes the user-specified local LSP binary directly (without a shell) under user permissions"
@@ -738,9 +738,9 @@
       "label": "kankei suggest",
       "binding": {
         "kind": "text",
-        "revision": "sha256:190cfdf88ef6957972a8faba05f8ecfaf438738db46c90d8a383c9f53b56119e",
-        "start": 2185,
-        "end": 2199,
+        "revision": "sha256:1988e13864091b4aa7a6b595eec89008f914499ebfed431844fa9679d690a629",
+        "start": 2722,
+        "end": 2736,
         "exact": "kankei suggest",
         "prefix": "irectly (without a shell) under user permissions; use only trusted servers and workspaces.\n  - `",
         "suffix": "` (and explicit Ollama requests in VS Code) sends the old quote and current file text (<= 16 KiB"

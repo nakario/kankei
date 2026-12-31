@@ -20,11 +20,33 @@ import { Document, formatOf, isImageFormat, MAX_ASSET, MAX_TEXT } from './docume
 // Generated from the distributed schema at build time, no dynamic compilation at runtime.
 const validate = require('./validate.cjs')
 const MAX_GRAPH = 96 * 1024 * 1024
-const excluded = new Set([
+export const excluded = new Set([
   '.git',
   '.kankei',
   '.hg',
   '.svn',
+  '.venv',
+  '.next',
+  '.nuxt',
+  '.svelte-kit',
+  '.astro',
+  '.turbo',
+  '.parcel-cache',
+  '.vite',
+  '.cache',
+  '.pytest_cache',
+  '.mypy_cache',
+  '.ruff_cache',
+  '.tox',
+  '.nox',
+  '.gradle',
+  '.terraform',
+  '.direnv',
+  '.idea',
+  '.DS_Store',
+  'Thumbs.db',
+  '.env',
+  '.env.local',
   'node_modules',
   'target',
   'vendor',
@@ -333,7 +355,6 @@ export class Workspace {
         if (++entries > limits.maxEntries) fail('tooLarge', 'Too many entries. Use .kankeiignore')
         const p = dir + entry.name
         if (
-          entry.name.startsWith('.') ||
           excluded.has(entry.name) ||
           entry.isSymbolicLink() ||
           !entry.isDirectory() ||
@@ -458,7 +479,6 @@ export class Workspace {
         if (++entries > limits.maxEntries) fail('tooLarge', 'Too many entries. Use .kankeiignore')
         const p = dir + entry.name
         if (
-          entry.name.startsWith('.') ||
           excluded.has(entry.name) ||
           entry.isSymbolicLink() ||
           this.isIgnored(p, entry.isDirectory(), nextChain)
