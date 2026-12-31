@@ -2277,6 +2277,162 @@ test('kankei discover matches npm scripts to package.json::scripts and doc file 
   assert(scoped.candidates.some((c) => c.to === 'examples/echo.ope'))
 })
 
+test('web page / UI component sections (HTML/TSX/JSX) support #section locators, disambiguation, relocation, MCP find_anchors, and discover hints', async (t) => {
+  const os = require('node:os')
+  const api = require('../dist/core.cjs')
+  const f = fixture(t, {
+    'src/pricing.ts': 'export function calculateTotal(items: number[], shipping: number) { return items.reduce((a, b) => a + b, 0) + shipping }\n',
+    'src/CheckoutPage.tsx': [
+      'export function CheckoutPage() {',
+      '  return (',
+      '    <main>',
+      '      <section id="shipping-note">',
+      '        <p>Total includes shipping.</p>',
+      '      </section>',
+      '      <section id="promo-banner">',
+      '        <p>Free returns within 30 days.</p>',
+      '      </section>',
+      '    </main>',
+      '  )',
+      '}',
+      '',
+    ].join('\n'),
+    'src/DocsPage.tsx': [
+      'const lessons = [',
+      '  {',
+      '    id: "arithmetic",',
+      '    summary: "Arithmetic operators follow IEEE 754.",',
+      '  },',
+      ']',
+      'export function LessonBody({ id }: { id: string }) {',
+      '  switch (id) {',
+      '    case "arithmetic":',
+      '      return <section><p>Division by zero returns Infinity.</p></section>',
+      '    default:',
+      '      return null',
+      '  }',
+      '}',
+      '',
+    ].join('\n'),
+    'public/checkout.html': [
+      '<!doctype html>',
+      '<html><body>',
+      '  <section id="shipping-summary"><p>Total includes shipping.</p></section>',
+      '  <h2>Refund Policy</h2>',
+      '  <p>Full refund within 14 days.</p>',
+      '</body></html>',
+      '',
+    ].join('\n'),
+  })
+
+  assert.equal(runCli(f.root, ['init']).status, 0)
+
+  // 1. Link HTML element #id, HTML heading slug, TSX <section id="...">, and line-disambiguated TSX #id@L<line>.
+  assert.equal(
+    runCli(f.root, ['link', 'src/CheckoutPage.tsx::#shipping-note', 'explains', 'src/pricing.ts::calculateTotal']).status,
+    0,
+  )
+  assert.equal(
+    runCli(f.root, ['link', 'public/checkout.html::#shipping-summary', 'explains', 'src/pricing.ts::calculateTotal']).status,
+    0,
+  )
+  assert.equal(
+    runCli(f.root, ['link', 'public/checkout.html::#refund-policy', 'explains', 'src/pricing.ts::calculateTotal']).status,
+    0,
+  )
+  // Duplicate `#arithmetic` in DocsPage.tsx requires disambiguation and resolves cleanly with `@L<line>`.
+  const ambig = runCli(f.root, ['link', 'src/DocsPage.tsx::#arithmetic', 'explains', 'src/pricing.ts::calculateTotal'])
+  assert.notEqual(ambig.status, 0)
+  assert(ambig.stderr.includes('@L'))
+  assert.equal(
+    runCli(f.root, ['link', 'src/DocsPage.tsx::#arithmetic@L9', 'explains', 'src/pricing.ts::calculateTotal']).status,
+    0,
+  )
+  assert.equal(runCli(f.root, ['check', '--strict']).status, 0)
+
+  // 2. MCP find_anchors surfaces web section locators for both TSX and HTML.
+  const tsxAnchors = await api.callMcpTool(f.ws, 'find_anchors', { path: 'src/DocsPage.tsx' })
+  assert(tsxAnchors.some((a) => a.locator === 'src/DocsPage.tsx::#arithmetic@L2'))
+  assert(tsxAnchors.some((a) => a.locator === 'src/DocsPage.tsx::#arithmetic@L9'))
+  const htmlAnchors = await api.callMcpTool(f.ws, 'find_anchors', { path: 'public/checkout.html' })
+  assert(htmlAnchors.some((a) => a.locator === 'public/checkout.html::#shipping-summary'))
+  assert(htmlAnchors.some((a) => a.locator === 'public/checkout.html::#refund-policy'))
+
+  // 3. Editing an unrelated section in CheckoutPage.tsx causes ZERO drift on #shipping-note.
+  f.write(
+    'src/CheckoutPage.tsx',
+    [
+      'export function CheckoutPage() {',
+      '  return (',
+      '    <main>',
+      '      <section id="shipping-note">',
+      '        <p>Total includes shipping.</p>',
+      '      </section>',
+      '      <section id="promo-banner">',
+      '        <p>Free returns within 60 days.</p>',
+      '      </section>',
+      '    </main>',
+      '  )',
+      '}',
+      '',
+    ].join('\n'),
+  )
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+
+  // 4. Editing inside #shipping-note triggers drift and proposes the updated web section as candidate 1.
+  f.write(
+    'src/CheckoutPage.tsx',
+    [
+      'export function CheckoutPage() {',
+      '  return (',
+      '    <main>',
+      '      <section id="shipping-note">',
+      '        <p>Total excludes shipping.</p>',
+      '      </section>',
+      '      <section id="promo-banner">',
+      '        <p>Free returns within 60 days.</p>',
+      '      </section>',
+      '    </main>',
+      '  )',
+      '}',
+      '',
+    ].join('\n'),
+  )
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 2)
+  assert.equal(runCli(f.root, ['index']).status, 0)
+  const q1 = JSON.parse(runCli(f.root, ['review', '--json']).stdout)
+  assert.equal(q1.anchors.length, 1)
+  assert(q1.anchors[0].anchor.candidates[0].reason.includes('updated web section "#shipping-note"'))
+  assert(q1.anchors[0].anchor.candidates[0].binding.exact.includes('Total excludes shipping.'))
+  assert.equal(runCli(f.root, ['accept', q1.anchors[0].anchor.id, q1.anchors[0].token, '1']).status, 0)
+  const q2 = JSON.parse(runCli(f.root, ['review', '--json']).stdout)
+  assert.equal(runCli(f.root, ['confirm', q2.links[0].link.id, q2.links[0].token, '--note', 'Updated shipping note']).status, 0)
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+
+  // 5. Discover detects webPages without generating speculative links:
+  //    - Without configured AI agent: prints 1 representative CLI section-link command hint.
+  const emptyHome = fs.mkdtempSync(path.join(os.tmpdir(), 'kankei-web-noagent-'))
+  t.after(() => fs.rmSync(emptyHome, { recursive: true, force: true }))
+  const noAgentEnv = { ...process.env, HOME: emptyHome, KANKEI_HOME: emptyHome }
+  const discNoAgentJson = JSON.parse(runCliWithEnv(f.root, ['discover', '--no-git', '--json'], noAgentEnv).stdout)
+  assert(discNoAgentJson.webPages.some((w) => w.path === 'src/CheckoutPage.tsx'))
+  assert(discNoAgentJson.webPages.some((w) => w.path === 'public/checkout.html'))
+  const discNoAgentText = runCliWithEnv(f.root, ['discover', '--no-git'], noAgentEnv).stdout
+  assert(discNoAgentText.includes('Web pages / UI components detected'))
+  assert(discNoAgentText.includes("kankei link '"))
+
+  //    - With a configured AI agent: points to the agent instead of the manual CLI command.
+  const agentHome = fs.mkdtempSync(path.join(os.tmpdir(), 'kankei-web-agent-'))
+  t.after(() => fs.rmSync(agentHome, { recursive: true, force: true }))
+  const agentEnv = { ...process.env, HOME: agentHome, KANKEI_HOME: agentHome }
+  assert.equal(runCliWithEnv(f.root, ['install', '--target', 'claude', '--scope', 'local', '--yes'], agentEnv).status, 0)
+  fs.mkdirSync(path.join(agentHome, '.claude'), { recursive: true })
+  const discAgentText = runCliWithEnv(f.root, ['discover', '--no-git'], agentEnv).stdout
+  assert(discAgentText.includes('Web pages / UI components detected'))
+  assert(discAgentText.includes('Ask your AI agent'))
+  assert(!discAgentText.includes("kankei link '"))
+})
+
 
 
 

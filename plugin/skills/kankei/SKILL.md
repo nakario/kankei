@@ -41,12 +41,14 @@ When asked to connect existing specs/docs/tests to code:
    - `illustrates`: screenshot region (`image.png::xywh=x,y,w,h`) -> doc paragraph or UI code
 4. Use human-readable locators:
    - Code / docs: `path::symbol` (unique definition), `path::#heading-slug` (Markdown/RST/AsciiDoc heading), `path::req=FR-001` or `path::FR-001` (requirement ID definition), `path::L10-L20` (line range), `path::unique quote`
+   - Web pages & UI components (`.tsx` / `.jsx` / `.html` / `.htm`): `file.tsx::#section-id` (or `#section-id@L<line>` when duplicated) for `<section id="...">`, `data-section="..."`, `case "...":`, `{ id: "..." }`, or HTML headings — treat rendered UI copy (e.g. checkout/shipping text, pricing banners, in-app docs) as first-class link sources alongside Markdown docs
    - Structured manifests (JSON / YAML / TOML): `package.json::scripts`, `Cargo.toml::dependencies`, `action.yml::inputs` (or `file::#section`)
    - Files & directories: `path` (whole-file content hash), `path::path` (file existence only), `dir/` (directory existence only), `dir::entries` or `dir/*` (directory entry list — drifts when files are added/removed/renamed)
    - Images: `image.png::xywh=x,y,w,h`
 5. **Avoid common anti-patterns**:
    - **Never cherry-pick a single line from a manifest or command list**: if a doc lists multiple scripts or config keys (e.g. `npm test`, `npm run lint`, `npm run format:check`, `npm run build`), link to the enclosing section (`package.json::scripts` or a line range), not a single unique-looking line like `"format:check"`.
    - **Never use `dir/` (existence-only) for file catalogs or example tables**: `dir/` ignores added, removed, and edited files. Use `dir::entries` (or `dir/*`) to guard directory membership, and link individual files (`examples/foo.ope`) whenever the doc describes specific file behavior or expected output.
+   - **Avoid linking an entire multi-section page component function**: when a `.tsx`/`.jsx`/`.html` file renders multiple sections or pages, use `find_anchors(path: "...")` to pick a specific `#section-id` (or `L10-L25` / quote) so edits to unrelated sections do not cause false drift.
 
 ## CLI Fallback (when MCP is unavailable)
 
