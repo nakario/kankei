@@ -90,7 +90,8 @@ with tempfile.TemporaryDirectory() as temp:
     assert cli("index")["links"] == 5
     assert cli("import", "examples/shop/shop.kankei")["added"] == 3
     assert cli("check", "--strict")["links"] == 8
-    assert len(cli("links", "pricing.py::amount", "--in")) == 3
+    assert len(cli("links", "pricing.py::amount", "--in")) == 2
+    assert len(cli("links", "pricing.py::amount", "--in", "--all")) == 3
 
 with (artifacts / "SHA256SUMS").open("w", encoding="utf8", newline="\n") as out:
     for file in [vsix, full, npm]:

@@ -14,7 +14,7 @@ Example using the bundled `typescript-language-server` devDependency after `npm 
 ```sh
 node dist/cli.cjs index --root examples/lsp
 node dist/cli.cjs capture cart.ts 3:7 --root examples/lsp -- node ../../node_modules/typescript-language-server/lib/cli.mjs --stdio
-node dist/cli.cjs links --root examples/lsp
+node dist/cli.cjs links --all --root examples/lsp
 ```
 
 Because `cart.total()` is a member call on an arbitrary variable, static syntax extraction alone does not guess its receiver type. Capturing from TypeScript's language server records a durable `owner: "lsp"` reference (and syncs `.kankei/links.json` if present). Both endpoints must be saved and indexed, ambiguous definitions are rejected, and changing either file flags the captured link for reconfirmation.

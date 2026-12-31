@@ -1,6 +1,6 @@
 import { parseArgs } from 'node:util'
 import { Workspace, readGraph } from './storage'
-import { DurableOwner, Graph, Anchor, Link, TOOL_VERSION, VERSION, fail, stats } from './model'
+import { DurableOwner, Graph, Anchor, Link, TOOL_VERSION, VERSION, fail, isLspOrSyntax, stats } from './model'
 import {
   accept,
   createLink,
@@ -52,7 +52,7 @@ Core workflow:
 
 Link & review workflow:
   kankei anchors [query] [--kind K] [--path FILE]
-  kankei links [ID|LOCATOR] [--in|--out] [--rel RELATION]
+  kankei links [ID|LOCATOR] [--in|--out] [--rel RELATION] [--all]
   kankei link FROM RELATION TO [--owner human|agent] [--note TEXT] [--evidence TEXT] [--by NAME] [--shard NAME]
   kankei unlink LINK_ID                Remove a durable link
   kankei review                        List pending anchors and relations
@@ -358,11 +358,14 @@ async function main() {
       if ((v.in && v.out) || (!first && (v.in || v.out))) fail('usage', '--in or --out requires one anchor')
       const g = ws.hasIndex() ? await ensureSyncedIndex(ws) : ws.load(),
         byId = new Map(g.anchors.map((a) => [a.id, a]))
+      const keep = (l: Link) => !!v.all || !isLspOrSyntax(l)
       if (first) {
-        const list = related(ws, g, resolveLocator(ws, g, first), v.in ? 'in' : v.out ? 'out' : 'both', v.rel)
+        const list = related(ws, g, resolveLocator(ws, g, first), v.in ? 'in' : v.out ? 'out' : 'both', v.rel).filter(
+          (x) => keep(x.link),
+        )
         return show(list, () => list.map((x) => renderLink(x.link, byId)).join('\n'))
       }
-      const list = g.links.filter((l) => !v.rel || l.rel === v.rel)
+      const list = g.links.filter((l) => keep(l) && (!v.rel || l.rel === v.rel))
       return show(list, () => list.map((l) => renderLink(l, byId)).join('\n'))
     }
     case 'link': {

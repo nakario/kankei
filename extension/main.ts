@@ -10,6 +10,7 @@ import {
   decide,
   durable,
   findAnchor,
+  isLspOrSyntax,
   merge,
   portable,
   readGraph,
@@ -21,6 +22,11 @@ import {
   indexWorkspace,
 } from '../src/index'
 import { Session, tr, error, message } from './session'
+
+const includeCodeLinks = (uri?: v.Uri) =>
+  v.workspace.getConfiguration('kankei', uri).get('includeCodeLinks', false)
+const visibleLink = (l: Link, uri?: v.Uri) =>
+  includeCodeLinks(uri) || !isLspOrSyntax(l) || l.status === 'review'
 
 const title = (a: Anchor) => a.path + ' · ' + a.label
 type Spec = Exclude<Endpoint, string>
@@ -74,13 +80,14 @@ function groupNode(
   x.description = detail
   return { item: x, children }
 }
-function neighbors(s: Session, anchors: Anchor[], includeReview = false) {
+function neighbors(s: Session, anchors: Anchor[], includeReview = false, uri?: v.Uri) {
   const g = s.requireGraph()
   const ids = new Set(anchors.map((a) => a.id))
   const items = []
   for (const link of g.links) {
     if (link.status === 'retired') continue
     if (!includeReview && link.status !== 'active') continue
+    if (!visibleLink(link, uri)) continue
     if (!ids.has(link.source) && !ids.has(link.target)) continue
     const out = ids.has(link.source),
       a = findAnchor(g, out ? link.target : link.source)
@@ -110,7 +117,7 @@ function fileAnchorsWithLinks(s: Session, textDoc: v.TextDocument) {
   const byId = new Map(g.anchors.map((a) => [a.id, a]))
   const linksByAnchor = new Map<string, { link: Link; other: Anchor; out: boolean }[]>()
   for (const link of g.links) {
-    if (link.status === 'retired') continue
+    if (link.status === 'retired' || !visibleLink(link, textDoc.uri)) continue
     const src = byId.get(link.source),
       dst = byId.get(link.target)
     if (!src || !dst) continue
@@ -217,7 +224,7 @@ export function activate(context: v.ExtensionContext) {
   command('links', async () => {
     const e = editor(),
       s = active()!
-    const list = neighbors(s, s.at(e.document, e.selection.active))
+    const list = neighbors(s, s.at(e.document, e.selection.active), false, e.document.uri)
     if (!list.length) {
       message(tr('この位置に有効なリンクはありません。', 'No active links here.'))
       return
@@ -229,7 +236,7 @@ export function activate(context: v.ExtensionContext) {
     const s = active()!,
       g = s.requireGraph()
     const a = findAnchor(g, anchorId)
-    const list = neighbors(s, [a], true)
+    const list = neighbors(s, [a], true, v.Uri.file(s.ws.absolute(a.path)))
     if (!list.length) {
       message(tr('このアンカーにリンクはありません。', 'No links on this anchor.'))
       return
@@ -253,7 +260,7 @@ export function activate(context: v.ExtensionContext) {
       g = s.requireGraph()
     const byId = new Map(g.anchors.map((a) => [a.id, a]))
     const items = g.links
-      .filter((l) => l.status !== 'retired')
+      .filter((l) => l.status !== 'retired' && visibleLink(l, s.folder.uri))
       .map((l) => {
         const src = byId.get(l.source),
           dst = byId.get(l.target)
@@ -615,7 +622,7 @@ export function activate(context: v.ExtensionContext) {
     )
       return []
     try {
-      const list = neighbors(s, s.at(doc, p)).filter(
+      const list = neighbors(s, s.at(doc, p), false, doc.uri).filter(
         (x) => x.a.binding.kind === 'text' && x.out === (dir === 'out'),
       )
       return list.map((x) => s.location(x.a))
@@ -694,8 +701,7 @@ export function activate(context: v.ExtensionContext) {
     }),
     v.workspace.onDidChangeConfiguration((e) => {
       if (e.affectsConfiguration('kankei')) {
-        codeLensRefresh.fire()
-        updateAllDecorations()
+        refresh.fire()
       }
     }),
     v.languages.registerDefinitionProvider(
@@ -819,7 +825,7 @@ export function activate(context: v.ExtensionContext) {
         if (e && active(e.document.uri, false) === s) {
           let cursorLinks: ReturnType<typeof neighbors> = []
           try {
-            cursorLinks = neighbors(s, s.at(e.document, e.selection.active), true)
+            cursorLinks = neighbors(s, s.at(e.document, e.selection.active), true, e.document.uri)
           } catch {}
           if (cursorLinks.length) {
             roots.push(
@@ -844,7 +850,7 @@ export function activate(context: v.ExtensionContext) {
           const relPath = s.relative(e.document.uri)
           const fileLinks: { anchor: Anchor; other: Anchor; link: Link; out: boolean }[] = []
           for (const l of g.links) {
-            if (l.status === 'retired') continue
+            if (l.status === 'retired' || !visibleLink(l, e.document.uri)) continue
             const src = byId.get(l.source),
               dst = byId.get(l.target)
             if (!src || !dst) continue
@@ -874,7 +880,7 @@ export function activate(context: v.ExtensionContext) {
         }
 
         // Workspace-wide links grouped by file
-        const activeLinks = g.links.filter((l) => l.status !== 'retired')
+        const activeLinks = g.links.filter((l) => l.status !== 'retired' && visibleLink(l, s.folder.uri))
         const byFile = new Map<string, { anchor: Anchor; other: Anchor; link: Link; out: boolean }[]>()
         for (const l of activeLinks) {
           const src = byId.get(l.source),

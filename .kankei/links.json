@@ -99,9 +99,9 @@
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:a335bdd9366d75fd4fa7f5758bdf6d4d76b20d93400da8f89ca6e128f1f743fb",
+      "revision": "sha256:bcd8977b35864047e2e3c9e793dff959929b264254de4ba37370646e4cca8808",
       "format": "typescript",
-      "size": 17156
+      "size": 17557
     },
     {
       "path": "src/relocate.ts",
@@ -123,9 +123,9 @@
     },
     {
       "path": "test/kankei.test.cjs",
-      "revision": "sha256:aec4ec4592e99cdbeb9305cd17bf7cd6abdf490305ae7c6bcae4dd49bd2b3db0",
+      "revision": "sha256:01851fe6cb3e1437897f77c53220cc173ec6e1e77851a0854a7c644266bd7b45",
       "format": "javascript",
-      "size": 83755
+      "size": 86314
     }
   ],
   "anchors": [
@@ -544,14 +544,14 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a335bdd9366d75fd4fa7f5758bdf6d4d76b20d93400da8f89ca6e128f1f743fb",
-        "start": 9146,
-        "end": 9157,
+        "revision": "sha256:bcd8977b35864047e2e3c9e793dff959929b264254de4ba37370646e4cca8808",
+        "start": 9429,
+        "end": 9440,
         "exact": "callMcpTool",
         "prefix": "ndexed(ws: Workspace): Promise<Graph> {\n  return ensureSyncedIndex(ws)\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
       },
-      "fingerprint": "sha256:c8f828e63299da621683f077232d25e7ad1b52e0602278d746e8198646d240f4"
+      "fingerprint": "sha256:2f42f1c714035e06271ce8e6e2f631324486583bd37616583d334893c626b891"
     },
     {
       "id": "a_8f3f1d3d-33dd-478f-91ef-8dbfd3a8a8bd",
@@ -561,9 +561,9 @@
       "label": "handleMcpMessage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a335bdd9366d75fd4fa7f5758bdf6d4d76b20d93400da8f89ca6e128f1f743fb",
-        "start": 14526,
-        "end": 14542,
+        "revision": "sha256:bcd8977b35864047e2e3c9e793dff959929b264254de4ba37370646e4cca8808",
+        "start": 14927,
+        "end": 14943,
         "exact": "handleMcpMessage",
         "prefix": "default:\n      fail('methodNotFound', 'Unknown MCP tool: ' + name)\n  }\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, line: string) {\n  let msg: any\n  try {\n    msg = JSON.parse(line)\n  } catch {\n  "
@@ -628,7 +628,7 @@
       "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:aec4ec4592e99cdbeb9305cd17bf7cd6abdf490305ae7c6bcae4dd49bd2b3db0"
+        "revision": "sha256:01851fe6cb3e1437897f77c53220cc173ec6e1e77851a0854a7c644266bd7b45"
       },
       "status": "resolved"
     }
@@ -811,7 +811,7 @@
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "Added discover_links MCP tool to callMcpTool; daily drift workflow in kankei SKILL.md unchanged",
+      "note": "list_links defaults to excluding syntax/lsp code-to-code links (opt-in via includeCodeLinks); daily drift workflow unchanged",
       "reviewedBy": "agent"
     },
     {
@@ -821,7 +821,7 @@
       "owner": "human",
       "rel": "verifies",
       "status": "active",
-      "note": "Added discover_links MCP test and updated tool count assertion to 11 in test/kankei.test.cjs",
+      "note": "Added CLI links and MCP list_links default exclusion test for syntax/lsp links",
       "reviewedBy": "agent"
     }
   ],
