@@ -117,7 +117,7 @@ export function renderMarkdownReport(g: Graph): string {
     '# Accept moved anchor location (if any):',
     'npx kankei accept <ANCHOR_ID> <ANCHOR_TOKEN> 1',
     '# Confirm relation is still accurate (or retire it):',
-    'npx kankei confirm <LINK_ID> <LINK_TOKEN> --note "Updated docs to match code"',
+    'npx kankei confirm <LINK_ID> <LINK_TOKEN>',
     '```',
     '',
     'Or ask your coding agent (connected to `kankei mcp`) to inspect `list_reviews`, update affected docs/tests, and call `accept_anchor` / `decide_link`.',

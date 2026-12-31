@@ -255,6 +255,40 @@ test('MCP stdio server handles initialize, tools/list, create_link, drift detect
   assert.equal(saved.links[0].reviewedBy, 'agent')
 })
 
+test('MCP decide_link preserves existing durable contract note when note is omitted', async (t) => {
+  const { callMcpTool } = require('../dist/core.cjs')
+  const f = fixture(t, {
+    'docs/guide.md': '# Guide\n\nTotal includes shipping.\n',
+    'src/calc.py': 'def total(items):\n    return sum(items)\n',
+  })
+  assert.equal(runCli(f.root, ['init']).status, 0)
+  await callMcpTool(f.ws, 'index_workspace', {})
+  const created = await callMcpTool(f.ws, 'create_link', {
+    from: 'docs/guide.md::Total includes shipping.',
+    rel: 'explains',
+    to: 'src/calc.py::total',
+    note: 'Billing guide wording must stay aligned with total()',
+  })
+  assert.equal(created.note, 'Billing guide wording must stay aligned with total()')
+
+  // Trigger drift by editing the linked implementation.
+  f.write('src/calc.py', 'def total(items):\n    return sum(items) + 100\n')
+  const reviews = await callMcpTool(f.ws, 'list_reviews', {})
+  assert.equal(reviews.links.length, 1)
+
+  // Confirm without passing note -> existing contract note must be preserved.
+  const confirmed = await callMcpTool(f.ws, 'decide_link', {
+    id: reviews.links[0].link.id,
+    token: reviews.links[0].token,
+    decision: 'confirm',
+  })
+  assert.equal(confirmed.status, 'active')
+  assert.equal(confirmed.note, 'Billing guide wording must stay aligned with total()')
+
+  const saved = JSON.parse(fs.readFileSync(path.join(f.root, '.kankei/links.json'), 'utf8'))
+  assert.equal(saved.links[0].note, 'Billing guide wording must stay aligned with total()')
+})
+
 test('GitHub Action upsertPrComment skips clean PRs, posts on drift, and updates existing comment on fix', async () => {
   const { upsertPrComment } = await import('../scripts/action.mjs')
   const comments = []

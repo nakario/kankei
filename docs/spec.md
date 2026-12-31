@@ -96,7 +96,7 @@ Tools encountering an unrecognized extension `binding.kind` within a supported `
 
 Custom relations matching `^[a-z][a-z0-9._-]{0,63}$` are allowed. `owner` distinguishes durable links (`human`, `agent`, `lsp`) from regenerable adapter links (`syntax`, `markdown`, `mentions`, `http`). Optional metadata fields:
 - `evidence` (up to 2,000 chars): technical generation rationale
-- `note` (up to 2,000 chars): human-readable rationale shown in Git PR diffs
+- `note` (up to 2,000 chars): durable human- and agent-readable contract statement describing what must stay aligned (shown in reviews, hooks, UIs, and Git PR diffs; preserved across confirmations unless updated)
 - `reviewedBy` (up to 120 chars): reviewer identifier (`human`, `agent`, username, etc.)
 
 `owner` and `reviewedBy` are informational labels, not cryptographic identity proofs.
