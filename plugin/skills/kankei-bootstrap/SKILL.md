@@ -25,7 +25,7 @@ Use this skill when setting up Kankei in a repository for the first time, or whe
    - **Git co-change history**: doc+code pairs that historically changed together in small commits.
 2. **Critically review every candidate yourself** by inspecting the actual doc section and code definition:
    - **Drop false positives or trivial links** (e.g., coincidental token overlap, stale examples, boilerplate getters).
-   - **Verify anchor granularity**: prefer focused `#heading` sections (monitored via section-body fingerprints), specific claim paragraphs (`path::L10-L15`), and AST definitions (`path::symbol` including functions, classes, `var`/`const`/`struct`/`enum`). Avoid whole-file links unless truly appropriate.
+   - **Verify anchor granularity**: prefer focused `#heading` sections (monitored via section-body fingerprints), specific claim paragraphs (`path::L10-L15`), and AST definitions (`path::symbol` or `path::symbol@L<line>` for non-unique symbols, including functions, classes, `var`/`const`/`struct`/`enum`). Avoid whole-file links unless truly appropriate.
    - **Supplement with 1–3 semantic invariants** that static heuristics missed — especially behavioral assertions in docs (*"by default"*, *"does not support"*, *"minimum"*, *"always"*, *"in the following order"*). Use MCP `find_anchors` to confirm exact locators.
    - **Rewrite each `note`** into a crisp, PR-reviewable contract statement (why drifting these two spans would break users).
 
@@ -43,4 +43,4 @@ For monorepos with multiple teams/domains, suggest `--shard <domain>` so links l
 1. Call MCP `create_link` (or `kankei link ... --owner agent --note "..."`) ONLY for user-approved links.
 2. Run MCP `check_drift` (`fast: true`) or `kankei check --fast --strict` and verify 0 pending anchors and 0 pending relations.
 3. Remind the user to commit `.kankei/links.json` (and `.kankei/links/*.json` if sharded) plus `.kankei/.gitignore`, and optionally add the Kankei GitHub Action workflow.
-4. Note how to expand later: once these starter links prove useful on PRs, run `discover_links` (or `kankei discover --path <dir>`) again — already-linked pairs are automatically skipped so the next high-value batch surfaces cleanly.
+4. Note how to expand later: once these starter links prove useful on PRs, run `discover_links` (or `kankei discover --path <dir>`) again — already-linked pairs are automatically skipped so the next high-value batch (including co-linked translations such as `README.ja.md` and tests pointing at the same code symbols) surfaces cleanly. Whenever one side drifts later, `review`, PR comments, and hooks automatically surface co-linked peers sharing the same endpoint.

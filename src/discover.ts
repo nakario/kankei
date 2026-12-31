@@ -625,11 +625,24 @@ function buildCodeUnits(ws: Workspace, g: Graph, codePaths: string[], manifestPa
 const DOTTED_IGNORED_PREFIX_RE =
   /^(?:www|http|https|docs|api|github|gitlab|npmjs|pypi|crates|maven|org\.apache|org\.junit|org\.slf4j|org\.xml|org\.w3c|java\.lang|java\.util|java\.io|java\.nio|java\.net|java\.time|javax\.|jakarta\.|std\.|node\.|self\.|this\.|import\.meta\.|process\.env\.|tseslint\.|eslint\.|globalthis\.|object\.|array\.|string\.|number\.|math\.|json\.|promise\.|reflect\.|symbol\.|console\.|window\.|document\.|with\.|steps\.|jobs\.|runner\.|matrix\.|secrets\.|needs\.|inputs\.|outputs\.|env\.|vars\.)/i
 
-function extractContractTokens(text: string, isManifest: boolean): TokenHit[] {
-  const seen = new Map<string, TokenHit>()
-  const add = (token: string, kind: TokenHit['kind'], weight: number) => {
+function isCommentLineAt(text: string, idx: number): boolean {
+  const lineStart = text.lastIndexOf('\n', idx) + 1
+  const trimmed = text.slice(lineStart, idx).trimStart()
+  // Exclude `///` Rust doc comments (used by clap #[arg] definitions) while catching `// `, `/*`, `*`, `# `.
+  if (trimmed.startsWith('///')) return false
+  return trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('*') || trimmed.startsWith('#')
+}
+
+function extractContractTokens(text: string, isManifest: boolean, isCode = false): (TokenHit & { commentOnly?: boolean })[] {
+  const seen = new Map<string, TokenHit & { commentOnly?: boolean }>()
+  const add = (token: string, kind: TokenHit['kind'], weight: number, inComment = false) => {
     const prev = seen.get(token)
-    if (!prev || prev.weight < weight) seen.set(token, { token, kind, weight })
+    if (!prev) {
+      seen.set(token, { token, kind, weight, ...(inComment ? { commentOnly: true } : {}) })
+    } else {
+      if (prev.weight < weight) prev.weight = weight
+      if (!inComment) prev.commentOnly = false
+    }
   }
 
   // 1. Environment variables & UPPER_SNAKE constants
@@ -638,9 +651,10 @@ function extractContractTokens(text: string, isManifest: boolean): TokenHit[] {
     if (tok.length < 6 || tok.length > 64) continue
     if (GENERIC_ENV_TOKENS.has(tok)) continue
     if (/^[A-Z]_[A-Z]$/.test(tok)) continue
-    const ctx = text.slice(Math.max(0, (m.index ?? 0) - 32), (m.index ?? 0) + tok.length + 16)
+    const idx = m.index ?? 0
+    const ctx = text.slice(Math.max(0, idx - 32), idx + tok.length + 16)
     const envBoost = /\b(?:env|environ|getenv|var_os|process\.env|config\[)/i.test(ctx) ? 1.0 : 0
-    add(tok, 'env', 4.5 + envBoost)
+    add(tok, 'env', 4.5 + envBoost, isCode && !isManifest && isCommentLineAt(text, idx))
   }
 
   // 2. Namespaced / dotted domain identifiers (event types, config keys, error codes).
@@ -651,7 +665,7 @@ function extractContractTokens(text: string, isManifest: boolean): TokenHit[] {
       if (tok.length < 10 || tok.length > 96) continue
       if (DOTTED_BAD_EXT.test(tok)) continue
       if (DOTTED_IGNORED_PREFIX_RE.test(tok)) continue
-      add(tok, 'dotted', 5.0)
+      add(tok, 'dotted', 5.0, isCode && isCommentLineAt(text, m.index ?? 0))
     }
   }
 
@@ -660,7 +674,7 @@ function extractContractTokens(text: string, isManifest: boolean): TokenHit[] {
     const tok = m[1]
     if (tok.length < 5 || tok.length > 48) continue
     if (GENERIC_FLAGS.has(tok)) continue
-    add(tok, 'flag', 3.4)
+    add(tok, 'flag', 3.4, isCode && !isManifest && isCommentLineAt(text, m.index ?? 0))
   }
 
   // 4. Build / platform compatibility markers (e.g. Android API level, requires-python, rust-version)
@@ -994,6 +1008,22 @@ function extractDocReferences(text: string, docPath: string): DocRef[] {
     }
   }
 
+  // Auxiliary qualified API calls inside Markdown fenced code blocks (e.g. `chi.NewRouter()`, `middleware.Logger`).
+  // Strict receiver verification in Layer 2 ensures only real in-repo package/type targets match.
+  if (/\.(?:md|markdown|mdx)$/i.test(docPath) && text.includes('```')) {
+    for (const fence of text.matchAll(/```[a-zA-Z0-9_-]*\r?\n([\s\S]*?)```/g)) {
+      const body = fence[1]
+      if (!body || body.length > 3000) continue
+      for (const m of body.matchAll(/\b([A-Za-z_][A-Za-z0-9_]+)(?:\.|::)([A-Z][A-Za-z0-9_]{2,}|[a-z_][a-z0-9_]{4,})\b/g)) {
+        const qual = m[1]
+        const sym = m[2]
+        if (GENERIC_IDENT_WORDS.has(sym.toLowerCase())) continue
+        if (QUALIFIED_IGNORE_QUAL.has(qual.toLowerCase()) || QUALIFIED_IGNORE_SYM.has(sym.toLowerCase())) continue
+        push(sym, qual, 3.4, 'codeblock-ref')
+      }
+    }
+  }
+
   return refs
 }
 
@@ -1195,9 +1225,9 @@ export async function discoverLinkCandidates(
       else docTokenIndex.set(hit.token, [{ unit: du, hit }])
     }
   }
-  const codeTokenIndex = new Map<string, { unit: CodeUnit; hit: TokenHit }[]>()
+  const codeTokenIndex = new Map<string, { unit: CodeUnit; hit: TokenHit & { commentOnly?: boolean } }[]>()
   for (const cu of codeUnits) {
-    for (const hit of extractContractTokens(cu.text, cu.isManifest)) {
+    for (const hit of extractContractTokens(cu.text, cu.isManifest, true)) {
       const bucket = codeTokenIndex.get(hit.token)
       if (bucket) bucket.push({ unit: cu, hit })
       else codeTokenIndex.set(hit.token, [{ unit: cu, hit }])
@@ -1211,12 +1241,15 @@ export async function discoverLinkCandidates(
     // never dilute IDF or cause valid contract tokens to exceed the DF cap.
     const primaryHits = dHits.filter((d) => !d.unit.isTranslation)
     const effectiveDocDf = primaryHits.length > 0 ? primaryHits.length : dHits.length
-    if (effectiveDocDf > 10 || cHits.length > 8) continue
-    const idfDenom = Math.sqrt(effectiveDocDf * cHits.length)
+    const liveCodeHits = cHits.filter((c) => !c.hit.commentOnly)
+    const effectiveCodeDf = liveCodeHits.length > 0 ? liveCodeHits.length : cHits.length
+    if (effectiveDocDf > 10 || effectiveCodeDf > 8) continue
+    const idfDenom = Math.sqrt(effectiveDocDf * effectiveCodeDf)
     for (const d of dHits) {
       for (const c of cHits) {
         if (prefix && !matchesPrefix(d.unit.path, prefix) && !matchesPrefix(c.unit.path, prefix)) continue
-        const w = Math.max(d.hit.weight, c.hit.weight) / idfDenom
+        const commentFactor = c.hit.commentOnly ? 0.72 : 1.0
+        const w = (Math.max(d.hit.weight, c.hit.weight) * commentFactor) / idfDenom
         const acc = getAcc(d.unit, c.unit)
         acc.layers.add('tokens')
         acc.tokenWeights.push(w)

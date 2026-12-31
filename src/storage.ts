@@ -358,8 +358,23 @@ export class Workspace {
         diagnostics.push({ path: p, message: 'Size limit exceeded' })
         return
       }
-      if ((bytes += size) > limits.maxTotalBytes || docs.size >= limits.maxFiles)
-        fail('tooLarge', `Index limit (${limits.maxFiles} files, ${Math.round(limits.maxTotalBytes / (1024 * 1024))} MiB). Use .kankeiignore or kankei.config.json limits`)
+      if ((bytes += size) > limits.maxTotalBytes || docs.size >= limits.maxFiles) {
+        const byDir = new Map<string, number>()
+        for (const dp of docs.keys()) {
+          const topDir = dp.includes('/') ? dp.split('/')[0] + '/' : '(root)'
+          byDir.set(topDir, (byDir.get(topDir) ?? 0) + 1)
+        }
+        const topDirs = [...byDir.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 4)
+          .map(([d, n]) => `${d} (${n})`)
+          .join(', ')
+        const hint = topDirs ? ` Top dirs: ${topDirs}.` : ''
+        fail(
+          'tooLarge',
+          `Index limit (${limits.maxFiles} files, ${Math.round(limits.maxTotalBytes / (1024 * 1024))} MiB).${hint} Use .kankeiignore or kankei.config.json limits`,
+        )
+      }
       const doc = this.read(p)
       if (doc.data.length && !doc.text && fmt !== 'asset' && !isImageFormat(fmt)) {
         diagnostics.push({ path: p, message: 'Expected UTF-8 text' })

@@ -2,6 +2,12 @@
   "kankei": "0.3",
   "resources": [
     {
+      "path": "README.ja.md",
+      "revision": "sha256:62660453b3330631403671cd2f0d2939875c5d9b7b3ad3cd31636ed5d2ca79ff",
+      "format": "markdown",
+      "size": 7817
+    },
+    {
       "path": "README.md",
       "revision": "sha256:3cd5dfaefc7cfaf4dd8d244525a5a0cb5b5160343374ddd4530ac790c0c94484",
       "format": "markdown",
@@ -39,9 +45,9 @@
     },
     {
       "path": "skills/kankei-bootstrap/SKILL.md",
-      "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
+      "revision": "sha256:38027af8b473d0712d0504c63ec79bc7c28fdb4b2090be752a082282bc1658e9",
       "format": "markdown",
-      "size": 3988
+      "size": 4270
     },
     {
       "path": "skills/kankei/SKILL.md",
@@ -57,9 +63,9 @@
     },
     {
       "path": "src/discover.ts",
-      "revision": "sha256:feba104655f8af374821fa3f37e4108ee7fc09ead87aa36d2da274f13343d1fc",
+      "revision": "sha256:b61c7919fdd6d08146df708b1ac35179cf743ddd7d044122e5ce032dbff9ba87",
       "format": "typescript",
-      "size": 49871
+      "size": 51867
     },
     {
       "path": "src/doctor.ts",
@@ -75,9 +81,9 @@
     },
     {
       "path": "src/hook.ts",
-      "revision": "sha256:8034b4bd7f4957c1e937cd4bba1c5b3a2296688749002396b4ae1afcf97cdceb",
+      "revision": "sha256:2be5b0776910c21eb3050df8e4d879cb203caabc83a07ce49c78760b59646c6a",
       "format": "typescript",
-      "size": 10347
+      "size": 10747
     },
     {
       "path": "src/install.ts",
@@ -111,18 +117,69 @@
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:fa04e1be4f629536e031cb367a4410c3a95a1873489dc069c844d05eb80047e4",
+      "revision": "sha256:00497ead8372b14b2be1e97f0951318a9632c6a8b582a303e34aeeda5dac8db8",
       "format": "typescript",
-      "size": 14658
+      "size": 15172
     },
     {
       "path": "test/kankei.test.cjs",
-      "revision": "sha256:50f69a18f58aeb880456ebf76f5942bf95e714a01441198f642b5c82d55386e9",
+      "revision": "sha256:aec4ec4592e99cdbeb9305cd17bf7cd6abdf490305ae7c6bcae4dd49bd2b3db0",
       "format": "javascript",
-      "size": 78670
+      "size": 83755
     }
   ],
   "anchors": [
+    {
+      "id": "a_884b5f08-f368-4f15-a31a-6f993cd31e25",
+      "path": "README.ja.md",
+      "kind": "heading",
+      "status": "resolved",
+      "label": "特長",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:62660453b3330631403671cd2f0d2939875c5d9b7b3ad3cd31636ed5d2ca79ff",
+        "start": 538,
+        "end": 544,
+        "exact": "特長",
+        "prefix": "schema/kankei.schema.json) · [エージェント用スキル](skills/kankei/SKILL.md)\n\n---\n\n## ",
+        "suffix": "\n\n- **CI に LLM API キー不要・完全決定論的**: ファイルの SHA-256、UTF-8 バイ"
+      },
+      "fingerprint": "sha256:0cc1034676d0d9e63724bad79e9cf3ae8bef58b4c1cd42df5af9c1732ae484d1"
+    },
+    {
+      "id": "a_b34e841e-f8ec-4a9f-bed3-92bb81943672",
+      "path": "README.ja.md",
+      "kind": "heading",
+      "status": "resolved",
+      "label": "GitHub Action（PR コメント自動投稿 & CI ゲート）",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:62660453b3330631403671cd2f0d2939875c5d9b7b3ad3cd31636ed5d2ca79ff",
+        "start": 2928,
+        "end": 2989,
+        "exact": "GitHub Action（PR コメント自動投稿 & CI ゲート）",
+        "prefix": " <LINK_ID> <NEW_LINK_TOKEN> --note \"送料別の仕様へガイドを更新済み\"\n```\n\n---\n\n## ",
+        "suffix": "\n\n```yaml\nname: Kankei Drift Check\non:\n  pull_request:\n\npermissions:\n  contents: read\n  pull-req"
+      },
+      "fingerprint": "sha256:2932b9ea533f8c97681e6daee881c4d966c68fbdf94e749d5f8fd0edc01c638a"
+    },
+    {
+      "id": "a_5497cd2e-b02e-4a46-a857-336f090fdccf",
+      "path": "README.ja.md",
+      "kind": "heading",
+      "status": "resolved",
+      "label": "AI コーディングエージェント自動導入（ワンコマンド + 自動検査フック）",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:62660453b3330631403671cd2f0d2939875c5d9b7b3ad3cd31636ed5d2ca79ff",
+        "start": 3363,
+        "end": 3462,
+        "exact": "AI コーディングエージェント自動導入（ワンコマンド + 自動検査フック）",
+        "prefix": "' # まずは警告モード。厳格運用なら 'true'\n          comment: 'true'\n```\n\n---\n\n## ",
+        "suffix": "\n\n```sh\n# 検出したエージェント（Claude Code / Codex / Cursor / Gemini CLI / Antigravi"
+      },
+      "fingerprint": "sha256:2be99973a647398368a1a1d44bfb667dee374ed3e09d8121e2facdcd0bafa3c7"
+    },
     {
       "id": "a_1ec28a21-019a-48a1-bf39-4d6c68e78d19",
       "path": "README.md",
@@ -300,7 +357,7 @@
       "label": "1. Diagnose the Repository",
       "binding": {
         "kind": "text",
-        "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
+        "revision": "sha256:38027af8b473d0712d0504c63ec79bc7c28fdb4b2090be752a082282bc1658e9",
         "start": 744,
         "end": 770,
         "exact": "1. Diagnose the Repository",
@@ -317,14 +374,14 @@
       "label": "2. Run Deterministic Discovery (discover_links) & Semantically Review Candidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
+        "revision": "sha256:38027af8b473d0712d0504c63ec79bc7c28fdb4b2090be752a082282bc1658e9",
         "start": 1383,
         "end": 1465,
         "exact": "2. Run Deterministic Discovery (`discover_links`) & Semantically Review Candidates",
         "prefix": " 5–8 unlinked invariants (optionally scoped to a user-chosen subsystem via `pathPrefix`).\n\n## ",
         "suffix": "\n\n1. Call MCP `discover_links` (default `limit: 8`) — or run `kankei discover --json` — to g"
       },
-      "fingerprint": "sha256:cb9aa442c287cf9517f5df95335f0c7eef17961e5cc68d63bd77591cb93cc36c"
+      "fingerprint": "sha256:f30433b9cc7bd5c8b5c34ad89ef269cd3cd2e1c90172163da090ba0b5610879e"
     },
     {
       "id": "a_f048e00c-a463-4f6d-8fb2-dd18d6cbfbfb",
@@ -368,14 +425,14 @@
       "label": "discoverLinkCandidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:feba104655f8af374821fa3f37e4108ee7fc09ead87aa36d2da274f13343d1fc",
-        "start": 30862,
-        "end": 30884,
+        "revision": "sha256:b61c7919fdd6d08146df708b1ac35179cf743ddd7d044122e5ce032dbff9ba87",
+        "start": 32585,
+        "end": 32607,
         "exact": "discoverLinkCandidates",
         "prefix": "atch {\n        return undefined\n      }\n    }\n    return undefined\n  }\n}\n\nexport async function ",
         "suffix": "(\n  ws: Workspace,\n  options: DiscoverOptions = {},\n): Promise<DiscoverReport> {\n  const limit ="
       },
-      "fingerprint": "sha256:8e154bc3d768fcc8228d252474bf5fd703b387d0d22d0e3fff5c83147f79c298"
+      "fingerprint": "sha256:cd79e9368291ef91fafe85c595a692e6e37fe6a3d73fcacd6e3b05e4b062baf6"
     },
     {
       "id": "a_837de79d-1236-4c75-a3c7-80c08f24b7f9",
@@ -419,9 +476,9 @@
       "label": "evaluateHook",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8034b4bd7f4957c1e937cd4bba1c5b3a2296688749002396b4ae1afcf97cdceb",
-        "start": 6334,
-        "end": 6346,
+        "revision": "sha256:2be5b0776910c21eb3050df8e4d879cb203caabc83a07ce49c78760b59646c6a",
+        "start": 6734,
+        "end": 6746,
         "exact": "evaluateHook",
         "prefix": "stdout: string\n  stderr?: string\n  drifted: boolean\n  skipped?: string\n}\n\nexport async function ",
         "suffix": "(\n  payload: Record<string, any>,\n  opts?: { agent?: string; event?: string; root?: string; cwd?"
@@ -555,14 +612,14 @@
       "label": "Workspace",
       "binding": {
         "kind": "text",
-        "revision": "sha256:fa04e1be4f629536e031cb367a4410c3a95a1873489dc069c844d05eb80047e4",
+        "revision": "sha256:00497ead8372b14b2be1e97f0951318a9632c6a8b582a303e34aeeda5dac8db8",
         "start": 4101,
         "end": 4110,
         "exact": "Workspace",
         "prefix": "ON.parse(readFile(file, MAX_GRAPH).toString('utf8'))\n  checkGraph(g)\n  return g\n}\n\nexport class ",
         "suffix": " {\n  readonly root: string\n  readonly dir: string\n  readonly cacheDir: string\n  readonly file: s"
       },
-      "fingerprint": "sha256:7b5791ae5b4d25736cff94818afea341f774ed579ab8a4b5b6e3dd5d4fa1e222"
+      "fingerprint": "sha256:3c3380544b308b5aa9839c6c472e49a58f82d210a5dbf26c91af0481a026f75b"
     },
     {
       "id": "a_749ba951-cb47-47e0-a5b8-fd8e9204f33f",
@@ -571,12 +628,52 @@
       "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:50f69a18f58aeb880456ebf76f5942bf95e714a01441198f642b5c82d55386e9"
+        "revision": "sha256:aec4ec4592e99cdbeb9305cd17bf7cd6abdf490305ae7c6bcae4dd49bd2b3db0"
       },
       "status": "resolved"
     }
   ],
   "links": [
+    {
+      "id": "l_9e61abf6-b1b5-4b97-81df-0426f61aeace",
+      "source": "a_b34e841e-f8ec-4a9f-bed3-92bb81943672",
+      "target": "a_a5c26d3c-ddd2-4c3d-8679-09de79ae6e1f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README GitHub Action guide must stay aligned with upsertPrComment (co-linked with README.md)",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_09bf554d-cce9-439e-ad72-d4a9518b38bd",
+      "source": "a_5497cd2e-b02e-4a46-a857-336f090fdccf",
+      "target": "a_2cd17e08-75d5-4a1b-b1bf-e43678076994",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README agent hook behavior must stay aligned with evaluateHook (co-linked with README.md)",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_e39322a6-5f07-4ed2-b4f8-7d9ca3038ad3",
+      "source": "a_5497cd2e-b02e-4a46-a857-336f090fdccf",
+      "target": "a_5a063597-c552-4f9c-9007-f7afa5beff4e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README agent install commands must stay aligned with installTarget (co-linked with README.md)",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_5a34b12b-89d7-429a-8433-e06757023ff9",
+      "source": "a_884b5f08-f368-4f15-a31a-6f993cd31e25",
+      "target": "a_b7a9d861-9935-46e3-888d-41dd46bb9ffe",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese README two-layer storage description must stay aligned with initLinkbase (co-linked with README.md)",
+      "reviewedBy": "agent"
+    },
     {
       "id": "l_c0d229a1-b479-4057-9259-fe273322b9cb",
       "source": "a_1ec28a21-019a-48a1-bf39-4d6c68e78d19",

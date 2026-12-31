@@ -1645,6 +1645,105 @@ test('kankei discover preserves docs/en, ranks translations and templates by pri
   assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 2)
 })
 
+test('co-linked sibling peers (e.g. primary doc + translation doc on same code) surface in review, markdown report, hooks, and MCP', async (t) => {
+  const f = fixture(t, {
+    'README.md': '# Guide\n\n## Install\n\nRun `installApp()` to configure hooks.\n',
+    'README.ja.md': '# ガイド\n\n## インストール\n\n`installApp()` を実行してフックを設定します。\n',
+    'src/install.ts': 'export function installApp() { return "hooks-v1" }\n',
+  })
+
+  assert.equal(runCli(f.root, ['init']).status, 0)
+  assert.equal(runCli(f.root, ['link', 'README.md::#install', 'explains', 'src/install.ts::installApp', '--note', 'English install guide']).status, 0)
+  assert.equal(runCli(f.root, ['link', 'README.ja.md::#インストール', 'explains', 'src/install.ts::installApp', '--note', 'Japanese install guide']).status, 0)
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+
+  // Edit ONLY the English README; code and Japanese README remain untouched.
+  f.write('README.md', '# Guide\n\n## Install\n\nRun `installApp()` to configure hooks and skills.\n')
+
+  // 1. Fast Markdown PR report surfaces README.ja.md as a co-linked peer on src/install.ts::installApp.
+  const mdRes = runCli(f.root, ['check', '--fast', '--strict', '--format', 'markdown'])
+  assert.equal(mdRes.status, 2)
+  assert(mdRes.stdout.includes('### Potentially Related (Co-Linked Endpoints)'))
+  assert(mdRes.stdout.includes('`README.ja.md`: インストール'))
+  assert(mdRes.stdout.includes('`src/install.ts`: installApp'))
+
+  // 2. CLI `kankei review` (after index) surfaces the sibling arrow line.
+  assert.equal(runCli(f.root, ['index']).status, 0)
+  const revRes = runCli(f.root, ['review'])
+  assert.equal(revRes.status, 0)
+  assert(revRes.stdout.includes('Also linked to src/install.ts (installApp): README.ja.md (インストール)'))
+
+  // 3. Hook drift message and MCP check_drift both surface the co-linked peer.
+  const api = require('../dist/core.cjs')
+  const hookRes = await api.evaluateHook({ hook_event_name: 'Stop', cwd: f.root }, { agent: 'claude', event: 'stop', root: f.root })
+  assert.equal(hookRes.drifted, true)
+  assert(hookRes.stdout.includes('README.ja.md'))
+  assert(hookRes.stdout.includes('Also linked to `src/install.ts`'))
+
+  const mcpDrift = await api.callMcpTool(f.ws, 'check_drift', { fast: true })
+  assert.equal(mcpDrift.drifted, true)
+  assert.equal(mcpDrift.review.links.length, 1)
+  assert.equal(mcpDrift.review.links[0].siblings.length, 1)
+  assert.equal(mcpDrift.review.links[0].siblings[0].peer.path, 'README.ja.md')
+})
+
+test('P2 improvements: fenced code block API refs, comment-only token down-weighting, extensionless Markdown links, and tooLarge top-dir hints', async (t) => {
+  const f = fixture(t, {
+    'README.md': [
+      '# Chi Router',
+      '',
+      '## Quickstart',
+      '',
+      'See [features](./docs/features) and [nested](./docs/guide/).',
+      '',
+      '```go',
+      'r := chi.NewRouter()',
+      '```',
+      '',
+    ].join('\n'),
+    'docs/features.md': '# Features\n\n## Flags\n\nPass `--custom-timeout` to configure timeout.\n',
+    'docs/guide/index.md': '# Guide\n\nNested index page.\n',
+    'chi.go': 'package chi\nfunc NewRouter() int { return 1 }\n',
+    'src/flags.ts': [
+      'export function commentedOnly() {',
+      '  // mentions --custom-timeout in a comment only',
+      '  return 0',
+      '}',
+      'export function realFlagHandler() {',
+      '  return "--custom-timeout"',
+      '}',
+      '',
+    ].join('\n'),
+  })
+
+  assert.equal(runCli(f.root, ['init']).status, 0)
+  const g = f.ws.load()
+
+  // 1. Extensionless relative Markdown links resolve cleanly with 0 missing-doc diagnostics.
+  const missingDocDiags = g.diagnostics.filter((d) => d.message.startsWith('Missing document or heading'))
+  assert.deepEqual(missingDocDiags, [], `Expected 0 missing-doc diagnostics, got: ${JSON.stringify(missingDocDiags)}`)
+
+  // 2. Fenced code block `chi.NewRouter()` discovers README.md -> chi.go::NewRouter.
+  const discRes = runCli(f.root, ['discover', '--no-git', '--limit', '8', '--json'])
+  assert.equal(discRes.status, 0, discRes.stderr)
+  const disc = JSON.parse(discRes.stdout)
+  assert(
+    disc.candidates.some((c) => c.docPath === 'README.md' && c.to === 'chi.go::NewRouter'),
+    `Expected fenced code block discovery to find chi.go::NewRouter, got: ${JSON.stringify(disc.candidates)}`,
+  )
+
+  // 3. Real code token handler outranks comment-only handler for `--custom-timeout`.
+  const flagHit = disc.candidates.find((c) => c.docPath === 'docs/features.md' && c.codePath === 'src/flags.ts')
+  assert(flagHit && flagHit.codeLabel === 'realFlagHandler', `Expected realFlagHandler to beat commentedOnly, got: ${JSON.stringify(flagHit)}`)
+
+  // 4. tooLarge error includes actionable `Top dirs:` guidance.
+  f.write('kankei.config.json', JSON.stringify({ limits: { maxFiles: 2 } }))
+  const failRes = runCli(f.root, ['index'])
+  assert.notEqual(failRes.status, 0)
+  assert(failRes.stderr.includes('Top dirs:'), `Expected Top dirs hint in tooLarge error, got: ${failRes.stderr}`)
+})
+
+
 
 
 
