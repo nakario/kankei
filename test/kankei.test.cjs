@@ -341,6 +341,55 @@ test('nested .gitignore and .kankeiignore scope rules to subdirectories and inva
   assert(next.resources.some((r) => r.path === 'packages/app/generated.ts'))
 })
 
+test('dot-prefixed directories like .github/workflows are scanned while built-in caches and local secrets stay excluded', async (t) => {
+  const { ws, index, write, api } = (() => {
+    const f = fixture(t, {
+      'README.md': '# Repo\n\nCI runs via [workflow](.github/workflows/ci.yml).\n',
+      '.github/workflows/ci.yml': 'name: CI\non: [push]\n',
+      '.github/PULL_REQUEST_TEMPLATE.md': '# Checklist\n\nRun tests.\n',
+      '.github/.kankeiignore': 'ignored.md\n',
+      '.github/ignored.md': '# Ignored\n',
+      '.claude/rules.md': '# Agent Rules\n',
+      '.venv/lib.py': 'def ignored(): pass\n',
+      '.next/chunk.js': 'export const x = 1\n',
+      '.pytest_cache/README.md': '# Cache\n',
+      '.env': 'API_KEY=secret\n',
+      '.env.local': 'LOCAL_KEY=secret\n',
+      '.env.example': 'API_KEY=example\n',
+    })
+    return { ...f, api: require('../dist/core.cjs') }
+  })()
+  const g = await index()
+  const paths = g.resources.map((r) => r.path).sort()
+  assert.deepEqual(paths, [
+    '.claude/rules.md',
+    '.github/PULL_REQUEST_TEMPLATE.md',
+    '.github/workflows/ci.yml',
+    'README.md',
+  ])
+  // Directory anchors and explicit asset links under dot-prefixed dirs work end-to-end.
+  const linked = await api.dispatch(ws, 'link/create', {
+    source: api.locate(ws, g, 'README.md::#repo'),
+    target: api.locate(ws, g, '.github/workflows'),
+    rel: 'explains',
+    owner: 'agent',
+  })
+  assert.equal(linked.status, 'active')
+  assert(ws.load().resources.some((r) => r.path === '.github/workflows' && r.format === 'directory'))
+  const envLinked = await api.dispatch(ws, 'link/create', {
+    source: api.locate(ws, ws.load(), 'README.md::#repo'),
+    target: api.locate(ws, ws.load(), '.env.example'),
+    rel: 'explains',
+    owner: 'agent',
+  })
+  assert.equal(envLinked.status, 'active')
+  // Modifying .kankeiignore inside a dot-prefixed directory invalidates policy.
+  write('.github/.kankeiignore', '')
+  assert.throws(() => api.validateWorkspace(ws, ws.load()), { code: 'revisionMismatch' })
+  const next = await index()
+  assert(next.resources.some((r) => r.path === '.github/ignored.md'))
+})
+
 test('incremental parse cache reuses unchanged files and only re-parses modified files', async (t) => {
   const { ws, index, write } = fixture(t, {
     'a.py': 'def alpha(): return 1\n',

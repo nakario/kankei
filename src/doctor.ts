@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { Workspace } from './storage'
+import { Workspace, excluded } from './storage'
 import { TOOL_VERSION, durable, fail, stats } from './model'
 import { hydrateGraph, listLinkbaseFiles } from './linkbase'
 import { reconcileWorkspace } from './relocate'
@@ -59,20 +59,7 @@ export type RunDoctorArgs = {
   platform?: NodeJS.Platform
 }
 
-const SKIP_DIRS = new Set([
-  '.git',
-  '.kankei',
-  'node_modules',
-  'dist',
-  'build',
-  'artifacts',
-  'coverage',
-  '.next',
-  '.venv',
-  'venv',
-  'target',
-  '__pycache__',
-])
+const SKIP_DIRS = new Set([...excluded, 'artifacts'])
 
 function readIgnoreLines(file: string): string[] | null {
   if (!fs.existsSync(file)) return null
@@ -179,10 +166,11 @@ function findUnlinkedCandidates(root: string, linkedPaths: Set<string>, limit = 
       if (visited >= maxEntries) return
       if (ent.isSymbolicLink()) continue
       if (ent.isDirectory()) {
-        if (SKIP_DIRS.has(ent.name) || ent.name.startsWith('.')) continue
+        if (SKIP_DIRS.has(ent.name)) continue
         visited++
         walk(path.join(absDir, ent.name), relDir ? `${relDir}/${ent.name}` : ent.name)
       } else if (ent.isFile()) {
+        if (SKIP_DIRS.has(ent.name)) continue
         visited++
         const rel = relDir ? `${relDir}/${ent.name}` : ent.name
         if (linkedPaths.has(rel)) continue
