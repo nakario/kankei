@@ -915,32 +915,80 @@ async function loadRawFile(filePath) {
   return entry
 }
 
-function navigateToAnchor(anchorId, pushHistory = true) {
-  const a = anchorMap().get(anchorId)
-  if (!a) return
-  state.selectedAnchorId = a.id
-  state.selectedFile = a.path
-  if (pushHistory) {
-    if (state.history[state.historyIdx] !== a.id) {
-      state.history = state.history.slice(0, state.historyIdx + 1)
-      state.history.push(a.id)
-      if (state.history.length > 50) state.history.shift()
-      state.historyIdx = state.history.length - 1
+const isMac = /mac|iphone|ipad|ipod/i.test(
+  (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '',
+)
+const navSessionId = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2)
+
+function buildHistoryUrl(entry) {
+  const url = new URL(window.location.href)
+  url.searchParams.delete('anchor')
+  url.searchParams.delete('file')
+  if (entry?.anchorId) url.searchParams.set('anchor', entry.anchorId)
+  else if (entry?.file) url.searchParams.set('file', entry.file)
+  return url.pathname + url.search + url.hash
+}
+
+function updateDocumentTitle(entry) {
+  const base = state.data?.workspaceName ? 'Kankei — ' + state.data.workspaceName : 'Kankei — Link Explorer'
+  if (entry?.anchorId) {
+    const a = anchorMap().get(entry.anchorId)
+    if (a) {
+      document.title = a.path.split('/').pop() + ' · ' + a.label + ' — ' + base
+      return
     }
   }
+  if (entry?.file) {
+    document.title = entry.file.split('/').pop() + ' — ' + base
+    return
+  }
+  document.title = base
+}
+
+function applyNavigation(entry, historyMode = 'push') {
+  state.selectedAnchorId = entry.anchorId
+  state.selectedFile = entry.file
+  if (historyMode === 'replace') {
+    state.history = [entry]
+    state.historyIdx = 0
+    window.history.replaceState(
+      { kankeiNav: true, sessionId: navSessionId, idx: 0, anchorId: entry.anchorId, file: entry.file },
+      '',
+      buildHistoryUrl(entry),
+    )
+  } else if (historyMode === 'push') {
+    const cur = state.history[state.historyIdx]
+    if (!cur || cur.anchorId !== entry.anchorId || cur.file !== entry.file) {
+      state.history = state.history.slice(0, state.historyIdx + 1)
+      state.history.push(entry)
+      state.historyIdx = state.history.length - 1
+      window.history.pushState(
+        { kankeiNav: true, sessionId: navSessionId, idx: state.historyIdx, anchorId: entry.anchorId, file: entry.file },
+        '',
+        buildHistoryUrl(entry),
+      )
+    }
+  }
+  updateDocumentTitle(entry)
   renderAll()
 }
 
-function navigateToFile(filePath) {
-  state.selectedFile = filePath
+function navigateToAnchor(anchorId, historyMode = 'push') {
+  const a = anchorMap().get(anchorId)
+  if (!a) return
+  const mode = historyMode === true ? 'push' : historyMode === false ? 'none' : historyMode
+  applyNavigation({ anchorId: a.id, file: a.path }, mode)
+}
+
+function navigateToFile(filePath, historyMode = 'push') {
   const visible = visibleAnchorIds()
   const anchorsInFile = (state.data?.anchors ?? []).filter((a) => a.path === filePath)
   const preferred = anchorsInFile.find((a) => visible.has(a.id)) || anchorsInFile[0]
   if (preferred) {
-    navigateToAnchor(preferred.id, true)
+    navigateToAnchor(preferred.id, historyMode)
   } else {
-    state.selectedAnchorId = null
-    renderAll()
+    const mode = historyMode === true ? 'push' : historyMode === false ? 'none' : historyMode
+    applyNavigation({ anchorId: null, file: filePath }, mode)
   }
 }
 
@@ -987,8 +1035,10 @@ function renderTopbar() {
     }
   }
   $('#btnBack').textContent = tr('back')
+  $('#btnBack').title = tr('back') + (isMac ? ' (⌘[)' : ' (Alt+←)')
   $('#btnBack').disabled = state.historyIdx <= 0
   $('#btnFwd').textContent = tr('forward')
+  $('#btnFwd').title = tr('forward') + (isMac ? ' (⌘])' : ' (Alt+→)')
   $('#btnFwd').disabled = state.historyIdx < 0 || state.historyIdx >= state.history.length - 1
   $('#btnReindex').textContent = state.busy ? tr('reindexing') : tr('reindex')
   $('#btnReindex').disabled = state.busy
@@ -1005,17 +1055,25 @@ function renderBreadcrumbs() {
   bar.style.display = 'flex'
   bar.append(el('span', '', tr('historyLabel')))
   const byId = anchorMap()
-  const start = Math.max(0, state.history.length - 8)
-  for (let i = start; i < state.history.length; i++) {
-    const a = byId.get(state.history[i])
-    if (!a) continue
+  const maxCrumbs = 8
+  const end = Math.min(state.history.length, Math.max(maxCrumbs, state.historyIdx + 4))
+  const start = Math.max(0, end - maxCrumbs)
+  for (let i = start; i < end; i++) {
+    const entry = state.history[i]
+    const a = entry?.anchorId ? byId.get(entry.anchorId) : null
+    const label = a
+      ? a.path.split('/').pop() + ' · ' + a.label.slice(0, 24)
+      : entry?.file
+        ? entry.file.split('/').pop()
+        : null
+    if (!label) continue
     if (i > start) bar.append(el('span', '', '›'))
-    const b = el('button', 'crumb' + (i === state.historyIdx ? ' active' : ''), a.path.split('/').pop() + ' · ' + a.label.slice(0, 24))
+    const b = el('button', 'crumb' + (i === state.historyIdx ? ' active' : ''), label)
     b.type = 'button'
-    b.title = a.path + ' · ' + a.label
+    b.title = a ? a.path + ' · ' + a.label : entry.file || ''
     b.addEventListener('click', () => {
-      state.historyIdx = i
-      navigateToAnchor(a.id, false)
+      const delta = i - state.historyIdx
+      if (delta !== 0) window.history.go(delta)
     })
     bar.append(b)
   }
@@ -1516,18 +1574,73 @@ async function init() {
   $('#ownerFilter').addEventListener('change', (e) => { state.owner = e.target.value; renderAll() })
   $('#statusFilter').addEventListener('change', (e) => { state.status = e.target.value; renderAll() })
 
-  $('#btnBack').addEventListener('click', () => {
-    if (state.historyIdx > 0) {
-      state.historyIdx--
-      navigateToAnchor(state.history[state.historyIdx], false)
+  const goBack = () => {
+    if (state.historyIdx > 0) window.history.back()
+  }
+  const goForward = () => {
+    if (state.historyIdx >= 0 && state.historyIdx < state.history.length - 1) window.history.forward()
+  }
+
+  $('#btnBack').addEventListener('click', goBack)
+  $('#btnFwd').addEventListener('click', goForward)
+
+  window.addEventListener('popstate', (e) => {
+    if (!state.data) return
+    const st = e.state
+    if (st && st.kankeiNav && st.sessionId === navSessionId) {
+      if (typeof st.idx === 'number' && st.idx >= 0 && st.idx < state.history.length) {
+        state.historyIdx = st.idx
+      }
+      if (st.anchorId && anchorMap().has(st.anchorId)) {
+        navigateToAnchor(st.anchorId, 'none')
+        return
+      }
+      if (st.file) {
+        applyNavigation({ anchorId: null, file: st.file }, 'none')
+        return
+      }
+    }
+    const params = new URLSearchParams(window.location.search)
+    const anchorParam = st?.kankeiNav ? st.anchorId : params.get('anchor')
+    const fileParam = st?.kankeiNav ? st.file : params.get('file')
+    if (anchorParam && anchorMap().has(anchorParam)) {
+      navigateToAnchor(anchorParam, 'none')
+    } else if (fileParam) {
+      navigateToFile(fileParam, 'none')
+    } else {
+      applyNavigation({ anchorId: null, file: null }, 'none')
     }
   })
-  $('#btnFwd').addEventListener('click', () => {
-    if (state.historyIdx < state.history.length - 1) {
-      state.historyIdx++
-      navigateToAnchor(state.history[state.historyIdx], false)
+
+  const isEditableTarget = (target) => {
+    if (!target || typeof target.tagName !== 'string') return false
+    if (target.isContentEditable) return true
+    return target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT'
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.isComposing || e.keyCode === 229 || isEditableTarget(e.target)) return
+    const wantBack =
+      (isMac && e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey && e.key === '[') ||
+      (!isMac && e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.key === 'ArrowLeft')
+    if (wantBack) {
+      if (state.historyIdx > 0) {
+        e.preventDefault()
+        goBack()
+      }
+      return
+    }
+    const wantFwd =
+      (isMac && e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey && e.key === ']') ||
+      (!isMac && e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.key === 'ArrowRight')
+    if (wantFwd) {
+      if (state.historyIdx >= 0 && state.historyIdx < state.history.length - 1) {
+        e.preventDefault()
+        goForward()
+      }
     }
   })
+
   $('#btnLang').addEventListener('click', () => {
     lang = lang === 'ja' ? 'en' : 'ja'
     renderAll()
@@ -1550,13 +1663,20 @@ async function init() {
 
   try {
     state.data = await apiGet('/api/graph')
-    if (state.data.review.anchors.length || state.data.review.links.length) {
+    const params = new URLSearchParams(window.location.search)
+    const initialAnchor = params.get('anchor')
+    const initialFile = params.get('file')
+    if (initialAnchor && anchorMap().has(initialAnchor)) {
+      navigateToAnchor(initialAnchor, 'replace')
+    } else if (initialFile && (state.data.resources ?? []).some((r) => r.path === initialFile)) {
+      navigateToFile(initialFile, 'replace')
+    } else if (state.data.review.anchors.length || state.data.review.links.length) {
       const first = state.data.review.anchors[0]?.anchor.id || state.data.review.links[0]?.source.id
-      if (first) navigateToAnchor(first, true)
+      if (first) navigateToAnchor(first, 'replace')
       else renderAll()
     } else {
       const firstLink = filteredLinks()[0] || state.data.links[0]
-      if (firstLink) navigateToAnchor(firstLink.source, true)
+      if (firstLink) navigateToAnchor(firstLink.source, 'replace')
       else renderAll()
     }
   } catch (e) {
