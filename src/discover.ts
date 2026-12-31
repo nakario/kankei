@@ -11,6 +11,15 @@ import { locate } from './actions'
 import { ensureSyncedIndex } from './relocate'
 import { inspectAllTargets, resolveCommandSpec } from './install'
 import { isStructuredFile, parseStructuredSections } from './structured'
+import {
+  SddFramework,
+  SddPreset,
+  SddPresetSummary,
+  SddSpecFile,
+  classifySddPath,
+  detectSddPresets,
+  extractRequirements,
+} from './sdd'
 
 export type DiscoveryLayer = 'tokens' | 'references' | 'git-cochange'
 
@@ -18,6 +27,7 @@ export type DiscoverOptions = {
   limit?: number
   minScore?: number
   pathPrefix?: string
+  preset?: SddPreset
   useGit?: boolean
   gitCommits?: number
   includeExisting?: boolean
@@ -40,6 +50,9 @@ export type DiscoverCandidate = {
   layers: DiscoveryLayer[]
   reasons: string[]
   suggestedNote: string
+  reqId?: string
+  sddFramework?: SddFramework
+  suggestedShard?: string
 }
 
 export type DetectedAgentSummary = {
@@ -50,11 +63,13 @@ export type DetectedAgentSummary = {
 
 export type DiscoverReport = {
   mode: 'starter' | 'expand'
+  preset?: SddPreset
   existingDurableLinks: number
   scannedDocs: number
   scannedCode: number
   gitCommitsScanned: number
   totalCandidates: number
+  sddPresets: SddPresetSummary[]
   candidates: DiscoverCandidate[]
   detectedAgents: DetectedAgentSummary[]
 }
@@ -355,7 +370,7 @@ function matchesPrefix(rel: string, prefix?: string): boolean {
 type DocUnit = {
   key: string
   path: string
-  anchor: Anchor
+  anchor?: Anchor
   locator: string
   label: string
   startLine: number
@@ -364,6 +379,8 @@ type DocUnit = {
   excerpt: string
   isHeading: boolean
   isTranslation: boolean
+  reqId?: string
+  sdd?: SddSpecFile
 }
 
 type CodeUnit = {
@@ -431,6 +448,7 @@ function buildDocUnits(ws: Workspace, g: Graph, docPaths: string[]): Map<string,
       continue
     }
     const isTranslation = isTranslationDoc(p)
+    const sdd = classifySddPath(p)
     const items = (anchorsByPath.get(p) ?? []).slice().sort((a, b) => {
       const as = (a.binding as TextBinding).start
       const bs = (b.binding as TextBinding).start
@@ -461,10 +479,59 @@ function buildDocUnits(ws: Workspace, g: Graph, docPaths: string[]): Map<string,
 
     const units: DocUnit[] = []
     const coveredRanges: [number, number][] = []
+    const reqHeadingStarts = new Set<number>()
+
+    // Extract fine-grained requirement definitions (FR-###, REQ-###, etc.) first.
+    const reqs = extractRequirements(doc)
+    const reqCounts = new Map<string, number>()
+    const reqHeadingCounts = new Map<string, number>()
+    for (const req of reqs) {
+      reqCounts.set(req.id, (reqCounts.get(req.id) ?? 0) + 1)
+      if (req.kind === 'heading') reqHeadingCounts.set(req.id, (reqHeadingCounts.get(req.id) ?? 0) + 1)
+    }
+    const itemReqs = reqs.filter((r) => r.kind === 'item')
+
+    for (const req of reqs) {
+      const total = reqCounts.get(req.id) ?? 0
+      const headingCount = reqHeadingCounts.get(req.id) ?? 0
+      const uniqueReqLocator = total === 1 || (req.kind === 'heading' && headingCount === 1)
+      const matchedHeading =
+        req.kind === 'heading'
+          ? headingInfos.find((hi) => (hi.h.binding as TextBinding).start === req.startByte)
+          : undefined
+      if (req.kind === 'heading' && matchedHeading) {
+        reqHeadingStarts.add(matchedHeading.startChar)
+        coveredRanges.push([matchedHeading.startChar, matchedHeading.endChar])
+      } else {
+        coveredRanges.push([req.start, req.end])
+      }
+      const locator = uniqueReqLocator
+        ? `${p}::req=${req.id}`
+        : lineRangeLocator(p, req.startLine, req.kind === 'heading' ? req.startLine : req.endLine)
+      units.push({
+        key: `${p}\0req:${req.id}@${req.startByte}`,
+        path: p,
+        anchor: matchedHeading?.h,
+        locator,
+        label: req.label,
+        startLine: req.startLine,
+        endLine: req.endLine,
+        text: req.text,
+        excerpt: excerptOf(req.text),
+        isHeading: req.kind === 'heading',
+        isTranslation,
+        reqId: req.id,
+        sdd,
+      })
+    }
 
     // Prefer focused section headings (not whole-file top titles, <= 50 lines) as units.
     for (let idx = 0; idx < headingInfos.length; idx++) {
       const hi = headingInfos[idx]
+      if (reqHeadingStarts.has(hi.startChar)) continue
+      // Skip parent container headings (e.g. "## Functional Requirements") that hold multiple requirement items.
+      const containedReqs = itemReqs.filter((r) => r.start >= hi.startChar && r.end <= hi.endChar)
+      if (containedReqs.length >= 2) continue
       const isFileTopTitle = idx === 0 && hi.startLine <= 2 && hi.sectionLines > 20 && headingInfos.length > 1
       if (isFileTopTitle || hi.sectionLines > 50 || hi.sectionText.length > 4000) continue
       const sl = slug(hi.h.label)
@@ -482,6 +549,7 @@ function buildDocUnits(ws: Workspace, g: Graph, docPaths: string[]): Map<string,
         excerpt: excerptOf(hi.sectionText),
         isHeading: true,
         isTranslation,
+        sdd,
       })
       coveredRanges.push([hi.startChar, hi.endChar])
     }
@@ -507,6 +575,7 @@ function buildDocUnits(ws: Workspace, g: Graph, docPaths: string[]): Map<string,
         excerpt: excerptOf(b.exact),
         isHeading: false,
         isTranslation,
+        sdd,
       })
     }
 
@@ -1327,6 +1396,9 @@ function extractDocFilePathRefs(text: string, docPath: string, files: Set<string
 
 function buildSuggestedNote(doc: DocUnit, code: CodeUnit, reasons: string[]): string {
   const lead = reasons[0] ?? 'shared contract'
+  if (doc.reqId) {
+    return `${doc.reqId}: keep ${path.posix.basename(doc.path)} aligned with ${code.label} (${lead})`
+  }
   const shortDoc = doc.label.length > 52 ? doc.label.slice(0, 51) + '…' : doc.label
   return `Keep ${path.posix.basename(doc.path)} (${shortDoc}) aligned with ${code.label} (${lead})`
 }
@@ -1355,6 +1427,7 @@ export async function discoverLinkCandidates(
   const limit = Math.max(1, Math.min(50, options.limit ?? 8))
   const minScore = options.minScore ?? 3.0
   const prefix = normalizePathPrefix(options.pathPrefix)
+  const preset = options.preset
   const useGit = options.useGit ?? true
   const gitCommits = Math.max(10, Math.min(1000, options.gitCommits ?? 200))
 
@@ -1364,6 +1437,7 @@ export async function discoverLinkCandidates(
   const byId = new Map(g.anchors.map((a) => [a.id, a]))
   const existingFilePairs = new Set<string>()
   const existingAnchorPairs = new Set<string>()
+  const existingLineCodePairs = new Set<string>()
   const primaryLinkedCodePaths = new Set<string>()
   for (const l of durableLinks) {
     const s = byId.get(l.source)
@@ -1373,6 +1447,8 @@ export async function discoverLinkCandidates(
     existingFilePairs.add(`${t.path}\0${s.path}`)
     existingAnchorPairs.add(`${s.id}\0${t.id}`)
     existingAnchorPairs.add(`${t.id}\0${s.id}`)
+    if (s.binding.kind === 'text') existingLineCodePairs.add(`${s.path}\0${s.binding.exact}\0${t.path}`)
+    if (t.binding.kind === 'text') existingLineCodePairs.add(`${t.path}\0${t.binding.exact}\0${s.path}`)
     if (isDiscoverDoc(s.path) && !isTranslationDoc(s.path)) primaryLinkedCodePaths.add(t.path)
     if (isDiscoverDoc(t.path) && !isTranslationDoc(t.path)) primaryLinkedCodePaths.add(s.path)
   }
@@ -1382,6 +1458,14 @@ export async function discoverLinkCandidates(
   const manifestPaths = collectManifestPaths(ws)
   const repoLayout = collectWorkspaceFileSet(ws, g)
   const legacyVersionDirs = detectLegacyVersionDirs(allDocPaths)
+  const sddPresets = detectSddPresets(allDocPaths)
+
+  const presetFilteredDocs = preset
+    ? allDocPaths.filter((p) => {
+        const info = classifySddPath(p)
+        return !!info && (preset === 'sdd' || info.framework === preset)
+      })
+    : allDocPaths
 
   const prefixHasTargets =
     !!prefix &&
@@ -1390,8 +1474,8 @@ export async function discoverLinkCandidates(
       [...repoLayout.files].some((f) => matchesPrefix(f, prefix)) ||
       [...repoLayout.dirs].some((d) => matchesPrefix(d, prefix)))
   const docPaths = prefix
-    ? allDocPaths.filter((p) => matchesPrefix(p, prefix) || prefixHasTargets)
-    : allDocPaths
+    ? presetFilteredDocs.filter((p) => matchesPrefix(p, prefix) || prefixHasTargets)
+    : presetFilteredDocs
   const codePaths = allCodePaths
 
   const docUnitsByPath = buildDocUnits(ws, g, docPaths)
@@ -1744,7 +1828,7 @@ export async function discoverLinkCandidates(
     }
   }
 
-  // ---- Priority-based weighting (path affinity, translations, templates, legacy versioned docs) ----
+  // ---- Priority-based weighting (path affinity, SDD specs, translations, templates, legacy versioned docs) ----
   // Instead of mechanically banning translations, templates, or versioned docs, adjust their priority
   // so primary/current/same-package links win the small starter batch first while secondary docs remain
   // discoverable during expansion or when scoped with --path.
@@ -1752,6 +1836,14 @@ export async function discoverLinkCandidates(
     const docTargeted = !!prefix && matchesPrefix(acc.doc.path, prefix)
     const codeTargeted = !!prefix && matchesPrefix(acc.code.path, prefix)
     let mult = pathAffinityMultiplier(acc.doc.path, acc.code.path)
+    if (acc.doc.sdd?.isPrimarySpec) {
+      mult *= 1.25
+    } else if (acc.doc.sdd && (acc.doc.sdd.role === 'tasks' || acc.doc.sdd.path.startsWith('openspec/changes/'))) {
+      mult *= 0.8
+    }
+    if (acc.doc.reqId) {
+      mult *= 1.1
+    }
     if (acc.doc.isTranslation && !docTargeted) {
       mult *= primaryLinkedCodePaths.has(acc.code.path) ? 1.05 : 0.58
     }
@@ -1772,8 +1864,10 @@ export async function discoverLinkCandidates(
     .filter((acc) => {
       if (acc.score < minScore) return false
       if (!options.includeExisting) {
-        if (existingFilePairs.has(`${acc.doc.path}\0${acc.code.path}`)) return false
-        if (acc.code.anchor && existingAnchorPairs.has(`${acc.doc.anchor.id}\0${acc.code.anchor.id}`)) return false
+        if (!acc.doc.reqId && existingFilePairs.has(`${acc.doc.path}\0${acc.code.path}`)) return false
+        if (acc.doc.anchor && acc.code.anchor && existingAnchorPairs.has(`${acc.doc.anchor.id}\0${acc.code.anchor.id}`))
+          return false
+        if (existingLineCodePairs.has(`${acc.doc.path}\0${acc.doc.text}\0${acc.code.path}`)) return false
       }
       return true
     })
@@ -1784,19 +1878,23 @@ export async function discoverLinkCandidates(
       return a.doc.path.localeCompare(b.doc.path) || a.code.path.localeCompare(b.code.path)
     })
 
-  // Deduplicate to at most 1 best candidate per (docPath, codePath) pair to prevent noisy spam.
+  // Deduplicate to at most 1 best candidate per (docPath, reqId?, codePath) to prevent noisy spam.
   const deduped: Acc[] = []
   const seenFilePair = new Set<string>()
   for (const acc of ranked) {
-    const pairKey = `${acc.doc.path}\0${acc.code.path}`
+    const pairKey = `${acc.doc.path}\0${acc.doc.reqId ?? ''}\0${acc.code.path}`
     if (seenFilePair.has(pairKey)) continue
     seenFilePair.add(pairKey)
     deduped.push(acc)
   }
 
-  // Diversity cap: keep starter batches varied across files while allowing small-doc repos
-  // and explicit --path scopes to surface all relevant contracts cleanly.
-  const maxPerFile = prefix ? Math.max(4, Math.min(limit, 20)) : allDocPaths.length <= 4 ? 4 : 2
+  // Diversity cap: keep starter batches varied across files while allowing small-doc repos,
+  // SDD presets, and explicit --path scopes to surface all relevant contracts cleanly.
+  const baseMaxPerFile = prefix
+    ? Math.max(4, Math.min(limit, 20))
+    : preset || allDocPaths.length <= 4
+      ? 4
+      : 2
   const docCount = new Map<string, number>()
   const codeCount = new Map<string, number>()
   const selected: DiscoverCandidate[] = []
@@ -1805,7 +1903,8 @@ export async function discoverLinkCandidates(
     if (selected.length >= limit) break
     const dc = docCount.get(acc.doc.path) ?? 0
     const cc = codeCount.get(acc.code.path) ?? 0
-    if (dc >= maxPerFile || cc >= maxPerFile) continue
+    const docCap = acc.doc.sdd?.isPrimarySpec ? Math.max(4, baseMaxPerFile) : baseMaxPerFile
+    if (dc >= docCap || cc >= baseMaxPerFile) continue
 
     const fromFallback = lineRangeLocator(acc.doc.path, acc.doc.startLine, acc.doc.startLine)
     const fromLoc = verifyLocator(ws, g, acc.doc.locator, fromFallback)
@@ -1816,9 +1915,9 @@ export async function discoverLinkCandidates(
     docCount.set(acc.doc.path, dc + 1)
     codeCount.set(acc.code.path, cc + 1)
     const rounded = Math.round(acc.score * 100) / 100
-    selected.push({
+    const candidate: DiscoverCandidate = {
       from: fromLoc,
-      rel: acc.code.isManifest ? 'specifies' : 'explains',
+      rel: acc.code.isManifest || acc.doc.sdd?.isPrimarySpec || acc.doc.reqId ? 'specifies' : 'explains',
       to: toLoc,
       docPath: acc.doc.path,
       codePath: acc.code.path,
@@ -1831,7 +1930,13 @@ export async function discoverLinkCandidates(
       layers: [...acc.layers],
       reasons: acc.reasons,
       suggestedNote: buildSuggestedNote(acc.doc, acc.code, acc.reasons),
-    })
+    }
+    if (acc.doc.reqId) candidate.reqId = acc.doc.reqId
+    if (acc.doc.sdd) {
+      candidate.sddFramework = acc.doc.sdd.framework
+      candidate.suggestedShard = acc.doc.sdd.feature
+    }
+    selected.push(candidate)
   }
 
   // Detect installed AI coding agents so the CLI can encourage agent-assisted review & expansion.
@@ -1858,11 +1963,13 @@ export async function discoverLinkCandidates(
 
   return {
     mode: durableLinks.length === 0 ? 'starter' : 'expand',
+    ...(preset ? { preset } : {}),
     existingDurableLinks: durableLinks.length,
-    scannedDocs: allDocPaths.length,
+    scannedDocs: docPaths.length,
     scannedCode: allCodePaths.length + manifestPaths.length,
     gitCommitsScanned,
     totalCandidates: deduped.length,
+    sddPresets,
     candidates: selected,
     detectedAgents,
   }
@@ -1870,15 +1977,22 @@ export async function discoverLinkCandidates(
 
 export function formatDiscoverReport(report: DiscoverReport, options?: { applied?: number }): string {
   const lines: string[] = []
+  const presetTag = report.preset ? ` [preset: ${report.preset}]` : ''
   const heading =
     report.mode === 'starter'
-      ? `Kankei Discover — Starter Set (${report.candidates.length} of ${report.totalCandidates} high-signal candidates)`
-      : `Kankei Discover — Next Expansion Batch (${report.candidates.length} of ${report.totalCandidates} remaining candidates; ${report.existingDurableLinks} links active)`
+      ? `Kankei Discover — Starter Set${presetTag} (${report.candidates.length} of ${report.totalCandidates} high-signal candidates)`
+      : `Kankei Discover — Next Expansion Batch${presetTag} (${report.candidates.length} of ${report.totalCandidates} remaining candidates; ${report.existingDurableLinks} links active)`
   lines.push(heading)
   lines.push(
     `Scanned ${report.scannedDocs} docs, ${report.scannedCode} code/config files` +
       (report.gitCommitsScanned ? `, ${report.gitCommitsScanned} git commits` : ''),
   )
+  if (report.sddPresets.length) {
+    const summary = report.sddPresets
+      .map((p) => `${p.displayName} (${p.specDir}, ${p.features.length} feature${p.features.length === 1 ? '' : 's'})`)
+      .join('; ')
+    lines.push(`SDD detected: ${summary}`)
+  }
   lines.push('')
 
   if (!report.candidates.length) {

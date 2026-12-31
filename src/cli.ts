@@ -21,6 +21,7 @@ import { runHookCommand } from './hook'
 import { formatInstallReport, runInstall, runUninstall } from './install'
 import { formatDoctorReport, runDoctor } from './doctor'
 import { discoverLinkCandidates, formatDiscoverReport } from './discover'
+import { SddPreset, isSddPreset } from './sdd'
 import { suggest } from './suggest'
 import { ensureSyncedIndex, indexWorkspace, reconcileWorkspace } from './relocate'
 import { initLinkbase, writeLinkbase } from './linkbase'
@@ -31,7 +32,7 @@ const help = `Kankei ${TOOL_VERSION} (format ${VERSION}) — Keep code, specs, a
 
 Core workflow:
   kankei init                          Initialize .kankei/ (links.json, .gitignore & index)
-  kankei discover [--limit N] [--min-score S] [--path DIR] [--no-git] [--apply] [--shard NAME]
+  kankei discover [--limit N] [--min-score S] [--path DIR] [--preset sdd|spec-kit|kiro|openspec] [--no-git] [--apply] [--shard NAME]
                                        Discover high-signal starter (or next expansion) doc↔code link candidates
   kankei install [--target LIST] [--scope global|local] [--hook stop|post-tool|both|none] [--git-hook] [--yes]
                                        Configure MCP, skill, and auto-check hooks for AI coding agents
@@ -70,8 +71,8 @@ Exchange & integrations:
   kankei serve                         Kankei JSON-RPC 2.0 over stdio (ndjson)
 
 LOCATOR = anchor ID, path (file content), path::path (file existence), dir/ (directory),
-          path::unique quote, path::L10-L20, path::#heading, path::bytes=START,END,
-          or image.png::xywh=X,Y,W,H. Quote arguments in your shell.
+          path::unique quote, path::L10-L20, path::#heading, path::req=FR-001 (or path::FR-001),
+          path::bytes=START,END, or image.png::xywh=X,Y,W,H. Quote arguments in your shell.
 Options: --root DIR   --json   --help   --version
 Install options: --target auto|all|claude,codex,cursor,gemini,antigravity,git
                  --scope global|local   --hook stop|post-tool|both|none
@@ -141,6 +142,7 @@ async function main() {
       event: { type: 'string' },
       limit: { type: 'string' },
       'min-score': { type: 'string' },
+      preset: { type: 'string' },
       'no-git': { type: 'boolean' },
       apply: { type: 'boolean' },
       'include-existing': { type: 'boolean' },
@@ -259,10 +261,17 @@ async function main() {
       const minScore = v['min-score'] !== undefined ? Number(v['min-score']) : undefined
       if (minScore !== undefined && (!Number.isFinite(minScore) || minScore < 0))
         fail('usage', 'Expected --min-score to be a non-negative number')
+      let preset: SddPreset | undefined
+      if (v.preset !== undefined) {
+        if (!isSddPreset(v.preset))
+          fail('usage', 'Expected --preset to be one of: sdd, spec-kit, kiro, openspec')
+        preset = v.preset
+      }
       const report = await discoverLinkCandidates(ws, {
         limit,
         minScore,
         pathPrefix: v.path,
+        preset,
         useGit: !v['no-git'],
         includeExisting: !!v['include-existing'],
       })

@@ -72,7 +72,7 @@ kankei link 'tests/checklist.txt::Verify total matches cart items.' verifies 'sr
 kankei link 'docs/checkout.png::xywh=48,280,624,96' illustrates 'docs/billing.md::Total includes shipping.'
 ```
 
-Locators work with symbols (`file::symbol`), unique text quotes (`file::exact text`), Markdown headings (`file::#heading-slug`), line ranges (`file::L10-L20`), whole files (`file`), or image pixel boxes (`image.png::xywh=x,y,w,h`).
+Locators work with symbols (`file::symbol`), unique text quotes (`file::exact text`), Markdown headings (`file::#heading-slug`), requirement IDs (`file::req=FR-001` or `file::FR-001`), line ranges (`file::L10-L20`), whole files (`file`), or image pixel boxes (`image.png::xywh=x,y,w,h`).
 
 ### 3. Check impact and detect drift
 

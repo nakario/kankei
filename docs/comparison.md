@@ -68,18 +68,21 @@ Kankei acts as a **deterministic back-half verification layer** for any SDD work
 
 2. **Anchor SDD spec requirements and tests to implementation (zero file edits):**
 
-   Works with any SDD directory layout (`.specify/specs/.../spec.md`, `.kiro/specs/.../requirements.md`, `openspec/specs/.../spec.md`):
+   Works automatically with `.specify/specs/.../spec.md` (or `specs/.../spec.md`), `.kiro/specs/.../requirements.md`, and `openspec/specs/.../spec.md`:
 
    ```sh
-   # Link a requirement sentence or heading to its implementing symbol
-   kankei link 'specs/001-checkout/spec.md::The total includes shipping.' \
+   # Discover requirement-ID links across detected SDD specs (or scope to spec-kit / kiro / openspec)
+   kankei discover --preset sdd
+
+   # Or link a requirement ID directly (resolves heading or full bullet/table/paragraph requirement span)
+   kankei link 'specs/001-checkout/spec.md::req=FR-001' \
      specifies 'src/pricing.py::amount' \
      --note 'FR-001: checkout total calculation matches spec'
 
-   # Or link an entire requirement heading section
-   kankei link 'specs/001-checkout/spec.md::#requirement-1-shipping' \
+   # Bare shorthand also works for standard prefixes (FR-###, REQ-###, NFR-###, US-###, AC-###, SPEC-###)
+   kankei link 'specs/001-checkout/spec.md::FR-001' \
      specifies 'src/pricing.py::amount' \
-     --note 'FR-001 section anchored to pricing.py::amount'
+     --note 'FR-001: checkout total calculation matches spec'
 
    # Link the verifying test case
    kankei link 'tests/pricing.test.py::test_total_includes_shipping' \
@@ -87,7 +90,7 @@ Kankei acts as a **deterministic back-half verification layer** for any SDD work
      --note 'Regression test for FR-001'
    ```
 
-   Or ask your coding agent to run the bundled `kankei-bootstrap` skill (`skills/kankei-bootstrap/SKILL.md`) to propose and create links across existing SDD specs interactively.
+   Or ask your coding agent to run the bundled `kankei-bootstrap` skill (`skills/kankei-bootstrap/SKILL.md`), which detects SDD layouts automatically and uses `discover_links({ preset: "sdd" })` with per-feature sharding (`--shard <feature>`).
 
 3. **Enforce drift checks automatically on agent turns and PRs:**
 
