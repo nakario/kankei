@@ -20,6 +20,7 @@ import {
   cleanupLegacyCache,
   hydrateGraph,
   linkbaseDigest,
+  loadLinkbase,
   readSyncMarker,
   writeLinkbase,
   writeSyncMarker,
@@ -458,4 +459,32 @@ export async function indexWorkspace(
   }
   cleanupLegacyCache(ws)
   return graph
+}
+
+/**
+ * Load the local index graph, automatically hydrating durable links from `.kankei/links.json`
+ * (or `.kankei/links/*.json`) whenever the linkbase on disk changed since the last sync.
+ * Prevents stale cache durable links from being resurrected after manual edits or git operations.
+ */
+export async function ensureSyncedIndex(ws: Workspace): Promise<Graph> {
+  if (!ws.hasIndex()) return indexWorkspace(ws)
+  const digest = linkbaseDigest(ws)
+  if (digest && readSyncMarker(ws) !== digest) {
+    const local = ws.load()
+    const lb = loadLinkbase(ws)
+    const localRev = new Map(local.resources.map((r) => [r.path, r.revision]))
+    const compatible = lb.resources.every(
+      (r) => !localRev.has(r.path) || localRev.get(r.path) === r.revision,
+    )
+    if (compatible) {
+      const updated = await ws.update((g) => {
+        Object.assign(g, hydrateGraph(ws, g, true))
+        return g
+      })
+      writeSyncMarker(ws, digest)
+      return updated
+    }
+    return indexWorkspace(ws)
+  }
+  return ws.load()
 }

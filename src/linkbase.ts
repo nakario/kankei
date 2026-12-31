@@ -279,7 +279,7 @@ export function initLinkbase(ws: Workspace): { createdLinksFile: boolean; gitign
     createdLinksFile = true
   }
   const digest = linkbaseDigest(ws)
-  if (digest) writeSyncMarker(ws, digest)
+  if (digest && (createdLinksFile || !readSyncMarker(ws))) writeSyncMarker(ws, digest)
 
   // Keep local ephemeral cache files under .kankei/cache/ gitignored via a self-contained .kankei/.gitignore
   // so repository root .gitignore stays untouched while .kankei/links.json and .kankei/links/ remain tracked.

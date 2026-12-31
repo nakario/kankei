@@ -27,9 +27,9 @@
     },
     {
       "path": "docs/adapters.md",
-      "revision": "sha256:083d5a9dbb6aefe66cb0821455750aee4eebbc1b2971b82547e4397414973de3",
+      "revision": "sha256:e6ca6e943820616e500d1d652669f9c8b5807474ff58a41dba167c796ed794f8",
       "format": "markdown",
-      "size": 7293
+      "size": 7809
     },
     {
       "path": "docs/lsp.md",
@@ -117,9 +117,9 @@
     },
     {
       "path": "src/cli.ts",
-      "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
+      "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
       "format": "typescript",
-      "size": 16467
+      "size": 16831
     }
   ],
   "anchors": [
@@ -754,9 +754,9 @@
       "label": "kankei capture",
       "binding": {
         "kind": "text",
-        "revision": "sha256:083d5a9dbb6aefe66cb0821455750aee4eebbc1b2971b82547e4397414973de3",
-        "start": 3419,
-        "end": 3433,
+        "revision": "sha256:e6ca6e943820616e500d1d652669f9c8b5807474ff58a41dba167c796ed794f8",
+        "start": 3728,
+        "end": 3742,
         "exact": "kankei capture",
         "prefix": "l compilers or language servers. For full type-checked references outside static coverage, use `",
         "suffix": "` or VS Code's language-provider capture commands.\n\n## Optional Configuration (`kankei.config.js"
@@ -770,9 +770,9 @@
       "label": "kankei check",
       "binding": {
         "kind": "text",
-        "revision": "sha256:083d5a9dbb6aefe66cb0821455750aee4eebbc1b2971b82547e4397414973de3",
-        "start": 5388,
-        "end": 5400,
+        "revision": "sha256:e6ca6e943820616e500d1d652669f9c8b5807474ff58a41dba167c796ed794f8",
+        "start": 5904,
+        "end": 5916,
         "exact": "kankei check",
         "prefix": " the same format preserve path and IDs automatically.\n\nFor large repositories and agent hooks, `",
         "suffix": " --fast` (also used by `kankei hook`, the GitHub Action by default, and MCP `check_drift({ fast:"
@@ -786,9 +786,9 @@
       "label": "kankei hook",
       "binding": {
         "kind": "text",
-        "revision": "sha256:083d5a9dbb6aefe66cb0821455750aee4eebbc1b2971b82547e4397414973de3",
-        "start": 5424,
-        "end": 5435,
+        "revision": "sha256:e6ca6e943820616e500d1d652669f9c8b5807474ff58a41dba167c796ed794f8",
+        "start": 5940,
+        "end": 5951,
         "exact": "kankei hook",
         "prefix": "Ds automatically.\n\nFor large repositories and agent hooks, `kankei check --fast` (also used by `",
         "suffix": "`, the GitHub Action by default, and MCP `check_drift({ fast: true })`) inspects only files refe"
@@ -802,9 +802,9 @@
       "label": "kankei review",
       "binding": {
         "kind": "text",
-        "revision": "sha256:083d5a9dbb6aefe66cb0821455750aee4eebbc1b2971b82547e4397414973de3",
-        "start": 6618,
-        "end": 6631,
+        "revision": "sha256:e6ca6e943820616e500d1d652669f9c8b5807474ff58a41dba167c796ed794f8",
+        "start": 7134,
+        "end": 7147,
         "exact": "kankei review",
         "prefix": "rifted Markdown/text anchor (<= 16 KiB), you can explicitly invoke a local Ollama model:\n\n```sh\n",
         "suffix": "\nkankei suggest <ANCHOR_ID> --model <LOCAL_MODEL>\nkankei review\n```\n\nOnly `suggest` contacts `12"
@@ -818,9 +818,9 @@
       "label": "kankei suggest",
       "binding": {
         "kind": "text",
-        "revision": "sha256:083d5a9dbb6aefe66cb0821455750aee4eebbc1b2971b82547e4397414973de3",
-        "start": 6632,
-        "end": 6646,
+        "revision": "sha256:e6ca6e943820616e500d1d652669f9c8b5807474ff58a41dba167c796ed794f8",
+        "start": 7148,
+        "end": 7162,
         "exact": "kankei suggest",
         "prefix": "n/text anchor (<= 16 KiB), you can explicitly invoke a local Ollama model:\n\n```sh\nkankei review\n",
         "suffix": " <ANCHOR_ID> --model <LOCAL_MODEL>\nkankei review\n```\n\nOnly `suggest` contacts `127.0.0.1:11434/a"
@@ -1634,9 +1634,9 @@
       "label": "if (cmd === 'hook')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 6430,
-        "end": 6449,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 6449,
+        "end": 6468,
         "exact": "if (cmd === 'hook')",
         "prefix": " if (args.length < n || args.length > max) fail('usage', 'See kankei --help for ' + cmd)\n  }\n\n  ",
         "suffix": " {\n    arity(0)\n    return runHookCommand({ agent: v.agent, event: v.event, root: v.root })\n  }\n"
@@ -1650,9 +1650,9 @@
       "label": "if (cmd === 'install')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 6547,
-        "end": 6569,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 6566,
+        "end": 6588,
         "exact": "if (cmd === 'install')",
         "prefix": "\n    arity(0)\n    return runHookCommand({ agent: v.agent, event: v.event, root: v.root })\n  }\n  ",
         "suffix": " {\n    arity(0)\n    const res = await runInstall({\n      target: v.target,\n      scope: v.scope,"
@@ -1666,9 +1666,9 @@
       "label": "if (cmd === 'uninstall')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 7107,
-        "end": 7131,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 7126,
+        "end": 7150,
         "exact": "if (cmd === 'uninstall')",
         "prefix": "inted)\n      return\n    }\n    return show(res, () => formatInstallReport('install', res))\n  }\n  ",
         "suffix": " {\n    arity(0)\n    const res = runUninstall({\n      target: v.target,\n      scope: v.scope,\n   "
@@ -1682,9 +1682,9 @@
       "label": "if (cmd === 'doctor')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 7379,
-        "end": 7400,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 7398,
+        "end": 7419,
         "exact": "if (cmd === 'doctor')",
         "prefix": "   root: v.root,\n    })\n    return show(res, () => formatInstallReport('uninstall', res))\n  }\n  ",
         "suffix": " {\n    arity(0)\n    const res = await runDoctor({ scope: v.scope, root: v.root })\n    return sho"
@@ -1698,9 +1698,9 @@
       "label": "case 'init':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 8440,
-        "end": 8452,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 8459,
+        "end": 8471,
         "exact": "case 'init':",
         "prefix": "nostics.map((d) => '\\n! ' + d.path + ' ' + d.message).join(''),\n    )\n  }\n\n  switch (cmd) {\n    ",
         "suffix": " {\n      arity(0)\n      const initResult = initLinkbase(ws)\n      const g = await indexWorkspace"
@@ -1714,9 +1714,9 @@
       "label": "case 'discover':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 9592,
-        "end": 9608,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 9611,
+        "end": 9627,
         "exact": "case 'discover':",
         "prefix": "me\" --note \"why\"',\n          '  kankei check --strict',\n        ].join('\\n'),\n      )\n    }\n    ",
         "suffix": " {\n      arity(0)\n      const limit = v.limit !== undefined ? Number(v.limit) : undefined\n      "
@@ -1730,9 +1730,9 @@
       "label": "case 'mcp':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 11138,
-        "end": 11149,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 11157,
+        "end": 11168,
         "exact": "case 'mcp':",
         "prefix": "h }),\n        )\n      }\n      return show(report, () => formatDiscoverReport(report))\n    }\n    ",
         "suffix": "\n      arity(0)\n      return serveMcp(ws)\n    case 'sync':\n      arity(0)\n      return summarize"
@@ -1746,9 +1746,9 @@
       "label": "case 'lsp':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 11300,
-        "end": 11311,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 11319,
+        "end": 11330,
         "exact": "case 'lsp':",
         "prefix": "c':\n      arity(0)\n      return summarize(await indexWorkspace(ws, { syncLinkbase: true }))\n    ",
         "suffix": "\n      arity(0)\n      return serveLsp(ws)\n    case 'capture': {\n      const delimiter = process."
@@ -1762,9 +1762,9 @@
       "label": "case 'capture':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 11357,
-        "end": 11372,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 11376,
+        "end": 11391,
         "exact": "case 'capture':",
         "prefix": "space(ws, { syncLinkbase: true }))\n    case 'lsp':\n      arity(0)\n      return serveLsp(ws)\n    ",
         "suffix": " {\n      const delimiter = process.argv.indexOf('--')\n      if (delimiter < 0 || args.length < 3"
@@ -1778,9 +1778,9 @@
       "label": "case 'serve':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 11736,
-        "end": 11749,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 11755,
+        "end": 11768,
         "exact": "case 'serve':",
         "prefix": "second, args.slice(2))\n      writeLinkbase(ws, ws.load())\n      return show(captured)\n    }\n    ",
         "suffix": "\n      arity(0)\n      return serve(ws)\n    case 'index':\n      arity(0)\n      return summarize(a"
@@ -1794,9 +1794,9 @@
       "label": "case 'index':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 11792,
-        "end": 11805,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 11811,
+        "end": 11824,
         "exact": "case 'index':",
         "prefix": ")\n      return show(captured)\n    }\n    case 'serve':\n      arity(0)\n      return serve(ws)\n    ",
         "suffix": "\n      arity(0)\n      return summarize(await indexWorkspace(ws))\n    case 'check': {\n      arity"
@@ -1810,9 +1810,9 @@
       "label": "case 'check':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 11874,
-        "end": 11887,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 11893,
+        "end": 11906,
         "exact": "case 'check':",
         "prefix": "serve(ws)\n    case 'index':\n      arity(0)\n      return summarize(await indexWorkspace(ws))\n    ",
         "suffix": " {\n      arity(0)\n      if (v.format && !['text', 'json', 'markdown'].includes(v.format))\n      "
@@ -1826,9 +1826,9 @@
       "label": "case 'links':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 12752,
-        "end": 12765,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 12853,
+        "end": 12866,
         "exact": "case 'links':",
         "prefix": "(list, () => list.map((a) => [a.id, a.status, a.kind, desc(a)].join(' ')).join('\\n'))\n    }\n    ",
         "suffix": " {\n      arity(0, 1)\n      if ((v.in && v.out) || (!first && (v.in || v.out))) fail('usage', '--"
@@ -1842,12 +1842,12 @@
       "label": "case 'link':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 13359,
-        "end": 13371,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 13506,
+        "end": 13518,
         "exact": "case 'link':",
         "prefix": "v.rel)\n      return show(list, () => list.map((l) => renderLink(l, byId)).join('\\n'))\n    }\n    ",
-        "suffix": " {\n      arity(3)\n      if (!ws.hasIndex()) await indexWorkspace(ws)\n      const owner: DurableO"
+        "suffix": " {\n      arity(3)\n      await ensureSyncedIndex(ws)\n      const owner: DurableOwner = (v.owner a"
       },
       "status": "resolved"
     },
@@ -1858,12 +1858,12 @@
       "label": "case 'review':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 14068,
-        "end": 14082,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 14251,
+        "end": 14265,
         "exact": "case 'review':",
         "prefix": "g) => remove(g, first))\n      writeLinkbase(ws, ws.load())\n      return show(removed)\n    }\n    ",
-        "suffix": " {\n      arity(0)\n      const g = ws.load(),\n        r = review(g),\n        map = new Map(g.anch"
+        "suffix": " {\n      arity(0)\n      const g = ws.hasIndex() ? await ensureSyncedIndex(ws) : ws.load(),\n     "
       },
       "status": "resolved"
     },
@@ -1874,12 +1874,12 @@
       "label": "case 'accept':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 15091,
-        "end": 15105,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 15320,
+        "end": 15334,
         "exact": "case 'accept':",
         "prefix": " map) + '  token ' + token),\n          ].join('\\n') || 'No pending reviews.',\n      )\n    }\n    ",
-        "suffix": "\n    case 'rebind': {\n      arity(3)\n      const updated = await ws.update((g) => {\n        cons"
+        "suffix": "\n    case 'rebind': {\n      arity(3)\n      if (ws.hasIndex()) await ensureSyncedIndex(ws)\n      "
       },
       "status": "resolved"
     },
@@ -1890,12 +1890,12 @@
       "label": "case 'confirm':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 15480,
-        "end": 15495,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 15762,
+        "end": 15777,
         "exact": "case 'confirm':",
         "prefix": "t, second, to)\n      })\n      writeLinkbase(ws, ws.load())\n      return show(updated)\n    }\n    ",
-        "suffix": "\n    case 'retire': {\n      arity(2)\n      const updated = await ws.update((g) =>\n        decide"
+        "suffix": "\n    case 'retire': {\n      arity(2)\n      if (ws.hasIndex()) await ensureSyncedIndex(ws)\n      "
       },
       "status": "resolved"
     },
@@ -1906,9 +1906,9 @@
       "label": "case 'suggest':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 15736,
-        "end": 15751,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 16071,
+        "end": 16086,
         "exact": "case 'suggest':",
         "prefix": "wedBy: v.by }),\n      )\n      writeLinkbase(ws, ws.load())\n      return show(updated)\n    }\n    ",
         "suffix": "\n      arity(1)\n      return show(await suggest(ws, first, v.model ?? ''))\n    case 'export': {\n"
@@ -1922,12 +1922,12 @@
       "label": "case 'export':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 15830,
-        "end": 15844,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 16165,
+        "end": 16179,
         "exact": "case 'export':",
         "prefix": "  case 'suggest':\n      arity(1)\n      return show(await suggest(ws, first, v.model ?? ''))\n    ",
-        "suffix": " {\n      arity(0)\n      const g = ws.load()\n      return show(v.all ? g : portable(g))\n    }\n   "
+        "suffix": " {\n      arity(0)\n      const g = ws.hasIndex() ? await ensureSyncedIndex(ws) : ws.load()\n      "
       },
       "status": "resolved"
     },
@@ -1938,12 +1938,12 @@
       "label": "case 'import':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a7eabda8d7e5a869ce455775f271cf1ef0bcbb1f8b31d3649ec95b37efdb9ee1",
-        "start": 15941,
-        "end": 15955,
+        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "start": 16322,
+        "end": 16336,
         "exact": "case 'import':",
-        "prefix": "{\n      arity(0)\n      const g = ws.load()\n      return show(v.all ? g : portable(g))\n    }\n    ",
-        "suffix": " {\n      arity(1)\n      if (!ws.hasIndex()) await indexWorkspace(ws)\n      const result = await "
+        "prefix": " ? await ensureSyncedIndex(ws) : ws.load()\n      return show(v.all ? g : portable(g))\n    }\n    ",
+        "suffix": " {\n      arity(1)\n      await ensureSyncedIndex(ws)\n      const result = await ws.update((g) => "
       },
       "status": "resolved"
     }

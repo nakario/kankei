@@ -1367,5 +1367,284 @@ test('kankei discover proposes a concise high-signal starter set (Layers 1-3), s
   assert(mcpOut.candidates.length >= 1 && mcpOut.candidates.length <= 3)
 })
 
+test('prose parser supports .asciidoc, masks YAML/TOML frontmatter, and resolves MkDocs/VitePress {#id} and HTML heading anchors', async (t) => {
+  const f = fixture(t, {
+    'docs/guide.md': [
+      '---',
+      'title: Context Managers',
+      'sidebar_position: 2',
+      '---',
+      '',
+      '## Context Managers { #context-managers }',
+      '',
+      'Use lifespan context managers to manage startup and shutdown.',
+      '',
+      '## <a id="legacy-api"></a>Legacy API',
+      '',
+      'Older hooks remain supported.',
+      '',
+    ].join('\n'),
+    'docs/toml.md': [
+      '+++',
+      'title = "Hugo Doc"',
+      'weight = 1',
+      '+++',
+      '',
+      '## Overview {#custom-overview}',
+      '',
+      'Hugo summary body.',
+      '',
+    ].join('\n'),
+    'docs/manual.asciidoc': [
+      '= Reference Manual',
+      '',
+      '== Custom Mapping',
+      '',
+      'Mapping rules are validated at compile time.',
+      '',
+    ].join('\n'),
+    'src/app.py': 'def run_lifespan():\n    return True\n',
+  })
+
+  assert.equal(runCli(f.root, ['init']).status, 0)
+  const g = f.ws.load()
+  // Frontmatter must NOT be parsed as a Setext H2 heading.
+  const guideHeadings = g.anchors.filter((a) => a.path === 'docs/guide.md' && a.kind === 'heading')
+  assert.deepEqual(
+    guideHeadings.map((a) => a.label),
+    ['Context Managers', 'Legacy API'],
+  )
+  const tomlHeadings = g.anchors.filter((a) => a.path === 'docs/toml.md' && a.kind === 'heading')
+  assert.deepEqual(
+    tomlHeadings.map((a) => a.label),
+    ['Overview'],
+  )
+  // .asciidoc is indexed as text with heading anchors (not binary asset).
+  assert.equal(g.resources.find((r) => r.path === 'docs/manual.asciidoc')?.format, 'text')
+  assert(g.anchors.some((a) => a.path === 'docs/manual.asciidoc' && a.kind === 'heading' && a.label === 'Custom Mapping'))
+
+  // Explicit {#id}, HTML <a id>, and .asciidoc #heading locators all resolve cleanly.
+  assert.equal(runCli(f.root, ['link', 'docs/guide.md::#context-managers', 'explains', 'src/app.py::run_lifespan']).status, 0)
+  assert.equal(runCli(f.root, ['link', 'docs/guide.md::#legacy-api', 'explains', 'src/app.py::run_lifespan']).status, 0)
+  assert.equal(runCli(f.root, ['link', 'docs/toml.md::#custom-overview', 'explains', 'src/app.py::run_lifespan']).status, 0)
+  assert.equal(runCli(f.root, ['link', 'docs/manual.asciidoc::#custom-mapping', 'explains', 'src/app.py::run_lifespan']).status, 0)
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+
+  // Editing .asciidoc section body triggers drift.
+  f.write(
+    'docs/manual.asciidoc',
+    '= Reference Manual\n\n== Custom Mapping\n\nMapping rules are validated at compile time and runtime.\n',
+  )
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 2)
+})
+
+test('code parser handles .d.ts ambient namespaces, TS variance/generic signatures, Go 1.26 new(expr), and Rust struct+impl fingerprints', async (t) => {
+  const f = fixture(t, {
+    'types/util.d.ts': [
+      'export declare namespace util {',
+      '  export function getStringWidth(text: string): number;',
+      '  export const DEFAULT_WIDTH: number;',
+      '}',
+      '',
+    ].join('\n'),
+    'src/variance.ts': [
+      'export interface Producer<out T> {',
+      '  get(): T',
+      '}',
+      'export function makeProducer<T>(v: T): Producer<T> { return { get: () => v } }',
+      '',
+    ].join('\n'),
+    'src/random.ts': [
+      'export interface RandomDraw {',
+      '  <T>(a: T): T',
+      '  <T>(b: T): T',
+      '}',
+      'export function createRandom() { return 42 }',
+      '',
+    ].join('\n'),
+    'src/ptr.go': [
+      'package ptr',
+      'func MakeInt() *int { return new(42) }',
+      '',
+    ].join('\n'),
+    'src/glob.rs': [
+      'struct Glob;',
+      'impl Flag for Glob {',
+      '    fn name(&self) -> &str { "glob" }',
+      '}',
+      '',
+    ].join('\n'),
+    'docs/spec.md': '# Spec\n\n## API\n\nDocuments types, Go ptr, and Rust Glob flag.\n',
+  })
+
+  assert.equal(runCli(f.root, ['init']).status, 0)
+  const g = f.ws.load()
+  // TS <out T> and Go 1.26 new(42) parse cleanly with zero syntax errors.
+  assert(!g.diagnostics.some((d) => d.path === 'src/variance.ts' || d.path === 'src/ptr.go'))
+  // .d.ts ambient namespace functions & consts get fingerprinted definition anchors.
+  const dtsDef = g.anchors.find((a) => a.path === 'types/util.d.ts' && a.kind === 'definition' && a.label === 'getStringWidth')
+  assert(dtsDef && dtsDef.fingerprint, 'Expected fingerprinted definition for .d.ts ambient function')
+  assert(g.anchors.some((a) => a.path === 'types/util.d.ts' && a.kind === 'definition' && a.label === 'DEFAULT_WIDTH'))
+  // Even when TS interface has a syntax-error call signature, valid definitions in the file are still extracted.
+  assert(g.anchors.some((a) => a.path === 'src/random.ts' && a.kind === 'definition' && a.label === 'RandomDraw'))
+  assert(g.anchors.some((a) => a.path === 'src/random.ts' && a.kind === 'definition' && a.label === 'createRandom'))
+
+  // Link .d.ts ambient function and Rust unit struct Glob.
+  assert.equal(runCli(f.root, ['link', 'docs/spec.md::#api', 'explains', 'types/util.d.ts::getStringWidth']).status, 0)
+  assert.equal(runCli(f.root, ['link', 'docs/spec.md::#api', 'explains', 'src/glob.rs::Glob']).status, 0)
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+
+  // Modifying the Rust impl block for unit struct Glob triggers drift on `src/glob.rs::Glob`.
+  f.write('src/glob.rs', 'struct Glob;\nimpl Flag for Glob {\n    fn name(&self) -> &str { "iglob" }\n}\n')
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 2)
+
+  // Restore Rust file, then modify .d.ts ambient signature -> triggers drift.
+  f.write('src/glob.rs', 'struct Glob;\nimpl Flag for Glob {\n    fn name(&self) -> &str { "glob" }\n}\n')
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+  f.write(
+    'types/util.d.ts',
+    'export declare namespace util {\n  export function getStringWidth(text: string, tabWidth?: number): number;\n  export const DEFAULT_WIDTH: number;\n}\n',
+  )
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 2)
+})
+
+test('per-file anchor cap warns gracefully on huge prose files and linkbase edits are never resurrected by stale cache', async (t) => {
+  const manyLines = Array.from({ length: 160 }, (_, i) => `snapshot_line_${i}`).join('\n') + '\n'
+  const f = fixture(t, {
+    'kankei.config.json': JSON.stringify({ limits: { maxAnchorsPerFile: 100 } }),
+    'snapshots/huge.txt': manyLines,
+    'docs/a.md': '# Guide\n\nExplains `alpha`.\n',
+    'src/a.ts': 'export function alpha() { return 1 }\nexport function beta() { return 2 }\n',
+  })
+
+  // 1. Huge .txt file exceeding maxAnchorsPerFile warns gracefully instead of crashing init.
+  const initRes = runCli(f.root, ['init'])
+  assert.equal(initRes.status, 0, initRes.stderr)
+  const g = f.ws.load()
+  assert(g.diagnostics.some((d) => d.path === 'snapshots/huge.txt' && d.message.includes('Per-file anchor limit')))
+
+  // 2. Link alpha, then manually clear .kankei/links.json without deleting .kankei/cache/index.json.
+  assert.equal(runCli(f.root, ['link', 'docs/a.md::#guide', 'explains', 'src/a.ts::alpha']).status, 0)
+  const lbPath = path.join(f.root, '.kankei', 'links.json')
+  assert.equal(JSON.parse(fs.readFileSync(lbPath, 'utf8')).links.length, 1)
+
+  fs.writeFileSync(
+    lbPath,
+    JSON.stringify({ kankei: '0.3', resources: [], anchors: [], links: [], diagnostics: [] }, null, 2) + '\n',
+  )
+
+  // Adding a new link to beta must NOT resurrect the cleared alpha link from stale cache!
+  assert.equal(runCli(f.root, ['link', 'docs/a.md::#guide', 'explains', 'src/a.ts::beta']).status, 0)
+  const afterLb = JSON.parse(fs.readFileSync(lbPath, 'utf8'))
+  assert.equal(afterLb.links.length, 1, 'Expected cleared link not to be resurrected from cache')
+  assert(afterLb.anchors.some((a) => a.label === 'beta'))
+  assert(!afterLb.anchors.some((a) => a.label === 'alpha'))
+})
+
+test('kankei discover preserves docs/en, ranks translations and templates by priority, filters stdlib/pom noise, supports RST/AsciiDoc refs, skips Rust #[test], and emits readable Symbol@L locators', async (t) => {
+  const f = fixture(t, {
+    'docs/en/guide.md': [
+      '# Engine Guide',
+      '',
+      '## Custom Engine',
+      '',
+      'Configure `gin.Engine` and set `CUSTOM_ENGINE_MODE` for routing.',
+      'Never use `fmt.Errorf`, `describe.todo`, `Locale.getDefault`, or `uv.exe`.',
+      '',
+    ].join('\n'),
+    'docs/ja/guide.md': [
+      '# エンジンガイド',
+      '',
+      '## カスタムエンジン',
+      '',
+      '`CUSTOM_ENGINE_MODE` を設定してルーティングを制御します。',
+      '',
+    ].join('\n'),
+    'README-ja.md': '# 日本語README\n\n## 設定\n\n`CUSTOM_ENGINE_MODE` を使用します。\n',
+    'changelogs/0.1.md': '# 0.1\n\nChanged `CUSTOM_ENGINE_MODE`.\n',
+    'docs/rst_ref.rst': 'Double Backticks\n================\n\nCalls ``custom_rst_helper`` directly.\n',
+    'docs/antora.asciidoc': '= JUnit\n\n== Lifecycle\n\nAnnotate with {CustomLifecycleMode} to share state.\n',
+    'packages/create-demo/template-ts/README.md':
+      '# Starter\n\n## ESLint\n\nUses `tseslint.configs.recommended` and `import.meta.dirname` and `TEMPLATE_TOKEN_KEY`.\n',
+    'packages/create-demo/src/scaffold.ts': 'export function scaffold() { return process.env.TEMPLATE_TOKEN_KEY }\n',
+    'eslint.config.js': 'export const cfg = "tseslint.configs.recommended"; export const dir = "import.meta.dirname";\n',
+    'pom.xml': '<project><groupId>io.example.metrics</groupId><artifactId>core</artifactId></project>\n',
+    'docs/metrics.md': '# Metrics\n\n## Maven\n\nArtifact `io.example.metrics` is provided.\n',
+    'gin.go': 'package gin\ntype Engine struct { Mode string }\nfunc initMode() string { return "CUSTOM_ENGINE_MODE" }\n',
+    'binding/validator.go': 'package binding\ntype Engine struct{}\nfunc Errorf() {}\nfunc todo() {}\nfunc getDefault() {}\nfunc exe() {}\n',
+    'src/helpers.py': 'def custom_rst_helper():\n    return 1\n',
+    'src/Lifecycle.java': 'public class CustomLifecycleMode {}\n',
+    'src/lib.rs': [
+      'pub struct DupItem;',
+      'impl DupItem {',
+      '    pub fn run(&self) { let _ = "DUP_RUN_ENV_VAR"; }',
+      '}',
+      'pub struct OtherItem;',
+      'impl OtherItem {',
+      '    pub fn run(&self) { let _ = "OTHER_ENV"; }',
+      '}',
+      '#[test]',
+      'fn test_secret_env() { let _ = "RUST_TEST_ONLY_ENV"; }',
+      '',
+    ].join('\n'),
+    'docs/rust.md': '# Rust\n\n## Runner\n\nSet `DUP_RUN_ENV_VAR` and `RUST_TEST_ONLY_ENV`.\n',
+  })
+
+  assert.equal(runCli(f.root, ['init']).status, 0)
+
+  // 1. Starter mode: docs/en/guide.md is preserved, gin.Engine resolves to gin.go (not binding/validator.go),
+  //    stdlib/test-DSL/pom.xml/changelogs/Rust #[test] noise is eliminated, RST ``...`` & AsciiDoc {...} work,
+  //    and non-unique Rust `run` emits readable `src/lib.rs::run@L...` instead of opaque `a_...` UUID.
+  const starterRes = runCli(f.root, ['discover', '--limit', '10', '--no-git', '--json'])
+  assert.equal(starterRes.status, 0, starterRes.stderr)
+  const starter = JSON.parse(starterRes.stdout)
+  const pairs = starter.candidates.map((c) => `${c.docPath} -> ${c.to}`)
+
+  assert(starter.candidates.some((c) => c.docPath === 'docs/en/guide.md' && c.codePath === 'gin.go'), `Expected docs/en/guide.md -> gin.go, got: ${pairs.join(', ')}`)
+  assert(!starter.candidates.some((c) => c.codePath === 'binding/validator.go'), `Unexpected stdlib/wrong-receiver match to binding/validator.go: ${pairs.join(', ')}`)
+  assert(!starter.candidates.some((c) => c.docPath.startsWith('changelogs/')), `Unexpected changelog match: ${pairs.join(', ')}`)
+  assert(!starter.candidates.some((c) => c.codePath === 'pom.xml'), `Unexpected pom.xml groupId noise: ${pairs.join(', ')}`)
+  assert(!starter.candidates.some((c) => c.codePath === 'eslint.config.js'), `Unexpected tseslint/import.meta noise: ${pairs.join(', ')}`)
+  assert(!starter.candidates.some((c) => c.codeLabel === 'test_secret_env'), `Unexpected Rust #[test] match: ${pairs.join(', ')}`)
+  assert(starter.candidates.some((c) => c.docPath === 'docs/rst_ref.rst' && c.codePath === 'src/helpers.py'), `Expected RST double-backtick hit: ${pairs.join(', ')}`)
+  assert(starter.candidates.some((c) => c.docPath === 'docs/antora.asciidoc' && c.codePath === 'src/Lifecycle.java'), `Expected AsciiDoc {Symbol} hit: ${pairs.join(', ')}`)
+  const rustHit = starter.candidates.find((c) => c.docPath === 'docs/rust.md' && c.codePath === 'src/lib.rs')
+  assert(rustHit, `Expected Rust DUP_RUN_ENV_VAR hit: ${pairs.join(', ')}`)
+  assert(!rustHit.to.startsWith('a_'), `Expected readable Symbol@L locator instead of UUID, got ${rustHit.to}`)
+  assert(/^src\/lib\.rs::run@L\d+$/.test(rustHit.to), `Expected Symbol@L<line> locator, got ${rustHit.to}`)
+
+  // Templates with real same-package code are NOT banned and still surface cleanly.
+  assert(
+    starter.candidates.some(
+      (c) => c.docPath === 'packages/create-demo/template-ts/README.md' && c.codePath === 'packages/create-demo/src/scaffold.ts',
+    ),
+    `Expected same-package template match to remain discoverable: ${pairs.join(', ')}`,
+  )
+
+  // 2. Priority ranking for translations: docs/en/guide.md outranks docs/ja/guide.md & README-ja.md in starter mode.
+  const enIdx = starter.candidates.findIndex((c) => c.docPath === 'docs/en/guide.md')
+  const jaIdx = starter.candidates.findIndex((c) => c.docPath === 'docs/ja/guide.md' || c.docPath === 'README-ja.md')
+  assert(enIdx >= 0 && (jaIdx === -1 || enIdx < jaIdx), 'Primary English doc must outrank translations in starter mode')
+
+  // 3. After linking the primary English doc to gin.go, expand mode surfaces Japanese translations for gin.go!
+  assert.equal(runCli(f.root, ['link', 'docs/en/guide.md::#custom-engine', 'explains', 'gin.go::initMode']).status, 0)
+  const expandRes = runCli(f.root, ['discover', '--limit', '10', '--no-git', '--json'])
+  assert.equal(expandRes.status, 0, expandRes.stderr)
+  const expanded = JSON.parse(expandRes.stdout)
+  assert(
+    expanded.candidates.some((c) => (c.docPath === 'docs/ja/guide.md' || c.docPath === 'README-ja.md') && c.codePath === 'gin.go'),
+    `Expected translation doc to surface in expand mode once primary doc is linked: ${expanded.candidates.map((c) => `${c.docPath}->${c.codePath}`).join(', ')}`,
+  )
+  // Verify Symbol@L locator works end-to-end with `kankei link` and preserves AST fingerprint drift detection.
+  assert.equal(runCli(f.root, ['link', rustHit.from, 'explains', rustHit.to]).status, 0)
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 0)
+  f.write(
+    'src/lib.rs',
+    f.read('src/lib.rs').replace('"DUP_RUN_ENV_VAR"', '"DUP_RUN_ENV_VAR_V2"'),
+  )
+  assert.equal(runCli(f.root, ['check', '--fast', '--strict']).status, 2)
+})
+
+
 
 

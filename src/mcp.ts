@@ -11,7 +11,7 @@ import {
   resolveLocator,
   review,
 } from './actions'
-import { indexWorkspace, reconcileWorkspace } from './relocate'
+import { ensureSyncedIndex, indexWorkspace, reconcileWorkspace } from './relocate'
 import { writeLinkbase } from './linkbase'
 import { renderMarkdownReport } from './report'
 import { discoverLinkCandidates } from './discover'
@@ -254,8 +254,7 @@ function requireStr(v: unknown, name: string) {
 }
 
 async function ensureIndexed(ws: Workspace): Promise<Graph> {
-  if (!ws.hasIndex()) return indexWorkspace(ws)
-  return ws.load()
+  return ensureSyncedIndex(ws)
 }
 
 export async function callMcpTool(ws: Workspace, name: string, args: Record<string, any>) {

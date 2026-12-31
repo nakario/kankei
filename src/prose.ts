@@ -10,6 +10,58 @@ export function slug(s: string) {
     .replace(/[^\p{L}\p{M}\p{N}_\s-]/gu, '')
     .replace(/\s+/g, '-')
 }
+export function cleanHeadingMeta(raw: string): { title: string; explicitId?: string } {
+  let explicitId: string | undefined
+  let cleaned = raw
+  const attrMatch = /\s*\{\s*#([A-Za-z0-9_.:-]+)\s*\}\s*$/.exec(cleaned)
+  if (attrMatch) {
+    explicitId = attrMatch[1]
+    cleaned = cleaned.slice(0, attrMatch.index)
+  }
+  if (!explicitId) {
+    const htmlIdMatch = /<a\s+[^>]*(?:id|name)=["']([A-Za-z0-9_.:-]+)["'][^>]*>/i.exec(cleaned)
+    if (htmlIdMatch) explicitId = htmlIdMatch[1]
+  }
+  cleaned = cleaned.replace(/<\/?[a-zA-Z][^>]*>/g, '').trim()
+  return { title: cleaned || raw.trim(), explicitId }
+}
+
+function maskFrontmatter(text: string): string {
+  const firstLineEnd = text.indexOf('\n')
+  if (firstLineEnd < 0) return text
+  const firstLine = text.slice(0, firstLineEnd).replace(/\r$/, '')
+  const isYaml = firstLine === '---'
+  const isToml = firstLine === '+++'
+  if (!isYaml && !isToml) return text
+
+  const rawLines = text.split('\n')
+  const maxScan = Math.min(rawLines.length - 1, 200)
+  let closeLine = -1
+  let sawKeyValue = false
+  let nonEmptyInside = 0
+  for (let i = 1; i <= maxScan; i++) {
+    const line = rawLines[i].replace(/\r$/, '')
+    if ((isYaml && (line === '---' || line === '...')) || (isToml && line === '+++')) {
+      closeLine = i
+      break
+    }
+    const trimmed = line.trim()
+    if (!trimmed) continue
+    nonEmptyInside++
+    if (isYaml && /^#{1,6}\s/.test(trimmed)) return text
+    if (isYaml && (/^[A-Za-z0-9_.-]+\s*:/.test(trimmed) || trimmed.startsWith('#'))) sawKeyValue = true
+    if (isToml && (/^[A-Za-z0-9_.-]+\s*=/.test(trimmed) || trimmed.startsWith('[') || trimmed.startsWith('#')))
+      sawKeyValue = true
+  }
+  if (closeLine < 0 || (nonEmptyInside > 0 && !sawKeyValue)) return text
+
+  const out = rawLines.slice()
+  for (let i = 0; i <= closeLine; i++) {
+    out[i] = out[i].endsWith('\r') ? '\r' : ''
+  }
+  return out.join('\n')
+}
+
 function sectionFingerprint(text: string, bodyStart: number, bodyEnd: number) {
   return hash('section\n' + text.slice(bodyStart, bodyEnd).replace(/\r\n/g, '\n').trim())
 }
@@ -22,6 +74,7 @@ function block(
   urls?: string[],
   title?: string,
   fingerprint?: string,
+  explicitId?: string,
 ) {
   const doc = f.doc
   let s = doc.text.slice(start, end)
@@ -32,16 +85,29 @@ function block(
     f.warn('Skipped long text block')
     return
   }
+  if (f.atLimit()) {
+    if (!f.diagnostics.some((d) => d.message.startsWith('Per-file anchor limit'))) {
+      f.warn(`Per-file anchor limit (${f.maxAnchors}) reached; remaining prose anchors skipped`)
+    }
+    return
+  }
   const a = f.add(heading ? 'heading' : 'paragraph', doc.range(start, start + s.length), title, fingerprint)
   if (heading) {
     const base = slug(title ?? s)
-    let key = base,
-      num = 0
-    while (f.headings.has(key)) key = base + '-' + ++num
-    f.headings.set(key, a)
+    if (base) {
+      let key = base,
+        num = 0
+      while (f.headings.has(key)) key = base + '-' + ++num
+      f.headings.set(key, a)
+    }
+    if (explicitId) {
+      const explicitKey = explicitId.trim().toLowerCase()
+      if (explicitKey && !f.headings.has(explicitKey)) f.headings.set(explicitKey, a)
+    }
   }
   if (urls?.length) {
     for (const match of s.matchAll(/(?<!!)\[[^\]\n]*\]\(\s*([^\s()<>]+)\s*(?:["'][^"']*["'])?\s*\)/g)) {
+      if (f.atLimit()) break
       const url = match[1],
         at = urls.findIndex((u) => u === url || u === md.normalizeLink(url))
       if (at < 0 || url.startsWith('/') || /^[a-z][\w+.-]*:/i.test(url)) continue
@@ -52,6 +118,7 @@ function block(
   }
   if (mentions)
     for (const m of s.matchAll(/(?<![`\\])`([\p{L}_$][\p{L}\p{N}_$]*)`(?!`)/gu)) {
+      if (f.atLimit()) break
       const i = start + m.index! + 1
       f.mentions.push(f.add('mention', doc.range(i, i + m[1].length)))
     }
@@ -233,14 +300,14 @@ export function parseProse(f: Facts, mentions: boolean) {
       parseRst(f, mentions)
       return
     }
-    if (/\.adoc$/i.test(f.path)) {
+    if (/\.(?:adoc|asciidoc)$/i.test(f.path)) {
       parseAdoc(f, mentions)
       return
     }
     for (let i = 0; i < lines.length; i++) block(f, lines[i], lines[i + 1] ?? text.length, false, mentions)
     return
   }
-  const tokens = md.parse(text, {})
+  const tokens = md.parse(maskFrontmatter(text), {})
   const mdHeadings: { tokenIndex: number; level: number; startLine: number; endLine: number }[] = []
   for (const [i, t] of tokens.entries()) {
     if (t.type === 'inline' && t.map && t.content && tokens[i - 1]?.type === 'heading_open') {
@@ -274,9 +341,12 @@ export function parseProse(f: Facts, mentions: boolean) {
       ?.filter((c) => c.type === 'link_open')
       .map((c) => c.attrGet('href')!)
       .filter(Boolean)
-    const title = heading ? t.children?.map((c) => c.content).join('') : undefined
+    const rawTitle = heading ? t.children?.map((c) => c.content).join('') : undefined
+    const meta = heading && rawTitle !== undefined ? cleanHeadingMeta(rawTitle) : undefined
+    const title = meta ? meta.title : rawTitle
+    const explicitId = meta?.explicitId
     const fp = heading ? headingFpByToken.get(i) : undefined
-    if (idx >= 0) block(f, start + idx, start + idx + t.content.length, heading, mentions, urls, title, fp)
-    else block(f, start, end, heading, mentions, urls, title, fp)
+    if (idx >= 0) block(f, start + idx, start + idx + t.content.length, heading, mentions, urls, title, fp, explicitId)
+    else block(f, start, end, heading, mentions, urls, title, fp, explicitId)
   }
 }

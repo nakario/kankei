@@ -39,13 +39,22 @@ function stringLiteral(n: SyntaxNode | undefined | null) {
   if (!n) return undefined
   return n.text.match(/^["']([^"'\n]+)["']$/)?.[1]
 }
-function signature(n: SyntaxNode, id: SyntaxNode) {
+function signature(n: SyntaxNode, id: SyntaxNode, origText: string, extra?: string) {
+  let end = n.endIndex
+  if (n.hasError) {
+    let sib = n.nextNamedSibling
+    while (sib && sib.type === 'ERROR') {
+      end = Math.max(end, sib.endIndex)
+      sib = sib.nextNamedSibling
+    }
+  }
   return hash(
     n.type +
       '\n' +
-      n.text.slice(0, id.startIndex - n.startIndex) +
+      origText.slice(n.startIndex, id.startIndex) +
       '\0' +
-      n.text.slice(id.endIndex - n.startIndex),
+      origText.slice(id.endIndex, end) +
+      (extra ? '\n' + extra : ''),
   )
 }
 function imports(f: Facts, n: SyntaxNode) {
@@ -176,15 +185,19 @@ function pythonRoutes(f: Facts, n: SyntaxNode, a: ReturnType<Facts['add']>) {
 }
 const defTypes = [
   'function_declaration',
+  'function_signature',
   'function_definition',
   'function_item',
   'method_declaration',
   'method_definition',
   'class_declaration',
+  'abstract_class_declaration',
   'class_definition',
   'interface_declaration',
   'type_alias_declaration',
   'enum_declaration',
+  'internal_module',
+  'module',
   'variable_declarator',
   'var_spec',
   'const_spec',
@@ -199,6 +212,7 @@ const defTypes = [
 ]
 const scopeTypes = new Set([
   'class_declaration',
+  'abstract_class_declaration',
   'class_definition',
   'impl_item',
   'function_definition',
@@ -213,6 +227,32 @@ const scopeTypes = new Set([
 ])
 const top = new Set(['module', 'program', 'source_file', 'class_body'])
 const jsLike = (lang: string) => ['javascript', 'typescript', 'tsx'].includes(lang)
+
+function isJsTopOrAmbient(parent: SyntaxNode | null): boolean {
+  let p = parent
+  while (p) {
+    if (p.type === 'export_statement' || p.type === 'ambient_declaration') {
+      p = p.parent
+      continue
+    }
+    if (p.type === 'statement_block' && (p.parent?.type === 'internal_module' || p.parent?.type === 'module')) {
+      p = p.parent.parent
+      continue
+    }
+    return top.has(p.type)
+  }
+  return false
+}
+
+function isInsideAmbient(n: SyntaxNode): boolean {
+  let p = n.parent
+  while (p) {
+    if (p.type === 'ambient_declaration') return true
+    if (p.type === 'program') return false
+    p = p.parent
+  }
+  return false
+}
 
 function rustImplType(n: SyntaxNode): string | undefined {
   const ty = field(n, 'type')
@@ -236,9 +276,13 @@ function scopeOf(n: SyntaxNode, lang: string): string | undefined {
   while (p) {
     if (lang === 'java' && ['class_declaration', 'interface_declaration', 'enum_declaration'].includes(p.type))
       return field(p, 'name')?.text
-    if (jsLike(lang) && p.type === 'class_declaration') {
+    if (jsLike(lang) && (p.type === 'class_declaration' || p.type === 'abstract_class_declaration')) {
       const cname = field(p, 'name')?.text
       return cname ? 'class:' + cname : undefined
+    }
+    if (jsLike(lang) && (p.type === 'internal_module' || p.type === 'module')) {
+      const ns = field(p, 'name')?.text
+      return ns ? 'ns:' + ns : undefined
     }
     if (lang === 'python' && p.type === 'class_definition') {
       const cname = field(p, 'name')?.text
@@ -303,11 +347,20 @@ function directName(n: SyntaxNode, lang: string): SyntaxNode | null {
     if (!id || id.text === 'constructor') return null
     return id
   }
-  if (['class_declaration', 'interface_declaration', 'type_alias_declaration', 'enum_declaration'].includes(n.type)) {
+  if (
+    [
+      'class_declaration',
+      'abstract_class_declaration',
+      'interface_declaration',
+      'type_alias_declaration',
+      'enum_declaration',
+      'function_signature',
+      'internal_module',
+      'module',
+    ].includes(n.type)
+  ) {
     if (!jsLike(lang)) return null
-    let parent = n.parent
-    if (parent?.type === 'export_statement') parent = parent.parent
-    if (!parent || !top.has(parent.type)) return null
+    if (!isJsTopOrAmbient(n.parent)) return null
     return symbolName(field(n, 'name'))
   }
   if (lang === 'rust') {
@@ -338,13 +391,33 @@ function directName(n: SyntaxNode, lang: string): SyntaxNode | null {
     }
   }
   if (n.type === 'assignment') return null
-  if (['var_spec', 'const_spec', 'type_spec', 'const_item', 'static_item', 'struct_item', 'enum_item', 'trait_item', 'type_item', 'field_declaration', 'class_definition'].includes(n.type))
+  if (
+    [
+      'var_spec',
+      'const_spec',
+      'type_spec',
+      'const_item',
+      'static_item',
+      'struct_item',
+      'enum_item',
+      'trait_item',
+      'type_item',
+      'field_declaration',
+      'class_definition',
+    ].includes(n.type)
+  )
     return null
   let parent = n.parent
   if (n.type === 'variable_declarator') {
-    if (!jsLike(lang) || !field(n, 'value')) return null
+    if (!jsLike(lang)) return null
+    const hasValue = !!field(n, 'value')
+    const hasAmbientType = !!field(n, 'type') && (isInsideAmbient(n) || isJsTopOrAmbient(parent?.parent ?? null))
+    if (!hasValue && !hasAmbientType) return null
     if (!['lexical_declaration', 'variable_declaration'].includes(parent?.type ?? '')) return null
-    parent = parent?.parent ?? null
+    return isJsTopOrAmbient(parent?.parent ?? null) ? leafName(field(n, 'name')) : null
+  }
+  if (jsLike(lang) && n.type === 'function_declaration') {
+    return isJsTopOrAmbient(parent) ? leafName(field(n, 'name')) : null
   }
   if (['export_statement', 'decorated_definition'].includes(parent?.type ?? ''))
     parent = parent?.parent ?? null
@@ -361,12 +434,18 @@ function directName(n: SyntaxNode, lang: string): SyntaxNode | null {
 }
 
 function exportInfo(n: SyntaxNode) {
-  const exp =
-    n.parent?.type === 'export_statement'
-      ? n.parent
-      : n.parent?.parent?.type === 'export_statement'
-        ? n.parent.parent
-        : null
+  let p: SyntaxNode | null = n.parent
+  let depth = 0
+  let exp: SyntaxNode | null = null
+  while (p && depth < 3) {
+    if (p.type === 'export_statement') {
+      exp = p
+      break
+    }
+    if (!['lexical_declaration', 'variable_declaration', 'ambient_declaration'].includes(p.type)) break
+    p = p.parent
+    depth++
+  }
   if (!exp) return { exported: false, defaultExport: false }
   const defaultExport = exp.children.some((c) => c?.type === 'default')
   return { exported: true, defaultExport }
@@ -390,25 +469,75 @@ function isShadowed(call: SyntaxNode, name: string) {
   return false
 }
 
+/**
+ * Byte-identical normalization for known Tree-sitter grammar gaps (TS 4.7+ variance modifiers
+ * and Go 1.26 new(expr)). Only attempted when the initial parse has errors, and only accepted
+ * if the normalized parse succeeds cleanly with zero syntax errors.
+ */
+function normalizeForGrammarGap(lang: string, text: string): string | undefined {
+  if (jsLike(lang)) {
+    const replaced = text.replace(
+      /(<|,)\s*\b((?:in\s+out|in|out|const))(\s+)(?=[A-Za-z_$][A-Za-z0-9_$]*(?:\s*(?:extends|=|,|>)))/g,
+      (full, sep: string, mod: string, sp: string) => {
+        const lead = full.slice(sep.length, full.length - mod.length - sp.length)
+        return sep + lead + ' '.repeat(mod.length) + sp
+      },
+    )
+    return replaced !== text ? replaced : undefined
+  }
+  if (lang === 'go') {
+    const replaced = text.replace(/\bnew(?=\s*\()/g, 'n_w')
+    return replaced !== text ? replaced : undefined
+  }
+  return undefined
+}
+
 export async function parseCode(f: Facts) {
   const { text, info } = f.doc,
     lang = info.format
   if (!text) return
   const parser = await parserFor(lang)
-  const tree = parser.parse(text)
+  let tree = parser.parse(text)
   if (!tree) fail('parseError', 'Parser stopped for ' + f.path)
+  if (tree.rootNode.hasError) {
+    const normalized = normalizeForGrammarGap(lang, text)
+    if (normalized) {
+      const retry = parser.parse(normalized)
+      if (retry && !retry.rootNode.hasError) {
+        tree.delete()
+        tree = retry
+      } else {
+        retry?.delete()
+      }
+    }
+  }
   try {
     const root = tree.rootNode
-    if (root.hasError) {
+    const hasSyntaxError = root.hasError
+    if (hasSyntaxError) {
       f.warn('Syntax error. Automatic code links suspended.')
-      return
     }
-    if (lang === 'go') f.packageName = descendants(root, ['package_identifier'])[0]?.text
+    if (lang === 'go' && !hasSyntaxError) f.packageName = descendants(root, ['package_identifier'])[0]?.text
     const cjsExports = new Set<string>()
-    if (jsLike(lang)) markCommonJsExports(root, cjsExports)
-    for (const n of children(root)) {
-      if (n.type === 'import_statement' || n.type === 'import_from_statement') imports(f, n)
-      if (jsLike(lang) && n.type === 'export_statement' && field(n, 'source')) reexports(f, n)
+    if (jsLike(lang) && !hasSyntaxError) markCommonJsExports(root, cjsExports)
+    if (!hasSyntaxError) {
+      for (const n of children(root)) {
+        if (n.type === 'import_statement' || n.type === 'import_from_statement') imports(f, n)
+        if (jsLike(lang) && n.type === 'export_statement' && field(n, 'source')) reexports(f, n)
+      }
+    }
+    // Associate same-file Rust impl blocks with their struct/enum definitions so edits to
+    // trait or inherent impls trigger drift on the type anchor (e.g. unit structs like `struct Glob;`).
+    const rustImpls = new Map<string, string[]>()
+    if (lang === 'rust') {
+      for (const impl of descendants(root, ['impl_item'])) {
+        const tname = rustImplType(impl)
+        if (!tname) continue
+        const body = text.slice(impl.startIndex, impl.endIndex)
+        const list = rustImpls.get(tname)
+        if (list) list.push(body)
+        else rustImpls.set(tname, [body])
+      }
     }
     const shadow = new Set<string>()
     for (const n of descendants(root, [
@@ -417,15 +546,19 @@ export async function parseCode(f: Facts) {
       'let_declaration',
       'short_var_declaration',
     ])) {
-      if (jsLike(lang) && n.type === 'variable_declarator' && commonJsRequire(f, n)) continue
+      if (!hasSyntaxError && jsLike(lang) && n.type === 'variable_declarator' && commonJsRequire(f, n)) continue
       const id = directName(n, lang),
         scope = scopeOf(n, lang)
-      if (!id || scope === undefined) {
+      if (!id || scope === undefined || id.hasError || id.isMissing) {
         const other = field(n, 'name') ?? field(n, 'left') ?? field(n, 'pattern')
         if (other) shadow.add(other.text)
         continue
       }
-      const a = f.add('definition', f.doc.range(id.startIndex, id.endIndex), id.text, signature(n, id))
+      const extraFp =
+        lang === 'rust' && (n.type === 'struct_item' || n.type === 'enum_item')
+          ? rustImpls.get(id.text)?.join('\n')
+          : undefined
+      const a = f.add('definition', f.doc.range(id.startIndex, id.endIndex), id.text, signature(n, id, text, extraFp))
       const { exported, defaultExport } = exportInfo(n)
       const isExported = exported || cjsExports.has(id.text)
       f.definitions.push({
@@ -434,8 +567,9 @@ export async function parseCode(f: Facts) {
         exported: isExported || undefined,
         defaultExport: defaultExport || undefined,
       })
-      if (lang === 'python' && scope === '') pythonRoutes(f, n, a)
+      if (!hasSyntaxError && lang === 'python' && scope === '') pythonRoutes(f, n, a)
     }
+    if (hasSyntaxError) return
     for (const n of descendants(root, ['call', 'call_expression', 'method_invocation'])) {
       if (n.type === 'method_invocation' && field(n, 'object')) continue
       const fnNode = field(n, n.type === 'method_invocation' ? 'name' : 'function')
@@ -451,7 +585,7 @@ export async function parseCode(f: Facts) {
       ) {
         const prop = symbolName(field(fnNode, 'property'))
         if (prop) {
-          const a = f.add('use', f.doc.range(prop.startIndex, prop.endIndex), prop.text, signature(n, prop))
+          const a = f.add('use', f.doc.range(prop.startIndex, prop.endIndex), prop.text, signature(n, prop, text))
           f.uses.push({ a, scope })
         }
         continue
@@ -464,7 +598,7 @@ export async function parseCode(f: Facts) {
       ) {
         const attr = leafName(field(fnNode, 'attribute'))
         if (attr) {
-          const a = f.add('use', f.doc.range(attr.startIndex, attr.endIndex), attr.text, signature(n, attr))
+          const a = f.add('use', f.doc.range(attr.startIndex, attr.endIndex), attr.text, signature(n, attr, text))
           f.uses.push({ a, scope })
         }
         continue
@@ -477,7 +611,7 @@ export async function parseCode(f: Facts) {
       ) {
         const fld = symbolName(field(fnNode, 'field'))
         if (fld) {
-          const a = f.add('use', f.doc.range(fld.startIndex, fld.endIndex), fld.text, signature(n, fld))
+          const a = f.add('use', f.doc.range(fld.startIndex, fld.endIndex), fld.text, signature(n, fld, text))
           f.uses.push({ a, scope })
         }
         continue
@@ -492,7 +626,7 @@ export async function parseCode(f: Facts) {
         !f.imports.some((i) => i.local === 'fetch')
       )
         request(f, n)
-      const a = f.add('use', f.doc.range(id.startIndex, id.endIndex), id.text, signature(n, id))
+      const a = f.add('use', f.doc.range(id.startIndex, id.endIndex), id.text, signature(n, id, text))
       // Unqualified calls inside JS/TS/Python/Rust class/impl methods resolve against module scope.
       const callScope =
         (jsLike(lang) || lang === 'python' || lang === 'rust') &&

@@ -22,7 +22,7 @@ import { formatInstallReport, runInstall, runUninstall } from './install'
 import { formatDoctorReport, runDoctor } from './doctor'
 import { discoverLinkCandidates, formatDiscoverReport } from './discover'
 import { suggest } from './suggest'
-import { indexWorkspace, reconcileWorkspace } from './relocate'
+import { ensureSyncedIndex, indexWorkspace, reconcileWorkspace } from './relocate'
 import { initLinkbase, writeLinkbase } from './linkbase'
 import { renderMarkdownReport } from './report'
 
@@ -318,24 +318,23 @@ async function main() {
     }
     case 'status': {
       arity(0)
-      return summarize(ws.load())
+      return summarize(ws.hasIndex() ? await ensureSyncedIndex(ws) : ws.load())
     }
     case 'anchors': {
       arity(0, 1)
-      const list = ws
-        .load()
-        .anchors.filter(
-          (a) =>
-            (!first || a.label.toLowerCase().includes(first.toLowerCase())) &&
-            (!v.kind || a.kind === v.kind) &&
-            (!v.path || a.path === v.path),
-        )
+      const g = ws.hasIndex() ? await ensureSyncedIndex(ws) : ws.load()
+      const list = g.anchors.filter(
+        (a) =>
+          (!first || a.label.toLowerCase().includes(first.toLowerCase())) &&
+          (!v.kind || a.kind === v.kind) &&
+          (!v.path || a.path === v.path),
+      )
       return show(list, () => list.map((a) => [a.id, a.status, a.kind, desc(a)].join(' ')).join('\n'))
     }
     case 'links': {
       arity(0, 1)
       if ((v.in && v.out) || (!first && (v.in || v.out))) fail('usage', '--in or --out requires one anchor')
-      const g = ws.load(),
+      const g = ws.hasIndex() ? await ensureSyncedIndex(ws) : ws.load(),
         byId = new Map(g.anchors.map((a) => [a.id, a]))
       if (first) {
         const list = related(ws, g, resolveLocator(ws, g, first), v.in ? 'in' : v.out ? 'out' : 'both', v.rel)
@@ -346,7 +345,7 @@ async function main() {
     }
     case 'link': {
       arity(3)
-      if (!ws.hasIndex()) await indexWorkspace(ws)
+      await ensureSyncedIndex(ws)
       const owner: DurableOwner = (v.owner as DurableOwner) ?? 'human'
       const l = await ws.update((g) =>
         createLink(ws, g, locate(ws, g, first), locate(ws, g, third), second, owner, {
@@ -360,13 +359,14 @@ async function main() {
     }
     case 'unlink': {
       arity(1)
+      if (ws.hasIndex()) await ensureSyncedIndex(ws)
       const removed = await ws.update((g) => remove(g, first))
       writeLinkbase(ws, ws.load())
       return show(removed)
     }
     case 'review': {
       arity(0)
-      const g = ws.load(),
+      const g = ws.hasIndex() ? await ensureSyncedIndex(ws) : ws.load(),
         r = review(g),
         map = new Map(g.anchors.map((a) => [a.id, a]))
       return show(
@@ -402,6 +402,7 @@ async function main() {
     case 'accept':
     case 'rebind': {
       arity(3)
+      if (ws.hasIndex()) await ensureSyncedIndex(ws)
       const updated = await ws.update((g) => {
         const to = cmd === 'accept' ? Number(third) - 1 : locate(ws, g, third)
         if (typeof to === 'string') fail('usage', 'Use a file locator for rebind')
@@ -413,6 +414,7 @@ async function main() {
     case 'confirm':
     case 'retire': {
       arity(2)
+      if (ws.hasIndex()) await ensureSyncedIndex(ws)
       const updated = await ws.update((g) =>
         decide(ws, g, first, second, cmd, { note: v.note, reviewedBy: v.by }),
       )
@@ -424,12 +426,12 @@ async function main() {
       return show(await suggest(ws, first, v.model ?? ''))
     case 'export': {
       arity(0)
-      const g = ws.load()
+      const g = ws.hasIndex() ? await ensureSyncedIndex(ws) : ws.load()
       return show(v.all ? g : portable(g))
     }
     case 'import': {
       arity(1)
-      if (!ws.hasIndex()) await indexWorkspace(ws)
+      await ensureSyncedIndex(ws)
       const result = await ws.update((g) => merge(ws, g, readGraph(first)))
       writeLinkbase(ws, ws.load())
       return show(result)
