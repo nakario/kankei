@@ -42,7 +42,8 @@
     "test:python": "python3 -m unittest discover -s test -p \"*_test.py\"",
     "release": "npm test && npm run test:python && npm run vsix && python3 scripts/release.py",
     "site": "node scripts/site.mjs",
-    "test:site": "npm run site && node test/site.cjs"
+    "test:site": "npm run site && node test/site.cjs",
+    "prepublishOnly": "npm test"
   },
   "devDependencies": {
     "@types/markdown-it": "14.2.0",
