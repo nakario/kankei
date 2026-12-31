@@ -248,25 +248,50 @@ function isKankeiHookCommand(cmd: unknown): boolean {
   return /\bkankei(?:\.cmd)?(?:"|')?\s+hook\b/.test(cmd) || /cli\.cjs(?:"|')?\s+hook\b/.test(cmd)
 }
 
-function upsertMcpJson(filePath: string, entry: Record<string, any>): FileResult {
+function upsertMcpJson(
+  filePath: string,
+  entry: Record<string, any>,
+  serverKey = 'kankei',
+  legacyKeys: readonly string[] = [],
+): FileResult {
   const { exists, data } = readJsonFile(filePath)
   const before = structuredClone(data)
   if (!data.mcpServers || typeof data.mcpServers !== 'object' || Array.isArray(data.mcpServers)) {
     data.mcpServers = {}
   }
-  data.mcpServers.kankei = entry
+  for (const legacyKey of legacyKeys) {
+    if (legacyKey !== serverKey) delete data.mcpServers[legacyKey]
+  }
+  data.mcpServers[serverKey] = entry
   return writeJsonIfChanged(filePath, data, exists, before)
 }
 
-function removeMcpJson(filePath: string): FileResult {
+function removeMcpJson(
+  filePath: string,
+  serverKeys: readonly string[] = ['kankei'],
+  removeFileWhenEmpty = false,
+): FileResult {
   if (!fs.existsSync(filePath)) return { path: filePath, action: 'not-found' }
   const { data } = readJsonFile(filePath)
-  if (!data.mcpServers || typeof data.mcpServers !== 'object' || !('kankei' in data.mcpServers)) {
+  if (!data.mcpServers || typeof data.mcpServers !== 'object' || Array.isArray(data.mcpServers)) {
     return { path: filePath, action: 'unchanged' }
   }
-  delete data.mcpServers.kankei
+  let removed = false
+  for (const key of serverKeys) {
+    if (key in data.mcpServers) {
+      delete data.mcpServers[key]
+      removed = true
+    }
+  }
+  if (!removed) {
+    return { path: filePath, action: 'unchanged' }
+  }
   if (Object.keys(data.mcpServers).length === 0) delete data.mcpServers
-  atomicWriteText(filePath, JSON.stringify(data, null, 2) + '\n')
+  if (removeFileWhenEmpty && Object.keys(data).length === 0) {
+    fs.unlinkSync(filePath)
+  } else {
+    atomicWriteText(filePath, JSON.stringify(data, null, 2) + '\n')
+  }
   return { path: filePath, action: 'removed' }
 }
 
@@ -464,10 +489,13 @@ export function detectTarget(id: TargetId, scope: InstallScope, env: InstallEnv)
       const { unifiedDir, unified, legacyDir, legacy, preferred } = antigravityMcpPaths(homeDir)
       const localPluginMcp = path.join(cwd, '.agents', 'plugins', 'kankei', 'mcp_config.json')
       const localLegacyHooks = path.join(cwd, '.agents', 'hooks.json')
+      const localPluginMcpData = scope === 'local' ? readJsonFile(localPluginMcp).data : {}
       const already =
         scope === 'global'
           ? !!readJsonFile(unified).data.mcpServers?.kankei || !!readJsonFile(legacy).data.mcpServers?.kankei
-          : !!readJsonFile(localPluginMcp).data.mcpServers?.kankei || !!readJsonFile(localLegacyHooks).data.kankei
+          : !!localPluginMcpData.mcpServers?.mcp ||
+            !!localPluginMcpData.mcpServers?.kankei ||
+            !!readJsonFile(localLegacyHooks).data.kankei
       const installed =
         fs.existsSync(unifiedDir) || fs.existsSync(legacyDir) || fs.existsSync(path.join(cwd, '.agents'))
       return {
@@ -639,10 +667,11 @@ export function inspectTarget(id: TargetId, scope: InstallScope, env: InstallEnv
         scope === 'global'
           ? path.join(homeDir, '.gemini', 'config', 'skills', 'kankei', 'SKILL.md')
           : path.join(localPluginDir, 'skills', 'kankei', 'SKILL.md')
+      const localPluginMcpData = scope === 'local' ? read(localPluginMcp) : {}
       const mcpConfigured =
         scope === 'global'
           ? !!read(unified).mcpServers?.kankei || !!read(legacy).mcpServers?.kankei
-          : !!read(localPluginMcp).mcpServers?.kankei
+          : !!localPluginMcpData.mcpServers?.mcp || !!localPluginMcpData.mcpServers?.kankei
       const hooksData = read(hooksPath)
       const legacyLocalHooks = scope === 'local' ? read(path.join(cwd, '.agents', 'hooks.json')) : {}
       const hasStopHook = (d: Record<string, any>) =>
@@ -926,7 +955,13 @@ export function installTarget(id: TargetId, opts: InstallOptions): TargetOutcome
       }
 
       // Antigravity rejects `type: "stdio"` in mcp_config.json; omit `type`.
-      files.push(upsertMcpJson(mcpPath, { command: command.command, args: mcpArgs }))
+      // Antigravity local plugins auto-namespace MCP server keys as `<plugin_name>_<server_key>`,
+      // so use `"mcp"` locally (`kankei_mcp`) and migrate any legacy `"kankei"` entry.
+      files.push(
+        scope === 'local'
+          ? upsertMcpJson(mcpPath, { command: command.command, args: mcpArgs }, 'mcp', ['kankei'])
+          : upsertMcpJson(mcpPath, { command: command.command, args: mcpArgs }),
+      )
 
       const { exists, data } = readJsonFile(hooksPath)
       const before = structuredClone(data)
@@ -1161,7 +1196,7 @@ export function uninstallTarget(id: TargetId, scope: InstallScope, env: InstallE
         files.push(removeFileIfExists(skillPath))
       } else {
         const localPluginDir = path.join(cwd, '.agents', 'plugins', 'kankei')
-        files.push(removeFileIfExists(path.join(localPluginDir, 'mcp_config.json')))
+        files.push(removeMcpJson(path.join(localPluginDir, 'mcp_config.json'), ['mcp', 'kankei'], true))
         files.push(removeFileIfExists(path.join(localPluginDir, 'hooks.json')))
         files.push(removeFileIfExists(path.join(localPluginDir, 'skills', 'kankei', 'SKILL.md')))
         files.push(removeFileIfExists(path.join(localPluginDir, 'plugin.json')))
@@ -1340,7 +1375,8 @@ export function printTargetConfig(id: TargetId, scope: InstallScope, hookMode: H
       return `# ${scope === 'global' ? '~/.gemini/settings.json' : '.gemini/settings.json'}\n` + JSON.stringify(settings, null, 2) + '\n'
     }
     case 'antigravity': {
-      const mcp = { mcpServers: { kankei: { command: command.command, args: mcpArgs } } }
+      const mcpKey = scope === 'local' ? 'mcp' : 'kankei'
+      const mcp = { mcpServers: { [mcpKey]: { command: command.command, args: mcpArgs } } }
       const hooks = {
         kankei: {
           Stop: [

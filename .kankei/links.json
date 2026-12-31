@@ -87,9 +87,9 @@
     },
     {
       "path": "src/install.ts",
-      "revision": "sha256:c9191783b8d6d12756a1bf78b011accc6db3a7fdfa1b34beb1a693676f58b890",
+      "revision": "sha256:03858813cfad0de5e113d35b073ae3874287cf679032ee3de914ba61c21ebc95",
       "format": "typescript",
-      "size": 60475
+      "size": 61716
     },
     {
       "path": "src/linkbase.ts",
@@ -123,9 +123,9 @@
     },
     {
       "path": "test/kankei.test.cjs",
-      "revision": "sha256:a8ff19e3bd1f39869e5a3559fe5cd51e641b4430bd8e15d886f9e07ecad66688",
+      "revision": "sha256:208913a2d136996786eaf026512dfdd80a5428324a9f6bedba6a62fd4d5fc61a",
       "format": "javascript",
-      "size": 101911
+      "size": 107491
     }
   ],
   "anchors": [
@@ -493,14 +493,14 @@
       "label": "installTarget",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c9191783b8d6d12756a1bf78b011accc6db3a7fdfa1b34beb1a693676f58b890",
-        "start": 26286,
-        "end": 26299,
+        "revision": "sha256:03858813cfad0de5e113d35b073ae3874287cf679032ee3de914ba61c21ebc95",
+        "start": 27114,
+        "end": 27127,
         "exact": "installTarget",
         "prefix": "tatus[] {\n  return ALL_TARGET_IDS.map((id) => inspectTarget(id, scope, env))\n}\n\nexport function ",
         "suffix": "(id: TargetId, opts: InstallOptions): TargetOutcome {\n  const { scope, hookMode, skill, permissi"
       },
-      "fingerprint": "sha256:d3f04f98ccf93341289f5ba28a140837eb45831c0006e8e88bc3380b105c2b2c"
+      "fingerprint": "sha256:7f85516407e43ffd215e7cc9612a12c04e68351835c05fd2ba32d13a4d2f77a4"
     },
     {
       "id": "a_0c039959-1c60-47da-b568-6876591d9108",
@@ -628,7 +628,7 @@
       "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:a8ff19e3bd1f39869e5a3559fe5cd51e641b4430bd8e15d886f9e07ecad66688"
+        "revision": "sha256:208913a2d136996786eaf026512dfdd80a5428324a9f6bedba6a62fd4d5fc61a"
       },
       "status": "resolved"
     }

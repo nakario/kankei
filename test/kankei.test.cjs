@@ -834,6 +834,15 @@ test('kankei install --scope local --git-hook and --print-config work cleanly wi
   assert(printed.stdout.includes('.mcp.json'))
   assert(!fs.existsSync(path.join(repo, '.mcp.json')))
 
+  const printedAgyLocal = runCliWithEnv(repo, ['install', '--print-config', 'antigravity', '--scope', 'local', '--command', 'kankei'], env)
+  assert.equal(printedAgyLocal.status, 0, printedAgyLocal.stderr)
+  assert(printedAgyLocal.stdout.includes('# .agents/plugins/kankei/mcp_config.json'))
+  assert(printedAgyLocal.stdout.includes('"mcp": {'))
+  const printedAgyGlobal = runCliWithEnv(repo, ['install', '--print-config', 'antigravity', '--scope', 'global', '--command', 'kankei'], env)
+  assert.equal(printedAgyGlobal.status, 0, printedAgyGlobal.stderr)
+  assert(printedAgyGlobal.stdout.includes('# ~/.gemini/config/mcp_config.json'))
+  assert(printedAgyGlobal.stdout.includes('"kankei": {'))
+
   // Local install is the default scope (no --scope flag needed), supports Codex & Antigravity local MCP, and preserves existing pre-commit hooks.
   const res = runCliWithEnv(
     repo,
@@ -849,12 +858,23 @@ test('kankei install --scope local --git-hook and --print-config work cleanly wi
   assert(fs.existsSync(path.join(repo, '.codex', 'hooks.json')))
   assert(fs.existsSync(path.join(repo, '.cursor', 'rules', 'kankei.mdc')))
   assert(fs.existsSync(path.join(repo, '.agents', 'plugins', 'kankei', 'plugin.json')))
-  assert(fs.existsSync(path.join(repo, '.agents', 'plugins', 'kankei', 'mcp_config.json')))
+  const agyLocalMcpPath = path.join(repo, '.agents', 'plugins', 'kankei', 'mcp_config.json')
+  assert(fs.existsSync(agyLocalMcpPath))
+  const agyLocalMcp = JSON.parse(fs.readFileSync(agyLocalMcpPath, 'utf8'))
+  assert.deepEqual(agyLocalMcp.mcpServers.mcp, { command: 'kankei', args: ['mcp'] })
+  assert.equal(agyLocalMcp.mcpServers.kankei, undefined)
+  assert(!('type' in agyLocalMcp.mcpServers.mcp))
   assert(fs.existsSync(path.join(repo, '.agents', 'plugins', 'kankei', 'hooks.json')))
   assert(fs.existsSync(path.join(repo, '.agents', 'plugins', 'kankei', 'skills', 'kankei', 'SKILL.md')))
   const hookBody = fs.readFileSync(preCommit, 'utf8')
   assert(hookBody.includes('echo existing-check'))
   assert(hookBody.includes('kankei check --strict'))
+
+  const doctorAfterInstall = JSON.parse(runCliWithEnv(repo, ['doctor', '--scope', 'local', '--json'], env).stdout)
+  const agyStatus = doctorAfterInstall.targets.find((x) => x.id === 'antigravity')
+  assert.equal(agyStatus.mcp, true)
+  assert.equal(agyStatus.skill, true)
+  assert.equal(agyStatus.hook, true)
 
   // Uninstall removes Kankei block and local configs cleanly while keeping existing pre-commit hook intact.
   const un = runCliWithEnv(repo, ['uninstall', '--target', 'claude,codex,cursor,antigravity,git', '--json'], env)
@@ -864,7 +884,106 @@ test('kankei install --scope local --git-hook and --print-config work cleanly wi
   assert(!hookAfter.includes('kankei check --strict'))
   assert(!fs.existsSync(path.join(repo, '.codex', 'config.toml')))
   assert(!fs.existsSync(path.join(repo, '.cursor', 'rules', 'kankei.mdc')))
-  assert(!fs.existsSync(path.join(repo, '.agents', 'plugins', 'kankei', 'mcp_config.json')))
+  assert(!fs.existsSync(agyLocalMcpPath))
+  const doctorAfterUninstall = JSON.parse(runCliWithEnv(repo, ['doctor', '--scope', 'local', '--json'], env).stdout)
+  const agyStatusAfter = doctorAfterUninstall.targets.find((x) => x.id === 'antigravity')
+  assert.equal(agyStatusAfter.mcp, false)
+  assert.equal(agyStatusAfter.skill, false)
+  assert.equal(agyStatusAfter.hook, false)
+})
+
+test('Antigravity local plugin migrates legacy mcpServers.kankei to mcpServers.mcp and uninstalls both keys cleanly', (t) => {
+  const os = require('node:os')
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'kankei-home-agy-mig-'))
+  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'kankei-repo-agy-mig-'))
+  t.after(() => {
+    fs.rmSync(home, { recursive: true, force: true })
+    fs.rmSync(repo, { recursive: true, force: true })
+  })
+  const env = { KANKEI_HOME: home }
+  const pluginDir = path.join(repo, '.agents', 'plugins', 'kankei')
+  const mcpPath = path.join(pluginDir, 'mcp_config.json')
+  fs.mkdirSync(pluginDir, { recursive: true })
+
+  // 1. Legacy mcpServers.kankei + sibling server -> doctor detects MCP, install migrates to mcpServers.mcp and removes kankei.
+  fs.writeFileSync(
+    mcpPath,
+    JSON.stringify(
+      {
+        mcpServers: {
+          kankei: { command: 'kankei', args: ['mcp'] },
+          other: { command: 'other-mcp', args: [] },
+        },
+      },
+      null,
+      2,
+    ) + '\n',
+  )
+  const docLegacy = JSON.parse(runCliWithEnv(repo, ['doctor', '--scope', 'local', '--json'], env).stdout)
+  assert.equal(docLegacy.targets.find((x) => x.id === 'antigravity').mcp, true)
+
+  const migrated = runCliWithEnv(
+    repo,
+    ['install', '--scope', 'local', '--target', 'antigravity', '--command', 'kankei', '--yes', '--json'],
+    env,
+  )
+  assert.equal(migrated.status, 0, migrated.stderr)
+  const migratedOut = JSON.parse(migrated.stdout)
+  const mcpFileRes = migratedOut.outcomes[0].files.find((f) => f.path === mcpPath)
+  assert.equal(mcpFileRes.action, 'updated')
+
+  const afterMigrate = JSON.parse(fs.readFileSync(mcpPath, 'utf8'))
+  assert.deepEqual(afterMigrate.mcpServers.mcp, { command: 'kankei', args: ['mcp'] })
+  assert.equal(afterMigrate.mcpServers.kankei, undefined)
+  assert.deepEqual(afterMigrate.mcpServers.other, { command: 'other-mcp', args: [] })
+
+  // Idempotent re-run reports unchanged.
+  const rerun = JSON.parse(
+    runCliWithEnv(
+      repo,
+      ['install', '--scope', 'local', '--target', 'antigravity', '--command', 'kankei', '--yes', '--json'],
+      env,
+    ).stdout,
+  )
+  for (const f of rerun.outcomes[0].files) {
+    assert.equal(f.action, 'unchanged', `Expected unchanged for ${f.path}, got ${f.action}`)
+  }
+
+  // Uninstall removes mcpServers.mcp while preserving sibling server.
+  const unWithSibling = runCliWithEnv(repo, ['uninstall', '--scope', 'local', '--target', 'antigravity', '--json'], env)
+  assert.equal(unWithSibling.status, 0, unWithSibling.stderr)
+  assert(fs.existsSync(mcpPath))
+  assert.deepEqual(JSON.parse(fs.readFileSync(mcpPath, 'utf8')), {
+    mcpServers: { other: { command: 'other-mcp', args: [] } },
+  })
+  const docAfterSiblingUn = JSON.parse(runCliWithEnv(repo, ['doctor', '--scope', 'local', '--json'], env).stdout)
+  assert.equal(docAfterSiblingUn.targets.find((x) => x.id === 'antigravity').mcp, false)
+
+  // 2. Uninstall removes legacy mcpServers.kankei alone and deletes empty mcp_config.json.
+  fs.mkdirSync(pluginDir, { recursive: true })
+  fs.writeFileSync(mcpPath, JSON.stringify({ mcpServers: { kankei: { command: 'kankei', args: ['mcp'] } } }, null, 2) + '\n')
+  const unLegacy = runCliWithEnv(repo, ['uninstall', '--scope', 'local', '--target', 'antigravity', '--json'], env)
+  assert.equal(unLegacy.status, 0, unLegacy.stderr)
+  assert(!fs.existsSync(mcpPath))
+
+  // 3. Uninstall removes both mcpServers.mcp and legacy mcpServers.kankei when both exist.
+  fs.mkdirSync(pluginDir, { recursive: true })
+  fs.writeFileSync(
+    mcpPath,
+    JSON.stringify(
+      {
+        mcpServers: {
+          mcp: { command: 'kankei', args: ['mcp'] },
+          kankei: { command: 'kankei', args: ['mcp'] },
+        },
+      },
+      null,
+      2,
+    ) + '\n',
+  )
+  const unBoth = runCliWithEnv(repo, ['uninstall', '--scope', 'local', '--target', 'antigravity', '--json'], env)
+  assert.equal(unBoth.status, 0, unBoth.stderr)
+  assert(!fs.existsSync(mcpPath))
 })
 
 test('MCP tools stay dormant without creating .kankei/ in uninitialized workspaces', async (t) => {
