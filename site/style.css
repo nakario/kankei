@@ -180,11 +180,50 @@ footer nav a:hover,
   transform: translateY(-2px);
   box-shadow: 0 5px 14px #12333b18;
 }
+.navEnd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.langSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #dce3e9;
+  border-radius: 8px;
+  background: var(--back);
+}
+.langSwitch a {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #455468;
+  text-decoration: none;
+  padding: 5px 9px;
+  border-radius: 6px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.langSwitch a:hover {
+  color: var(--ink);
+  background: #e7eff1;
+}
+.langSwitch a[aria-current='page'] {
+  background: white;
+  color: var(--accent);
+  box-shadow:
+    0 1px 3px #0b27351a,
+    0 0 0 1px #d8e2e2;
+}
 .compact {
   margin-left: auto;
   min-height: 42px;
   font-size: 0.9375rem;
   padding: 10px 17px;
+}
+.navEnd .compact {
+  margin-left: 0;
 }
 .dark {
   background: var(--ink);
@@ -1432,6 +1471,24 @@ td:first-child {
   --label-4: 'CI Without LLM';
   --label-5: 'Fit with Kankei';
 }
+:lang(ja) .compareTable {
+  --label-2: '主な対象';
+  --label-3: '元ファイル改変';
+  --label-4: 'LLM不要のCI';
+  --label-5: 'Kankeiとの棲み分け';
+}
+:lang(ja) h1 {
+  font-size: clamp(2.35rem, 3.85vw, 3.45rem);
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+}
+:lang(ja) h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  letter-spacing: -0.02em;
+}
+:lang(ja) .heroText p {
+  max-width: 28em;
+}
 .compareTable thead {
   position: sticky;
   inset-block-start: 0;
@@ -1703,7 +1760,14 @@ td:first-child {
   }
   .nav nav {
     gap: 14px;
-    margin-left: auto;
+    margin-left: 0;
+  }
+  .navEnd {
+    gap: 8px;
+  }
+  .langSwitch a {
+    font-size: 0.75rem;
+    padding: 4px 7px;
   }
   .nav nav a:nth-child(2),
   .nav nav a:last-child {
@@ -1718,6 +1782,9 @@ td:first-child {
     font-size: 0.875rem;
     padding: 8px 11px;
     gap: 6px;
+  }
+  .navEnd .compact {
+    margin-left: 0;
   }
   .compact svg {
     display: none;
