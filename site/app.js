@@ -21,8 +21,21 @@ function button(cls, label, fn) {
   return b
 }
 const graphMode = (mode) => (['accepted', 'retired'].includes(mode) ? 'changed' : mode)
+const stepOrder = ['base', 'renamed', 'changed', 'accepted', 'retired']
+const supportsPopover =
+  typeof HTMLElement !== 'undefined' && typeof HTMLElement.prototype.showPopover === 'function'
+const supportsAnchor =
+  typeof CSS !== 'undefined' &&
+  typeof CSS.supports === 'function' &&
+  CSS.supports('position-area: block-end') &&
+  CSS.supports('position-visibility: anchors-visible')
 let mode = 'base',
-  current = db.base.definition
+  current = db.base.definition,
+  tourDismissed = false,
+  demoInView = typeof IntersectionObserver !== 'function',
+  activeTarget = null,
+  activeSide = 'bottom',
+  rafId = 0
 const edges = (g, id) => g.links.filter((l) => l.status !== 'retired' && (l.source === id || l.target === id))
 const visible = (g, file) => Object.values(g.anchors).filter((a) => a.path === file && edges(g, a.id).length)
 const locationOf = (a) => (a.status === 'review' ? a.candidates[0].binding : a.binding)
@@ -105,6 +118,7 @@ function codePanel(g, a) {
         show(anchor.id)
         $('#code .current')?.focus({ preventScroll: true })
       })
+      token.dataset.anchorId = anchor.id
       token.title = 'Inspect links for this span'
       token.setAttribute('aria-pressed', String(anchor.id === a.id))
       if (anchor.id === a.id) {
@@ -127,6 +141,213 @@ function codePanel(g, a) {
     code.scrollLeft += r.left - box.left - 56
   }
 }
+function isNarrow() {
+  return typeof matchMedia === 'function' && matchMedia('(max-width: 840px)').matches
+}
+function stepConfig(g) {
+  const narrow = isNarrow()
+  const configs = {
+    base: {
+      badge: 'Step 1 of 4',
+      toggle: 'Show Step 1/4',
+      title: 'Rename amount in pricing.py',
+      body: 'Refactor amount → order_amount in pricing.py & server.py. Kankei tracks the AST fingerprint so links stay intact.',
+      action: 'Rename to order_amount →',
+      next: 'renamed',
+      tone: 'default',
+      findTarget: () => {
+        const tok = $(`#code .token[data-anchor-id="${g.definition}"]`)
+        if (tok) return { el: tok, side: 'bottom' }
+        return { el: $('#files [data-path="pricing.py"]'), side: narrow ? 'bottom' : 'right' }
+      },
+    },
+    renamed: {
+      badge: 'Step 2 of 4',
+      toggle: 'Show Step 2/4',
+      title: 'Edit spec wording in guide.md',
+      body: 'Zero drift on rename! Next, rewrite "The total includes shipping." in guide.md to trigger semantic drift detection.',
+      action: 'Edit spec wording →',
+      next: 'changed',
+      tone: 'default',
+      findTarget: () => {
+        const tok = $(`#code .token[data-anchor-id="${g.rule}"]`)
+        if (tok) return { el: tok, side: 'bottom' }
+        return { el: $('#files [data-path="guide.md"]'), side: narrow ? 'bottom' : 'right' }
+      },
+    },
+    changed: {
+      badge: 'Step 3 of 4 · Drift',
+      toggle: 'Show Step 3/4',
+      title: 'Confirm the relocated span',
+      body: 'Kankei caught the wording edit and proposed "Shipping is billed separately." Approve the new location first.',
+      action: 'Accept Location →',
+      next: 'accepted',
+      tone: 'review',
+      findTarget: () => {
+        const tok = $(`#code .token[data-anchor-id="${g.rule}"]`)
+        if (tok) return { el: tok, side: 'bottom' }
+        return { el: $('#files [data-path="guide.md"]'), side: narrow ? 'bottom' : 'right' }
+      },
+    },
+    accepted: {
+      badge: 'Step 4 of 4 · Meaning',
+      toggle: 'Show Step 4/4',
+      title: 'Review the pricing.py link',
+      body: 'Location confirmed, but pricing.py still adds shipping. Retire this obsolete explains relation.',
+      action: 'Retire Relation →',
+      next: 'retired',
+      tone: 'review',
+      findTarget: () => {
+        const item = $('#links button[data-rel="explains"]')
+        if (item) return { el: item, side: narrow ? 'bottom' : 'left' }
+        return { el: $('#files [data-path="guide.md"]'), side: narrow ? 'bottom' : 'right' }
+      },
+    },
+    retired: {
+      badge: 'Complete',
+      toggle: 'Show Summary',
+      title: 'Workflow complete',
+      body: 'The stale link was retired in .kankei/links.json without mutating source files. Explore any file or replay.',
+      action: 'Start Over',
+      next: 'base',
+      tone: 'default',
+      findTarget: () => ({ el: $('#reset'), side: 'bottom-end' }),
+    },
+  }
+  return configs[mode]
+}
+function openPopover(el) {
+  if (supportsPopover) {
+    if (!el.matches(':popover-open')) el.showPopover()
+  } else {
+    el.classList.add(':popover-open')
+  }
+}
+function closePopover(el) {
+  if (supportsPopover) {
+    if (el.matches(':popover-open')) el.hidePopover()
+  } else {
+    el.classList.remove(':popover-open')
+  }
+}
+function positionPopover() {
+  const pop = $('#tourPopover')
+  if (!pop || tourDismissed || !activeTarget || supportsAnchor) return
+  const vw = window.innerWidth,
+    vh = window.innerHeight
+  if (!vw || !vh) return
+  const r = activeTarget.getBoundingClientRect()
+  const inViewport = r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw
+  let clippedByCode = false
+  const code = $('#code')
+  if (code && code.contains(activeTarget)) {
+    const cr = code.getBoundingClientRect()
+    clippedByCode = r.bottom < cr.top || r.top > cr.bottom || r.right < cr.left || r.left > cr.right
+  }
+  if (!inViewport || clippedByCode || (r.width === 0 && r.height === 0)) {
+    pop.dataset.offscreen = 'true'
+    return
+  }
+  delete pop.dataset.offscreen
+  const pw = pop.offsetWidth || 296,
+    ph = pop.offsetHeight || 156,
+    gap = 12,
+    pad = 12
+  let placement = activeSide
+  if (placement === 'right' && r.right + gap + pw > vw - pad) placement = 'bottom'
+  if (placement === 'left' && r.left - gap - pw < pad) placement = 'bottom-end'
+  if (
+    (placement === 'bottom' || placement === 'bottom-end') &&
+    r.bottom + gap + ph > vh - pad &&
+    r.top - gap - ph > pad
+  )
+    placement = 'top'
+  let top = r.bottom + gap,
+    left = r.left
+  if (placement === 'top') {
+    top = r.top - gap - ph
+    left = r.left
+  } else if (placement === 'bottom-end') {
+    top = r.bottom + gap
+    left = r.right - pw
+  } else if (placement === 'right') {
+    top = r.top - 8
+    left = r.right + gap
+  } else if (placement === 'left') {
+    top = r.top - 8
+    left = r.left - gap - pw
+  }
+  left = Math.max(pad, Math.min(left, vw - pw - pad))
+  top = Math.max(pad, Math.min(top, vh - ph - pad))
+  pop.dataset.placement = placement
+  pop.style.inset = 'auto'
+  pop.style.margin = '0'
+  pop.style.left = Math.round(left) + 'px'
+  pop.style.top = Math.round(top) + 'px'
+}
+function schedulePosition() {
+  if (supportsAnchor || tourDismissed || !activeTarget || rafId) return
+  rafId = requestAnimationFrame(() => {
+    rafId = 0
+    positionPopover()
+  })
+}
+function updateTour(g) {
+  const pop = $('#tourPopover'),
+    toggle = $('#guideToggle'),
+    step = stepConfig(g)
+  $$('.tourTarget').forEach((el) => el.classList.remove('tourTarget', 'reviewTarget'))
+  activeTarget = null
+  if (!pop || !step) return
+  const idx = stepOrder.indexOf(mode)
+  $$('#stepTrack li').forEach((li, i) => {
+    const state = i < idx ? 'done' : i === idx ? 'current' : 'upcoming'
+    li.dataset.state = state
+    if (state === 'current') {
+      li.setAttribute('aria-current', 'step')
+      li.dataset.tone = step.tone
+    } else {
+      li.removeAttribute('aria-current')
+      delete li.dataset.tone
+    }
+  })
+  toggle.textContent = step.toggle
+  toggle.hidden = !tourDismissed
+  const found = step.findTarget()
+  if (!found || !found.el) {
+    closePopover(pop)
+    return
+  }
+  activeTarget = found.el
+  activeSide = found.side
+  if (!tourDismissed) {
+    activeTarget.classList.add('tourTarget')
+    if (step.tone === 'review') activeTarget.classList.add('reviewTarget')
+  }
+  $('#tourBadge').textContent = step.badge
+  $('#tourTitle').textContent = step.title
+  $('#tourBody').textContent = step.body
+  const actionBtn = $('#tourAction')
+  actionBtn.textContent = step.action
+  actionBtn.dataset.nextMode = step.next
+  pop.dataset.step = mode
+  pop.dataset.tone = step.tone
+  pop.dataset.side = activeSide
+  pop.dataset.placement = activeSide
+  delete pop.dataset.offscreen
+  if (tourDismissed || !demoInView) {
+    closePopover(pop)
+    return
+  }
+  if (supportsAnchor) {
+    pop.style.left = ''
+    pop.style.top = ''
+    pop.style.inset = ''
+    pop.style.margin = ''
+  }
+  openPopover(pop)
+  if (!supportsAnchor) positionPopover()
+}
 function render() {
   const g = db[mode],
     a = g.anchors[current]
@@ -134,9 +355,6 @@ function render() {
   const pending = g.links.filter((l) => l.status === 'review').length
   $('#counts').textContent =
     '7 files · ' + active + ' active links' + (pending ? ' · ' + pending + ' pending review' : '')
-  $$('#modes button').forEach((el) =>
-    el.setAttribute('aria-pressed', String(el.dataset.mode === graphMode(mode))),
-  )
   $$('#files button').forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.path === a.path)))
   const sel = $('#files [aria-pressed="true"]')
   $('#files').scrollLeft = sel.offsetLeft - $('#files').offsetLeft - 12
@@ -153,6 +371,8 @@ function render() {
       if (matchMedia('(max-width:640px)').matches) $('#fileHead').scrollIntoView({ block: 'nearest' })
       $('#code').focus({ preventScroll: true })
     })
+    item.dataset.rel = edge.rel
+    item.dataset.path = other.path
     const head = element('span', 'rel')
     head.append(badge(other.path), other.path)
     if (edge.status === 'review') head.append(element('span', 'state', 'review'))
@@ -163,12 +383,13 @@ function render() {
     list.append(item)
   }
   if (!rows.length) list.append(element('p', '', 'This relation has been retired.'))
-  if (visible(g, a.path).length > 1) list.append(element('p', 'others', 'Select any underlined span to jump.'))
+  if (visible(g, a.path).length > 1)
+    list.append(element('p', 'others', 'Select any underlined span to jump.'))
   const stage = $('#stage')
   const notes = {
     base: [
       'From code definition to specs, tests, and callers',
-      'amount has 3 incoming links (server.py, guide.md, notes.txt). Click any file or underlined span to traverse the graph.',
+      'amount has 3 incoming links (server.py, guide.md, notes.txt). Follow Step 1 to rename it, or click any file to explore.',
     ],
     renamed: [
       'Zero drift after renaming amount → order_amount',
@@ -194,14 +415,7 @@ function render() {
   wrap.append(element('strong', '', title), element('p', '', detail))
   stage.replaceChildren(wrap)
   stage.classList.toggle('review', ['changed', 'accepted'].includes(mode))
-  if (mode === 'changed') {
-    if (a.id !== g.rule) stage.append(button('btn dark', 'Show Candidate', () => show(g.rule)))
-    else stage.append(button('btn dark', 'Accept Location', () => setMode('accepted')))
-  } else if (mode === 'accepted') {
-    stage.append(button('btn dark', 'Retire Relation', () => setMode('retired')))
-  } else if (mode === 'retired') {
-    stage.append(button('btn dark', 'Start Over', () => setMode('base')))
-  }
+  updateTour(g)
 }
 function setMode(next) {
   mode = next
@@ -216,12 +430,48 @@ for (const path of files) {
 $$('[data-file]').forEach((el) =>
   el.addEventListener('click', () => {
     mode = 'base'
+    tourDismissed = false
     showFile(el.dataset.file)
     $('#demo').scrollIntoView()
   }),
 )
-$$('[data-mode]').forEach((el) => el.addEventListener('click', () => setMode(el.dataset.mode)))
-$('#reset').addEventListener('click', () => setMode('base'))
+$('#tourAction')?.addEventListener('click', () => {
+  const next = $('#tourAction').dataset.nextMode
+  if (!next) return
+  tourDismissed = false
+  setMode(next)
+  $('#tourAction')?.focus({ preventScroll: true })
+})
+$('#tourClose')?.addEventListener('click', () => {
+  tourDismissed = true
+  updateTour(db[mode])
+  $('#guideToggle')?.focus({ preventScroll: true })
+})
+$('#guideToggle')?.addEventListener('click', () => {
+  tourDismissed = false
+  updateTour(db[mode])
+  $('#tourAction')?.focus({ preventScroll: true })
+})
+$('#reset').addEventListener('click', () => {
+  tourDismissed = false
+  setMode('base')
+})
+window.addEventListener('scroll', schedulePosition, { passive: true })
+window.addEventListener('resize', () => {
+  if (!tourDismissed && db) updateTour(db[mode])
+})
+$('#code')?.addEventListener('scroll', schedulePosition, { passive: true })
+if (typeof IntersectionObserver === 'function' && $('.workbench')) {
+  new IntersectionObserver(
+    (entries) => {
+      const visibleNow = entries.some((e) => e.isIntersecting)
+      if (visibleNow === demoInView) return
+      demoInView = visibleNow
+      if (db) updateTour(db[mode])
+    },
+    { threshold: 0.25 },
+  ).observe($('.workbench'))
+}
 $$('[data-tool]').forEach((btn) =>
   btn.addEventListener('click', () => {
     $$('.tool').forEach((p) => (p.hidden = p.id !== btn.dataset.tool))
