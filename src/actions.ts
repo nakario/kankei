@@ -24,6 +24,7 @@ import { Document } from './document'
 import { Facts } from './facts'
 import { parseProse, slug } from './prose'
 import { canonicalize } from './linkbase'
+import { findStructuredSection, isStructuredFile } from './structured'
 
 export type LinkMeta = {
   evidence?: string
@@ -43,6 +44,11 @@ export function verify(ws: Workspace, a: Anchor): Document | undefined {
   if (a.status !== 'resolved') fail('needsReview', 'Confirm the anchor location first: ' + a.id)
   if (a.binding.kind === 'directory') {
     ws.currentDirectory(a.path)
+    if (a.binding.revision) {
+      const current = ws.readDirectoryEntries(a.path)
+      if (current.revision !== a.binding.revision)
+        fail('revisionMismatch', 'Directory entries changed. Index again: ' + a.path)
+    }
     return undefined
   }
   if (a.binding.kind === 'path') {
@@ -67,7 +73,9 @@ export function endpoint(ws: Workspace, g: Graph, spec: Endpoint) {
     if (resource && resource.format !== 'directory')
       fail('revisionMismatch', 'Path changed between file and directory. Index again: ' + targetPath)
     if (!resource) g.resources.push(info)
-    const b: Binding = { kind: 'directory' }
+    const b: Binding = spec.selector.entries
+      ? { kind: 'directory', revision: ws.readDirectoryEntries(targetPath).revision }
+      : { kind: 'directory' }
     const match = g.anchors.find(
       (a) => a.path === targetPath && a.status === 'resolved' && shape(a.binding) === shape(b),
     )
@@ -79,7 +87,7 @@ export function endpoint(ws: Workspace, g: Graph, spec: Endpoint) {
       id: fresh('a'),
       path: targetPath,
       kind: 'directory',
-      label: targetPath + '/',
+      label: targetPath + (b.revision ? '/*' : '/'),
       binding: b,
       status: 'resolved',
     }
@@ -233,7 +241,7 @@ function updateBinding(a: Anchor, targetPath: string, b: Binding, replace: boole
       : b.kind === 'file' || b.kind === 'path'
         ? targetPath
         : b.kind === 'directory'
-          ? targetPath + '/'
+          ? targetPath + (b.revision ? '/*' : '/')
           : b.kind === 'rect'
             ? shape(b)
             : a.label || String(b.kind)
@@ -269,6 +277,11 @@ export function accept(
     const targetPath = c.path ?? a.path
     if (c.binding.kind === 'directory') {
       const info = ws.currentDirectory(targetPath)
+      if (c.binding.revision) {
+        const current = ws.readDirectoryEntries(targetPath)
+        if (current.revision !== c.binding.revision)
+          fail('revisionMismatch', 'Directory entries changed. Index again: ' + targetPath)
+      }
       if (!g.resources.some((r) => r.path === targetPath)) g.resources.push(info)
       updateBinding(a, targetPath, c.binding, true)
     } else if (c.binding.kind === 'path') {
@@ -291,7 +304,10 @@ export function accept(
       const r = g.resources.find((r) => r.path === targetPath)
       if (!r) g.resources.push(info)
       else if (r.format !== 'directory') fail('revisionMismatch', 'Index the saved files first')
-      updateBinding(a, targetPath, { kind: 'directory' }, true)
+      const b: Binding = choice.selector.entries
+        ? { kind: 'directory', revision: ws.readDirectoryEntries(targetPath).revision }
+        : { kind: 'directory' }
+      updateBinding(a, targetPath, b, true)
     } else if (choice.selector.kind === 'path') {
       const doc = ws.currentFile(targetPath)
       const r = g.resources.find((r) => r.path === targetPath)
@@ -423,6 +439,8 @@ export function validateWorkspace(ws: Workspace, g: Graph) {
     for (const { path: targetPath, binding: b } of checks) {
       if (b.kind === 'directory') {
         if (!dirs.has(targetPath)) fail('invalidGraph', 'Invalid selection ' + a.id)
+        if (b.revision && ws.readDirectoryEntries(targetPath).revision !== b.revision)
+          fail('revisionMismatch', 'Directory entries changed. Index again: ' + targetPath)
         continue
       }
       const doc = docs.get(targetPath)
@@ -478,16 +496,22 @@ export function merge(ws: Workspace, g: Graph, input: Graph) {
 // Human-readable CLI locators are resolved before persistence. The wire format uses selectors.
 export function locate(ws: Workspace, g: Graph, input: string): Endpoint {
   if (g.anchors.some((a) => a.id === input)) return input
-  const i = input.indexOf('::'),
-    p = normalizePath(i === -1 ? input : input.slice(0, i))
-  const value = i === -1 ? '' : input.slice(i + 2)
+  const i = input.indexOf('::')
+  const rawPath = i === -1 ? input : input.slice(0, i)
+  const globEntries = i === -1 && rawPath.endsWith('/*')
+  const p = normalizePath(globEntries ? rawPath.slice(0, -2) : rawPath)
+  const value = i === -1 ? (globEntries ? 'entries' : '') : input.slice(i + 2)
   const entryKind = ws.statKind(p)
   if (entryKind === 'directory') {
+    if (value === 'entries' || value === '*') {
+      const { revision } = ws.readDirectoryEntries(p)
+      return { path: p, revision, selector: { kind: 'directory', entries: true } }
+    }
     if (i === -1 || value === 'dir' || value === 'directory')
       return { path: p, revision: DIRECTORY_REVISION, selector: { kind: 'directory' } }
-    fail('badSelector', 'Directory locator supports path, path/, or path::dir')
+    fail('badSelector', 'Directory locator supports path, path/, path::dir, path::entries, or path/*')
   }
-  if (value === 'dir' || value === 'directory')
+  if (value === 'dir' || value === 'directory' || value === 'entries' || value === '*')
     fail('badSelector', 'Directory locator requires a directory: ' + p)
   const doc = ws.read(p)
   let selector: Selector
@@ -510,21 +534,37 @@ export function locate(ws: Workspace, g: Graph, input: string): Endpoint {
     if (endOffset <= startOffset) fail('badRange', 'Line range is empty in ' + p + ': ' + value)
     selector = { kind: 'text', start: doc.byte(startOffset), end: doc.byte(endOffset) }
   } else if (value.startsWith('#') && value.length > 1) {
-    if (doc.info.format !== 'markdown' && !/\.(rst|adoc|asciidoc)$/i.test(doc.path))
-      fail('badSelector', 'Heading locator (#...) requires a Markdown, reStructuredText, or AsciiDoc file')
     let fragment = value.slice(1)
     try {
       fragment = decodeURIComponent(fragment)
     } catch {}
-    const facts = new Facts(doc)
-    parseProse(facts, false)
-    const target = facts.headings.get(fragment.toLowerCase()) ?? facts.headings.get(slug(fragment))
-    if (!target || target.binding.kind !== 'text')
-      fail('notFound', 'Heading not found in ' + p + ': ' + value)
-    selector = { kind: 'text', start: target.binding.start, end: target.binding.end }
+    if (isStructuredFile(doc.path)) {
+      const sec = findStructuredSection(doc, fragment)
+      if (!sec) fail('notFound', 'Section not found in ' + p + ': ' + value)
+      selector = { kind: 'text', start: doc.byte(sec.start), end: doc.byte(sec.end) }
+    } else {
+      if (doc.info.format !== 'markdown' && !/\.(rst|adoc|asciidoc)$/i.test(doc.path))
+        fail('badSelector', 'Heading locator (#...) requires a Markdown, reStructuredText, AsciiDoc, JSON, YAML, or TOML file')
+      const facts = new Facts(doc)
+      parseProse(facts, false)
+      const target = facts.headings.get(fragment.toLowerCase()) ?? facts.headings.get(slug(fragment))
+      if (!target || target.binding.kind !== 'text')
+        fail('notFound', 'Heading not found in ' + p + ': ' + value)
+      selector = { kind: 'text', start: target.binding.start, end: target.binding.end }
+    }
   } else {
     const isLiteral = value.startsWith('literal=')
     const text = isLiteral ? value.slice(8) : value
+    if (!isLiteral && isStructuredFile(doc.path)) {
+      const sec = findStructuredSection(doc, text)
+      if (sec) {
+        return {
+          path: p,
+          revision: doc.info.revision,
+          selector: { kind: 'text', start: doc.byte(sec.start), end: doc.byte(sec.end) },
+        }
+      }
+    }
     if (!isLiteral) {
       const lineDisambig = /^(.+)@L(\d+)$/.exec(text)
       if (lineDisambig) {
@@ -571,7 +611,9 @@ export function resolveLocator(ws: Workspace, g: Graph, input: string) {
   if (typeof s === 'string') return s
   const binding: Binding =
     s.selector.kind === 'directory'
-      ? { kind: 'directory' }
+      ? s.selector.entries
+        ? { kind: 'directory', revision: ws.readDirectoryEntries(s.path).revision }
+        : { kind: 'directory' }
       : s.selector.kind === 'path'
         ? { kind: 'path' }
         : ws.current(s.path, s.revision!).bind(s.selector)

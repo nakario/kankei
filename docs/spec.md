@@ -43,7 +43,7 @@ Kankei uses two-layer storage:
 | `rect` | `revision, x, y, width, height` | Integer pixel rectangle from top-left origin of an orientation-corrected PNG, JPEG, or WebP image (`width >= 1`, `height >= 1`, within bounds) |
 | `file` | `revision` | Entire file contents, format-agnostic (drifts when file bytes change) |
 | `path` | *(none)* | File path/existence only (does not drift when file bytes change; transitions to `review`/`unresolved` on rename, move, or deletion) |
-| `directory` | *(none)* | Directory path/existence only (does not drift when files inside change; transitions to `review`/`unresolved` on rename, move, or deletion) |
+| `directory` | *(none; optional `revision`)* | Without `revision`: directory path/existence only (ignores files inside; reviews rename, move, or deletion). With `revision`: directory entry-list digest (drifts when direct child entries are added, removed, or renamed) |
 
 The UTF-8 bytes of `exact` **MUST** equal the source file's bytes in `[start, end)`. `prefix` and `suffix` hold up to 96 UTF-8 bytes immediately before/after `exact`, truncated on UTF-8 character boundaries (empty string allowed at file boundaries). For example, in `😀x`, `x` is byte span `[4, 5)` (whereas UTF-16 LSP coordinates are `[2, 3)`).
 

@@ -86,7 +86,10 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["kind"],
-          "properties": { "kind": { "const": "directory" } }
+          "properties": {
+            "kind": { "const": "directory" },
+            "revision": { "$ref": "#/definitions/revision" }
+          }
         },
         {
           "type": "object",

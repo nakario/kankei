@@ -32,15 +32,21 @@ Check what specs, tests, or screenshots depend on the code or document you are a
 
 When asked to connect existing specs/docs/tests to code:
 
-1. Run `kankei init` (or `index_workspace`) to build the initial symbol & document index.
-2. Identify high-value invariants (business rules, pricing/auth/billing logic, public API contracts, runbooks, critical tests).
+1. Run `kankei init` (or `index_workspace`) and `discover_links` (see the `kankei-bootstrap` skill for the full discovery workflow).
+2. **Start small and high-signal (5–8 links first)**: never flood a repository with dozens of links on day one. Prove value on real PRs, then expand in small batches.
 3. Create concise, high-signal links using `create_link`:
-   - `explains`: doc/spec paragraph -> code definition
-   - `specifies`: requirement/ADR -> implementation
+   - `explains`: doc/spec section -> code definition, manifest section, or example file
+   - `specifies`: requirement/ADR -> implementation or manifest section
    - `verifies`: test/checklist -> code definition or requirement
    - `illustrates`: screenshot region (`image.png::xywh=x,y,w,h`) -> doc paragraph or UI code
-4. Use human-readable locators: `path::symbol` (unique definition), `path::#heading-slug` (Markdown heading), `path::L10-L20` (line range), `path::unique quote`, `path::path` (file existence without content drift), `dir/` (directory existence), or `image.png::xywh=x,y,w,h`.
-5. Keep link counts focused on invariants that must not silently drift. Avoid linking trivial boilerplate.
+4. Use human-readable locators:
+   - Code / docs: `path::symbol` (unique definition), `path::#heading-slug` (Markdown/RST/AsciiDoc heading), `path::L10-L20` (line range), `path::unique quote`
+   - Structured manifests (JSON / YAML / TOML): `package.json::scripts`, `Cargo.toml::dependencies`, `action.yml::inputs` (or `file::#section`)
+   - Files & directories: `path` (whole-file content hash), `path::path` (file existence only), `dir/` (directory existence only), `dir::entries` or `dir/*` (directory entry list — drifts when files are added/removed/renamed)
+   - Images: `image.png::xywh=x,y,w,h`
+5. **Avoid common anti-patterns**:
+   - **Never cherry-pick a single line from a manifest or command list**: if a doc lists multiple scripts or config keys (e.g. `npm test`, `npm run lint`, `npm run format:check`, `npm run build`), link to the enclosing section (`package.json::scripts` or a line range), not a single unique-looking line like `"format:check"`.
+   - **Never use `dir/` (existence-only) for file catalogs or example tables**: `dir/` ignores added, removed, and edited files. Use `dir::entries` (or `dir/*`) to guard directory membership, and link individual files (`examples/foo.ope`) whenever the doc describes specific file behavior or expected output.
 
 ## CLI Fallback (when MCP is unavailable)
 

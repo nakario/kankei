@@ -10,6 +10,7 @@ import { slug } from './prose'
 import { locate } from './actions'
 import { ensureSyncedIndex } from './relocate'
 import { inspectAllTargets, resolveCommandSpec } from './install'
+import { isStructuredFile, parseStructuredSections } from './structured'
 
 export type DiscoveryLayer = 'tokens' | 'references' | 'git-cochange'
 
@@ -599,26 +600,44 @@ function buildCodeUnits(ws: Workspace, g: Graph, codePaths: string[], manifestPa
       continue
     }
     if (doc.data.length > 256 * 1024) continue
-    // Split manifest into focused ~25-line windows or keep whole if small.
     const units: CodeUnit[] = []
-    const windowSize = 25
-    for (let start = 0; start < doc.lines.length; start += windowSize) {
-      const end = Math.min(doc.lines.length - 1, start + windowSize - 1)
-      const sOff = doc.lineRange(start).start
-      const eOff = doc.lineRange(end).end
-      const slice = doc.text.slice(sOff, eOff)
-      if (!slice.trim()) continue
-      units.push({
-        key: `${p}\0m:${start + 1}-${end + 1}`,
-        path: p,
-        locator: lineRangeLocator(p, start + 1, end + 1),
-        label: `${path.posix.basename(p)} (L${start + 1}-L${end + 1})`,
-        startLine: start + 1,
-        endLine: end + 1,
-        text: slice,
-        excerpt: excerptOf(slice),
-        isManifest: true,
-      })
+    if (isStructuredFile(p)) {
+      const sections = parseStructuredSections(doc).filter((s) => s.depth === 0 && Buffer.byteLength(s.exact) <= 16384)
+      for (const s of sections) {
+        units.push({
+          key: `${p}\0s:${s.key}`,
+          path: p,
+          locator: `${p}::${s.key}`,
+          label: `${path.posix.basename(p)}::${s.key}`,
+          startLine: s.startLine,
+          endLine: s.endLine,
+          text: s.exact,
+          excerpt: excerptOf(s.exact),
+          isManifest: true,
+        })
+      }
+    }
+    if (!units.length) {
+      // Split non-structured manifests into focused ~25-line windows or keep whole if small.
+      const windowSize = 25
+      for (let start = 0; start < doc.lines.length; start += windowSize) {
+        const end = Math.min(doc.lines.length - 1, start + windowSize - 1)
+        const sOff = doc.lineRange(start).start
+        const eOff = doc.lineRange(end).end
+        const slice = doc.text.slice(sOff, eOff)
+        if (!slice.trim()) continue
+        units.push({
+          key: `${p}\0m:${start + 1}-${end + 1}`,
+          path: p,
+          locator: lineRangeLocator(p, start + 1, end + 1),
+          label: `${path.posix.basename(p)} (L${start + 1}-L${end + 1})`,
+          startLine: start + 1,
+          endLine: end + 1,
+          text: slice,
+          excerpt: excerptOf(slice),
+          isManifest: true,
+        })
+      }
     }
     if (units.length) unitsByPath.set(p, units)
   }
@@ -1132,6 +1151,180 @@ function collectManifestPaths(ws: Workspace): string[] {
   return found.sort()
 }
 
+const NPM_NON_SCRIPTS = new Set([
+  'install',
+  'i',
+  'ci',
+  'add',
+  'remove',
+  'rm',
+  'uninstall',
+  'update',
+  'up',
+  'link',
+  'unlink',
+  'init',
+  'create',
+  'exec',
+  'dlx',
+  'x',
+  'run',
+  'publish',
+  'login',
+  'logout',
+  'whoami',
+  'version',
+  'audit',
+  'fund',
+  'outdated',
+  'ls',
+  'list',
+  'view',
+  'info',
+  'config',
+  'cache',
+  'pack',
+  'prune',
+  'dedupe',
+  'help',
+  'why',
+  'set',
+  'get',
+])
+
+function extractPackageJsonScriptNames(sectionText: string): string[] {
+  const names: string[] = []
+  const seen = new Set<string>()
+  // Match `"scriptName": "..."` entries inside the `"scripts": { ... }` object.
+  const braceIdx = sectionText.indexOf('{')
+  if (braceIdx < 0) return names
+  const body = sectionText.slice(braceIdx + 1)
+  for (const m of body.matchAll(/"([A-Za-z0-9][A-Za-z0-9:_./-]*)"\s*:/g)) {
+    const name = m[1]
+    if (!seen.has(name)) {
+      seen.add(name)
+      names.push(name)
+    }
+  }
+  return names
+}
+
+function extractDocNpmScripts(text: string): string[] {
+  const found: string[] = []
+  const seen = new Set<string>()
+  const add = (name: string) => {
+    if (!name || NPM_NON_SCRIPTS.has(name) || seen.has(name)) return
+    seen.add(name)
+    found.push(name)
+  }
+  // `npm run <script>`, `pnpm run <script>`, `yarn run <script>`, `bun run <script>`
+  for (const m of text.matchAll(/\b(?:npm|pnpm|yarn|bun)\s+run\s+([A-Za-z0-9][A-Za-z0-9:_.-]*)\b/g)) {
+    add(m[1])
+  }
+  // Shorthand `npm test`, `npm start`, `pnpm test`, `yarn <script>`, `bun test`
+  for (const m of text.matchAll(/\b(?:npm|pnpm|yarn|bun)\s+(test|start|stop|restart)\b/g)) {
+    add(m[1])
+  }
+  return found
+}
+
+const PATH_REF_IGNORED_FILES = new Set([
+  'package-lock.json',
+  'yarn.lock',
+  'pnpm-lock.yaml',
+  'cargo.lock',
+  'go.sum',
+  'poetry.lock',
+  'composer.lock',
+])
+
+const ROOT_NAMED_FILES = new Set([
+  'Dockerfile',
+  'Makefile',
+  'Justfile',
+  'Taskfile.yml',
+  'docker-compose.yml',
+  'docker-compose.yaml',
+  'compose.yml',
+  'compose.yaml',
+])
+
+function collectWorkspaceFileSet(ws: Workspace, g: Graph): { files: Set<string>; dirs: Set<string> } {
+  const files = new Set<string>()
+  const dirs = new Set<string>()
+  for (const r of g.resources) {
+    if (r.format === 'directory') dirs.add(r.path)
+    else files.add(r.path)
+  }
+  // Also include non-ignored asset/custom-extension files (e.g. .ope, Dockerfile, .conf, .yml)
+  // that Workspace.scan treats as lazy assets unless linked.
+  const scan = ws.scan(new Set(), [])
+  for (const p of scan.docs.keys()) files.add(p)
+  for (const d of scan.allDirs) dirs.add(d)
+  for (const dir of ['', ...scan.allDirs]) {
+    const abs = dir ? path.join(ws.root, dir) : ws.root
+    let entries: fs.Dirent[]
+    try {
+      entries = fs.readdirSync(abs, { withFileTypes: true })
+    } catch {
+      continue
+    }
+    for (const ent of entries) {
+      if (!ent.isFile() || ent.isSymbolicLink() || ent.name.startsWith('.')) continue
+      const rel = dir ? `${dir}/${ent.name}` : ent.name
+      if (PATH_REF_IGNORED_FILES.has(ent.name.toLowerCase())) continue
+      files.add(rel)
+    }
+  }
+  return { files, dirs }
+}
+
+function extractDocFilePathRefs(text: string, docPath: string, files: Set<string>, dirs: Set<string>): string[] {
+  const found: string[] = []
+  const seen = new Set<string>()
+  const addFile = (raw: string) => {
+    const clean = raw.replace(/^\.\//, '').replace(/[),.:;'"`]+$/, '')
+    if (!clean || clean === docPath || seen.has(clean)) return
+    if (!files.has(clean)) return
+    if (isDiscoverDoc(clean) || EXCLUDED_DOC_FILE_RE.test(clean) || isTestFile(clean)) return
+    if (PATH_REF_IGNORED_FILES.has(path.posix.basename(clean).toLowerCase())) return
+    seen.add(clean)
+    found.push(clean)
+  }
+
+  // 1. Explicit relative paths containing `/` (e.g. `examples/hello.ope`, `docker/nginx.conf`, `src/parser.ts`)
+  for (const m of text.matchAll(/(?<![A-Za-z0-9_:@/-])(?:\.\/)?([A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)+)(?![A-Za-z0-9_/-])/g)) {
+    addFile(m[1])
+  }
+
+  // 2. Well-known standalone root config filenames (e.g. `Dockerfile`, `Makefile`, `compose.yml`)
+  for (const name of ROOT_NAMED_FILES) {
+    if (files.has(name) && new RegExp(`\\b${name.replace(/\./g, '\\.')}\\b`).test(text)) {
+      addFile(name)
+    }
+  }
+
+  // 3. Backtick filenames (e.g. `01-variables.ope` in a table) when a containing directory is also named in the section
+  const mentionedDirs = new Set<string>()
+  for (const d of dirs) {
+    const base = path.posix.basename(d)
+    if (base.length >= 3 && new RegExp(`(?:\\b|\`)${base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:\\/|\\b|\`)`).test(text)) {
+      mentionedDirs.add(d)
+    }
+  }
+  if (mentionedDirs.size > 0) {
+    for (const m of text.matchAll(/`([A-Za-z0-9_.-]+\.[A-Za-z0-9]{1,12})`/g)) {
+      const fname = m[1]
+      if (fname.includes('/')) continue
+      for (const d of mentionedDirs) {
+        addFile(`${d}/${fname}`)
+      }
+    }
+  }
+
+  return found
+}
+
 function buildSuggestedNote(doc: DocUnit, code: CodeUnit, reasons: string[]): string {
   const lead = reasons[0] ?? 'shared contract'
   const shortDoc = doc.label.length > 52 ? doc.label.slice(0, 51) + '…' : doc.label
@@ -1187,10 +1380,17 @@ export async function discoverLinkCandidates(
   const allDocPaths = g.resources.map((r) => r.path).filter(isDiscoverDoc)
   const allCodePaths = g.resources.filter((r) => isDiscoverCode(r.path, r.format)).map((r) => r.path)
   const manifestPaths = collectManifestPaths(ws)
+  const repoLayout = collectWorkspaceFileSet(ws, g)
   const legacyVersionDirs = detectLegacyVersionDirs(allDocPaths)
 
+  const prefixHasTargets =
+    !!prefix &&
+    (allCodePaths.some((c) => matchesPrefix(c, prefix)) ||
+      manifestPaths.some((m) => matchesPrefix(m, prefix)) ||
+      [...repoLayout.files].some((f) => matchesPrefix(f, prefix)) ||
+      [...repoLayout.dirs].some((d) => matchesPrefix(d, prefix)))
   const docPaths = prefix
-    ? allDocPaths.filter((p) => matchesPrefix(p, prefix) || allCodePaths.some((c) => matchesPrefix(c, prefix)))
+    ? allDocPaths.filter((p) => matchesPrefix(p, prefix) || prefixHasTargets)
     : allDocPaths
   const codePaths = allCodePaths
 
@@ -1208,6 +1408,7 @@ export async function discoverLinkCandidates(
     layers: Set<DiscoveryLayer>
     reasons: string[]
     tokenWeights: number[]
+    isExplicitRef?: boolean
   }
   const accMap = new Map<string, Acc>()
   const getAcc = (doc: DocUnit, code: CodeUnit): Acc => {
@@ -1368,6 +1569,126 @@ export async function discoverLinkCandidates(
     }
   }
 
+  // ---- Layer 2B: Package manifest scripts (npm/pnpm/yarn/bun run <script> -> package.json::scripts) ----
+  const scriptManifestUnits = codeUnits
+    .filter((cu) => cu.isManifest && path.posix.basename(cu.path).toLowerCase() === 'package.json' && cu.locator.endsWith('::scripts'))
+    .map((cu) => ({ cu, scripts: new Set(extractPackageJsonScriptNames(cu.text)) }))
+    .filter((x) => x.scripts.size > 0)
+
+  if (scriptManifestUnits.length > 0) {
+    for (const du of docUnits) {
+      const mentioned = extractDocNpmScripts(du.text)
+      if (!mentioned.length) continue
+      for (const { cu, scripts } of scriptManifestUnits) {
+        if (prefix && !matchesPrefix(du.path, prefix) && !matchesPrefix(cu.path, prefix)) continue
+        const matched = mentioned.filter((s) => scripts.has(s))
+        if (!matched.length) continue
+        const hasNamespaced = matched.some((s) => s.includes(':'))
+        const score = matched.length >= 2 ? 3.4 + Math.min(2.4, (matched.length - 1) * 0.65) : hasNamespaced ? 3.2 : 2.6
+        const acc = getAcc(du, cu)
+        acc.layers.add('references')
+        acc.score += score
+        const preview = matched.slice(0, 5).join(', ') + (matched.length > 5 ? ', …' : '')
+        const reason = `shared npm scripts (${preview})`
+        if (acc.reasons.length < 4 && !acc.reasons.includes(reason)) acc.reasons.push(reason)
+      }
+    }
+  }
+
+  // ---- Layer 2C: Explicit in-repo file path & directory catalog references (format-agnostic) ----
+  const fileUnitCache = new Map<string, CodeUnit>()
+  const dirEntriesUnitCache = new Map<string, CodeUnit>()
+
+  const getFileCodeUnit = (rel: string): CodeUnit => {
+    let cu = fileUnitCache.get(rel)
+    if (!cu) {
+      cu = {
+        key: `${rel}\0file`,
+        path: rel,
+        locator: rel,
+        label: rel,
+        startLine: 1,
+        endLine: 1,
+        text: '',
+        excerpt: rel,
+        isManifest: false,
+      }
+      fileUnitCache.set(rel, cu)
+    }
+    return cu
+  }
+
+  const getDirEntriesCodeUnit = (dir: string): CodeUnit => {
+    let cu = dirEntriesUnitCache.get(dir)
+    if (!cu) {
+      cu = {
+        key: `${dir}\0entries`,
+        path: dir,
+        locator: `${dir}::entries`,
+        label: `${dir}/*`,
+        startLine: 1,
+        endLine: 1,
+        text: '',
+        excerpt: `${dir}/ (directory entry list)`,
+        isManifest: false,
+      }
+      dirEntriesUnitCache.set(dir, cu)
+    }
+    return cu
+  }
+
+  for (const du of docUnits) {
+    const referencedFiles = extractDocFilePathRefs(du.text, du.path, repoLayout.files, repoLayout.dirs)
+    if (!referencedFiles.length) continue
+
+    const byDir = new Map<string, string[]>()
+    for (const f of referencedFiles) {
+      const dir = path.posix.dirname(f)
+      if (dir !== '.') {
+        const list = byDir.get(dir)
+        if (list) list.push(f)
+        else byDir.set(dir, [f])
+      }
+    }
+
+    // When a doc section enumerates >= 3 files in the same directory (e.g. an examples table),
+    // propose the directory entry-list anchor (`dir::entries`) as the primary catalog link,
+    // while also keeping individual files discoverable (especially with `--path <dir>`).
+    const catalogDirs = new Set<string>()
+    for (const [dir, list] of byDir) {
+      if (list.length >= 3 && repoLayout.dirs.has(dir)) {
+        catalogDirs.add(dir)
+        if (!prefix || matchesPrefix(du.path, prefix) || matchesPrefix(dir, prefix)) {
+          const cu = getDirEntriesCodeUnit(dir)
+          const acc = getAcc(du, cu)
+          acc.layers.add('references')
+          acc.isExplicitRef = true
+          acc.score += 4.3 + Math.min(2.0, (list.length - 2) * 0.25)
+          const reason = `lists ${list.length} files in ${dir}/`
+          if (acc.reasons.length < 4 && !acc.reasons.includes(reason)) acc.reasons.push(reason)
+        }
+      }
+    }
+
+    for (const rel of referencedFiles) {
+      if (prefix && !matchesPrefix(du.path, prefix) && !matchesPrefix(rel, prefix)) continue
+      // Skip whole-file ref if a more specific code/manifest unit already covers this (doc, file) pair.
+      const existingSpecific = [...accMap.values()].some(
+        (a) => a.doc.path === du.path && a.code.path === rel && a.code.key !== `${rel}\0file`,
+      )
+      if (existingSpecific) continue
+      const dir = path.posix.dirname(rel)
+      const inCatalog = dir !== '.' && catalogDirs.has(dir)
+      const cu = getFileCodeUnit(rel)
+      const acc = getAcc(du, cu)
+      acc.layers.add('references')
+      acc.isExplicitRef = true
+      acc.score += inCatalog ? 3.5 : 3.9
+      const reason = `explicit file reference \`${rel}\``
+      if (acc.reasons.length < 4 && !acc.reasons.includes(reason)) acc.reasons.push(reason)
+    }
+  }
+
   // ---- Layer 3: Git co-change mining ----
   let gitCommitsScanned = 0
   if (useGit) {
@@ -1437,7 +1758,7 @@ export async function discoverLinkCandidates(
     if (!docTargeted && isLegacyVersionedDoc(acc.doc.path, legacyVersionDirs)) {
       mult *= 0.62
     }
-    if (!codeTargeted && TEMPLATE_OR_EXAMPLE_RE.test(acc.code.path)) {
+    if (!codeTargeted && !acc.isExplicitRef && TEMPLATE_OR_EXAMPLE_RE.test(acc.code.path)) {
       const samePkg =
         monorepoPackageRoot(acc.doc.path) &&
         monorepoPackageRoot(acc.doc.path) === monorepoPackageRoot(acc.code.path)
@@ -1473,8 +1794,9 @@ export async function discoverLinkCandidates(
     deduped.push(acc)
   }
 
-  // Diversity cap: at most 2 candidates per docPath and 2 per codePath unless --path is explicitly scoped.
-  const maxPerFile = prefix ? 4 : 2
+  // Diversity cap: keep starter batches varied across files while allowing small-doc repos
+  // and explicit --path scopes to surface all relevant contracts cleanly.
+  const maxPerFile = prefix ? Math.max(4, Math.min(limit, 20)) : allDocPaths.length <= 4 ? 4 : 2
   const docCount = new Map<string, number>()
   const codeCount = new Map<string, number>()
   const selected: DiscoverCandidate[] = []

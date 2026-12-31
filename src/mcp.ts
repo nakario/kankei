@@ -15,6 +15,7 @@ import { ensureSyncedIndex, indexWorkspace, reconcileWorkspace } from './relocat
 import { listLinkbaseFiles, writeLinkbase } from './linkbase'
 import { renderMarkdownReport } from './report'
 import { discoverLinkCandidates } from './discover'
+import { isStructuredFile, parseStructuredSections } from './structured'
 
 const DEFAULT_PROTOCOL_VERSION = '2025-03-26'
 
@@ -190,7 +191,7 @@ export const MCP_TOOLS = [
         locator: {
           type: 'string',
           description:
-            'Explicit replacement locator (path, path::path, dir/, path::quote, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
+            'Explicit replacement locator (path, path::path, dir/, dir::entries or dir/*, file::section for JSON/YAML/TOML, path::quote, path::L10-L20, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
         },
       },
       additionalProperties: false,
@@ -321,7 +322,7 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
       }
       const query = typeof args.query === 'string' ? args.query.toLowerCase() : undefined
       const limit = Number.isInteger(args.limit) && args.limit > 0 ? Math.min(args.limit, 200) : 50
-      return g.anchors
+      const matches = g.anchors
         .filter(
           (a) =>
             (!args.path || a.path === args.path) &&
@@ -329,6 +330,26 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
             (!query || a.label.toLowerCase().includes(query)),
         )
         .slice(0, limit)
+      if (args.path && isStructuredFile(args.path) && !args.kind && matches.length < limit) {
+        try {
+          const doc = ws.read(args.path)
+          const sections = parseStructuredSections(doc)
+            .filter((s) => Buffer.byteLength(s.exact) <= 16384 && (!query || s.key.toLowerCase().includes(query)))
+            .slice(0, limit - matches.length)
+            .map((s) => ({
+              path: doc.path,
+              kind: 'section',
+              label: s.key,
+              locator: `${doc.path}::${s.key}`,
+              startLine: s.startLine,
+              endLine: s.endLine,
+            }))
+          return [...matches, ...sections]
+        } catch {
+          return matches
+        }
+      }
+      return matches
     }
     case 'list_links': {
       if (!isInitializedWorkspace(ws)) {
