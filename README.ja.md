@@ -231,7 +231,7 @@ jobs:
 
 - **VS Code 拡張**（[extension/README.md](extension/README.md)）: Explorer のバックリンク一覧、定義へ移動 / 参照検索との統合、画像矩形（PNG / JPEG / WebP）のオーバーレイ表示、レビュー UI を提供し、`.kankei/links.json` と自動同期します。
 - **その他のツール・プロトコル**:
-  - 読み取り専用 LSP サーバー（`kankei lsp`）と外部 LSP からの参照取り込み（`kankei capture`）— [docs/lsp.md](docs/lsp.md)
+  - 読み取り専用 LSP サーバー（`kankei lsp`）と外部 LSP / SCIP からの参照取り込み（`kankei capture`, `kankei capture --scip`）— [docs/lsp.md](docs/lsp.md)
   - ローカル JSON-RPC 2.0 サーバー（`kankei serve`）— [docs/protocol.md](docs/protocol.md)
   - Python 標準ライブラリのみの SQLite 出力ツール — [tools/kankei_sqlite.py](tools/kankei_sqlite.py)
   - 任意のローカル Ollama による移動候補提案（`kankei suggest`）— [docs/adapters.md](docs/adapters.md)

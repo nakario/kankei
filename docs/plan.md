@@ -33,10 +33,9 @@ Kankei is a Git-native tool suite (CLI, MCP server, GitHub Action, and VS Code e
   - Nested `.gitignore` / `.kankeiignore` evaluation, incremental `.kankei/cache/parse-cache.json`, linked-files fast path (`kankei check --fast`, `kankei hook`, MCP `check_drift({ fast: true })`), and configurable workspace `limits` in `kankei.config.json`
   - Human-friendly locators (`path::symbol`, `path::L10-L20`, `path::#heading`, `path::req=FR-001` / `path::FR-001`, `path::bytes=s,e`, `image.png::xywh=x,y,w,h`)
   - Spec-Driven Development (SDD) integration: requirement-ID (`FR-###` / `REQ-###`) locator resolution, automatic Spec Kit / Kiro / OpenSpec detection in `kankei doctor` & `kankei discover --preset sdd|spec-kit|kiro|openspec` (plus MCP `discover_links`), and `kankei-bootstrap` SDD presets — with zero inline tag pollution in source files
-  - VS Code extension auto-sync with link metadata (`owner`, `note`, `reviewedBy`), agent-link review/unlink, interactive note prompts, read-only LSP bridge, JSON-RPC server, SQLite projector, and interactive static site
+  - VS Code extension auto-sync with link metadata (`owner`, `note`, `reviewedBy`), agent-link review/unlink, interactive note prompts, read-only LSP bridge, LSP & SCIP index capture (`kankei capture --scip`), JSON-RPC server, SQLite projector, and interactive static site
 
 ## Next Milestones
 
 1. **Public registry & ecosystem launch**: Publish `kankei` to npm, publish the VS Code extension to VS Code Marketplace / Open VSX, and enable GitHub Pages for the interactive documentation site.
-2. **Optional SCIP index import (`kankei capture --scip`)**: Complement Kankei's zero-build Tree-sitter WASM baseline with an optional `.scip` Protobuf importer that maps compiler-verified symbol definitions and cross-file references into durable links without requiring a live language server or changing the zero-setup default workflow.
-3. **Future format review (v0.4+)**: Cross-repository / external URL namespaces, PDF page regions and audio/video time ranges, and multi-implementation round-trip conformance suites.
+2. **Future format review (v0.4+)**: Cross-repository / external URL namespaces, PDF page regions and audio/video time ranges, and multi-implementation round-trip conformance suites.

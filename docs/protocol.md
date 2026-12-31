@@ -36,7 +36,7 @@ Pass the returned anchor `id` to `link/list`:
 | `link/list` | `id`, optional `direction` (`in`/`out`/`both`), `rel` | Array of `{ direction, link, other }` for active verified links |
 | `link/create` | `source, target, rel`, optional `owner`, `note`, `evidence`, `reviewedBy` | Created or existing active durable link (auto-syncs `.kankei/links.json` if present) |
 | `link/remove` | `id` | Removed durable link (auto-syncs `.kankei/links.json` if present) |
-| `adapter/references` | `references`: up to 500 `{ source, target }` pairs | Captured `lsp` links (all-or-nothing) |
+| `adapter/references` | `references`: up to 500 `{ source, target }` pairs | Captured `capture` links (all-or-nothing) |
 | `review/list` | optional | `{ anchors, links }`, each paired with a conflict-detection `token` |
 | `review/accept` | `id, token, choice` | Relocated resolved anchor |
 | `review/decide` | `id, token, decision` (`confirm`/`retire`), optional `note`, `reviewedBy` | Updated durable link |

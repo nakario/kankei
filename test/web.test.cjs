@@ -40,7 +40,7 @@ test('web server serves UI, graph, on-demand raw files, enforces security, and s
     assert.equal(appJsRes.status, 200)
     const appJs = await appJsRes.text()
     assert(appJs.includes("owner: 'focus'"))
-    assert(appJs.includes("l.owner === 'syntax' || l.owner === 'lsp'"))
+    assert(appJs.includes("l.owner === 'syntax' || l.owner === 'capture'"))
 
     // 2. Graph API
     const graphRes = await fetch(running.url + '/api/graph')
@@ -144,8 +144,8 @@ test('web viewer UI defaults to excluding syntax/lsp links and updates when owne
     const html = await (await fetch(running.url + '/')).text()
     const appJs = await (await fetch(running.url + '/app.js')).text()
     const graph = await (await fetch(running.url + '/api/graph')).json()
-    const expectedNonCode = graph.links.filter((l) => l.owner !== 'syntax' && l.owner !== 'lsp').length
-    const expectedCode = graph.links.filter((l) => l.owner === 'syntax' || l.owner === 'lsp').length
+    const expectedNonCode = graph.links.filter((l) => l.owner !== 'syntax' && l.owner !== 'capture').length
+    const expectedCode = graph.links.filter((l) => l.owner === 'syntax' || l.owner === 'capture').length
     assert(expectedCode > 0 && expectedNonCode > 0)
 
     const dom = new JSDOM(html.replace('<script src="/app.js"></script>', ''), {

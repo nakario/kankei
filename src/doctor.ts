@@ -34,7 +34,7 @@ export type DoctorReport = {
       active: number
       review: number
       retired: number
-      byOwner: { human: number; agent: number; lsp: number }
+      byOwner: { human: number; agent: number; capture: number }
     }
     drift: {
       checked: boolean
@@ -228,7 +228,7 @@ export async function runDoctor(args: RunDoctorArgs = {}): Promise<DoctorReport>
     active: 0,
     review: 0,
     retired: 0,
-    byOwner: { human: 0, agent: 0, lsp: 0 },
+    byOwner: { human: 0, agent: 0, capture: 0 },
   }
   const drift: DoctorReport['workspace']['drift'] = {
     checked: false,
@@ -259,7 +259,7 @@ export async function runDoctor(args: RunDoctorArgs = {}): Promise<DoctorReport>
         if (l.status === 'active') linksSummary.active++
         else if (l.status === 'review') linksSummary.review++
         else if (l.status === 'retired') linksSummary.retired++
-        if (l.owner === 'human' || l.owner === 'agent' || l.owner === 'lsp') {
+        if (l.owner === 'human' || l.owner === 'agent' || l.owner === 'capture') {
           linksSummary.byOwner[l.owner]++
         }
       }
@@ -354,7 +354,7 @@ export function formatDoctorReport(r: DoctorReport): string {
   lines.push('Workspace:')
   lines.push(`  Root:       ${w.root}`)
   lines.push(
-    `  Linkbase:   ${w.initialized ? `${w.linkbaseFiles.join(', ')} (${w.links.total} durable: ${w.links.byOwner.human} human, ${w.links.byOwner.agent} agent, ${w.links.byOwner.lsp} lsp)` : 'not initialized (no .kankei/links.json)'}`,
+    `  Linkbase:   ${w.initialized ? `${w.linkbaseFiles.join(', ')} (${w.links.total} durable: ${w.links.byOwner.human} human, ${w.links.byOwner.agent} agent, ${w.links.byOwner.capture} capture)` : 'not initialized (no .kankei/links.json)'}`,
   )
   if (w.initialized) {
     const status = w.drift.error

@@ -815,7 +815,7 @@ function showToast(msg) {
 }
 
 function isCodeAuto(l) {
-  return l.owner === 'syntax' || l.owner === 'lsp'
+  return l.owner === 'syntax' || l.owner === 'capture'
 }
 
 function isCurated(l) {

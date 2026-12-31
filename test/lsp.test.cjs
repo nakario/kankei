@@ -95,7 +95,8 @@ test(
     assert.equal(JSON.parse(r.stdout).captured, 1)
     const g = ws.load(),
       l = g.links[0]
-    assert.equal(l.owner, 'lsp')
+    assert.equal(l.owner, 'capture')
+    assert.equal(l.evidence, 'lsp')
     assert.equal(api.findAnchor(g, l.source).binding.exact, 'total')
     assert.equal(api.findAnchor(g, l.target).binding.start, 13)
     fs.appendFileSync(filename, '// saved edit\n')

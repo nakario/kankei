@@ -155,7 +155,7 @@
         "id": { "$ref": "#/definitions/id" },
         "source": { "$ref": "#/definitions/id" },
         "target": { "$ref": "#/definitions/id" },
-        "owner": { "enum": ["human", "agent", "syntax", "http", "markdown", "mentions", "lsp"] },
+        "owner": { "enum": ["human", "agent", "syntax", "http", "markdown", "mentions", "capture"] },
         "rel": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{0,63}$" },
         "status": { "enum": ["active", "review", "retired"] },
         "evidence": { "type": "string", "maxLength": 2000 },

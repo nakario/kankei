@@ -57,7 +57,7 @@ test('RPC provides adapter batch import with all-or-nothing revision checks', as
   })
   assert.deepEqual(ws.load(), g)
   const [link] = await batch([ref])
-  assert.equal(link.owner, 'lsp')
+  assert.equal(link.owner, 'capture')
   const links = await api.dispatch(ws, 'link/list', { id: to, direction: 'in' })
   assert.equal(links[0].other.binding.exact, '日')
   assert.equal((await api.dispatch(ws, 'link/remove', { id: link.id })).id, link.id)

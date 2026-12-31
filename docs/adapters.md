@@ -56,7 +56,7 @@ Re-indexing tracks anchors in order: identical revision/range, unique quote matc
 
 For large repositories and agent hooks, `kankei check --fast` (also used by `kankei hook`, the GitHub Action by default, and MCP `check_drift({ fast: true })`) inspects only files referenced by durable links first—taking a zero-parse fast exit when linked file revisions are unchanged, parsing only modified linked files, and automatically falling back to a full workspace scan whenever a linked file is missing so unchanged file moves are still tracked.
 
-When a linked definition's body changes (AST fingerprint changes), a linked heading's section body changes (section fingerprint changes), or a linked prose span/adjacent block context changes, attached durable links transition to `review`. Captured `lsp` links require reconfirmation whenever an endpoint file revision changes. Syntax errors suspend generated edges for that file while preserving durable links for review. Advisory workspace diagnostics on unlinked files are still reported without failing `kankei check --strict`.
+When a linked definition's body changes (AST fingerprint changes), a linked heading's section body changes (section fingerprint changes), or a linked prose span/adjacent block context changes, attached durable links transition to `review`. Captured (`owner: "capture"`, from LSP or SCIP) links require reconfirmation whenever an endpoint file revision changes. Syntax errors suspend generated edges for that file while preserving durable links for review. Advisory workspace diagnostics on unlinked files are still reported without failing `kankei check --strict`.
 
 ## Optional Local Ollama Candidate Suggestions
 

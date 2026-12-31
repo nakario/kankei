@@ -103,4 +103,4 @@ Kankei acts as a **deterministic back-half verification layer** for any SDD work
 
 Kankei uses bundled **Tree-sitter WASM** grammars (`src/code.ts`) by default because drift detection in CI and agent hooks must run **with zero build steps, zero package installs, and tolerance for in-progress syntax edits** — delivering sub-5 ms fast-path checks (`kankei check --fast`).
 
-When teams already generate compiler-exact **SCIP** (`.scip`) indexes in CI (for example, alongside Sourcegraph or SpannerCG), Kankei's roadmap ([plan.md](plan.md)) includes an optional **SCIP import adapter** (`kankei capture --scip`) alongside existing LSP capture (`kankei capture`, see [lsp.md](lsp.md)) so teams can opt into compiler-verified code references without sacrificing Kankei's zero-setup default.
+When teams already generate compiler-exact **SCIP** (`.scip`) indexes in CI (for example, alongside Sourcegraph or SpannerCG), Kankei supports an optional **SCIP import adapter** (`kankei capture --scip`) alongside live LSP capture (`kankei capture`, see [lsp.md](lsp.md)) so teams can opt into compiler-verified code references without sacrificing Kankei's zero-setup default.

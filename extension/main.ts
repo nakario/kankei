@@ -10,7 +10,7 @@ import {
   decide,
   durable,
   findAnchor,
-  isLspOrSyntax,
+  isCaptureOrSyntax,
   merge,
   portable,
   readGraph,
@@ -26,7 +26,7 @@ import { Session, tr, error, message } from './session'
 const includeCodeLinks = (uri?: v.Uri) =>
   v.workspace.getConfiguration('kankei', uri).get('includeCodeLinks', false)
 const visibleLink = (l: Link, uri?: v.Uri) =>
-  includeCodeLinks(uri) || !isLspOrSyntax(l) || l.status === 'review'
+  includeCodeLinks(uri) || !isCaptureOrSyntax(l) || l.status === 'review'
 
 const title = (a: Anchor) => a.path + ' · ' + a.label
 type Spec = Exclude<Endpoint, string>
@@ -599,7 +599,11 @@ export function activate(context: v.ExtensionContext) {
         return
       }
       const results = await s.edit((g) =>
-        targets.map((to) => createLink(s.ws, g, usages ? to : from, usages ? from : to, 'references', 'lsp')),
+        targets.map((to) =>
+          createLink(s.ws, g, usages ? to : from, usages ? from : to, 'references', 'capture', {
+            evidence: 'lsp',
+          }),
+        ),
       )
       message(
         tr(`参照リンクを ${results.length} 件取り込みました。`, `Captured ${results.length} references.`),
