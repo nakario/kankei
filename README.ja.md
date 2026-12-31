@@ -72,7 +72,7 @@ kankei link 'tests/checklist.txt::Verify total matches cart items.' verifies 'sr
 kankei link 'docs/checkout.png::xywh=48,280,624,96' illustrates 'docs/billing.md::Total includes shipping.'
 ```
 
-範囲指定（ロケータ）には、シンボル名（`file::symbol`）、一意な引用文（`file::文章`）、Markdown 見出し（`file::#heading-slug`）、行範囲（`file::L10-L20`）、ファイル全体（`file`）、画像の矩形（`image.png::xywh=x,y,w,h`）が使えます。
+範囲指定（ロケータ）には、シンボル名（`file::symbol`）、一意な引用文（`file::文章`）、Markdown 見出し（`file::#heading-slug`）、要件 ID（`file::req=FR-001` / `file::FR-001`）、行範囲（`file::L10-L20`）、ファイル全体（`file`）、画像の矩形（`image.png::xywh=x,y,w,h`）が使えます。
 
 ### 3. 影響範囲の逆引きとドリフト検知
 

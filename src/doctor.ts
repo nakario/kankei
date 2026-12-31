@@ -13,6 +13,7 @@ import {
   resolveCommandSpec,
 } from './install'
 import { empty } from './model'
+import { SddPresetSummary, classifySddPath, detectSddPresets } from './sdd'
 
 export type GitignoreStatus = 'ok' | 'ignores-linkbase' | 'missing-index-ignore' | 'missing'
 
@@ -27,6 +28,7 @@ export type DoctorReport = {
     hasConfig: boolean
     hasKankeiIgnore: boolean
     gitignoreStatus: GitignoreStatus
+    sdd: SddPresetSummary[]
     links: {
       total: number
       active: number
@@ -126,12 +128,14 @@ function isDocCandidate(rel: string): boolean {
 }
 
 function docPriority(rel: string): number {
+  const sdd = classifySddPath(rel)
+  if (sdd?.isPrimarySpec) return 0
   const lower = rel.toLowerCase()
-  if (lower.startsWith('docs/')) return 0
-  if (lower.includes('spec') || lower.includes('arch') || lower.includes('design')) return 1
-  if (lower === 'readme.md') return 2
-  if (lower.endsWith('skill.md')) return 3
-  return 4
+  if (lower.startsWith('docs/')) return 1
+  if (sdd || lower.includes('spec') || lower.includes('arch') || lower.includes('design')) return 2
+  if (lower === 'readme.md') return 3
+  if (lower.endsWith('skill.md')) return 4
+  return 5
 }
 
 function isTestCandidate(rel: string): boolean {
@@ -150,6 +154,7 @@ function isTestCandidate(rel: string): boolean {
 function findUnlinkedCandidates(root: string, linkedPaths: Set<string>, limit = 8) {
   const docs: string[] = []
   const tests: string[] = []
+  const allDocPaths: string[] = []
   let visited = 0
   const maxEntries = 3000
 
@@ -173,9 +178,12 @@ function findUnlinkedCandidates(root: string, linkedPaths: Set<string>, limit = 
         if (SKIP_DIRS.has(ent.name)) continue
         visited++
         const rel = relDir ? `${relDir}/${ent.name}` : ent.name
-        if (linkedPaths.has(rel)) continue
-        if (isDocCandidate(rel)) docs.push(rel)
-        else if (isTestCandidate(rel)) tests.push(rel)
+        if (isDocCandidate(rel)) {
+          allDocPaths.push(rel)
+          if (!linkedPaths.has(rel)) docs.push(rel)
+        } else if (!linkedPaths.has(rel) && isTestCandidate(rel)) {
+          tests.push(rel)
+        }
       }
     }
   }
@@ -186,6 +194,7 @@ function findUnlinkedCandidates(root: string, linkedPaths: Set<string>, limit = 
   return {
     unlinkedDocs: docs.slice(0, limit),
     unlinkedTests: tests.slice(0, limit),
+    sdd: detectSddPresets(allDocPaths),
   }
 }
 
@@ -298,9 +307,22 @@ export async function runDoctor(args: RunDoctorArgs = {}): Promise<DoctorReport>
     )
   }
 
-  const suggestions = findUnlinkedCandidates(root, linkedPaths)
+  const scanned = findUnlinkedCandidates(root, linkedPaths)
+  const suggestions = {
+    unlinkedDocs: scanned.unlinkedDocs,
+    unlinkedTests: scanned.unlinkedTests,
+  }
+  const sdd = scanned.sdd
   if (initialized && linksSummary.total === 0 && (suggestions.unlinkedDocs.length || suggestions.unlinkedTests.length)) {
-    nextSteps.push('kankei discover                 # Propose a small starter set of high-signal links (or ask your AI agent to run kankei-bootstrap)')
+    if (sdd.length) {
+      nextSteps.push(
+        'kankei discover --preset sdd    # Propose requirement-ID links for detected SDD specs (or ask your AI agent to run kankei-bootstrap)',
+      )
+    } else {
+      nextSteps.push(
+        'kankei discover                 # Propose a small starter set of high-signal links (or ask your AI agent to run kankei-bootstrap)',
+      )
+    }
   }
 
   return {
@@ -314,6 +336,7 @@ export async function runDoctor(args: RunDoctorArgs = {}): Promise<DoctorReport>
       hasConfig,
       hasKankeiIgnore,
       gitignoreStatus,
+      sdd,
       links: linksSummary,
       drift,
     },
@@ -344,6 +367,12 @@ export function formatDoctorReport(r: DoctorReport): string {
   lines.push(
     `  Files:      .gitignore=${w.gitignoreStatus}, index=${w.hasIndex ? 'present' : 'absent'}, config=${w.hasConfig ? 'present' : 'none'}, .kankeiignore=${w.hasKankeiIgnore ? 'present' : 'none'}`,
   )
+  if (w.sdd.length) {
+    const summary = w.sdd
+      .map((p) => `${p.displayName} (${p.specDir}: ${p.features.join(', ')})`)
+      .join('; ')
+    lines.push(`  SDD:        ${summary}`)
+  }
 
   lines.push('', `Agents & Hooks (${r.scope}):`)
   const flag = (v: boolean | null) => (v === null ? 'n/a' : v ? 'yes' : 'no ')

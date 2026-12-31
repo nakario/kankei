@@ -16,6 +16,7 @@ import { listLinkbaseFiles, writeLinkbase } from './linkbase'
 import { renderMarkdownReport } from './report'
 import { discoverLinkCandidates } from './discover'
 import { isStructuredFile, parseStructuredSections } from './structured'
+import { SddPreset, isSddPreset } from './sdd'
 
 const DEFAULT_PROTOCOL_VERSION = '2025-03-26'
 
@@ -120,7 +121,7 @@ export const MCP_TOOLS = [
         from: {
           type: 'string',
           description:
-            'Source locator (anchor ID, path, path::path, dir/, path::unique quote, path::L10-L20, path::#heading, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
+            'Source locator (anchor ID, path, path::path, dir/, path::unique quote, path::L10-L20, path::#heading, path::req=FR-001, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
         },
         rel: {
           type: 'string',
@@ -129,7 +130,7 @@ export const MCP_TOOLS = [
         to: {
           type: 'string',
           description:
-            'Target locator (anchor ID, path, path::path, dir/, path::unique quote, path::L10-L20, path::#heading, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
+            'Target locator (anchor ID, path, path::path, dir/, path::unique quote, path::L10-L20, path::#heading, path::req=FR-001, path::bytes=start,end, or image.png::xywh=x,y,w,h).',
         },
         owner: {
           type: 'string',
@@ -249,6 +250,12 @@ export const MCP_TOOLS = [
         pathPrefix: {
           type: 'string',
           description: 'Optional workspace-relative directory or file prefix to scope discovery when expanding coverage.',
+        },
+        preset: {
+          type: 'string',
+          enum: ['sdd', 'spec-kit', 'kiro', 'openspec'],
+          description:
+            'Optional Spec-Driven Development preset to scope discovery to SDD specs (all SDD layouts, GitHub Spec Kit, AWS Kiro, or OpenSpec).',
         },
         useGit: {
           type: 'boolean',
@@ -449,10 +456,17 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
       const minScore = args.minScore !== undefined ? Number(args.minScore) : undefined
       if (minScore !== undefined && (!Number.isFinite(minScore) || minScore < 0))
         fail('badParams', 'minScore must be a non-negative number')
+      let preset: SddPreset | undefined
+      if (args.preset !== undefined) {
+        if (typeof args.preset !== 'string' || !isSddPreset(args.preset))
+          fail('badParams', 'preset must be one of: sdd, spec-kit, kiro, openspec')
+        preset = args.preset
+      }
       return discoverLinkCandidates(ws, {
         limit,
         minScore,
         pathPrefix: typeof args.pathPrefix === 'string' ? args.pathPrefix : undefined,
+        preset,
         useGit: args.useGit !== undefined ? !!args.useGit : true,
         includeExisting: !!args.includeExisting,
       })

@@ -40,7 +40,7 @@ When asked to connect existing specs/docs/tests to code:
    - `verifies`: test/checklist -> code definition or requirement
    - `illustrates`: screenshot region (`image.png::xywh=x,y,w,h`) -> doc paragraph or UI code
 4. Use human-readable locators:
-   - Code / docs: `path::symbol` (unique definition), `path::#heading-slug` (Markdown/RST/AsciiDoc heading), `path::L10-L20` (line range), `path::unique quote`
+   - Code / docs: `path::symbol` (unique definition), `path::#heading-slug` (Markdown/RST/AsciiDoc heading), `path::req=FR-001` or `path::FR-001` (requirement ID definition), `path::L10-L20` (line range), `path::unique quote`
    - Structured manifests (JSON / YAML / TOML): `package.json::scripts`, `Cargo.toml::dependencies`, `action.yml::inputs` (or `file::#section`)
    - Files & directories: `path` (whole-file content hash), `path::path` (file existence only), `dir/` (directory existence only), `dir::entries` or `dir/*` (directory entry list — drifts when files are added/removed/renamed)
    - Images: `image.png::xywh=x,y,w,h`

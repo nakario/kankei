@@ -23,6 +23,7 @@ import { Workspace, reviewKey, checkGraph, normalizePath } from './storage'
 import { Document } from './document'
 import { Facts } from './facts'
 import { parseProse, slug } from './prose'
+import { EXPLICIT_REQ_ID_RE, KNOWN_REQ_ID_RE, findRequirementSpan, isProseDoc } from './sdd'
 import { canonicalize } from './linkbase'
 import { findStructuredSection, isStructuredFile } from './structured'
 
@@ -552,6 +553,20 @@ export function locate(ws: Workspace, g: Graph, input: string): Endpoint {
         fail('notFound', 'Heading not found in ' + p + ': ' + value)
       selector = { kind: 'text', start: target.binding.start, end: target.binding.end }
     }
+  } else if (value.startsWith('req=') && value.length > 4) {
+    if (!isProseDoc(doc))
+      fail('badSelector', 'Requirement locator (req=...) requires a Markdown, reStructuredText, AsciiDoc, or text file')
+    const reqId = value.slice(4).trim()
+    if (!EXPLICIT_REQ_ID_RE.test(reqId))
+      fail('badSelector', 'Invalid requirement ID in ' + p + ': ' + value)
+    const found = findRequirementSpan(doc, reqId)
+    if (found.status === 'notFound') fail('notFound', 'Requirement ID not found in ' + p + ': ' + reqId)
+    if (found.status === 'ambiguous')
+      fail(
+        'ambiguous',
+        `Multiple definitions found for requirement ${reqId} in ${p}. Use an anchor ID, L10-L20, #heading, or bytes=start,end.`,
+      )
+    selector = { kind: 'text', start: found.def.startByte, end: found.def.endByte }
   } else {
     const isLiteral = value.startsWith('literal=')
     const text = isLiteral ? value.slice(8) : value
@@ -563,6 +578,22 @@ export function locate(ws: Workspace, g: Graph, input: string): Endpoint {
           revision: doc.info.revision,
           selector: { kind: 'text', start: doc.byte(sec.start), end: doc.byte(sec.end) },
         }
+      }
+    }
+    if (!isLiteral && KNOWN_REQ_ID_RE.test(text) && isProseDoc(doc)) {
+      const found = findRequirementSpan(doc, text)
+      if (found.status === 'found') {
+        return {
+          path: p,
+          revision: doc.info.revision,
+          selector: { kind: 'text', start: found.def.startByte, end: found.def.endByte },
+        }
+      }
+      if (found.status === 'ambiguous') {
+        fail(
+          'ambiguous',
+          `Multiple definitions found for requirement ${text} in ${p}. Use an anchor ID, L10-L20, #heading, or bytes=start,end.`,
+        )
       }
     }
     if (!isLiteral) {
@@ -600,7 +631,7 @@ export function locate(ws: Workspace, g: Graph, input: string): Endpoint {
         )
         if (defs.length === 1) return defs[0].id
       }
-      fail('ambiguous', 'Quote is not unique. Use an anchor ID, L10-L20, #heading, or bytes=start,end.')
+      fail('ambiguous', 'Quote is not unique. Use an anchor ID, L10-L20, #heading, req=ID, or bytes=start,end.')
     }
     selector = { kind: 'text', start: doc.byte(start), end: doc.byte(start + text.length) }
   }
