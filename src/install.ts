@@ -105,7 +105,7 @@ Kankei stores standoff links in \`.kankei/links.json\` (committed in Git) withou
 
 1. Before editing code or docs, call MCP \`find_anchors\` / \`list_links\` (with \`direction: "in"\`) to inspect linked specs and tests.
 2. After editing, call MCP \`check_drift\` (or run \`kankei check --strict\`).
-3. If drift is reported, inspect \`list_reviews\`, update affected docs/tests, then call \`accept_anchor\` and \`decide_link\` with a clear \`note\`.
+3. If drift is reported, inspect \`list_reviews\`, update affected docs/tests, then call \`accept_anchor\` and \`decide_link\` (omit \`note\` on normal confirms to keep the existing contract note; pass \`note\` only if the contract changed or when retiring).
 `
 
 export function loadBundledSkill(): string {

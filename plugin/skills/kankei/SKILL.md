@@ -23,10 +23,10 @@ Check what specs, tests, or screenshots depend on the code or document you are a
    - Inspect each pending anchor and affected relation via `list_reviews`.
    - Update the corresponding spec, documentation, or test so it accurately reflects the new behavior.
    - If a span moved or was reworded, resolve the anchor position first via `accept_anchor` (`candidateIndex` or explicit `locator`).
-   - Reload `list_reviews` to get the fresh link token, then call `decide_link` with `decision: "confirm"` (or `"retire"` if the relation is obsolete) and a clear `note` explaining what changed and why.
+   - Reload `list_reviews` to get the fresh link token, then call `decide_link` with `decision: "confirm"` (or `"retire"` if the relation is obsolete). Omit `note` on normal confirms to keep the existing durable contract note; pass `note` only if the contract itself changed or when retiring.
 3. Re-run `check_drift` until `drifted: false`.
 
-> **Review transparency:** Always include a concise `note` when calling `create_link` or `decide_link`. Humans review your code, docs, and `.kankei/links.json` diff together in the Git PR.
+> **Durable notes:** When calling `create_link`, write a concise contract statement in `note` (what invariant must stay aligned between the two spans). On `decide_link`, omit `note` unless the contract itself changed or you are retiring the link—avoid overwriting the contract with one-off PR change logs.
 
 ## 3. Bootstrapping Links in a New Repository
 
@@ -49,6 +49,6 @@ kankei init
 kankei check --strict
 kankei review
 kankei accept <ANCHOR_ID> <TOKEN> 1
-kankei confirm <LINK_ID> <TOKEN> --by agent --note "Updated guide.md for new shipping rule"
-kankei link "docs/spec.md::unique quote" explains "src/pricing.py::amount" --owner agent --note "Links payment rule to implementation"
+kankei confirm <LINK_ID> <TOKEN> --by agent
+kankei link "docs/spec.md::unique quote" explains "src/pricing.py::amount" --owner agent --note "Payment rule wording must match amount() calculation"
 ```

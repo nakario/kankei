@@ -99,7 +99,7 @@ kankei check --format markdown
 リンク先が編集された場合、Kankei は次の 2 ステップで安全に解消します。
 
 1. **新しい位置を確定する（`accept`）**: 編集された文章やシンボルが現在のファイルのどこにあるかを確認・確定します。
-2. **関係の継続または終了を判断する（`confirm` / `retire`）**: コードと仕様書の内容が今も一致しているか確認し、PR レビュアー向けの理由を `--note` に残します。
+2. **関係の継続または終了を判断する（`confirm` / `retire`）**: コードと仕様書の内容が今も一致しているか確認して承認します（通常の `confirm` では `--note` を省略して既存の契約メモを維持し、契約自体が変わった場合や `retire` 時のみ更新します）。
 
 ```sh
 # ステップ 1: 要確認一覧を表示し、移動・編集されたアンカーの候補 1 を承認
@@ -108,7 +108,7 @@ kankei accept <ANCHOR_ID> <ANCHOR_TOKEN> 1
 
 # ステップ 2: 位置確定後の最新トークンを再取得し、リンクを承認（または retire で終了）
 kankei review
-kankei confirm <LINK_ID> <NEW_LINK_TOKEN> --note "送料別の仕様に合わせて billing.md を更新済み"
+kankei confirm <LINK_ID> <NEW_LINK_TOKEN>
 ```
 
 リンク作成やレビュー操作の結果は、`.kankei/links.json` とローカルキャッシュの両方へ自動で反映されます。
@@ -194,7 +194,7 @@ kankei uninstall
 | `remove_link` | 永続リンクを削除 |
 | `list_reviews` | 要確認アンカー・移動候補・リンク・最新トークンを一覧取得 |
 | `accept_anchor` | 移動候補の承認または新しい範囲への再紐付け |
-| `decide_link` | PR レビュー用の `note` 付きでリンクを `confirm` または `retire` |
+| `decide_link` | リンクを `confirm` または `retire`（`note` 省略時は既存の契約メモを維持） |
 | `sync_links` | 自動追従した永続リンクを `.kankei/links.json` へ反映 |
 
 ---
@@ -244,7 +244,7 @@ Kankei は「Git 管理する永続リンク正本」と「ローカル専用キ
 
 | 層 | パス | Git 管理 | 内容 |
 | --- | --- | --- | --- |
-| リンク正本 | `.kankei/links.json`（必要に応じて `.kankei/links/*.json` と `.kankei/.gitignore`） | **コミットする** | 永続リンク（`human` / `agent` / `lsp`）、アンカー情報、レビュー用 `note`、整形済みソート JSON |
+| リンク正本 | `.kankei/links.json`（必要に応じて `.kankei/links/*.json` と `.kankei/.gitignore`） | **コミットする** | 永続リンク（`human` / `agent` / `lsp`）、アンカー情報、契約メモ（`note`）、整形済みソート JSON |
 | ローカルキャッシュ | `.kankei/cache/`（`index.json`、`parse-cache.json`、ロックファイル） | **自動除外**（`.kankei/.gitignore`） | Tree-sitter で自動抽出したシンボル・呼び出し・Markdown リンク・HTTP ルート・差分解析キャッシュ |
 
 大規模なモノレポでは、CLI や MCP の `create_link` に `--shard <name>` を指定することでドメインごとに `.kankei/links/<name>.json` へ分割でき、チーム間のマージ競合を防げます。Kankei は `.kankei/links.json` と `.kankei/links/*.json` をすべて自動で読み込みます。

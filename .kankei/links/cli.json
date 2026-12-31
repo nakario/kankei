@@ -9,15 +9,15 @@
     },
     {
       "path": "README.ja.md",
-      "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
+      "revision": "sha256:acc7f629cbf48ced447532857e585be1022745647e67909e934e59a8c3d4237e",
       "format": "markdown",
-      "size": 18490
+      "size": 18556
     },
     {
       "path": "README.md",
-      "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
+      "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
       "format": "markdown",
-      "size": 15252
+      "size": 15304
     },
     {
       "path": "SECURITY.md",
@@ -51,9 +51,9 @@
     },
     {
       "path": "docs/spec.md",
-      "revision": "sha256:4290dc111631f3baf8d6899a7b2a3dc67d6dbe66706864b78c387b6a7133be3b",
+      "revision": "sha256:2304e59380463dd37b657224b0f0099fe2f7cf0a6997da4e30f9925a444d5776",
       "format": "markdown",
-      "size": 13757
+      "size": 13893
     },
     {
       "path": "docs/verification.md",
@@ -99,9 +99,9 @@
     },
     {
       "path": "plugin/skills/kankei/SKILL.md",
-      "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
+      "revision": "sha256:110b11dcc3f9c900cf14aabab907dd1891e82e0b954b3f28325258c40f9a5c67",
       "format": "markdown",
-      "size": 3521
+      "size": 3698
     },
     {
       "path": "skills/kankei-bootstrap/SKILL.md",
@@ -111,9 +111,9 @@
     },
     {
       "path": "skills/kankei/SKILL.md",
-      "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
+      "revision": "sha256:110b11dcc3f9c900cf14aabab907dd1891e82e0b954b3f28325258c40f9a5c67",
       "format": "markdown",
-      "size": 3521
+      "size": 3698
     },
     {
       "path": "src/cli.ts",
@@ -194,7 +194,7 @@
       "label": "kankei init",
       "binding": {
         "kind": "text",
-        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
+        "revision": "sha256:acc7f629cbf48ced447532857e585be1022745647e67909e934e59a8c3d4237e",
         "start": 4312,
         "end": 4323,
         "exact": "kankei init",
@@ -210,7 +210,7 @@
       "label": "kankei link",
       "binding": {
         "kind": "text",
-        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
+        "revision": "sha256:acc7f629cbf48ced447532857e585be1022745647e67909e934e59a8c3d4237e",
         "start": 4823,
         "end": 4834,
         "exact": "kankei link",
@@ -226,7 +226,7 @@
       "label": "kankei links",
       "binding": {
         "kind": "text",
-        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
+        "revision": "sha256:acc7f629cbf48ced447532857e585be1022745647e67909e934e59a8c3d4237e",
         "start": 5957,
         "end": 5969,
         "exact": "kankei links",
@@ -242,7 +242,7 @@
       "label": "kankei check",
       "binding": {
         "kind": "text",
-        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
+        "revision": "sha256:acc7f629cbf48ced447532857e585be1022745647e67909e934e59a8c3d4237e",
         "start": 6098,
         "end": 6110,
         "exact": "kankei check",
@@ -258,9 +258,9 @@
       "label": "kankei review",
       "binding": {
         "kind": "text",
-        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
-        "start": 7045,
-        "end": 7058,
+        "revision": "sha256:acc7f629cbf48ced447532857e585be1022745647e67909e934e59a8c3d4237e",
+        "start": 7162,
+        "end": 7175,
         "exact": "kankei review",
         "prefix": "プ 1: 要確認一覧を表示し、移動・編集されたアンカーの候補 1 を承認\n",
         "suffix": "\nkankei accept <ANCHOR_ID> <ANCHOR_TOKEN> 1\n\n# ステップ 2: 位置確定後の最新トーク"
@@ -274,9 +274,9 @@
       "label": "kankei accept",
       "binding": {
         "kind": "text",
-        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
-        "start": 7059,
-        "end": 7072,
+        "revision": "sha256:acc7f629cbf48ced447532857e585be1022745647e67909e934e59a8c3d4237e",
+        "start": 7176,
+        "end": 7189,
         "exact": "kankei accept",
         "prefix": "認一覧を表示し、移動・編集されたアンカーの候補 1 を承認\nkankei review\n",
         "suffix": " <ANCHOR_ID> <ANCHOR_TOKEN> 1\n\n# ステップ 2: 位置確定後の最新トークンを再取"
@@ -290,12 +290,12 @@
       "label": "kankei confirm",
       "binding": {
         "kind": "text",
-        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
-        "start": 7240,
-        "end": 7254,
+        "revision": "sha256:acc7f629cbf48ced447532857e585be1022745647e67909e934e59a8c3d4237e",
+        "start": 7357,
+        "end": 7371,
         "exact": "kankei confirm",
         "prefix": "トークンを再取得し、リンクを承認（または retire で終了）\nkankei review\n",
-        "suffix": " <LINK_ID> <NEW_LINK_TOKEN> --note \"送料別の仕様に合わせて billing.md を更新済み"
+        "suffix": " <LINK_ID> <NEW_LINK_TOKEN>\n```\n\nリンク作成やレビュー操作の結果は、`.kankei/lin"
       },
       "status": "resolved"
     },
@@ -306,9 +306,9 @@
       "label": "dist/cli.cjs index",
       "binding": {
         "kind": "text",
-        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
-        "start": 7735,
-        "end": 7753,
+        "revision": "sha256:acc7f629cbf48ced447532857e585be1022745647e67909e934e59a8c3d4237e",
+        "start": 7782,
+        "end": 7800,
         "exact": "dist/cli.cjs index",
         "prefix": "梱のサンプルワークスペースを試せます。\n\n```sh\nnpm ci && npm run build\nnode ",
         "suffix": " --root examples/shop\nnode dist/cli.cjs import examples/shop/shop.kankei --root examples/shop\nno"
@@ -322,9 +322,9 @@
       "label": "dist/cli.cjs import",
       "binding": {
         "kind": "text",
-        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
-        "start": 7780,
-        "end": 7799,
+        "revision": "sha256:acc7f629cbf48ced447532857e585be1022745647e67909e934e59a8c3d4237e",
+        "start": 7827,
+        "end": 7846,
         "exact": "dist/cli.cjs import",
         "prefix": "せます。\n\n```sh\nnpm ci && npm run build\nnode dist/cli.cjs index --root examples/shop\nnode ",
         "suffix": " examples/shop/shop.kankei --root examples/shop\nnode dist/cli.cjs links 'pricing.py::amount' --i"
@@ -338,9 +338,9 @@
       "label": "kankei install",
       "binding": {
         "kind": "text",
-        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
-        "start": 8472,
-        "end": 8486,
+        "revision": "sha256:acc7f629cbf48ced447532857e585be1022745647e67909e934e59a8c3d4237e",
+        "start": 8519,
+        "end": 8533,
         "exact": "kankei install",
         "prefix": "ェント用スキル・自動ドリフト検査フックを一括設定できます。\n\n```sh\n",
         "suffix": "\n```\n\n対応対象: **Claude Code**（`claude`）、**Codex CLI**（`codex`）、**Cursor**（`c"
@@ -354,9 +354,9 @@
       "label": "kankei doctor",
       "binding": {
         "kind": "text",
-        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
-        "start": 10483,
-        "end": 10496,
+        "revision": "sha256:acc7f629cbf48ced447532857e585be1022745647e67909e934e59a8c3d4237e",
+        "start": 10530,
+        "end": 10543,
         "exact": "kankei doctor",
         "prefix": "クスペースの健全性・エージェント設定・未リンクの docs/tests を診断\n",
         "suffix": "\n\n# Kankei の設定のみを安全に削除（他の MCP サーバーやフックは保持）\nk"
@@ -370,9 +370,9 @@
       "label": "kankei uninstall",
       "binding": {
         "kind": "text",
-        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
-        "start": 10591,
-        "end": 10607,
+        "revision": "sha256:acc7f629cbf48ced447532857e585be1022745647e67909e934e59a8c3d4237e",
+        "start": 10638,
+        "end": 10654,
         "exact": "kankei uninstall",
         "prefix": "r\n\n# Kankei の設定のみを安全に削除（他の MCP サーバーやフックは保持）\n",
         "suffix": "\n```\n\nエージェント向けの運用スキルとして [skills/kankei/SKILL.md](skills/kankei"
@@ -386,9 +386,9 @@
       "label": "kankei mcp",
       "binding": {
         "kind": "text",
-        "revision": "sha256:7b9329a990ceb72ca20391136ce12b32fca2b7247c4702609d31d923a3093b56",
-        "start": 11103,
-        "end": 11113,
+        "revision": "sha256:acc7f629cbf48ced447532857e585be1022745647e67909e934e59a8c3d4237e",
+        "start": 11150,
+        "end": 11160,
         "exact": "kankei mcp",
         "prefix": "バーを設定する場合\n\n任意の MCP クライアントから標準入出力サーバー `",
         "suffix": "` を利用できます。\n\n```json\n{\n  \"mcpServers\": {\n    \"kankei\": {\n      \"command\": \"npx\",\n"
@@ -402,7 +402,7 @@
       "label": "kankei init",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
         "start": 3303,
         "end": 3314,
         "exact": "kankei init",
@@ -418,7 +418,7 @@
       "label": "kankei discover",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
         "start": 3647,
         "end": 3662,
         "exact": "kankei discover",
@@ -434,7 +434,7 @@
       "label": "kankei link",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
         "start": 3796,
         "end": 3807,
         "exact": "kankei link",
@@ -450,7 +450,7 @@
       "label": "kankei links",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
         "start": 4641,
         "end": 4653,
         "exact": "kankei links",
@@ -466,7 +466,7 @@
       "label": "kankei check",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
         "start": 4774,
         "end": 4786,
         "exact": "kankei check",
@@ -482,11 +482,11 @@
       "label": "kankei review",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
-        "start": 5520,
-        "end": 5533,
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
+        "start": 5600,
+        "end": 5613,
         "exact": "kankei review",
-        "prefix": "wers.\n\n```sh\n# Step 1: list pending items, then accept candidate #1 for the moved/edited anchor\n",
+        "prefix": "ing).\n\n```sh\n# Step 1: list pending items, then accept candidate #1 for the moved/edited anchor\n",
         "suffix": "\nkankei accept <ANCHOR_ID> <ANCHOR_TOKEN> 1\n\n# Step 2: reload review for the fresh link token, t"
       },
       "status": "resolved"
@@ -498,9 +498,9 @@
       "label": "kankei accept",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
-        "start": 5534,
-        "end": 5547,
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
+        "start": 5614,
+        "end": 5627,
         "exact": "kankei accept",
         "prefix": " Step 1: list pending items, then accept candidate #1 for the moved/edited anchor\nkankei review\n",
         "suffix": " <ANCHOR_ID> <ANCHOR_TOKEN> 1\n\n# Step 2: reload review for the fresh link token, then confirm (o"
@@ -514,12 +514,12 @@
       "label": "kankei confirm",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
-        "start": 5680,
-        "end": 5694,
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
+        "start": 5760,
+        "end": 5774,
         "exact": "kankei confirm",
         "prefix": " 2: reload review for the fresh link token, then confirm (or retire) the relation\nkankei review\n",
-        "suffix": " <LINK_ID> <NEW_LINK_TOKEN> --note \"Updated billing.md for separate shipping fee\"\n```\n\nEvery lin"
+        "suffix": " <LINK_ID> <NEW_LINK_TOKEN>\n```\n\nEvery link or review command automatically updates both `.kanke"
       },
       "status": "resolved"
     },
@@ -530,9 +530,9 @@
       "label": "dist/cli.cjs index",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
-        "start": 6059,
-        "end": 6077,
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
+        "start": 6085,
+        "end": 6103,
         "exact": "dist/cli.cjs index",
         "prefix": "initializing your own repo? Try the bundled shop workspace:\n\n```sh\nnpm ci && npm run build\nnode ",
         "suffix": " --root examples/shop\nnode dist/cli.cjs import examples/shop/shop.kankei --root examples/shop\nno"
@@ -546,9 +546,9 @@
       "label": "dist/cli.cjs import",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
-        "start": 6104,
-        "end": 6123,
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
+        "start": 6130,
+        "end": 6149,
         "exact": "dist/cli.cjs import",
         "prefix": "hop workspace:\n\n```sh\nnpm ci && npm run build\nnode dist/cli.cjs index --root examples/shop\nnode ",
         "suffix": " examples/shop/shop.kankei --root examples/shop\nnode dist/cli.cjs links 'pricing.py::amount' --i"
@@ -562,9 +562,9 @@
       "label": "kankei install",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
-        "start": 6642,
-        "end": 6656,
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
+        "start": 6668,
+        "end": 6682,
         "exact": "kankei install",
         "prefix": " skills, and automatic drift-check hooks into all detected coding agents in one command:\n\n```sh\n",
         "suffix": "\n```\n\nSupported targets: **Claude Code** (`claude`), **Codex CLI** (`codex`), **Cursor** (`curso"
@@ -578,9 +578,9 @@
       "label": "kankei hook",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
-        "start": 6965,
-        "end": 6976,
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
+        "start": 6991,
+        "end": 7002,
         "exact": "kankei hook",
         "prefix": "ook` / `--target git`).\n\n- **Automatic end-of-turn drift check (default `--hook stop`)**: Runs `",
         "suffix": "` when an agent finishes a turn. In repositories without `.kankei/links.json`, it exits silently"
@@ -594,9 +594,9 @@
       "label": "kankei doctor",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
-        "start": 8244,
-        "end": 8257,
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
+        "start": 8270,
+        "end": 8283,
         "exact": "kankei doctor",
         "prefix": "de links\nkankei discover\n\n# Diagnose workspace linkbase, agent configs, and unlinked docs/tests\n",
         "suffix": "\n\n# Cleanly remove only Kankei's entries (preserves other MCP servers & hooks)\nkankei uninstall\n"
@@ -610,9 +610,9 @@
       "label": "kankei uninstall",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
-        "start": 8336,
-        "end": 8352,
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
+        "start": 8362,
+        "end": 8378,
         "exact": "kankei uninstall",
         "prefix": "sts\nkankei doctor\n\n# Cleanly remove only Kankei's entries (preserves other MCP servers & hooks)\n",
         "suffix": "\n```\n\nKankei ships two agent skills — [skills/kankei/SKILL.md](skills/kankei/SKILL.md) (daily "
@@ -626,9 +626,9 @@
       "label": "kankei mcp",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
-        "start": 8715,
-        "end": 8725,
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
+        "start": 8741,
+        "end": 8751,
         "exact": "kankei mcp",
         "prefix": "ifests under `plugin/`.\n\n### Manual MCP Configuration\n\nIf you prefer configuring MCP manually, `",
         "suffix": "` runs a standard stdio MCP server compatible with any MCP client:\n\n```json\n{\n  \"mcpServers\": {\n"
@@ -642,9 +642,9 @@
       "label": "kankei lsp",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
-        "start": 11028,
-        "end": 11038,
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
+        "start": 11078,
+        "end": 11088,
         "exact": "kankei lsp",
         "prefix": "ynced with `.kankei/links.json`.\n- **Additional tools & protocols**:\n  - Read-only LSP server (`",
         "suffix": "`) and external LSP reference capture (`kankei capture`) — see [docs/lsp.md](docs/lsp.md)\n  - "
@@ -658,9 +658,9 @@
       "label": "kankei capture",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
-        "start": 11078,
-        "end": 11092,
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
+        "start": 11128,
+        "end": 11142,
         "exact": "kankei capture",
         "prefix": "ols & protocols**:\n  - Read-only LSP server (`kankei lsp`) and external LSP reference capture (`",
         "suffix": "`) — see [docs/lsp.md](docs/lsp.md)\n  - Local JSON-RPC 2.0 server (`kankei serve`) — see [do"
@@ -674,9 +674,9 @@
       "label": "kankei serve",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
-        "start": 11162,
-        "end": 11174,
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
+        "start": 11212,
+        "end": 11224,
         "exact": "kankei serve",
         "prefix": "e capture (`kankei capture`) — see [docs/lsp.md](docs/lsp.md)\n  - Local JSON-RPC 2.0 server (`",
         "suffix": "`) — see [docs/protocol.md](docs/protocol.md)\n  - Independent Python stdlib SQLite projector "
@@ -690,9 +690,9 @@
       "label": "kankei suggest",
       "binding": {
         "kind": "text",
-        "revision": "sha256:58e0e22c08a45aba18bbf29451b1dbbedf2eb915d77d4f1905e9959683299a99",
-        "start": 11377,
-        "end": 11391,
+        "revision": "sha256:3a75d9f26298d14badae55d802362e4d1ceaaf6f7e4f48b974a3e38e2d31a890",
+        "start": 11427,
+        "end": 11441,
         "exact": "kankei suggest",
         "prefix": "ls/kankei_sqlite.py](tools/kankei_sqlite.py)\n  - Optional local Ollama relocation suggestions (`",
         "suffix": "`) — see [docs/adapters.md](docs/adapters.md)\n\n---\n\n## What Kankei Stores in Your Repository\n\n"
@@ -1122,7 +1122,7 @@
       "label": "kankei export",
       "binding": {
         "kind": "text",
-        "revision": "sha256:4290dc111631f3baf8d6899a7b2a3dc67d6dbe66706864b78c387b6a7133be3b",
+        "revision": "sha256:2304e59380463dd37b657224b0f0099fe2f7cf0a6997da4e30f9925a444d5776",
         "start": 1835,
         "end": 1848,
         "exact": "kankei export",
@@ -1378,9 +1378,9 @@
       "label": "kankei init",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
-        "start": 3206,
-        "end": 3217,
+        "revision": "sha256:110b11dcc3f9c900cf14aabab907dd1891e82e0b954b3f28325258c40f9a5c67",
+        "start": 3415,
+        "end": 3426,
         "exact": "kankei init",
         "prefix": "tly drift. Avoid linking trivial boilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\n",
         "suffix": "\nkankei check --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID"
@@ -1394,9 +1394,9 @@
       "label": "kankei check",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
-        "start": 3218,
-        "end": 3230,
+        "revision": "sha256:110b11dcc3f9c900cf14aabab907dd1891e82e0b954b3f28325258c40f9a5c67",
+        "start": 3427,
+        "end": 3439,
         "exact": "kankei check",
         "prefix": "void linking trivial boilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\n",
         "suffix": " --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --b"
@@ -1410,12 +1410,12 @@
       "label": "kankei review",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
-        "start": 3240,
-        "end": 3253,
+        "revision": "sha256:110b11dcc3f9c900cf14aabab907dd1891e82e0b954b3f28325258c40f9a5c67",
+        "start": 3449,
+        "end": 3462,
         "exact": "kankei review",
         "prefix": "oilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\n",
-        "suffix": "\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated"
+        "suffix": "\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent\nkankei link \"do"
       },
       "status": "resolved"
     },
@@ -1426,12 +1426,12 @@
       "label": "kankei accept",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
-        "start": 3254,
-        "end": 3267,
+        "revision": "sha256:110b11dcc3f9c900cf14aabab907dd1891e82e0b954b3f28325258c40f9a5c67",
+        "start": 3463,
+        "end": 3476,
         "exact": "kankei accept",
         "prefix": "# CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\nkankei review\n",
-        "suffix": " <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for "
+        "suffix": " <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent\nkankei link \"docs/spec.md::un"
       },
       "status": "resolved"
     },
@@ -1442,12 +1442,12 @@
       "label": "kankei confirm",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
-        "start": 3290,
-        "end": 3304,
+        "revision": "sha256:110b11dcc3f9c900cf14aabab907dd1891e82e0b954b3f28325258c40f9a5c67",
+        "start": 3499,
+        "end": 3513,
         "exact": "kankei confirm",
         "prefix": "ble)\n\n```sh\nkankei init\nkankei check --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\n",
-        "suffix": " <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for new shipping rule\"\nkankei link \"docs/"
+        "suffix": " <LINK_ID> <TOKEN> --by agent\nkankei link \"docs/spec.md::unique quote\" explains \"src/pricing.py:"
       },
       "status": "resolved"
     },
@@ -1458,12 +1458,12 @@
       "label": "kankei link",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
-        "start": 3382,
-        "end": 3393,
+        "revision": "sha256:110b11dcc3f9c900cf14aabab907dd1891e82e0b954b3f28325258c40f9a5c67",
+        "start": 3543,
+        "end": 3554,
         "exact": "kankei link",
-        "prefix": "> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for new shipping rule\"\n",
-        "suffix": " \"docs/spec.md::unique quote\" explains \"src/pricing.py::amount\" --owner agent --note \"Links paym"
+        "prefix": "t\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent\n",
+        "suffix": " \"docs/spec.md::unique quote\" explains \"src/pricing.py::amount\" --owner agent --note \"Payment ru"
       },
       "status": "resolved"
     },
@@ -1538,9 +1538,9 @@
       "label": "kankei init",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
-        "start": 3206,
-        "end": 3217,
+        "revision": "sha256:110b11dcc3f9c900cf14aabab907dd1891e82e0b954b3f28325258c40f9a5c67",
+        "start": 3415,
+        "end": 3426,
         "exact": "kankei init",
         "prefix": "tly drift. Avoid linking trivial boilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\n",
         "suffix": "\nkankei check --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID"
@@ -1554,9 +1554,9 @@
       "label": "kankei check",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
-        "start": 3218,
-        "end": 3230,
+        "revision": "sha256:110b11dcc3f9c900cf14aabab907dd1891e82e0b954b3f28325258c40f9a5c67",
+        "start": 3427,
+        "end": 3439,
         "exact": "kankei check",
         "prefix": "void linking trivial boilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\n",
         "suffix": " --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --b"
@@ -1570,12 +1570,12 @@
       "label": "kankei review",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
-        "start": 3240,
-        "end": 3253,
+        "revision": "sha256:110b11dcc3f9c900cf14aabab907dd1891e82e0b954b3f28325258c40f9a5c67",
+        "start": 3449,
+        "end": 3462,
         "exact": "kankei review",
         "prefix": "oilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\n",
-        "suffix": "\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated"
+        "suffix": "\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent\nkankei link \"do"
       },
       "status": "resolved"
     },
@@ -1586,12 +1586,12 @@
       "label": "kankei accept",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
-        "start": 3254,
-        "end": 3267,
+        "revision": "sha256:110b11dcc3f9c900cf14aabab907dd1891e82e0b954b3f28325258c40f9a5c67",
+        "start": 3463,
+        "end": 3476,
         "exact": "kankei accept",
         "prefix": "# CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\nkankei review\n",
-        "suffix": " <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for "
+        "suffix": " <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent\nkankei link \"docs/spec.md::un"
       },
       "status": "resolved"
     },
@@ -1602,12 +1602,12 @@
       "label": "kankei confirm",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
-        "start": 3290,
-        "end": 3304,
+        "revision": "sha256:110b11dcc3f9c900cf14aabab907dd1891e82e0b954b3f28325258c40f9a5c67",
+        "start": 3499,
+        "end": 3513,
         "exact": "kankei confirm",
         "prefix": "ble)\n\n```sh\nkankei init\nkankei check --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\n",
-        "suffix": " <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for new shipping rule\"\nkankei link \"docs/"
+        "suffix": " <LINK_ID> <TOKEN> --by agent\nkankei link \"docs/spec.md::unique quote\" explains \"src/pricing.py:"
       },
       "status": "resolved"
     },
@@ -1618,12 +1618,12 @@
       "label": "kankei link",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c958fadbd96d2f1237e1f37ee8abe3e12747b6f425a4be1964cfa421e0d05fed",
-        "start": 3382,
-        "end": 3393,
+        "revision": "sha256:110b11dcc3f9c900cf14aabab907dd1891e82e0b954b3f28325258c40f9a5c67",
+        "start": 3543,
+        "end": 3554,
         "exact": "kankei link",
-        "prefix": "> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for new shipping rule\"\n",
-        "suffix": " \"docs/spec.md::unique quote\" explains \"src/pricing.py::amount\" --owner agent --note \"Links paym"
+        "prefix": "t\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent\n",
+        "suffix": " \"docs/spec.md::unique quote\" explains \"src/pricing.py::amount\" --owner agent --note \"Payment ru"
       },
       "status": "resolved"
     },
@@ -2167,7 +2167,8 @@
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "README quick start documents `kankei confirm` subcommand"
+      "note": "README quick start documents `kankei confirm` subcommand",
+      "reviewedBy": "agent"
     },
     {
       "id": "l_4258bbc5-4fb2-476b-a400-ce51b2da5dd9",
@@ -2708,7 +2709,8 @@
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "Plugin Kankei skill CLI fallback documents `kankei confirm` subcommand"
+      "note": "Plugin Kankei skill CLI fallback documents `kankei confirm` subcommand",
+      "reviewedBy": "agent"
     },
     {
       "id": "l_6a30dd09-e108-4d50-bd51-1ac9e97b521e",
@@ -2735,7 +2737,8 @@
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "Plugin Kankei skill CLI fallback documents `kankei link` subcommand"
+      "note": "Plugin Kankei skill CLI fallback documents `kankei link` subcommand",
+      "reviewedBy": "agent"
     },
     {
       "id": "l_053972b9-2f90-41f4-b7d4-f4a68a5160e0",
@@ -2783,7 +2786,8 @@
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "Kankei skill CLI fallback documents `kankei link` subcommand"
+      "note": "Kankei skill CLI fallback documents `kankei link` subcommand",
+      "reviewedBy": "agent"
     },
     {
       "id": "l_193cf8d8-d2b9-4c45-b162-b8a1aaa01213",
@@ -2792,7 +2796,8 @@
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "Kankei skill CLI fallback documents `kankei confirm` subcommand"
+      "note": "Kankei skill CLI fallback documents `kankei confirm` subcommand",
+      "reviewedBy": "agent"
     },
     {
       "id": "l_473223f4-0064-4829-9696-54f593a41778",

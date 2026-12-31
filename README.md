@@ -99,7 +99,7 @@ kankei check --format markdown
 When a linked span changes, Kankei walks you through two short steps so location updates never silently approve semantic changes:
 
 1. **Confirm the new location** (`accept`) — verify where the edited text or symbol now lives.
-2. **Confirm or retire the relation** (`confirm` / `retire`) — verify that the linked code, spec, or test still agrees, and attach a `--note` explaining the change for PR reviewers.
+2. **Confirm or retire the relation** (`confirm` / `retire`) — verify that the linked code, spec, or test still agrees (omit `--note` on normal confirms to preserve the existing contract note; pass `--note` only if the contract itself changed or when retiring).
 
 ```sh
 # Step 1: list pending items, then accept candidate #1 for the moved/edited anchor
@@ -108,7 +108,7 @@ kankei accept <ANCHOR_ID> <ANCHOR_TOKEN> 1
 
 # Step 2: reload review for the fresh link token, then confirm (or retire) the relation
 kankei review
-kankei confirm <LINK_ID> <NEW_LINK_TOKEN> --note "Updated billing.md for separate shipping fee"
+kankei confirm <LINK_ID> <NEW_LINK_TOKEN>
 ```
 
 Every link or review command automatically updates both `.kankei/links.json` and the local cache.
@@ -194,7 +194,7 @@ If you prefer configuring MCP manually, `kankei mcp` runs a standard stdio MCP s
 | `remove_link` | Delete a durable link |
 | `list_reviews` | List pending anchors, relocation candidates, relations, and fresh tokens |
 | `accept_anchor` | Accept a relocation candidate or rebind to a new span |
-| `decide_link` | `confirm` or `retire` a relation with a PR-reviewable `note` |
+| `decide_link` | `confirm` or `retire` a relation (preserves existing contract `note` unless updated) |
 | `sync_links` | Flush cleanly relocated durable links to `.kankei/links.json` |
 
 ---
@@ -244,7 +244,7 @@ Kankei separates durable links (committed to Git) from local index caches (autom
 
 | Layer | Path | Git | Contents |
 | --- | --- | --- | --- |
-| Canonical linkbase | `.kankei/links.json` (plus optional `.kankei/links/*.json` and `.kankei/.gitignore`) | **Committed** | Durable links (`human`, `agent`, `lsp`), pinned anchors, review notes, sorted pretty JSON |
+| Canonical linkbase | `.kankei/links.json` (plus optional `.kankei/links/*.json` and `.kankei/.gitignore`) | **Committed** | Durable links (`human`, `agent`, `lsp`), pinned anchors, contract notes, sorted pretty JSON |
 | Local cache | `.kankei/cache/` (`index.json`, `parse-cache.json`, lockfile) | **Gitignored** (via `.kankei/.gitignore`) | Auto-extracted Tree-sitter symbols, calls, Markdown links, HTTP routes, incremental parse cache |
 
 For large monorepos, pass `--shard <name>` (via CLI or MCP `create_link`) to store domain links in `.kankei/links/<name>.json` and avoid cross-team merge conflicts. Kankei automatically loads and reconciles `.kankei/links.json` alongside all `.kankei/links/*.json` files.

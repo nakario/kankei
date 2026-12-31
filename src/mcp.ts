@@ -137,7 +137,8 @@ export const MCP_TOOLS = [
         },
         note: {
           type: 'string',
-          description: 'Human-readable rationale shown in Git PR diffs.',
+          description:
+            'Durable contract statement describing what must stay aligned between source and target (shown to humans and agents in reviews, hooks, and UI).',
         },
         evidence: { type: 'string', description: 'Optional technical provenance or evidence.' },
         reviewedBy: { type: 'string', description: 'Optional reviewer identifier (e.g. agent or username).' },
@@ -198,7 +199,7 @@ export const MCP_TOOLS = [
   {
     name: 'decide_link',
     description:
-      'Confirm or retire a pending relation after verifying both endpoints, recording an optional review note in .kankei/links.json for PR diff review.',
+      'Confirm or retire a pending relation after verifying both endpoints. Omit note on normal confirm to preserve the existing durable contract note; pass note only if the contract itself changed or when retiring.',
     inputSchema: {
       type: 'object',
       required: ['id', 'token', 'decision'],
@@ -206,7 +207,11 @@ export const MCP_TOOLS = [
         id: { type: 'string', description: 'Link ID from list_reviews.' },
         token: { type: 'string', description: 'Review token from list_reviews (reload after accept_anchor).' },
         decision: { type: 'string', enum: ['confirm', 'retire'] },
-        note: { type: 'string', description: 'Why this relation was confirmed or retired (visible in Git PR diff).' },
+        note: {
+          type: 'string',
+          description:
+            'Optional replacement contract note. Omit on normal confirm to keep the existing note; pass only when the contract changed or when retiring.',
+        },
         reviewedBy: { type: 'string', description: 'Reviewer identifier (default agent).' },
       },
       additionalProperties: false,

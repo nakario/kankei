@@ -501,9 +501,9 @@ export function activate(context: v.ExtensionContext) {
       )
       if (decision) {
         const noteInput = await v.window.showInputBox({
-          title: tr('レビューのメモ（任意）', 'Review note (optional)'),
+          title: tr('リンクの契約メモ（任意）', 'Link contract note (optional)'),
           value: link.note ?? '',
-          placeHolder: tr('変更理由を記録（空欄で元のメモを維持）', 'Record why this link was confirmed or retired (blank keeps existing)'),
+          placeHolder: tr('契約が変わった場合や終了時のみ更新（そのまま/空欄で維持）', 'Update only if the contract changed or when retiring (leave as-is to keep)'),
           ignoreFocusOut: true,
         })
         if (noteInput === undefined) return
