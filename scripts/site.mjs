@@ -241,7 +241,7 @@ for (const [page, name] of pages) {
       SPEC_LABEL: 'Spec',
       LANG_SWITCH:
         '<div class="langSwitch" role="group" aria-label="Language"><a href="index.html" lang="en" aria-current="page">EN</a><a href="ja/guide.html" lang="ja">日本語</a></div>',
-      DOWNLOAD_LABEL: 'Download Bundle',
+      INSTALL_LABEL: 'Install via npm',
       SIDEBAR_OVERLINE: 'KANKEI DOCS',
       NAV_ARIA: 'Reference',
       NAV: nav,
@@ -285,7 +285,7 @@ fs.writeFileSync(
     SPEC_LABEL: '仕様',
     LANG_SWITCH:
       '<div class="langSwitch" role="group" aria-label="言語切替"><a href="../index.html" lang="en">EN</a><a href="guide.html" lang="ja" aria-current="page">日本語</a></div>',
-    DOWNLOAD_LABEL: 'ダウンロード',
+    INSTALL_LABEL: 'npm で導入',
     SIDEBAR_OVERLINE: 'KANKEI ドキュメント',
     NAV_ARIA: 'リファレンス',
     NAV: jaNav,

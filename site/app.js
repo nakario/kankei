@@ -161,8 +161,8 @@ const copy = {
         'The one-off checklist.txt link was retired in .kankei/links.json while pricing.py, guide.md, and checkout.png stay fully in sync.',
       ],
     }),
-    copied: 'Copied to clipboard.',
-    copyFallback: 'Press Ctrl/Cmd+C to copy the selected commands.',
+    copied: 'Copied',
+    copyFailed: 'Copy failed',
   },
   ja: {
     screenshotAlt: '合計欄の矩形領域がハイライトされたチェックアウト確認画面のスクリーンショット。',
@@ -1104,16 +1104,63 @@ $$('[data-tool]').forEach((btn) =>
     $$('[data-tool]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)))
   }),
 )
-$('#copyBtn').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText($('#commands').textContent)
-    $('#copyStatus').textContent = copy.copied
-  } catch {
-    const r = document.createRange()
-    r.selectNodeContents($('#commands'))
-    window.getSelection().removeAllRanges()
-    window.getSelection().addRange(r)
-    $('#copyStatus').textContent = copy.copyFallback
+const copyTimers = new WeakMap()
+let lastCopyMessage = ''
+function reportCopy(button, ok) {
+  const tip = button.nextElementSibling
+  clearTimeout(copyTimers.get(button))
+  button.removeAttribute('data-copied')
+  button.removeAttribute('data-failed')
+  let message = ok ? copy.copied : copy.copyFailed
+  if (message === lastCopyMessage) message += '\u00A0'
+  lastCopyMessage = message
+  if (tip) tip.textContent = ''
+  void button.offsetWidth
+  button.setAttribute(ok ? 'data-copied' : 'data-failed', '')
+  const writeTip = () => {
+    if (tip) tip.textContent = message
   }
-})
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(writeTip)
+  else writeTip()
+  copyTimers.set(
+    button,
+    setTimeout(() => {
+      button.removeAttribute('data-copied')
+      button.removeAttribute('data-failed')
+      if (tip) tip.textContent = ''
+    }, 2000),
+  )
+}
+async function copyFromTarget(button, target) {
+  const text = (target.innerText || target.textContent || '').trim()
+  if (!text) return
+  try {
+    await navigator.clipboard.writeText(text)
+    reportCopy(button, true)
+  } catch {
+    try {
+      const r = document.createRange()
+      r.selectNodeContents(target)
+      window.getSelection().removeAllRanges()
+      window.getSelection().addRange(r)
+    } catch {}
+    reportCopy(button, false)
+  }
+}
+document.addEventListener(
+  'command',
+  (event) => {
+    if (event.command === '--copy') copyFromTarget(event.source, event.target)
+  },
+  true,
+)
+if (!('CommandEvent' in window)) {
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented) return
+    const btn = event.target.closest('button[command="--copy"]')
+    if (!btn) return
+    const target = document.getElementById(btn.getAttribute('commandfor'))
+    if (target) copyFromTarget(btn, target)
+  })
+}
 if (db) setScenario('fix')
