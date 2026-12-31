@@ -15,9 +15,9 @@
     },
     {
       "path": "docs/adapters.md",
-      "revision": "sha256:083d5a9dbb6aefe66cb0821455750aee4eebbc1b2971b82547e4397414973de3",
+      "revision": "sha256:e6ca6e943820616e500d1d652669f9c8b5807474ff58a41dba167c796ed794f8",
       "format": "markdown",
-      "size": 7293
+      "size": 7809
     },
     {
       "path": "docs/protocol.md",
@@ -51,15 +51,15 @@
     },
     {
       "path": "src/code.ts",
-      "revision": "sha256:002028b4ceed4e188daaa142b19c2daf04cc93ff2ff00732be992c873b239f8b",
+      "revision": "sha256:8aa4c2dad64109db157da79f9639a95457ef7328a5b51c80975dd35eb8a134fb",
       "format": "typescript",
-      "size": 18961
+      "size": 23109
     },
     {
       "path": "src/discover.ts",
-      "revision": "sha256:b0194055a8e6c285ca7de3e21df004ac9a97758c413de23cd8ea59e95c120a22",
+      "revision": "sha256:feba104655f8af374821fa3f37e4108ee7fc09ead87aa36d2da274f13343d1fc",
       "format": "typescript",
-      "size": 40035
+      "size": 49871
     },
     {
       "path": "src/doctor.ts",
@@ -69,9 +69,9 @@
     },
     {
       "path": "src/document.ts",
-      "revision": "sha256:6dc3e37c9357c9b61a876d4d1931f0812ae155144bb86ff3b10ef7012f29d4f1",
+      "revision": "sha256:b769cdbe40827e6ad9f177ee8358b7e3e637feb616f6d8a3351dfdc08ed0e769",
       "format": "typescript",
-      "size": 10645
+      "size": 10667
     },
     {
       "path": "src/hook.ts",
@@ -87,21 +87,21 @@
     },
     {
       "path": "src/linkbase.ts",
-      "revision": "sha256:ea9017d9d04dc9c3e963b25dd506c420081115ea82efc7396a781d5f647f2744",
+      "revision": "sha256:eaac4bb930d2b6d44ecb144343d1c9c240e0465b87531919ec119b7a2c424f49",
       "format": "typescript",
-      "size": 11163
+      "size": 11208
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:843aefaf81028fe82477d7450afd8e9f2ecccef2594e2ea591c5f803ff3189f8",
+      "revision": "sha256:a335bdd9366d75fd4fa7f5758bdf6d4d76b20d93400da8f89ca6e128f1f743fb",
       "format": "typescript",
-      "size": 17173
+      "size": 17156
     },
     {
       "path": "src/relocate.ts",
-      "revision": "sha256:8ecfa71ee7d50ccfa39cda19d43453a478feda67bc3929d92b147c829503674e",
+      "revision": "sha256:654db129ba45fd9bf5b1be67cbb4d5fcc2abc92243f66861ac594d15b8738bc9",
       "format": "typescript",
-      "size": 16787
+      "size": 17828
     },
     {
       "path": "src/rpc.ts",
@@ -111,15 +111,15 @@
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:d95743d227c8488e0eda5f9dae3cad5010dd08ec24449e944da4789aa2d3cc68",
+      "revision": "sha256:fa04e1be4f629536e031cb367a4410c3a95a1873489dc069c844d05eb80047e4",
       "format": "typescript",
-      "size": 14561
+      "size": 14658
     },
     {
       "path": "test/kankei.test.cjs",
-      "revision": "sha256:af9da4d02d6d2edee75a71ad9cbef5e1fa16a6f6e21969e2702115330e62e1a7",
+      "revision": "sha256:50f69a18f58aeb880456ebf76f5942bf95e714a01441198f642b5c82d55386e9",
       "format": "javascript",
-      "size": 63800
+      "size": 78670
     }
   ],
   "anchors": [
@@ -198,14 +198,14 @@
       "label": "Automatic Extraction Coverage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:083d5a9dbb6aefe66cb0821455750aee4eebbc1b2971b82547e4397414973de3",
+        "revision": "sha256:e6ca6e943820616e500d1d652669f9c8b5807474ff58a41dba167c796ed794f8",
         "start": 325,
         "end": 354,
         "exact": "Automatic Extraction Coverage",
         "prefix": "in `src/prose.ts`, and cross-file linking + incremental parse caching in `src/adapters.ts`.\n\n## ",
         "suffix": "\n\n| Format | Extracted Automatically | Limitations |\n| --- | --- | --- |\n| Python (`.py`, `.pyi`"
       },
-      "fingerprint": "sha256:7348bb182cab3362aee7a36a63695179a1872ad2ad2cdc58275d991cc1a560c4"
+      "fingerprint": "sha256:26152c0acc877b367f5d4c85d2c17959eebcf417171e6f8589b65419114bfdcc"
     },
     {
       "id": "a_c4400dd3-41e7-4328-9340-4e8cab4d3b2d",
@@ -351,14 +351,14 @@
       "label": "parseCode",
       "binding": {
         "kind": "text",
-        "revision": "sha256:002028b4ceed4e188daaa142b19c2daf04cc93ff2ff00732be992c873b239f8b",
-        "start": 14651,
-        "end": 14660,
+        "revision": "sha256:8aa4c2dad64109db157da79f9639a95457ef7328a5b51c80975dd35eb8a134fb",
+        "start": 17479,
+        "end": 17488,
         "exact": "parseCode",
-        "prefix": "         return true\n      }\n    }\n    p = p.parent\n  }\n  return false\n}\n\nexport async function ",
+        "prefix": "return replaced !== text ? replaced : undefined\n  }\n  return undefined\n}\n\nexport async function ",
         "suffix": "(f: Facts) {\n  const { text, info } = f.doc,\n    lang = info.format\n  if (!text) return\n  const "
       },
-      "fingerprint": "sha256:9ee51ba768849bca35594c9911c4ad01db4656c096cf4898eae59ef5f6ca2673"
+      "fingerprint": "sha256:7292c5c18390135aa61be35769279172c36d09b948a113da6b9160e1f76c9ab4"
     },
     {
       "id": "a_d7cdc13d-8c86-4a47-ace1-3f5af85e529e",
@@ -368,14 +368,14 @@
       "label": "discoverLinkCandidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b0194055a8e6c285ca7de3e21df004ac9a97758c413de23cd8ea59e95c120a22",
-        "start": 23392,
-        "end": 23414,
+        "revision": "sha256:feba104655f8af374821fa3f37e4108ee7fc09ead87aa36d2da274f13343d1fc",
+        "start": 30862,
+        "end": 30884,
         "exact": "discoverLinkCandidates",
         "prefix": "atch {\n        return undefined\n      }\n    }\n    return undefined\n  }\n}\n\nexport async function ",
         "suffix": "(\n  ws: Workspace,\n  options: DiscoverOptions = {},\n): Promise<DiscoverReport> {\n  const limit ="
       },
-      "fingerprint": "sha256:ab6bc2a63cb755f9b44256a39b068c94e2907c8d0435e65072b3cbf7284641ae"
+      "fingerprint": "sha256:8e154bc3d768fcc8228d252474bf5fd703b387d0d22d0e3fff5c83147f79c298"
     },
     {
       "id": "a_837de79d-1236-4c75-a3c7-80c08f24b7f9",
@@ -402,9 +402,9 @@
       "label": "Document",
       "binding": {
         "kind": "text",
-        "revision": "sha256:6dc3e37c9357c9b61a876d4d1931f0812ae155144bb86ff3b10ef7012f29d4f1",
-        "start": 6455,
-        "end": 6463,
+        "revision": "sha256:b769cdbe40827e6ad9f177ee8358b7e3e637feb616f6d8a3351dfdc08ed0e769",
+        "start": 6477,
+        "end": 6485,
         "exact": "Document",
         "prefix": " offsets are bytes in the original file. Tree-sitter JS and VS Code use UTF-16. */\nexport class ",
         "suffix": " {\n  readonly info: Resource\n  readonly text: string\n  readonly lines: number[] = [0]\n  private "
@@ -453,7 +453,7 @@
       "label": "canonicalize",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ea9017d9d04dc9c3e963b25dd506c420081115ea82efc7396a781d5f647f2744",
+        "revision": "sha256:eaac4bb930d2b6d44ecb144343d1c9c240e0465b87531919ec119b7a2c424f49",
         "start": 687,
         "end": 699,
         "exact": "canonicalize",
@@ -470,14 +470,14 @@
       "label": "initLinkbase",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ea9017d9d04dc9c3e963b25dd506c420081115ea82efc7396a781d5f647f2744",
+        "revision": "sha256:eaac4bb930d2b6d44ecb144343d1c9c240e0465b87531919ec119b7a2c424f49",
         "start": 9406,
         "end": 9418,
         "exact": "initLinkbase",
         "prefix": " const digest = linkbaseDigest(ws)\n  if (digest) writeSyncMarker(ws, digest)\n}\n\nexport function ",
         "suffix": "(ws: Workspace): { createdLinksFile: boolean; gitignoreUpdated: boolean } {\n  const cacheDir = w"
       },
-      "fingerprint": "sha256:1706a9f95aec5e6a649b20333e85f1df1684707538c1f8e7e2301fbf2f54c10f"
+      "fingerprint": "sha256:42d33b476eeb83a754eb562c450e8cd7c4495a8ba7459bb2bee1f508b8af7519"
     },
     {
       "id": "a_ab477660-fc3e-4bcc-a15e-2f1f6a833dbd",
@@ -487,11 +487,11 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:843aefaf81028fe82477d7450afd8e9f2ecccef2594e2ea591c5f803ff3189f8",
-        "start": 9163,
-        "end": 9174,
+        "revision": "sha256:a335bdd9366d75fd4fa7f5758bdf6d4d76b20d93400da8f89ca6e128f1f743fb",
+        "start": 9146,
+        "end": 9157,
         "exact": "callMcpTool",
-        "prefix": "> {\n  if (!ws.hasIndex()) return indexWorkspace(ws)\n  return ws.load()\n}\n\nexport async function ",
+        "prefix": "ndexed(ws: Workspace): Promise<Graph> {\n  return ensureSyncedIndex(ws)\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
       },
       "fingerprint": "sha256:c8f828e63299da621683f077232d25e7ad1b52e0602278d746e8198646d240f4"
@@ -504,9 +504,9 @@
       "label": "handleMcpMessage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:843aefaf81028fe82477d7450afd8e9f2ecccef2594e2ea591c5f803ff3189f8",
-        "start": 14543,
-        "end": 14559,
+        "revision": "sha256:a335bdd9366d75fd4fa7f5758bdf6d4d76b20d93400da8f89ca6e128f1f743fb",
+        "start": 14526,
+        "end": 14542,
         "exact": "handleMcpMessage",
         "prefix": "default:\n      fail('methodNotFound', 'Unknown MCP tool: ' + name)\n  }\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, line: string) {\n  let msg: any\n  try {\n    msg = JSON.parse(line)\n  } catch {\n  "
@@ -521,9 +521,9 @@
       "label": "reconcileGraph",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ecfa71ee7d50ccfa39cda19d43453a478feda67bc3929d92b147c829503674e",
-        "start": 8138,
-        "end": 8152,
+        "revision": "sha256:654db129ba45fd9bf5b1be67cbb4d5fcc2abc92243f66861ac594d15b8738bc9",
+        "start": 8154,
+        "end": 8168,
         "exact": "reconcileGraph",
         "prefix": "hanged.add(a.id)\n      }\n      result.push(updated)\n    }\n  }\n  return result\n}\n\nasync function ",
         "suffix": "(ws: Workspace, g: Graph, writeCache = false): Promise<Graph> {\n  const cfg = ws.config()\n  cons"
@@ -555,14 +555,14 @@
       "label": "Workspace",
       "binding": {
         "kind": "text",
-        "revision": "sha256:d95743d227c8488e0eda5f9dae3cad5010dd08ec24449e944da4789aa2d3cc68",
+        "revision": "sha256:fa04e1be4f629536e031cb367a4410c3a95a1873489dc069c844d05eb80047e4",
         "start": 4101,
         "end": 4110,
         "exact": "Workspace",
         "prefix": "ON.parse(readFile(file, MAX_GRAPH).toString('utf8'))\n  checkGraph(g)\n  return g\n}\n\nexport class ",
         "suffix": " {\n  readonly root: string\n  readonly dir: string\n  readonly cacheDir: string\n  readonly file: s"
       },
-      "fingerprint": "sha256:fa533d0b479a52a2b81ff44ea34daaf20dfe51d148a80f182a61931f376f12fd"
+      "fingerprint": "sha256:7b5791ae5b4d25736cff94818afea341f774ed579ab8a4b5b6e3dd5d4fa1e222"
     },
     {
       "id": "a_749ba951-cb47-47e0-a5b8-fd8e9204f33f",
@@ -571,7 +571,7 @@
       "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:af9da4d02d6d2edee75a71ad9cbef5e1fa16a6f6e21969e2702115330e62e1a7"
+        "revision": "sha256:50f69a18f58aeb880456ebf76f5942bf95e714a01441198f642b5c82d55386e9"
       },
       "status": "resolved"
     }

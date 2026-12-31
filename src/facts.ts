@@ -44,15 +44,24 @@ export class Facts {
   file?: Anchor
   diagnostics: Diagnostic[] = []
   packageName?: string
-  constructor(readonly doc: Document) {}
+  readonly maxAnchors: number
+  constructor(
+    readonly doc: Document,
+    maxAnchors = 10000,
+  ) {
+    this.maxAnchors = maxAnchors
+  }
   get path() {
     return this.doc.path
+  }
+  atLimit() {
+    return this.items.length >= this.maxAnchors
   }
   warn(message: string) {
     if (this.diagnostics.length < 50) this.diagnostics.push({ path: this.path, message })
   }
   add(kind: AnchorKind, binding: Binding, label?: string, fingerprint?: string): Anchor {
-    if (this.items.length >= 10000) fail('tooLarge', 'Too many anchors in ' + this.path)
+    if (this.items.length >= this.maxAnchors) fail('tooLarge', 'Too many anchors in ' + this.path)
     const a: Anchor = {
       id: fresh('a'),
       path: this.path,
@@ -103,8 +112,8 @@ export function serializeFacts(f: Facts): SerializedFacts {
   }
 }
 
-export function deserializeFacts(doc: Document, data: SerializedFacts): Facts {
-  const f = new Facts(doc)
+export function deserializeFacts(doc: Document, data: SerializedFacts, maxAnchors = 10000): Facts {
+  const f = new Facts(doc, Math.max(maxAnchors, data.items.length))
   for (const item of data.items) {
     f.add(item.kind, structuredClone(item.binding), item.label, item.fingerprint)
   }

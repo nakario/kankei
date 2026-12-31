@@ -8,7 +8,7 @@ import { Workspace } from './storage'
 import { isTestFile } from './adapters'
 import { slug } from './prose'
 import { locate } from './actions'
-import { indexWorkspace } from './relocate'
+import { ensureSyncedIndex } from './relocate'
 import { inspectAllTargets, resolveCommandSpec } from './install'
 
 export type DiscoveryLayer = 'tokens' | 'references' | 'git-cochange'
@@ -59,17 +59,157 @@ export type DiscoverReport = {
 }
 
 const CODE_FORMATS = new Set(['python', 'typescript', 'tsx', 'javascript', 'go', 'rust', 'java'])
-const DOC_EXT_RE = /\.(md|markdown|mdx|rst|adoc)$/i
+const DOC_EXT_RE = /\.(md|markdown|mdx|rst|adoc|asciidoc)$/i
 const MANIFEST_NAMES = new Set(['pom.xml', 'pyproject.toml', 'package.json', 'cargo.toml', 'go.mod', 'action.yml'])
 
-const EXCLUDED_DOC_RE =
-  /(^|\/)(changelog|changes|history|releases|release[-_]?notes|news|license|copying|third[-_]?party[-_]?notices|notice|authors|code_of_conduct|contributing|pull_request_template|issue_template)(\.[^/]*)?$/i
-const EXCLUDED_LOCALE_RE =
-  /(^|\/)(?:docs?|i18n|l10n)\/(?:[a-z]{2,3}-[A-Z]{2}|[a-z]{2}\/|zh-[A-Za-z0-9]+\/)/
+// Minimal hard exclusions: release-history snapshots, legal/meta files, and test fixtures/snapshots.
+// Translations, templates, and legacy versioned docs are NOT hard-excluded; they are ranked via priority weights.
+const EXCLUDED_DOC_DIR_RE = /(^|\/)(?:changelogs?|changelog_unreleased|release[-_]?notes)\//i
+const EXCLUDED_DOC_FILE_RE =
+  /(^|\/)(?:[^/]*changelog[^/]*|changes|history|releases|release[-_]?notes|news|license|copying|third[-_]?party[-_]?notices|notice|authors|code_of_conduct|contributing|pull_request_template|issue_template)(\.[^/]*)?$/i
 const EXCLUDED_FIXTURE_RE =
-  /(^|\/)(?:__fixtures__|fixtures|testdata|mdtest|snapshots?|benchmarks?|bench|playground|evals?|blog)\//i
+  /(^|\/)(?:__fixtures__|fixtures|testdata|mdtest|snapshots?|benchmarks?|bench|playground|evals?|blog|__tests__)\//i
+const EXCLUDED_TEST_DOC_RE = /(^|\/)tests?\/[^/]+\//i
 const EXCLUDED_CODE_RE =
-  /(^|\/)(?:examples?|demos?|benchmarks?|bench|fixtures|__fixtures__|testdata|playground|mocks?|__mocks__|evals?)\//i
+  /(^|\/)(?:benchmarks?|bench|fixtures|__fixtures__|testdata|playground|mocks?|__mocks__|evals?)\//i
+
+// Explicit non-English locale codes so docs/en/, docs/api/, docs/go/, docs/ui/, etc. are never misclassified.
+const NON_EN_LOCALE_CODES = new Set([
+  'af',
+  'ar',
+  'az',
+  'bg',
+  'bn',
+  'ca',
+  'cs',
+  'cy',
+  'da',
+  'de',
+  'el',
+  'em',
+  'es',
+  'et',
+  'eu',
+  'fa',
+  'fi',
+  'fr',
+  'ga',
+  'gl',
+  'he',
+  'hi',
+  'hr',
+  'hu',
+  'hy',
+  'id',
+  'is',
+  'it',
+  'ja',
+  'ka',
+  'ko',
+  'lt',
+  'lv',
+  'mk',
+  'mn',
+  'ms',
+  'nb',
+  'ne',
+  'nl',
+  'no',
+  'pl',
+  'pt',
+  'ro',
+  'ru',
+  'sk',
+  'sl',
+  'sq',
+  'sr',
+  'sv',
+  'ta',
+  'te',
+  'th',
+  'tr',
+  'uk',
+  'ur',
+  'vi',
+  'yo',
+  'zh',
+])
+
+function isNonEnLocaleToken(raw: string): boolean {
+  const lower = raw.toLowerCase().replace('_', '-')
+  const primary = lower.split('-')[0]
+  if (primary === 'en') return false
+  return NON_EN_LOCALE_CODES.has(primary)
+}
+
+export function isTranslationDoc(rel: string): boolean {
+  // Directory-based locale under docs/, doc/, i18n/, l10n/: e.g. docs/ja/..., docs/zh-hant/...
+  const dirMatch = /(^|\/)(?:docs?|i18n|l10n)\/([a-z]{2}(?:[-_][a-zA-Z0-9]{2,4})?)\//i.exec(rel)
+  if (dirMatch && isNonEnLocaleToken(dirMatch[2])) return true
+  // Filename-suffix locale: e.g. README.ja.md, doc/README-ja.md, README_ZH.md, README_zh-CN.md
+  const base = path.posix.basename(rel)
+  const suffixMatch = /[._-]([a-z]{2}(?:[-_][a-zA-Z0-9]{2,4})?)\.(?:md|markdown|mdx|rst|adoc|asciidoc)$/i.exec(base)
+  if (suffixMatch && isNonEnLocaleToken(suffixMatch[1])) return true
+  return false
+}
+
+const TEMPLATE_OR_EXAMPLE_RE = /(^|\/)(?:templates?|template-[^/]+|examples?|demos?)\//i
+const VERSIONED_DOC_RE = /(^|\/)(?:versioned_docs|docs-v\d+)\//i
+
+function monorepoPackageRoot(rel: string): string | undefined {
+  const m = /^((?:packages|crates|apps|modules|libs|services|plugins)\/[^/]+)\//i.exec(rel)
+  return m?.[1].toLowerCase()
+}
+
+function versionedDirOf(rel: string): { prefix: string; num: number } | undefined {
+  const m = /^(.*\/)?v(\d+)\//i.exec(rel)
+  if (!m) return undefined
+  return { prefix: (m[1] ?? '').toLowerCase(), num: Number(m[2]) }
+}
+
+function detectLegacyVersionDirs(docPaths: string[]): Set<string> {
+  const maxByPrefix = new Map<string, number>()
+  for (const p of docPaths) {
+    const v = versionedDirOf(p)
+    if (!v) continue
+    const prev = maxByPrefix.get(v.prefix) ?? -1
+    if (v.num > prev) maxByPrefix.set(v.prefix, v.num)
+  }
+  const legacy = new Set<string>()
+  for (const p of docPaths) {
+    const v = versionedDirOf(p)
+    if (!v) continue
+    const max = maxByPrefix.get(v.prefix)
+    if (max !== undefined && v.num < max) legacy.add(`${v.prefix}v${v.num}/`)
+  }
+  return legacy
+}
+
+function isLegacyVersionedDoc(rel: string, legacyDirs: Set<string>): boolean {
+  if (VERSIONED_DOC_RE.test(rel)) return true
+  const v = versionedDirOf(rel)
+  if (v && legacyDirs.has(`${v.prefix}v${v.num}/`)) return true
+  return false
+}
+
+function pathAffinityMultiplier(docPath: string, codePath: string): number {
+  const dPkg = monorepoPackageRoot(docPath)
+  const cPkg = monorepoPackageRoot(codePath)
+  if (dPkg && cPkg) {
+    return dPkg === cPkg ? 1.18 : 0.72
+  }
+  if (TEMPLATE_OR_EXAMPLE_RE.test(docPath) && !TEMPLATE_OR_EXAMPLE_RE.test(codePath)) {
+    return 0.65
+  }
+  const dDir = path.posix.dirname(docPath)
+  const cDir = path.posix.dirname(codePath)
+  if (dDir !== '.' && cDir !== '.') {
+    const dTop = dDir.split('/')[0]
+    const cTop = cDir.split('/')[0]
+    if (dTop === cTop) return 1.08
+  }
+  return 1.0
+}
 
 const GENERIC_ENV_TOKENS = new Set([
   'UTF_8',
@@ -172,15 +312,14 @@ const GENERIC_FLAGS = new Set([
   '--reverse',
 ])
 
-const DOTTED_BAD_EXT = /\.(?:md|markdown|mdx|rst|adoc|txt|json|ya?ml|toml|xml|html?|css|scss|svg|png|jpe?g|webp|gif|pdf|ts|tsx|js|jsx|mjs|cjs|py|pyi|go|rs|java|kt|c|cc|cpp|h|hpp|sh|bash|zsh|ps1|bat|cmd|lock|log|gz|tgz|zip|tar|vsix|jar|whl|exe|dll|so|dylib|com|org|net|io|dev|rs|app|edu|gov|gg|ai|co|me|info)$/i
+const DOTTED_BAD_EXT = /\.(?:md|markdown|mdx|rst|adoc|asciidoc|txt|json|ya?ml|toml|xml|html?|css|scss|svg|png|jpe?g|webp|gif|pdf|ts|tsx|js|jsx|mjs|cjs|py|pyi|go|rs|java|kt|c|cc|cpp|h|hpp|sh|bash|zsh|ps1|bat|cmd|lock|log|gz|tgz|zip|tar|vsix|jar|whl|exe|dll|so|dylib|com|org|net|io|dev|rs|app|edu|gov|gg|ai|co|me|info)$/i
 
 function isDiscoverDoc(rel: string): boolean {
   if (!DOC_EXT_RE.test(rel)) return false
-  if (EXCLUDED_DOC_RE.test(rel)) return false
-  if (EXCLUDED_LOCALE_RE.test(rel)) return false
+  if (EXCLUDED_DOC_DIR_RE.test(rel)) return false
+  if (EXCLUDED_DOC_FILE_RE.test(rel)) return false
   if (EXCLUDED_FIXTURE_RE.test(rel)) return false
-  // Skip locale README copies like README.ja.md / README.zh-CN.md when root README.md exists
-  if (/(^|\/)README\.[a-z]{2}(?:-[A-Za-z]{2,4})?\.md$/i.test(rel)) return false
+  if (EXCLUDED_TEST_DOC_RE.test(rel)) return false
   return true
 }
 
@@ -219,6 +358,7 @@ type DocUnit = {
   text: string
   excerpt: string
   isHeading: boolean
+  isTranslation: boolean
 }
 
 type CodeUnit = {
@@ -285,6 +425,7 @@ function buildDocUnits(ws: Workspace, g: Graph, docPaths: string[]): Map<string,
     } catch {
       continue
     }
+    const isTranslation = isTranslationDoc(p)
     const items = (anchorsByPath.get(p) ?? []).slice().sort((a, b) => {
       const as = (a.binding as TextBinding).start
       const bs = (b.binding as TextBinding).start
@@ -335,6 +476,7 @@ function buildDocUnits(ws: Workspace, g: Graph, docPaths: string[]): Map<string,
         text: hi.sectionText,
         excerpt: excerptOf(hi.sectionText),
         isHeading: true,
+        isTranslation,
       })
       coveredRanges.push([hi.startChar, hi.endChar])
     }
@@ -359,6 +501,7 @@ function buildDocUnits(ws: Workspace, g: Graph, docPaths: string[]): Map<string,
         text: b.exact,
         excerpt: excerptOf(b.exact),
         isHeading: false,
+        isTranslation,
       })
     }
 
@@ -366,6 +509,20 @@ function buildDocUnits(ws: Workspace, g: Graph, docPaths: string[]): Map<string,
   }
 
   return unitsByPath
+}
+
+function isRustTestDefinition(doc: Document, startLine: number): boolean {
+  const minLine = Math.max(0, startLine - 6)
+  for (let ln = startLine - 1; ln >= minLine; ln--) {
+    const r = doc.lineRange(ln)
+    const trimmed = doc.text.slice(r.start, r.end).trim()
+    if (!trimmed || trimmed.startsWith('//')) continue
+    if (/^#\[(?:[\w:]*::)?test(?:\s*\(|])/.test(trimmed) || /^#\[cfg\s*\(\s*test\s*\)\]/.test(trimmed)) {
+      return true
+    }
+    if (!trimmed.startsWith('#[')) break
+  }
+  return false
 }
 
 function buildCodeUnits(ws: Workspace, g: Graph, codePaths: string[], manifestPaths: string[]): Map<string, CodeUnit[]> {
@@ -391,6 +548,7 @@ function buildCodeUnits(ws: Workspace, g: Graph, codePaths: string[], manifestPa
     })
     if (!defs.length) continue
 
+    const isRust = doc.info.format === 'rust'
     const labelCounts = new Map<string, number>()
     for (const d of defs) labelCounts.set(d.label, (labelCounts.get(d.label) ?? 0) + 1)
 
@@ -400,6 +558,7 @@ function buildCodeUnits(ws: Workspace, g: Graph, codePaths: string[], manifestPa
       const b = d.binding as TextBinding
       const startChar = byteToCharOffset(doc, b.start)
       const startLine = lineIndexForChar(doc.lines, startChar)
+      if (isRust && isRustTestDefinition(doc, startLine)) continue
       const lineStartChar = doc.lines[startLine] ?? startChar
       const nextDef = defs[i + 1]
       const rawEndChar = nextDef ? byteToCharOffset(doc, (nextDef.binding as TextBinding).start) : doc.text.length
@@ -410,7 +569,7 @@ function buildCodeUnits(ws: Workspace, g: Graph, codePaths: string[], manifestPa
       const endLine = lineIndexForChar(doc.lines, Math.max(lineStartChar, endChar - 1))
       const slice = doc.text.slice(lineStartChar, endChar)
       const uniqueLabel = (labelCounts.get(d.label) ?? 0) === 1
-      const locator = uniqueLabel ? `${p}::${d.label}` : d.id
+      const locator = uniqueLabel ? `${p}::${d.label}` : `${p}::${d.label}@L${startLine + 1}`
       const firstLine = doc.text.slice(doc.lineRange(startLine).start, doc.lineRange(startLine).end)
       units.push({
         key: `${p}\0d:${d.id}`,
@@ -463,6 +622,9 @@ function buildCodeUnits(ws: Workspace, g: Graph, codePaths: string[], manifestPa
   return unitsByPath
 }
 
+const DOTTED_IGNORED_PREFIX_RE =
+  /^(?:www|http|https|docs|api|github|gitlab|npmjs|pypi|crates|maven|org\.apache|org\.junit|org\.slf4j|org\.xml|org\.w3c|java\.lang|java\.util|java\.io|java\.nio|java\.net|java\.time|javax\.|jakarta\.|std\.|node\.|self\.|this\.|import\.meta\.|process\.env\.|tseslint\.|eslint\.|globalthis\.|object\.|array\.|string\.|number\.|math\.|json\.|promise\.|reflect\.|symbol\.|console\.|window\.|document\.|with\.|steps\.|jobs\.|runner\.|matrix\.|secrets\.|needs\.|inputs\.|outputs\.|env\.|vars\.)/i
+
 function extractContractTokens(text: string, isManifest: boolean): TokenHit[] {
   const seen = new Map<string, TokenHit>()
   const add = (token: string, kind: TokenHit['kind'], weight: number) => {
@@ -481,14 +643,16 @@ function extractContractTokens(text: string, isManifest: boolean): TokenHit[] {
     add(tok, 'env', 4.5 + envBoost)
   }
 
-  // 2. Namespaced / dotted domain identifiers (event types, config keys, error codes)
-  for (const m of text.matchAll(/(?<![/@\w-])([a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*){2,})\b/g)) {
-    const tok = m[1]
-    if (tok.length < 10 || tok.length > 96) continue
-    if (DOTTED_BAD_EXT.test(tok)) continue
-    if (/^(?:www|http|https|docs|api|github|gitlab|npmjs|pypi|crates|maven|org\.apache|java\.lang|java\.util|std\.|node\.|self\.|this\.)/.test(tok))
-      continue
-    add(tok, 'dotted', 5.0)
+  // 2. Namespaced / dotted domain identifiers (event types, config keys, error codes).
+  // Skip dotted tokens on build manifests (e.g. Maven groupId in pom.xml) to avoid dependency-coordinate noise.
+  if (!isManifest) {
+    for (const m of text.matchAll(/(?<![/@\w-])([a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*){2,})\b/g)) {
+      const tok = m[1]
+      if (tok.length < 10 || tok.length > 96) continue
+      if (DOTTED_BAD_EXT.test(tok)) continue
+      if (DOTTED_IGNORED_PREFIX_RE.test(tok)) continue
+      add(tok, 'dotted', 5.0)
+    }
   }
 
   // 3. CLI flags (--some-flag)
@@ -499,7 +663,7 @@ function extractContractTokens(text: string, isManifest: boolean): TokenHit[] {
     add(tok, 'flag', 3.4)
   }
 
-  // 4. Build / platform compatibility markers (e.g. Android API level, requires-python, engines.node)
+  // 4. Build / platform compatibility markers (e.g. Android API level, requires-python, rust-version)
   if (/android[\s_-]*api[\s_-]*level/i.test(text)) {
     add('compat:android-api-level', 'manifest', isManifest ? 4.5 : 4.2)
   }
@@ -563,7 +727,142 @@ const GENERIC_IDENT_WORDS = new Set([
   'readme',
 ])
 
-const QUALIFIED_IGNORE_QUAL = new Set(['import', 'self', 'this', 'super', 'window', 'document', 'process', 'console', 'math', 'object', 'array', 'string', 'number', 'promise'])
+const QUALIFIED_IGNORE_QUAL = new Set([
+  'import',
+  'self',
+  'this',
+  'super',
+  'cls',
+  'window',
+  'document',
+  'process',
+  'console',
+  'math',
+  'object',
+  'array',
+  'string',
+  'number',
+  'promise',
+  'json',
+  'reflect',
+  'symbol',
+  'globalthis',
+  'date',
+  'regexp',
+  'error',
+  'map',
+  'set',
+  'buffer',
+  'url',
+  'http',
+  'https',
+  'fs',
+  'path',
+  'os',
+  'io',
+  'sys',
+  're',
+  'fmt',
+  'net',
+  'time',
+  'sync',
+  'strings',
+  'bytes',
+  'bufio',
+  'strconv',
+  'errors',
+  'context',
+  'testing',
+  'log',
+  'sql',
+  'encoding',
+  'filepath',
+  'flag',
+  'runtime',
+  'sort',
+  'slices',
+  'maps',
+  'typing',
+  'collections',
+  'itertools',
+  'functools',
+  'pathlib',
+  'subprocess',
+  'argparse',
+  'unittest',
+  'pytest',
+  'asyncio',
+  'dataclasses',
+  'enum',
+  'abc',
+  'inspect',
+  'logging',
+  'shutil',
+  'tempfile',
+  'urllib',
+  'locale',
+  'timezone',
+  'system',
+  'arrays',
+  'files',
+  'paths',
+  'thread',
+  'optional',
+  'stream',
+  'integer',
+  'long',
+  'double',
+  'boolean',
+  'character',
+  'class',
+  'objects',
+  'collectors',
+  'duration',
+  'instant',
+  'localdate',
+  'localdatetime',
+  'pattern',
+  'matcher',
+  'describe',
+  'it',
+  'test',
+  'expect',
+  'vi',
+  'jest',
+  'assert',
+  'page',
+  'browser',
+  'locator',
+  'screen',
+  'user',
+  'fireevent',
+  'with',
+  'lint',
+  'std',
+  'core',
+  'alloc',
+  'vec',
+  'option',
+  'result',
+  'box',
+  'rc',
+  'arc',
+  'cell',
+  'str',
+  'env',
+  'db',
+  'req',
+  'res',
+  'ctx',
+  'err',
+  'cfg',
+  'opt',
+  'opts',
+  'args',
+  'tseslint',
+  'eslint',
+])
+
 const QUALIFIED_IGNORE_SYM = new Set([
   'json',
   'yaml',
@@ -577,6 +876,7 @@ const QUALIFIED_IGNORE_SYM = new Set([
   'mdx',
   'rst',
   'adoc',
+  'asciidoc',
   'txt',
   'ts',
   'tsx',
@@ -585,6 +885,7 @@ const QUALIFIED_IGNORE_SYM = new Set([
   'mjs',
   'cjs',
   'py',
+  'pyi',
   'go',
   'rs',
   'java',
@@ -598,11 +899,46 @@ const QUALIFIED_IGNORE_SYM = new Set([
   'jpeg',
   'webp',
   'svg',
+  'exe',
+  'dll',
+  'so',
+  'dylib',
+  'jar',
+  'war',
+  'ear',
+  'whl',
+  'zip',
+  'tar',
+  'gz',
+  'tgz',
+  'bz2',
+  'xz',
+  'pdf',
+  'bin',
+  'out',
+  'dmg',
+  'msi',
+  'deb',
+  'rpm',
+  'wasm',
   'meta',
   'env',
+  'todo',
+  'skip',
+  'only',
+  'each',
+  'concurrent',
+  'sequential',
+  'fails',
+  'extend',
+  'mark',
+  'url',
+  'version',
+  'args',
+  'kwargs',
 ])
 
-function extractDocReferences(text: string): DocRef[] {
+function extractDocReferences(text: string, docPath: string): DocRef[] {
   const refs: DocRef[] = []
   const seen = new Set<string>()
   const push = (symbol: string, qualifier: string | undefined, weight: number, kind: string) => {
@@ -626,25 +962,36 @@ function extractDocReferences(text: string): DocRef[] {
     else if (m[1]) push(m[1].split('.').at(-1)!, undefined, 3.8, 'javadoc-link')
   }
 
-  // Qualified backtick references: `Class.method`, `Struct::method`, `Class#method`
-  for (const m of text.matchAll(/(?<![`\\])`([A-Za-z_][A-Za-z0-9_]*)(?:\.|::|#)([A-Za-z_][A-Za-z0-9_]+)(?:\(\))?`(?!`)/g)) {
-    const qual = m[1]
-    const sym = m[2]
+  // Qualified backtick references (single `...` and RST double ``...``): `Class.method`, `Struct::method`, `Class#method`
+  for (const m of text.matchAll(/(?<![`\\])(`{1,2})([A-Za-z_][A-Za-z0-9_]*)(?:\.|::|#)([A-Za-z_][A-Za-z0-9_]+)(?:\(\))?\1(?!`)/g)) {
+    const qual = m[2]
+    const sym = m[3]
     if (sym.length < 3) continue
+    if (qual.length === 1 && qual === qual.toLowerCase()) continue
     if (GENERIC_IDENT_WORDS.has(sym.toLowerCase())) continue
     if (QUALIFIED_IGNORE_QUAL.has(qual.toLowerCase()) || QUALIFIED_IGNORE_SYM.has(sym.toLowerCase())) continue
     push(sym, qual, 4.1, 'qualified-ref')
   }
 
-  // High-signal standalone backtick identifiers (must contain `_` or camelCase transition, len >= 6)
-  for (const m of text.matchAll(/(?<![`\\])`([A-Za-z_][A-Za-z0-9_]{5,})(?:\(\))?`(?!`)/g)) {
-    const sym = m[1]
+  // High-signal standalone backtick identifiers (single `...` and RST double ``...``; must contain `_` or camelCase transition, len >= 6)
+  for (const m of text.matchAll(/(?<![`\\])(`{1,2})([A-Za-z_][A-Za-z0-9_]{5,})(?:\(\))?\1(?!`)/g)) {
+    const sym = m[2]
     if (GENERIC_IDENT_WORDS.has(sym.toLowerCase())) continue
     const hasStructure = sym.includes('_') || /[a-z][A-Z]/.test(sym)
     if (!hasStructure) continue
     // Skip ALL_CAPS (already handled as Layer 1 env/constant tokens)
     if (/^[A-Z0-9_]+$/.test(sym)) continue
     push(sym, undefined, 3.3, 'symbol-mention')
+  }
+
+  // AsciiDoc / Antora attribute references like `{TestInstance}` or `{ParameterizedTest}`
+  if (/\.(?:adoc|asciidoc)$/i.test(docPath)) {
+    for (const m of text.matchAll(/\{([A-Z][A-Za-z0-9_]{4,})\}/g)) {
+      const sym = m[1]
+      if (!/[a-z][A-Z]/.test(sym)) continue
+      if (GENERIC_IDENT_WORDS.has(sym.toLowerCase())) continue
+      push(sym, undefined, 3.3, 'adoc-attr-ref')
+    }
   }
 
   return refs
@@ -685,8 +1032,10 @@ function mineGitCochange(
     if (files.length < 2 || files.length > 15) continue
     const docs = files.filter((f) => docSet.has(f))
     const codes = files.filter((f) => codeSet.has(f))
-    if (!docs.length || !codes.length || docs.length > 4 || codes.length > 6) continue
-    const w = 1 / (docs.length * codes.length)
+    const primaryDocs = docs.filter((f) => !isTranslationDoc(f))
+    const effectiveDocCount = primaryDocs.length > 0 ? primaryDocs.length : docs.length
+    if (!docs.length || !codes.length || effectiveDocCount > 4 || codes.length > 6) continue
+    const w = 1 / (effectiveDocCount * codes.length)
     for (const d of docs) {
       for (const c of codes) {
         const key = `${d}\0${c}`
@@ -782,12 +1131,13 @@ export async function discoverLinkCandidates(
   const useGit = options.useGit ?? true
   const gitCommits = Math.max(10, Math.min(1000, options.gitCommits ?? 200))
 
-  const g: Graph = ws.hasIndex() ? ws.load() : await indexWorkspace(ws)
+  const g: Graph = await ensureSyncedIndex(ws)
 
   const durableLinks = g.links.filter((l) => durable(l) && l.status !== 'retired')
   const byId = new Map(g.anchors.map((a) => [a.id, a]))
   const existingFilePairs = new Set<string>()
   const existingAnchorPairs = new Set<string>()
+  const primaryLinkedCodePaths = new Set<string>()
   for (const l of durableLinks) {
     const s = byId.get(l.source)
     const t = byId.get(l.target)
@@ -796,13 +1146,18 @@ export async function discoverLinkCandidates(
     existingFilePairs.add(`${t.path}\0${s.path}`)
     existingAnchorPairs.add(`${s.id}\0${t.id}`)
     existingAnchorPairs.add(`${t.id}\0${s.id}`)
+    if (isDiscoverDoc(s.path) && !isTranslationDoc(s.path)) primaryLinkedCodePaths.add(t.path)
+    if (isDiscoverDoc(t.path) && !isTranslationDoc(t.path)) primaryLinkedCodePaths.add(s.path)
   }
 
   const allDocPaths = g.resources.map((r) => r.path).filter(isDiscoverDoc)
   const allCodePaths = g.resources.filter((r) => isDiscoverCode(r.path, r.format)).map((r) => r.path)
   const manifestPaths = collectManifestPaths(ws)
+  const legacyVersionDirs = detectLegacyVersionDirs(allDocPaths)
 
-  const docPaths = prefix ? allDocPaths.filter((p) => matchesPrefix(p, prefix) || allCodePaths.some((c) => matchesPrefix(c, prefix))) : allDocPaths
+  const docPaths = prefix
+    ? allDocPaths.filter((p) => matchesPrefix(p, prefix) || allCodePaths.some((c) => matchesPrefix(c, prefix)))
+    : allDocPaths
   const codePaths = allCodePaths
 
   const docUnitsByPath = buildDocUnits(ws, g, docPaths)
@@ -852,9 +1207,12 @@ export async function discoverLinkCandidates(
   for (const [token, dHits] of docTokenIndex) {
     const cHits = codeTokenIndex.get(token)
     if (!cHits || !cHits.length) continue
-    // Drop overly common tokens to preserve precision.
-    if (dHits.length > 10 || cHits.length > 8) continue
-    const idfDenom = Math.sqrt(dHits.length * cHits.length)
+    // Compute doc-side frequency from primary (non-translation) docs so multi-language copies
+    // never dilute IDF or cause valid contract tokens to exceed the DF cap.
+    const primaryHits = dHits.filter((d) => !d.unit.isTranslation)
+    const effectiveDocDf = primaryHits.length > 0 ? primaryHits.length : dHits.length
+    if (effectiveDocDf > 10 || cHits.length > 8) continue
+    const idfDenom = Math.sqrt(effectiveDocDf * cHits.length)
     for (const d of dHits) {
       for (const c of cHits) {
         if (prefix && !matchesPrefix(d.unit.path, prefix) && !matchesPrefix(c.unit.path, prefix)) continue
@@ -885,32 +1243,46 @@ export async function discoverLinkCandidates(
 
   // ---- Layer 2: Format-aware cross-references + 1-hop internal resolution ----
   const codeUnitsByName = new Map<string, CodeUnit[]>()
+  const fileDefNames = new Map<string, Set<string>>()
   for (const cu of codeUnits) {
     if (cu.isManifest) continue
     const bucket = codeUnitsByName.get(cu.label)
     if (bucket) bucket.push(cu)
     else codeUnitsByName.set(cu.label, [cu])
+    let names = fileDefNames.get(cu.path)
+    if (!names) {
+      names = new Set()
+      fileDefNames.set(cu.path, names)
+    }
+    names.add(cu.label.toLowerCase())
   }
 
-  // Build 1-hop syntax call index (caller definition -> callee CodeUnit) for public API -> internal helper expansion.
-  const codeUnitByAnchorId = new Map<string, CodeUnit>()
-  for (const cu of codeUnits) {
-    if (cu.anchor) codeUnitByAnchorId.set(cu.anchor.id, cu)
+  const receiverMatchTier = (cu: CodeUnit, qualifier: string): number => {
+    const qualLower = qualifier.toLowerCase()
+    const baseNoExt = path.posix.basename(cu.path).replace(/\.[^.]+$/, '').toLowerCase()
+    if (baseNoExt === qualLower || fileDefNames.get(cu.path)?.has(qualLower)) return 3
+    const dirSegs = path.posix.dirname(cu.path).toLowerCase().split('/')
+    if (dirSegs.includes(qualLower)) return 2
+    if (baseNoExt.includes('_') && baseNoExt.split('_').includes(qualLower)) return 2
+    return 0
   }
 
   for (const du of docUnits) {
-    for (const ref of extractDocReferences(du.text)) {
+    for (const ref of extractDocReferences(du.text, du.path)) {
       const matches = codeUnitsByName.get(ref.symbol) ?? []
       let resolved: CodeUnit[] = []
       if (ref.qualifier) {
-        const qualLower = ref.qualifier.toLowerCase()
-        const qualified = matches.filter((cu) => {
-          const base = path.posix.basename(cu.path).toLowerCase()
-          const dir = path.posix.dirname(cu.path).toLowerCase()
-          return base.includes(qualLower) || dir.includes(qualLower) || cu.text.toLowerCase().includes(qualLower)
-        })
-        if (qualified.length >= 1 && qualified.length <= 2) resolved = qualified
-        else if (matches.length === 1) resolved = matches
+        let bestTier = 0
+        const tiered: { cu: CodeUnit; tier: number }[] = []
+        for (const cu of matches) {
+          const tier = receiverMatchTier(cu, ref.qualifier)
+          if (tier > 0) {
+            if (tier > bestTier) bestTier = tier
+            tiered.push({ cu, tier })
+          }
+        }
+        const best = tiered.filter((x) => x.tier === bestTier).map((x) => x.cu)
+        if (best.length >= 1 && best.length <= 2) resolved = best
       } else if (matches.length === 1) {
         resolved = matches
       }
@@ -935,14 +1307,17 @@ export async function discoverLinkCandidates(
         }
       }
       // If no direct definition was found (e.g. decorator registered in another mixin), still check `do_<symbol>`.
-      if (!resolved.length) {
+      if (!resolved.length && (!ref.qualifier || ref.kind === 'rst-role' || ref.kind === 'javadoc-link')) {
         const implMatches = codeUnitsByName.get(`do_${ref.symbol}`) ?? []
         if (implMatches.length === 1) {
-          expanded.push({
-            unit: implMatches[0],
-            factor: 0.95,
-            note: `${ref.kind} \`${ref.symbol}\` → \`${implMatches[0].label}\``,
-          })
+          const single = implMatches[0]
+          if (!ref.qualifier || receiverMatchTier(single, ref.qualifier) >= 2) {
+            expanded.push({
+              unit: single,
+              factor: 0.95,
+              note: `${ref.kind} \`${ref.symbol}\` → \`${single.label}\``,
+            })
+          }
         }
       }
 
@@ -1011,6 +1386,29 @@ export async function discoverLinkCandidates(
     }
   }
 
+  // ---- Priority-based weighting (path affinity, translations, templates, legacy versioned docs) ----
+  // Instead of mechanically banning translations, templates, or versioned docs, adjust their priority
+  // so primary/current/same-package links win the small starter batch first while secondary docs remain
+  // discoverable during expansion or when scoped with --path.
+  for (const acc of accMap.values()) {
+    const docTargeted = !!prefix && matchesPrefix(acc.doc.path, prefix)
+    const codeTargeted = !!prefix && matchesPrefix(acc.code.path, prefix)
+    let mult = pathAffinityMultiplier(acc.doc.path, acc.code.path)
+    if (acc.doc.isTranslation && !docTargeted) {
+      mult *= primaryLinkedCodePaths.has(acc.code.path) ? 1.05 : 0.58
+    }
+    if (!docTargeted && isLegacyVersionedDoc(acc.doc.path, legacyVersionDirs)) {
+      mult *= 0.62
+    }
+    if (!codeTargeted && TEMPLATE_OR_EXAMPLE_RE.test(acc.code.path)) {
+      const samePkg =
+        monorepoPackageRoot(acc.doc.path) &&
+        monorepoPackageRoot(acc.doc.path) === monorepoPackageRoot(acc.code.path)
+      if (!samePkg) mult *= 0.72
+    }
+    acc.score *= mult
+  }
+
   // ---- Precision filtering, deduplication, and diversity capping ----
   const ranked = [...accMap.values()]
     .filter((acc) => {
@@ -1052,7 +1450,7 @@ export async function discoverLinkCandidates(
 
     const fromFallback = lineRangeLocator(acc.doc.path, acc.doc.startLine, acc.doc.startLine)
     const fromLoc = verifyLocator(ws, g, acc.doc.locator, fromFallback)
-    const toFallback = acc.code.anchor ? acc.code.anchor.id : acc.code.locator
+    const toFallback = lineRangeLocator(acc.code.path, acc.code.startLine, acc.code.startLine)
     const toLoc = verifyLocator(ws, g, acc.code.locator, toFallback)
     if (!fromLoc || !toLoc) continue
 

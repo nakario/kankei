@@ -249,6 +249,7 @@ export class Workspace {
       maxTotalBytes: l.maxTotalBytes ?? 64 * 1024 * 1024,
       maxEntries: l.maxEntries ?? 50000,
       maxAnchors: l.maxAnchors ?? 80000,
+      maxAnchorsPerFile: l.maxAnchorsPerFile ?? 10000,
     }
   }
   policy() {
@@ -306,6 +307,7 @@ export class Workspace {
         maxTotalBytes: [1024, 512 * 1024 * 1024],
         maxEntries: [1, 500000],
         maxAnchors: [1, 500000],
+        maxAnchorsPerFile: [100, 100000],
       }
       for (const [k, v] of Object.entries(obj.limits)) {
         const range = bounds[k]

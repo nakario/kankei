@@ -8,7 +8,7 @@ import { Facts, Edge, Imported, SerializedFacts, deserializeFacts, serializeFact
 import { parseCode } from './code'
 import { parseProse, slug } from './prose'
 
-const CACHE_VERSION = 3
+const CACHE_VERSION = 4
 const CACHE_FILE = 'parse-cache.json'
 const MAX_CACHE_BYTES = 32 * 1024 * 1024
 
@@ -109,16 +109,23 @@ export async function discover(
     routes = new Map<string, Anchor[]>()
   const goKey = (f: Facts, name: string) => key(path.dirname(f.path), f.packageName ?? '', name)
   let count = 0
+  const maxAnchorsPerFile = config.limits?.maxAnchorsPerFile ?? 10000
   for (const [p, doc] of docs) {
-    const cacheKey = [p, doc.info.revision, doc.info.format, config.mentions ? '1' : '0'].join('\0')
+    const cacheKey = [
+      p,
+      doc.info.revision,
+      doc.info.format,
+      config.mentions ? '1' : '0',
+      String(maxAnchorsPerFile),
+    ].join('\0')
     let f: Facts
     const cached = cache?.get(cacheKey)
     if (cached) {
-      f = deserializeFacts(doc, cached)
+      f = deserializeFacts(doc, cached, maxAnchorsPerFile)
       nextCache.set(cacheKey, cached)
       cacheHits++
     } else {
-      f = new Facts(doc)
+      f = new Facts(doc, maxAnchorsPerFile)
       switch (doc.info.format) {
         case 'markdown':
         case 'text':

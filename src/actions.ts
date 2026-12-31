@@ -349,7 +349,7 @@ export function locate(ws: Workspace, g: Graph, input: string): Endpoint {
     if (endOffset <= startOffset) fail('badRange', 'Line range is empty in ' + p + ': ' + value)
     selector = { kind: 'text', start: doc.byte(startOffset), end: doc.byte(endOffset) }
   } else if (value.startsWith('#') && value.length > 1) {
-    if (doc.info.format !== 'markdown' && !/\.(rst|adoc)$/i.test(doc.path))
+    if (doc.info.format !== 'markdown' && !/\.(rst|adoc|asciidoc)$/i.test(doc.path))
       fail('badSelector', 'Heading locator (#...) requires a Markdown, reStructuredText, or AsciiDoc file')
     let fragment = value.slice(1)
     try {
@@ -364,6 +364,26 @@ export function locate(ws: Workspace, g: Graph, input: string): Endpoint {
   } else {
     const isLiteral = value.startsWith('literal=')
     const text = isLiteral ? value.slice(8) : value
+    if (!isLiteral) {
+      const lineDisambig = /^(.+)@L(\d+)$/.exec(text)
+      if (lineDisambig) {
+        const symName = lineDisambig[1]
+        const targetLine = Number(lineDisambig[2])
+        if (targetLine >= 1 && targetLine <= doc.lines.length) {
+          const defs = g.anchors.filter(
+            (a) =>
+              a.path === p &&
+              a.status === 'resolved' &&
+              a.kind === 'definition' &&
+              a.label === symName &&
+              a.binding.kind === 'text' &&
+              a.binding.revision === doc.info.revision &&
+              doc.position(a.binding.start).line + 1 === targetLine,
+          )
+          if (defs.length === 1) return defs[0].id
+        }
+      }
+    }
     const start = doc.text.indexOf(text)
     if (!text || start < 0) fail('notFound', 'Quote not found in ' + p)
     if (doc.text.indexOf(text, start + 1) !== -1) {

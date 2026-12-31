@@ -69,6 +69,7 @@ export type ConfigLimits = {
   maxTotalBytes?: number
   maxEntries?: number
   maxAnchors?: number
+  maxAnchorsPerFile?: number
 }
 export type Config = {
   mentions?: boolean

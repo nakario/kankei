@@ -25,6 +25,7 @@ export const formats = new Map(
     text: 'text',
     rst: 'text',
     adoc: 'text',
+    asciidoc: 'text',
     png: 'png',
     jpg: 'jpeg',
     jpeg: 'jpeg',
