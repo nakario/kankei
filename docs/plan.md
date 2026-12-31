@@ -2,7 +2,7 @@
 
 **Keep code, specifications, tests, and screenshots from drifting — without polluting source files or running an LLM in CI.**
 
-Kankei is a Git-native tool suite (CLI, MCP server, GitHub Action, and VS Code extension) built on an open standoff link graph (`0.3`). Links live outside source files in `.kankei/links.json` so authors, reviewers, editors, CI pipelines, and AI coding agents can all operate on the same verified graph.
+Kankei is a Git-native tool suite (CLI, MCP server, GitHub Action, and VS Code extension) built on an open standoff link graph. Links live outside source files in `.kankei/links.json` so authors, reviewers, editors, CI pipelines, and AI coding agents can all operate on the same verified graph.
 
 ## Primary Workflows
 
@@ -20,19 +20,19 @@ Kankei is a Git-native tool suite (CLI, MCP server, GitHub Action, and VS Code e
 2. **Deterministic, zero-API-key drift detection**: Use raw file SHA-256 revisions, UTF-8 byte spans, surrounding context, and Tree-sitter AST fingerprints so CI checks are fast, reproducible, and free of LLM token costs.
 3. **Separate location from meaning**: Pure function renames and unchanged file moves auto-relocate without CI noise. Behavior changes (AST fingerprint changes) and wording changes require explicit location relocation and separate semantic confirmation.
 4. **MCP-native & PR-diff auditable**: Coding agents have full MCP tooling to query impact, author links, and resolve drift with a human-readable `note` and `reviewedBy`; humans review code, docs, and `.kankei/links.json` together in the Git PR diff.
-5. **Open & portable**: Backed by [Kankei v0.3](spec.md) JSON Schema and an independent Python SQLite reader (`tools/kankei_sqlite.py`).
+5. **Open & portable**: Backed by the [open exchange format specification](spec.md), JSON Schema, and an independent Python SQLite reader (`tools/kankei_sqlite.py`).
 
 ## Current Status (v0.4.0)
 
 - **Shipped**:
-  - Kankei v0.3 schema with `owner: "agent"`, `note`, and `reviewedBy`
+  - Exchange format (`"kankei": "0.3"`) schema with `owner: "agent"`, `note`, and `reviewedBy`
   - Two-layer Git linkbase (`.kankei/links.json` + `.kankei/links/*.json` + `.kankei/.gitignore`) with transparent auto-sync and fresh-clone CI checks
   - Zero-dependency MCP stdio server (`kankei mcp`, 11 tools including `discover_links`), reusable agent skills (`skills/kankei/SKILL.md`, `skills/kankei-bootstrap/SKILL.md`), multi-agent native plugin bundle (`plugin/`, `.claude-plugin/`, `.agents/plugins/`), one-command installer (`kankei install` / `uninstall`), starter-set link discovery (`kankei discover`), workspace/agent diagnostics (`kankei doctor`), and automatic end-of-turn / post-tool drift-check hooks (`kankei hook`)
   - Composite GitHub Action (`action.yml`) with single-comment PR upsert and Warn/Fail mode
-  - Tree-sitter adapters for Python, JS/TS/TSX (classes, interfaces, types, methods, default imports, barrel re-exports, CommonJS), Go (functions & receiver methods), Rust (functions & `impl` methods), Java, Markdown, plain text, PNG regions, HTTP routes, and automatic test `verifies` links
+  - Tree-sitter adapters for Python, JS/TS/TSX (classes, interfaces, types, methods, default imports, barrel re-exports, CommonJS), Go (functions & receiver methods), Rust (functions & `impl` methods), Java, Markdown, plain text, image regions (PNG, JPEG, WebP), HTTP routes, and automatic test `verifies` links
   - Nested `.gitignore` / `.kankeiignore` evaluation, incremental `.kankei/cache/parse-cache.json`, linked-files fast path (`kankei check --fast`, `kankei hook`, MCP `check_drift({ fast: true })`), and configurable workspace `limits` in `kankei.config.json`
   - Human-friendly locators (`path::symbol`, `path::L10-L20`, `path::#heading`, `path::bytes=s,e`, `image.png::xywh=x,y,w,h`)
-  - VS Code extension auto-sync with v0.3 metadata (`owner`, `note`, `reviewedBy`), agent-link review/unlink, interactive note prompts, read-only LSP bridge, JSON-RPC server, SQLite projector, and interactive static site
+  - VS Code extension auto-sync with link metadata (`owner`, `note`, `reviewedBy`), agent-link review/unlink, interactive note prompts, read-only LSP bridge, JSON-RPC server, SQLite projector, and interactive static site
 
 ## Next Milestones
 

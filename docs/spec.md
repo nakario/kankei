@@ -1,6 +1,6 @@
 # Kankei 0.3 Exchange Format
 
-Open format draft. The keywords **MUST** and **MUST NOT** describe interoperability requirements for this version. Kankei has no dependency on any specific editor, database, or language model. See the machine-readable schema in [`schema/kankei.schema.json`](../schema/kankei.schema.json) (JSON Schema draft-07).
+Open format draft specifying the `"kankei": "0.3"` JSON exchange format (versioned independently from Kankei CLI and editor release versions). The keywords **MUST** and **MUST NOT** describe interoperability requirements for this format version. Kankei has no dependency on any specific editor, database, or language model. See the machine-readable schema in [`schema/kankei.schema.json`](../schema/kankei.schema.json) (JSON Schema draft-07).
 
 ## 1. What Is Exchanged
 

@@ -33,7 +33,7 @@
 <div class="heroText">
 <div class="eyebrow"><span class="release">v0.4.0</span> KANKEI · STANDOFF LINK GRAPH</div>
 <h1>Keep code and specs<br>from <span>drifting</span>.</h1>
-<p>Link exact spans across polyglot code, Markdown specs, tests, and PNG regions in <code>.kankei/links.json</code> — zero source-file pollution, no LLM API keys in CI, and MCP-native for AI coding agents.</p>
+<p>Link exact spans across code, Markdown specs, tests, and image regions (PNG, JPEG, WebP) in <code>.kankei/links.json</code> — zero source-file pollution, no LLM API keys in CI, and MCP-native for AI coding agents.</p>
 <div class="actions">
 <a class="btn accent" href="#demo"><svg><use href="#play"/></svg>Try Interactive Demo</a>
 <a class="btn outline" href="#start"><svg><use href="#book"/></svg>5-Minute Setup</a>
@@ -87,14 +87,14 @@
 </div>
 <div class="stage" id="stage" aria-live="polite"></div>
 </div>
-<p class="caption">Powered by real Kankei v0.3 snapshots built from the bundled shop workspace.</p>
+<p class="caption">Powered by real Kankei snapshots built from the bundled shop workspace.</p>
 </section>
 
 <section class="overview">
 <div class="shell">
 <div class="overline">HOW IT WORKS</div><h2>Links live outside your files — and stay honest in CI.</h2>
 <div class="explain">
-<div><div class="illustration"><span class="mini">guide.md</span><svg><use href="#link"/></svg><span class="mini mono">.kankei/links.json</span></div><h3>Zero source-file pollution</h3><p>Durable links live in a sorted, PR-reviewable <code>.kankei/links.json</code> (or sharded <code>.kankei/links/*.json</code>). Source files stay untouched, and anchors survive renames and unchanged file moves.</p><a href="spec.html">Read the Kankei v0.3 spec</a></div>
+<div><div class="illustration"><span class="mini">guide.md</span><svg><use href="#link"/></svg><span class="mini mono">.kankei/links.json</span></div><h3>Zero source-file pollution</h3><p>Durable links live in a sorted, PR-reviewable <code>.kankei/links.json</code> (or sharded <code>.kankei/links/*.json</code>). Source files stay untouched, and anchors survive renames and unchanged file moves.</p><a href="spec.html">Read the format specification</a></div>
 <div><div class="illustration"><span class="mini">CI</span><span class="inlineCode">AST + SHA-256</span><span class="mini">PR</span></div><h3>Deterministic CI — no LLM keys</h3><p>Tree-sitter AST fingerprints and UTF-8 byte spans catch body edits and wording changes with zero token cost. The GitHub Action posts one clean PR comment and supports warn or fail mode.</p><a href="adapters.html">See language adapters</a></div>
 <div><div class="illustration"><span class="mini ok">MCP Agent</span><span class="mini pending">PR Diff Review</span></div><h3>MCP-native for AI agents</h3><p>Coding agents query impact, author links, and resolve drift via <code>kankei mcp</code> with an explicit <code>note</code>. Humans review code, docs, and link rationale together in the Git PR diff.</p><a href="skill.html">View agent skill template</a></div>
 </div>
@@ -120,8 +120,8 @@
 </thead>
 <tbody>
 <tr class="isKankei">
-<th scope="row">Kankei v0.4.0</th>
-<td>Code, specs, tests, HTTP &amp; PNG regions</td>
+<th scope="row">Kankei</th>
+<td>Code, specs, tests, HTTP &amp; image regions (PNG/JPEG/WebP)</td>
 <td>None (<code>.kankei/links.json</code>)</td>
 <td>Yes (<code>--fast</code> &lt; 5 ms)</td>
 <td>Standoff spans, location vs. meaning approval, 5-agent MCP + Stop hooks</td>
@@ -131,7 +131,7 @@
 <td>Code &harr; Markdown / Req IDs</td>
 <td>Markdown or <code>@impl</code> tags</td>
 <td>Yes</td>
-<td>Closest peers; Kankei avoids source pollution and adds PNG rects &amp; 5-agent hooks</td>
+<td>Closest peers; Kankei avoids source pollution and adds image rects &amp; 5-agent hooks</td>
 </tr>
 <tr>
 <th scope="row">Code-Graph MCPs<br><small>Google SpannerCG, SCIP, Serena</small></th>
@@ -166,7 +166,7 @@
 <div><div class="overline">GET STARTED</div><h2>Try Kankei in 5 minutes</h2>
 <p>MIT licensed. Works locally and in CI with Node.js 20.19+ and zero external runtime services.</p>
 <a class="btn light" href="kankei-0.4.0.zip" download><svg><use href="#download"/></svg>Download Release<span>ZIP</span></a>
-<p class="small">Source, bundled CLI, MCP server, GitHub Action, VSIX, and Kankei v0.3 schema</p></div>
+<p class="small">Source, bundled CLI, MCP server, GitHub Action, VSIX, and open JSON Schema</p></div>
 <div class="instructions">
 <div class="toolTabs" role="group" aria-label="Setup method">
 <button data-tool="cli" aria-pressed="true">CLI &amp; CI</button>
@@ -190,7 +190,7 @@ kankei check --strict --format markdown</pre><button id="copyBtn" aria-label="Co
 # Optional: include Git pre-commit hook or project-local scope
 npx kankei install --scope local --git-hook --yes</pre></div>
 <a href="skill.html"><svg><use href="#book"/></svg>Read bundled SKILL.md</a>
-<small>Exposes 10 MCP tools and runs silent in repos without <code>.kankei/links.json</code>.</small>
+<small>Exposes 11 MCP tools and runs silent in repos without <code>.kankei/links.json</code>.</small>
 </div>
 <div id="action" class="tool" hidden>
 <p>Post or update one clean PR drift report on every pull request — no LLM API keys required:</p>
@@ -207,7 +207,7 @@ npx kankei install --scope local --git-hook --yes</pre></div>
 <small>MIT licensed. Automatically syncs with <code>.kankei/links.json</code>. Requires VS Code 1.99+.</small>
 </div>
 <div id="data" class="tool" hidden>
-<p>Curated links and JSON Schema for the open Kankei v0.3 exchange format:</p>
+<p>Curated links and JSON Schema for the open Kankei exchange format:</p>
 <a href="shop.kankei" download><svg><use href="#download"/></svg>shop.kankei</a>
 <a href="kankei.schema.json" download><svg><use href="#download"/></svg>kankei.schema.json</a>
 <small>Links contain source excerpts and relative paths — review before sharing publicly.</small>
@@ -217,5 +217,5 @@ npx kankei install --scope local --git-hook --yes</pre></div>
 </section>
 </main>
 <footer><div class="shell"><a class="brand" href="#top"><img src="mark.svg" alt="" width="32" height="32">Kankei</a>
-<span>Kankei v0.3 · MIT License</span><nav><a href="comparison.html">Compare</a><a href="spec.html">Spec</a><a href="protocol.html">JSON-RPC</a><a href="security.html">Security</a><a href="SHA256SUMS" download>SHA-256</a></nav></div></footer>
+<span>Kankei · MIT License</span><nav><a href="comparison.html">Compare</a><a href="spec.html">Spec</a><a href="protocol.html">JSON-RPC</a><a href="security.html">Security</a><a href="SHA256SUMS" download>SHA-256</a></nav></div></footer>
 </body></html>
