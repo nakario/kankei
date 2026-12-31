@@ -1,20 +1,35 @@
 {
   "name": "kankei",
   "version": "0.5.0",
-  "description": "Keep code, specs, tests, and screenshots from drifting — standoff linkbase & drift detection for humans and AI agents",
+  "description": "Deterministic drift detection across code, docs, tests, and screenshots — without touching source files. CLI, GitHub Action, VS Code & MCP.",
   "license": "MIT",
+  "author": {
+    "name": "nakario",
+    "url": "https://github.com/nakario"
+  },
+  "homepage": "https://nakario.github.io/kankei/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nakario/kankei.git"
+    "url": "git+https://github.com/nakario/kankei.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nakario/kankei/issues"
   },
   "keywords": [
     "kankei",
-    "mcp",
     "drift-detection",
     "documentation",
+    "docs-as-code",
     "traceability",
     "standoff-links",
-    "spec-driven-development"
+    "spec-driven-development",
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "coding-agent",
+    "cli",
+    "github-actions",
+    "tree-sitter"
   ],
   "engines": {
     "node": ">=20.19"
