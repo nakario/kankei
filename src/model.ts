@@ -109,6 +109,7 @@ export function shape(b: Selector | Binding): string {
 export const pair = (l: Pick<Link, 'source' | 'target' | 'rel' | 'owner'>) =>
   JSON.stringify([l.source, l.target, l.rel, l.owner])
 export const durable = (l: Link) => l.owner === 'human' || l.owner === 'agent' || l.owner === 'lsp'
+export const isLspOrSyntax = (l: Pick<Link, 'owner'>) => l.owner === 'syntax' || l.owner === 'lsp'
 export const findAnchor = (g: Graph, id: string) =>
   requireValue(
     g.anchors.find((a) => a.id === id),

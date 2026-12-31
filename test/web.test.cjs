@@ -34,12 +34,20 @@ test('web server serves UI, graph, on-demand raw files, enforces security, and s
     const html = await htmlRes.text()
     assert(html.includes(running.token))
     assert(!html.includes('The total includes shipping.'))
+    assert.match(html, /<option value="focus" selected>/)
+
+    const appJsRes = await fetch(running.url + '/app.js')
+    assert.equal(appJsRes.status, 200)
+    const appJs = await appJsRes.text()
+    assert(appJs.includes("owner: 'focus'"))
+    assert(appJs.includes("l.owner === 'syntax' || l.owner === 'lsp'"))
 
     // 2. Graph API
     const graphRes = await fetch(running.url + '/api/graph')
     assert.equal(graphRes.status, 200)
     const graph = await graphRes.json()
     assert.equal(graph.links.length, 8)
+    assert(graph.links.some((l) => l.owner === 'syntax'))
     assert(graph.resources.some((r) => r.path === 'pricing.py'))
     assert(graph.resources.some((r) => r.path === 'checkout.png'))
     assert.equal(graph.review.anchors.length, 0)
@@ -116,6 +124,68 @@ test('web server serves UI, graph, on-demand raw files, enforces security, and s
     assert.equal(confirmed.status, 'active')
     assert.equal(confirmed.note, 'Verified in local web UI')
     assert.equal(confirmed.reviewedBy, 'human')
+  } finally {
+    if (running) await running.close()
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('web viewer UI defaults to excluding syntax/lsp links and updates when owner filter changes', async () => {
+  const { JSDOM } = require('jsdom')
+  const dir = setupShop()
+  let running
+  try {
+    const ws = new api.Workspace(dir)
+    await api.indexWorkspace(ws)
+    await ws.update((g) => api.merge(ws, g, api.readGraph(path.join(dir, 'shop.kankei'))))
+    api.writeLinkbase(ws, ws.load())
+
+    running = await api.startWebServer(ws, { port: 0 })
+    const html = await (await fetch(running.url + '/')).text()
+    const appJs = await (await fetch(running.url + '/app.js')).text()
+    const graph = await (await fetch(running.url + '/api/graph')).json()
+    const expectedNonCode = graph.links.filter((l) => l.owner !== 'syntax' && l.owner !== 'lsp').length
+    const expectedCode = graph.links.filter((l) => l.owner === 'syntax' || l.owner === 'lsp').length
+    assert(expectedCode > 0 && expectedNonCode > 0)
+
+    const dom = new JSDOM(html.replace('<script src="/app.js"></script>', ''), {
+      url: running.url + '/',
+      runScripts: 'dangerously',
+    })
+    const pendingFetches = []
+    dom.window.fetch = (input, init) => {
+      const p = fetch(new URL(String(input), running.url), init)
+      pendingFetches.push(p)
+      return p
+    }
+    dom.window.TextDecoder = TextDecoder
+    dom.window.HTMLElement.prototype.scrollIntoView = () => {}
+
+    dom.window.eval(appJs)
+    // Wait for async init() fetch + render
+    for (let i = 0; i < 40; i++) {
+      if (dom.window.document.querySelectorAll('#leftList .item-btn').length > 0) break
+      await new Promise((r) => setTimeout(r, 25))
+    }
+
+    const doc = dom.window.document
+    const ownerSel = doc.querySelector('#ownerFilter')
+    assert.equal(ownerSel.value, 'focus')
+    assert.equal(doc.querySelectorAll('#leftList .item-btn').length, expectedNonCode)
+
+    // Switch to code-to-code (LSP/syntax)
+    ownerSel.value = 'code'
+    ownerSel.dispatchEvent(new dom.window.Event('change'))
+    assert.equal(doc.querySelectorAll('#leftList .item-btn').length, expectedCode)
+
+    // Switch to all
+    ownerSel.value = 'all'
+    ownerSel.dispatchEvent(new dom.window.Event('change'))
+    assert.equal(doc.querySelectorAll('#leftList .item-btn').length, graph.links.length)
+
+    await Promise.allSettled(pendingFetches)
+    await new Promise((r) => setTimeout(r, 50))
+    dom.window.close()
   } finally {
     if (running) await running.close()
     fs.rmSync(dir, { recursive: true, force: true })

@@ -16,5 +16,6 @@
   "notify": "Notify when automatic indexing finds additional relations needing review.",
   "allLinks": "Show All Workspace Links",
   "codeLens": "Show clickable Kankei link CodeLens above linked ranges.",
-  "decorations": "Highlight linked Kankei ranges in open text editors."
+  "decorations": "Highlight linked Kankei ranges in open text editors.",
+  "includeCodeLinks": "Include code-to-code links from tree-sitter (syntax) or LSP capture in views, CodeLens, decorations, and navigation."
 }
