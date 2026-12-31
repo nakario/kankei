@@ -104,6 +104,12 @@
         "command": "kankei.usages",
         "title": "%usages%",
         "category": "Kankei"
+      },
+      {
+        "command": "kankei.allLinks",
+        "title": "%allLinks%",
+        "category": "Kankei",
+        "icon": "$(list-flat)"
       }
     ],
     "views": {
@@ -145,14 +151,19 @@
           "group": "navigation@0"
         },
         {
-          "command": "kankei.find",
+          "command": "kankei.allLinks",
           "when": "view == kankei.linksView",
           "group": "navigation@1"
         },
         {
-          "command": "kankei.index",
+          "command": "kankei.find",
           "when": "view == kankei.linksView",
           "group": "navigation@2"
+        },
+        {
+          "command": "kankei.index",
+          "when": "view == kankei.linksView",
+          "group": "navigation@3"
         }
       ]
     },
@@ -170,6 +181,18 @@
           "default": true,
           "scope": "resource",
           "description": "%nav%"
+        },
+        "kankei.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "%codeLens%"
+        },
+        "kankei.decorations": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "%decorations%"
         },
         "kankei.notifyOnReview": {
           "type": "boolean",

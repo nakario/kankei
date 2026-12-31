@@ -47,20 +47,41 @@ function linkTooltip(l: Link, target: Anchor, out: boolean) {
   if (l.evidence) lines.push(tr('根拠: ', 'Evidence: ') + l.evidence)
   return lines.join('\n')
 }
-function row(text: string, icon: string, command: v.Command, detail?: string, tooltip?: string) {
+type TreeNode = {
+  item: v.TreeItem
+  children?: () => TreeNode[]
+}
+function row(text: string, icon: string, command?: v.Command, detail?: string, tooltip?: string): TreeNode {
   const x = new v.TreeItem(text)
   x.iconPath = new v.ThemeIcon(icon)
-  x.command = command
+  if (command) x.command = command
   x.description = detail
   x.tooltip = tooltip ?? [text, detail].filter(Boolean).join('\n')
-  return x
+  return { item: x }
 }
-function neighbors(s: Session, anchors: Anchor[]) {
+function groupNode(
+  text: string,
+  icon: string,
+  expanded: boolean,
+  children: () => TreeNode[],
+  detail?: string,
+): TreeNode {
+  const x = new v.TreeItem(
+    text,
+    expanded ? v.TreeItemCollapsibleState.Expanded : v.TreeItemCollapsibleState.Collapsed,
+  )
+  x.iconPath = new v.ThemeIcon(icon)
+  x.description = detail
+  return { item: x, children }
+}
+function neighbors(s: Session, anchors: Anchor[], includeReview = false) {
   const g = s.requireGraph()
   const ids = new Set(anchors.map((a) => a.id))
   const items = []
   for (const link of g.links) {
-    if (link.status !== 'active' || (!ids.has(link.source) && !ids.has(link.target))) continue
+    if (link.status === 'retired') continue
+    if (!includeReview && link.status !== 'active') continue
+    if (!ids.has(link.source) && !ids.has(link.target)) continue
     const out = ids.has(link.source),
       a = findAnchor(g, out ? link.target : link.source)
     items.push({
@@ -74,6 +95,51 @@ function neighbors(s: Session, anchors: Anchor[]) {
     })
   }
   return items
+}
+function fileAnchorsWithLinks(s: Session, textDoc: v.TextDocument) {
+  const g = s.graph
+  if (!g || textDoc.isDirty || textDoc.uri.scheme !== 'file') return []
+  let doc
+  try {
+    doc = s.read(textDoc)
+  } catch {
+    return []
+  }
+  const resource = g.resources.find((r) => r.path === doc.path)
+  if (!resource || resource.revision !== doc.info.revision) return []
+  const byId = new Map(g.anchors.map((a) => [a.id, a]))
+  const linksByAnchor = new Map<string, { link: Link; other: Anchor; out: boolean }[]>()
+  for (const link of g.links) {
+    if (link.status === 'retired') continue
+    const src = byId.get(link.source),
+      dst = byId.get(link.target)
+    if (!src || !dst) continue
+    if (src.path === doc.path) {
+      const arr = linksByAnchor.get(src.id) ?? []
+      arr.push({ link, other: dst, out: true })
+      linksByAnchor.set(src.id, arr)
+    }
+    if (dst.path === doc.path) {
+      const arr = linksByAnchor.get(dst.id) ?? []
+      arr.push({ link, other: src, out: false })
+      linksByAnchor.set(dst.id, arr)
+    }
+  }
+  const pos = (byte: number) => {
+    const { line, character } = doc.position(byte)
+    return new v.Position(line, Math.max(0, character))
+  }
+  const out: { anchor: Anchor; range: v.Range; links: { link: Link; other: Anchor; out: boolean }[] }[] = []
+  for (const anchor of g.anchors) {
+    if (anchor.path !== doc.path) continue
+    const links = linksByAnchor.get(anchor.id)
+    if (!links?.length) continue
+    const b = anchor.status === 'review' && anchor.candidates?.length ? anchor.candidates[0].binding : anchor.binding
+    if (b.kind !== 'text') continue
+    if (b.start < 0 || b.end > doc.data.length || b.end <= b.start) continue
+    out.push({ anchor, range: new v.Range(pos(b.start), pos(b.end)), links })
+  }
+  return out.sort((x, y) => x.range.start.compareTo(y.range.start))
 }
 
 export function activate(context: v.ExtensionContext) {
@@ -158,6 +224,71 @@ export function activate(context: v.ExtensionContext) {
     }
     const picked = await v.window.showQuickPick(list, { matchOnDescription: true })
     if (picked) await s.open(picked.a.id)
+  })
+  command('linksAtAnchor', async (anchorId: string) => {
+    const s = active()!,
+      g = s.requireGraph()
+    const a = findAnchor(g, anchorId)
+    const list = neighbors(s, [a], true)
+    if (!list.length) {
+      message(tr('このアンカーにリンクはありません。', 'No links on this anchor.'))
+      return
+    }
+    if (list.length === 1 && list[0].a.status === 'resolved') {
+      await s.open(list[0].a.id)
+      return
+    }
+    const picked = await v.window.showQuickPick(list, {
+      matchOnDescription: true,
+      matchOnDetail: true,
+      placeHolder: title(a),
+    })
+    if (picked) {
+      if (picked.a.status === 'resolved') await s.open(picked.a.id)
+      else await v.commands.executeCommand('kankei.review')
+    }
+  })
+  command('allLinks', async () => {
+    const s = active()!,
+      g = s.requireGraph()
+    const byId = new Map(g.anchors.map((a) => [a.id, a]))
+    const items = g.links
+      .filter((l) => l.status !== 'retired')
+      .map((l) => {
+        const src = byId.get(l.source),
+          dst = byId.get(l.target)
+        if (!src || !dst) return undefined
+        return {
+          label: `${title(src)}  --[${l.rel}]-->  ${title(dst)}`,
+          description: `${l.owner} · ${l.status}`,
+          detail: l.note,
+          src,
+          dst,
+          link: l,
+        }
+      })
+      .filter((x): x is NonNullable<typeof x> => !!x)
+    if (!items.length) {
+      message(tr('ワークスペースにリンクはありません。', 'No links in this workspace.'))
+      return
+    }
+    const picked = await v.window.showQuickPick(items, {
+      matchOnDescription: true,
+      matchOnDetail: true,
+      placeHolder: tr('リンクを検索して移動', 'Search workspace links to navigate'),
+    })
+    if (!picked) return
+    const choices = [
+      { label: tr('リンク先を開く: ', 'Open target: ') + title(picked.dst), id: picked.dst.id, status: picked.dst.status },
+      { label: tr('リンク元を開く: ', 'Open source: ') + title(picked.src), id: picked.src.id, status: picked.src.status },
+    ]
+    const dest = await v.window.showQuickPick(choices, {
+      placeHolder: `[${picked.link.rel}]` + (picked.link.note ? ' ' + picked.link.note : ''),
+    })
+    if (dest) {
+      if (dest.status === 'resolved') await s.open(dest.id)
+      else await v.commands.executeCommand('kankei.review')
+    }
   })
   let source: { session: Session; endpoint: Spec } | undefined
   command('source', () => {
@@ -492,7 +623,81 @@ export function activate(context: v.ExtensionContext) {
       return []
     }
   }
+  const activeDecoration = v.window.createTextEditorDecorationType({
+    backgroundColor: 'rgba(59, 130, 246, 0.10)',
+    borderWidth: '0 0 1px 0',
+    borderStyle: 'dotted',
+    borderColor: 'rgba(59, 130, 246, 0.75)',
+    overviewRulerColor: '#3b82f6',
+    overviewRulerLane: v.OverviewRulerLane.Right,
+  })
+  const reviewDecoration = v.window.createTextEditorDecorationType({
+    backgroundColor: 'rgba(245, 158, 11, 0.16)',
+    borderWidth: '0 0 2px 0',
+    borderStyle: 'solid',
+    borderColor: 'rgba(245, 158, 11, 0.85)',
+    overviewRulerColor: '#f59e0b',
+    overviewRulerLane: v.OverviewRulerLane.Right,
+  })
+  const codeLensRefresh = new v.EventEmitter<void>()
+
+  function updateDecorationsFor(ed: v.TextEditor) {
+    const s = active(ed.document.uri, false)
+    if (
+      !s?.graph ||
+      ed.document.isDirty ||
+      !v.workspace.getConfiguration('kankei', ed.document.uri).get('decorations', true)
+    ) {
+      ed.setDecorations(activeDecoration, [])
+      ed.setDecorations(reviewDecoration, [])
+      return
+    }
+    const activeRanges: v.DecorationOptions[] = []
+    const reviewRanges: v.DecorationOptions[] = []
+    for (const entry of fileAnchorsWithLinks(s, ed.document)) {
+      const md = new v.MarkdownString()
+      md.appendMarkdown(`**Kankei** · \`${entry.anchor.label}\`\n\n`)
+      for (const item of entry.links.slice(0, 8)) {
+        const arrow = item.out ? '→' : '←'
+        md.appendMarkdown(
+          `- \`${item.link.rel}\` ${arrow} **${item.other.path}** · ${item.other.label}` +
+            (item.link.note ? ` — ${item.link.note}` : '') +
+            '\n',
+        )
+      }
+      if (entry.links.length > 8) md.appendMarkdown(`\n… +${entry.links.length - 8}\n`)
+      const needsReview =
+        entry.anchor.status !== 'resolved' || entry.links.some((l) => l.link.status === 'review')
+      const opt: v.DecorationOptions = { range: entry.range, hoverMessage: md }
+      if (needsReview) reviewRanges.push(opt)
+      else activeRanges.push(opt)
+    }
+    ed.setDecorations(activeDecoration, activeRanges)
+    ed.setDecorations(reviewDecoration, reviewRanges)
+  }
+  function updateAllDecorations() {
+    for (const ed of v.window.visibleTextEditors) updateDecorationsFor(ed)
+  }
+
   context.subscriptions.push(
+    activeDecoration,
+    reviewDecoration,
+    codeLensRefresh,
+    refresh.event(() => {
+      codeLensRefresh.fire()
+      updateAllDecorations()
+    }),
+    v.window.onDidChangeVisibleTextEditors(() => updateAllDecorations()),
+    v.workspace.onDidSaveTextDocument(() => {
+      codeLensRefresh.fire()
+      updateAllDecorations()
+    }),
+    v.workspace.onDidChangeConfiguration((e) => {
+      if (e.affectsConfiguration('kankei')) {
+        codeLensRefresh.fire()
+        updateAllDecorations()
+      }
+    }),
     v.languages.registerDefinitionProvider(
       { scheme: 'file' },
       { provideDefinition: (d, p) => provide(d, p, 'out') },
@@ -501,51 +706,227 @@ export function activate(context: v.ExtensionContext) {
       { scheme: 'file' },
       { provideReferences: (d, p) => provide(d, p, 'in') },
     ),
-    v.window.registerTreeDataProvider<v.TreeItem>('kankei.linksView', {
-      onDidChangeTreeData: refresh.event,
-      getTreeItem: (item) => item,
-      getChildren: () => {
-        const s = active(undefined, false)
-        if (!s) return []
-        const index = tr('索引を更新', 'Index Workspace')
-        if (!s.graph)
-          return [
-            row(index, 'refresh', cmd('index', index)),
-            row(tr('サンプルを開く', 'Try Example'), 'folder-opened', cmd('demo', 'Demo')),
-          ]
-        const items: v.TreeItem[] = []
-        const summary = stats(s.graph)
-        const count = summary.pendingAnchors + summary.pendingLinks
-        if (count)
-          items.push(
-            row(tr(`要確認 ${count} 件`, `Review ${count} items`), 'warning', cmd('review', 'Review')),
+    v.languages.registerCodeLensProvider(
+      { scheme: 'file' },
+      {
+        onDidChangeCodeLenses: codeLensRefresh.event,
+        provideCodeLenses: (doc) => {
+          const s = active(doc.uri, false)
+          if (
+            !s?.graph ||
+            doc.isDirty ||
+            !v.workspace.getConfiguration('kankei', doc.uri).get('codeLens', true)
           )
-        const e = v.window.activeTextEditor
-        if (e)
-          try {
-            for (const x of neighbors(s, s.at(e.document, e.selection.active)))
-              items.push(
-                row(
-                  x.a.label,
-                  x.out ? 'arrow-right' : 'arrow-left',
-                  cmd('open', 'Open', x.a.id),
-                  x.description + ' · ' + x.a.path + (x.link.note ? ' — ' + x.link.note : ''),
-                  x.tooltip,
+            return []
+          const lenses: v.CodeLens[] = []
+          for (const entry of fileAnchorsWithLinks(s, doc)) {
+            const lineRange = new v.Range(entry.range.start.line, 0, entry.range.start.line, 0)
+            const hasReview =
+              entry.anchor.status !== 'resolved' || entry.links.some((l) => l.link.status === 'review')
+            if (hasReview) {
+              lenses.push(
+                new v.CodeLens(
+                  lineRange,
+                  cmd(
+                    'review',
+                    `$(warning) Kankei: ${tr('要確認', 'review needed')} (${entry.links.length})`,
+                  ),
                 ),
               )
+            } else if (entry.links.length === 1) {
+              const only = entry.links[0]
+              const arrow = only.out ? '→' : '←'
+              lenses.push(
+                new v.CodeLens(
+                  lineRange,
+                  cmd(
+                    'open',
+                    `$(link) ${only.link.rel} ${arrow} ${only.other.path} · ${only.other.label}`,
+                    only.other.id,
+                  ),
+                ),
+              )
+            } else {
+              const outCount = entry.links.filter((x) => x.out).length
+              const inCount = entry.links.length - outCount
+              lenses.push(
+                new v.CodeLens(
+                  lineRange,
+                  cmd(
+                    'linksAtAnchor',
+                    `$(link) Kankei: ${entry.links.length} ${tr('件のリンク', 'links')} (${inCount}← ${outCount}→)`,
+                    entry.anchor.id,
+                  ),
+                ),
+              )
+            }
+          }
+          return lenses
+        },
+      },
+    ),
+    v.window.registerTreeDataProvider<TreeNode>('kankei.linksView', {
+      onDidChangeTreeData: refresh.event,
+      getTreeItem: (node) => node.item,
+      getChildren: (node) => {
+        if (node) return node.children ? node.children() : []
+        const s = active(undefined, false)
+        if (!s) return []
+        const indexLabel = tr('索引を更新', 'Index Workspace')
+        if (!s.graph)
+          return [
+            row(indexLabel, 'refresh', cmd('index', indexLabel)),
+            row(tr('サンプルを開く', 'Try Example'), 'folder-opened', cmd('demo', 'Demo')),
+          ]
+        const g = s.graph
+        const byId = new Map(g.anchors.map((a) => [a.id, a]))
+        const roots: TreeNode[] = []
+        const summary = stats(g)
+        const pendingCount = summary.pendingAnchors + summary.pendingLinks
+        if (pendingCount) {
+          const pending = review(g)
+          roots.push(
+            groupNode(
+              tr(`要確認 (${pendingCount})`, `Pending Review (${pendingCount})`),
+              'warning',
+              true,
+              () => [
+                ...pending.anchors.map((x) =>
+                  row(
+                    title(x.anchor),
+                    'warning',
+                    cmd('review', 'Review'),
+                    x.anchor.issue ?? tr('位置を確認', 'Review location'),
+                  ),
+                ),
+                ...pending.links
+                  .filter((x) => durable(x.link))
+                  .map((x) =>
+                    row(
+                      `${x.source.path} · ${x.source.label}`,
+                      'warning',
+                      cmd('review', 'Review'),
+                      `${x.link.rel} → ${x.target.path} · ${x.target.label}`,
+                      x.link.note,
+                    ),
+                  ),
+              ],
+            ),
+          )
+        }
+
+        const e = v.window.activeTextEditor
+        if (e && active(e.document.uri, false) === s) {
+          let cursorLinks: ReturnType<typeof neighbors> = []
+          try {
+            cursorLinks = neighbors(s, s.at(e.document, e.selection.active), true)
           } catch {}
-        items.push(
-          row(
-            tr('アンカーを検索', 'Find Anchor'),
-            'search',
-            cmd('find', 'Find'),
-            tr(`${summary.links} リンク`, `${summary.links} links`),
+          if (cursorLinks.length) {
+            roots.push(
+              groupNode(
+                tr(`カーソル位置 (${cursorLinks.length})`, `At Cursor (${cursorLinks.length})`),
+                'target',
+                true,
+                () =>
+                  cursorLinks.map((x) =>
+                    row(
+                      x.a.label,
+                      x.out ? 'arrow-right' : 'arrow-left',
+                      x.a.status === 'resolved' ? cmd('open', 'Open', x.a.id) : cmd('review', 'Review'),
+                      x.description + ' · ' + x.a.path + (x.link.note ? ' — ' + x.link.note : ''),
+                      x.tooltip,
+                    ),
+                  ),
+              ),
+            )
+          }
+
+          const relPath = s.relative(e.document.uri)
+          const fileLinks: { anchor: Anchor; other: Anchor; link: Link; out: boolean }[] = []
+          for (const l of g.links) {
+            if (l.status === 'retired') continue
+            const src = byId.get(l.source),
+              dst = byId.get(l.target)
+            if (!src || !dst) continue
+            if (src.path === relPath) fileLinks.push({ anchor: src, other: dst, link: l, out: true })
+            else if (dst.path === relPath) fileLinks.push({ anchor: dst, other: src, link: l, out: false })
+          }
+          roots.push(
+            groupNode(
+              tr(`現在のファイル (${fileLinks.length})`, `Current File (${fileLinks.length})`),
+              'file-code',
+              true,
+              () =>
+                fileLinks.length
+                  ? fileLinks.map((x) =>
+                      row(
+                        `${x.anchor.label}  ${x.out ? '→' : '←'}  ${x.other.path} · ${x.other.label}`,
+                        x.link.status === 'review' ? 'warning' : x.out ? 'arrow-right' : 'arrow-left',
+                        x.other.status === 'resolved' ? cmd('open', 'Open', x.other.id) : cmd('review', 'Review'),
+                        `${x.link.rel} · ${x.link.owner}${x.link.note ? ' — ' + x.link.note : ''}`,
+                        linkTooltip(x.link, x.other, x.out),
+                      ),
+                    )
+                  : [row(tr('このファイルにリンクはありません', 'No links in this file'), 'info')],
+              relPath,
+            ),
+          )
+        }
+
+        // Workspace-wide links grouped by file
+        const activeLinks = g.links.filter((l) => l.status !== 'retired')
+        const byFile = new Map<string, { anchor: Anchor; other: Anchor; link: Link; out: boolean }[]>()
+        for (const l of activeLinks) {
+          const src = byId.get(l.source),
+            dst = byId.get(l.target)
+          if (!src || !dst) continue
+          const srcList = byFile.get(src.path) ?? []
+          srcList.push({ anchor: src, other: dst, link: l, out: true })
+          byFile.set(src.path, srcList)
+          if (dst.path !== src.path) {
+            const dstList = byFile.get(dst.path) ?? []
+            dstList.push({ anchor: dst, other: src, link: l, out: false })
+            byFile.set(dst.path, dstList)
+          }
+        }
+        const sortedFiles = Array.from(byFile.keys()).sort()
+        roots.push(
+          groupNode(
+            tr(`リポジトリ全体 (${activeLinks.length})`, `Workspace Links (${activeLinks.length})`),
+            'list-tree',
+            !e,
+            () =>
+              sortedFiles.length
+                ? sortedFiles.map((file) => {
+                    const list = byFile.get(file)!
+                    return groupNode(
+                      file,
+                      'file',
+                      false,
+                      () =>
+                        list.map((x) =>
+                          row(
+                            `${x.anchor.label}  ${x.out ? '→' : '←'}  ${x.other.path} · ${x.other.label}`,
+                            x.link.status === 'review' ? 'warning' : x.out ? 'arrow-right' : 'arrow-left',
+                            x.other.status === 'resolved'
+                              ? cmd('open', 'Open', x.other.id)
+                              : cmd('review', 'Review'),
+                            `${x.link.rel} · ${x.link.owner}${x.link.note ? ' — ' + x.link.note : ''}`,
+                            linkTooltip(x.link, x.other, x.out),
+                          ),
+                        ),
+                      String(list.length),
+                    )
+                  })
+                : [row(tr('リンクはまだありません', 'No links yet'), 'info')],
           ),
         )
-        for (const d of s.graph.diagnostics.slice(0, 4))
-          items.push(row(d.path, 'warning', cmd('index', index), d.message))
-        return items
+
+        for (const d of g.diagnostics.slice(0, 4))
+          roots.push(row(d.path, 'warning', cmd('index', indexLabel), d.message))
+        return roots
       },
     }),
   )
+  updateAllDecorations()
 }
