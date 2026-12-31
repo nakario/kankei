@@ -213,3 +213,35 @@ test('each file is interactive in each scenario', () => {
     if (expected !== 'confirmed') click('#tourAction')
   }
 })
+test('install CTAs use npm instead of bundle ZIP or CLI tgz downloads', async () => {
+  for (const p of listHtml()) {
+    const doc = html(p).window.document
+    for (const a of doc.querySelectorAll('a[href]')) {
+      const href = a.getAttribute('href')
+      assert(!/kankei-[\d.]+\.zip$/.test(href), `${p} still links to ZIP bundle: ${href}`)
+      assert(!/kankei-cli-[\d.]+\.tgz$/.test(href), `${p} still links to CLI tgz: ${href}`)
+    }
+  }
+  for (const page of ['index.html', 'ja/index.html']) {
+    const { w, $, click } = start(page)
+    assert.equal($('header .navEnd a.btn').getAttribute('href'), '#start')
+    assert.equal($('#npmInstallCmd').textContent.trim(), 'npm install -g kankei')
+    let copied = ''
+    Object.defineProperty(w.navigator, 'clipboard', {
+      value: {
+        writeText: async (text) => {
+          copied = text
+        },
+      },
+      configurable: true,
+    })
+    click('#copyNpmBtn')
+    await new Promise((r) => setTimeout(r, 0))
+    assert.equal(copied, 'npm install -g kankei')
+    assert($('#copyNpmBtn').hasAttribute('data-copied'))
+    click('#copyBtn')
+    await new Promise((r) => setTimeout(r, 0))
+    assert.match(copied, /^npm install -g kankei\nkankei init/)
+    assert($('#copyBtn').hasAttribute('data-copied'))
+  }
+})

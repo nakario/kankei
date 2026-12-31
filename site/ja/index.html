@@ -20,6 +20,8 @@
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor" stroke-width="1"/></symbol>
 <symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6M7 11l-2 2a4 4 0 0 0 6 6l2-2M17 13l2-2a4 4 0 0 0-6-6l-2 2"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><path d="m5 7 5 5-5 5m7 0h7"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
 </svg>
 <header id="top">
 <div class="shell nav">
@@ -27,7 +29,7 @@
 <nav aria-label="メインナビゲーション"><a href="#demo">デモ</a><a href="#start">はじめに</a><a href="guide.html">日本語ガイド</a><a href="../spec.html">仕様</a></nav>
 <div class="navEnd">
 <div class="langSwitch" role="group" aria-label="言語切替"><a href="../index.html" lang="en">EN</a><a href="index.html" lang="ja" aria-current="page">日本語</a></div>
-<a class="btn dark compact" href="../kankei-0.5.0.zip" download><svg><use href="#download"/></svg>ダウンロード</a>
+<a class="btn dark compact" href="#start"><svg aria-hidden="true"><use href="#terminal"/></svg>npm で導入</a>
 </div>
 </div>
 </header>
@@ -191,8 +193,8 @@
 <div class="shell install">
 <div><div class="overline">GET STARTED</div><h2>5分で Kankei を試す</h2>
 <p>MIT ライセンス。Node.js 20.19 以降があればローカルでも CI でも外部サービス不要で動作します。</p>
-<a class="btn light" href="../kankei-0.5.0.zip" download><svg><use href="#download"/></svg>リリースをダウンロード<span>ZIP</span></a>
-<p class="small">ソースコード、同梱 CLI、MCP サーバー、GitHub Action、VSIX、オープン JSON Schema を収録</p></div>
+<div class="npmInstall"><span class="prompt" aria-hidden="true">$</span><code id="npmInstallCmd">npm install -g kankei</code><span class="copyWrap"><button type="button" id="copyNpmBtn" class="copyBtn" command="--copy" commandfor="npmInstallCmd" aria-label="npm インストールコマンドをコピー"><svg class="iconCopy" aria-hidden="true"><use href="#copy"/></svg><svg class="iconCheck" aria-hidden="true"><use href="#check"/></svg></button><span class="copyTip" role="status"></span></span></div>
+<p class="small">インストール不要の <code>npx kankei</code> でも実行可能。CLI・MCP サーバー・LSP ブリッジを収録。<a href="https://www.npmjs.com/package/kankei" target="_blank" rel="noopener noreferrer">npm で見る</a></p></div>
 <div class="instructions">
 <div class="toolTabs" role="group" aria-label="導入方法">
 <button data-tool="cli" aria-pressed="true">CLI &amp; CI</button>
@@ -202,13 +204,14 @@
 <button data-tool="data" aria-pressed="false">スキーマ &amp; データ</button>
 </div>
 <div id="cli" class="tool">
-<p><code>.kankei/links.json</code> を初期化し、仕様書やテストとコードを結びつけて決定論的にドリフトを検査します。</p>
-<div class="terminal"><pre id="commands">kankei init
+<p>npm で導入し、<code>.kankei/links.json</code> を初期化して仕様書やテストとコードを結びつけ、決定論的にドリフトを検査します。</p>
+<div class="terminal"><pre id="commands">npm install -g kankei
+kankei init
 kankei link 'docs/billing.md::Total includes shipping.' explains 'src/pricing.py::amount' --note 'Keep billing guide aligned'
 kankei links 'src/pricing.py::amount' --in
-kankei check --strict --format markdown</pre><button id="copyBtn" aria-label="コマンドをコピー"><svg><use href="#copy"/></svg></button></div>
-<a href="../kankei-cli-0.5.0.tgz" download><svg><use href="#download"/></svg>CLI パッケージをダウンロード (.tgz)</a>
-<small id="copyStatus" aria-live="polite"><code>kankei</code> CLI、MCP サーバー、LSP ブリッジを導入します。</small>
+kankei check --strict --format markdown</pre><span class="copyWrap"><button type="button" id="copyBtn" class="copyBtn" command="--copy" commandfor="commands" aria-label="コマンドをコピー"><svg class="iconCopy" aria-hidden="true"><use href="#copy"/></svg><svg class="iconCheck" aria-hidden="true"><use href="#check"/></svg></button><span class="copyTip" role="status"></span></span></div>
+<a href="https://www.npmjs.com/package/kankei" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#terminal"/></svg>npm で kankei を見る</a>
+<small id="copyStatus"><code>kankei</code> CLI、MCP サーバー、LSP ブリッジを導入します（<code>npx kankei</code> でも実行可能）。</small>
 </div>
 <div id="mcp" class="tool" hidden>
 <p>1 コマンドで Claude Code・Codex・Cursor・Gemini CLI・Antigravity へ MCP サーバー・スキル・自動 Stop フックを一括設定できます：</p>

@@ -20,6 +20,8 @@
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor" stroke-width="1"/></symbol>
 <symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6M7 11l-2 2a4 4 0 0 0 6 6l2-2M17 13l2-2a4 4 0 0 0-6-6l-2 2"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><path d="m5 7 5 5-5 5m7 0h7"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
 </svg>
 <header id="top">
 <div class="shell nav">
@@ -27,7 +29,7 @@
 <nav aria-label="Primary"><a href="#demo">Demo</a><a href="#start">Get Started</a><a href="skill.html">MCP Skill</a><a href="spec.html">Spec</a></nav>
 <div class="navEnd">
 <div class="langSwitch" role="group" aria-label="Language"><a href="index.html" lang="en" aria-current="page">EN</a><a href="ja/index.html" lang="ja">日本語</a></div>
-<a class="btn dark compact" href="kankei-0.5.0.zip" download><svg><use href="#download"/></svg>Download Bundle</a>
+<a class="btn dark compact" href="#start"><svg aria-hidden="true"><use href="#terminal"/></svg>Install via npm</a>
 </div>
 </div>
 </header>
@@ -191,8 +193,8 @@
 <div class="shell install">
 <div><div class="overline">GET STARTED</div><h2>Try Kankei in 5 minutes</h2>
 <p>MIT licensed. Works locally and in CI with Node.js 20.19+ and zero external runtime services.</p>
-<a class="btn light" href="kankei-0.5.0.zip" download><svg><use href="#download"/></svg>Download Release<span>ZIP</span></a>
-<p class="small">Source, bundled CLI, MCP server, GitHub Action, VSIX, and open JSON Schema</p></div>
+<div class="npmInstall"><span class="prompt" aria-hidden="true">$</span><code id="npmInstallCmd">npm install -g kankei</code><span class="copyWrap"><button type="button" id="copyNpmBtn" class="copyBtn" command="--copy" commandfor="npmInstallCmd" aria-label="Copy npm install command"><svg class="iconCopy" aria-hidden="true"><use href="#copy"/></svg><svg class="iconCheck" aria-hidden="true"><use href="#check"/></svg></button><span class="copyTip" role="status"></span></span></div>
+<p class="small">Or run without installing via <code>npx kankei</code> — includes CLI, MCP server, and LSP bridge. <a href="https://www.npmjs.com/package/kankei" target="_blank" rel="noopener noreferrer">View on npm</a></p></div>
 <div class="instructions">
 <div class="toolTabs" role="group" aria-label="Setup method">
 <button data-tool="cli" aria-pressed="true">CLI &amp; CI</button>
@@ -202,13 +204,14 @@
 <button data-tool="data" aria-pressed="false">Schema &amp; Data</button>
 </div>
 <div id="cli" class="tool">
-<p>Initialize <code>.kankei/links.json</code>, link specs/tests to code, and check drift deterministically.</p>
-<div class="terminal"><pre id="commands">kankei init
+<p>Install via npm, initialize <code>.kankei/links.json</code>, link specs/tests to code, and check drift deterministically.</p>
+<div class="terminal"><pre id="commands">npm install -g kankei
+kankei init
 kankei link 'docs/billing.md::Total includes shipping.' explains 'src/pricing.py::amount' --note 'Keep billing guide aligned'
 kankei links 'src/pricing.py::amount' --in
-kankei check --strict --format markdown</pre><button id="copyBtn" aria-label="Copy commands"><svg><use href="#copy"/></svg></button></div>
-<a href="kankei-cli-0.5.0.tgz" download><svg><use href="#download"/></svg>Download CLI package (.tgz)</a>
-<small id="copyStatus" aria-live="polite">Installs the <code>kankei</code> CLI, MCP server, and LSP bridge.</small>
+kankei check --strict --format markdown</pre><span class="copyWrap"><button type="button" id="copyBtn" class="copyBtn" command="--copy" commandfor="commands" aria-label="Copy commands"><svg class="iconCopy" aria-hidden="true"><use href="#copy"/></svg><svg class="iconCheck" aria-hidden="true"><use href="#check"/></svg></button><span class="copyTip" role="status"></span></span></div>
+<a href="https://www.npmjs.com/package/kankei" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#terminal"/></svg>View kankei on npm</a>
+<small id="copyStatus">Installs the <code>kankei</code> CLI, MCP server, and LSP bridge (or use <code>npx kankei</code>).</small>
 </div>
 <div id="mcp" class="tool" hidden>
 <p>Wire Kankei's MCP server, skill, and automatic Stop-hook drift check into Claude Code, Codex, Cursor, Gemini CLI, and Antigravity in one command:</p>
