@@ -191,3 +191,151 @@ test('web viewer UI defaults to excluding syntax/lsp links and updates when owne
     fs.rmSync(dir, { recursive: true, force: true })
   }
 })
+
+test('web viewer syncs navigation with browser History API, deep links, and keyboard shortcuts', async () => {
+  const { JSDOM } = require('jsdom')
+  const dir = setupShop()
+  let running
+  try {
+    const ws = new api.Workspace(dir)
+    await api.indexWorkspace(ws)
+    await ws.update((g) => api.merge(ws, g, api.readGraph(path.join(dir, 'shop.kankei'))))
+    api.writeLinkbase(ws, ws.load())
+
+    running = await api.startWebServer(ws, { port: 0 })
+    const html = await (await fetch(running.url + '/')).text()
+    const appJs = await (await fetch(running.url + '/app.js')).text()
+    const graph = await (await fetch(running.url + '/api/graph')).json()
+
+    const mountViewer = async (initialUrl, platform = 'MacIntel') => {
+      const dom = new JSDOM(html.replace('<script src="/app.js"></script>', ''), {
+        url: initialUrl,
+        runScripts: 'dangerously',
+      })
+      Object.defineProperty(dom.window.navigator, 'platform', { value: platform, configurable: true })
+      const pendingFetches = []
+      dom.window.fetch = (input, init) => {
+        const p = fetch(new URL(String(input), running.url), init)
+        pendingFetches.push(p)
+        return p
+      }
+      dom.window.TextDecoder = TextDecoder
+      dom.window.HTMLElement.prototype.scrollIntoView = () => {}
+      dom.window.eval(appJs)
+      for (let i = 0; i < 40; i++) {
+        if (dom.window.document.querySelectorAll('#leftList .item-btn').length > 0 && dom.window.location.search) break
+        await new Promise((r) => setTimeout(r, 25))
+      }
+      return { dom, pendingFetches }
+    }
+
+    const waitForAnchor = async (win, expectedAnchor) => {
+      for (let i = 0; i < 40; i++) {
+        if (new URLSearchParams(win.location.search).get('anchor') === expectedAnchor) return
+        await new Promise((r) => setTimeout(r, 15))
+      }
+      assert.equal(new URLSearchParams(win.location.search).get('anchor'), expectedAnchor)
+    }
+
+    // 1. macOS: initial replaceState, pushState on navigation, browser back/forward, Cmd+[ / Cmd+], breadcrumbs
+    const mac = await mountViewer(running.url + '/', 'MacIntel')
+    const win = mac.dom.window
+    const doc = win.document
+
+    const firstAnchor = new URLSearchParams(win.location.search).get('anchor')
+    assert(firstAnchor)
+    assert.equal(win.history.length, 1)
+    assert.equal(doc.querySelector('#btnBack').disabled, true)
+    assert.equal(doc.querySelector('#btnFwd').disabled, true)
+
+    // Click another link in the left list that targets a different source anchor
+    const items = [...doc.querySelectorAll('#leftList .item-btn')]
+    assert(items.length >= 2)
+    let secondAnchor = null
+    for (const btn of items) {
+      btn.click()
+      const cur = new URLSearchParams(win.location.search).get('anchor')
+      if (cur && cur !== firstAnchor) {
+        secondAnchor = cur
+        break
+      }
+    }
+    assert(secondAnchor && secondAnchor !== firstAnchor)
+    assert.equal(win.history.length, 2)
+    assert.equal(doc.querySelector('#btnBack').disabled, false)
+    assert.equal(doc.querySelector('#btnFwd').disabled, true)
+    assert(doc.title.includes('Kankei'))
+
+    // Browser history.back() triggers popstate and restores firstAnchor
+    win.history.back()
+    await waitForAnchor(win, firstAnchor)
+    assert.equal(doc.querySelector('#btnBack').disabled, true)
+    assert.equal(doc.querySelector('#btnFwd').disabled, false)
+
+    // Browser history.forward() triggers popstate and restores secondAnchor
+    win.history.forward()
+    await waitForAnchor(win, secondAnchor)
+    assert.equal(doc.querySelector('#btnBack').disabled, false)
+    assert.equal(doc.querySelector('#btnFwd').disabled, true)
+
+    // macOS Cmd+[ goes back, Cmd+] goes forward
+    win.dispatchEvent(new win.KeyboardEvent('keydown', { key: '[', metaKey: true, cancelable: true }))
+    await waitForAnchor(win, firstAnchor)
+    assert.equal(doc.querySelector('#btnBack').disabled, true)
+    assert.equal(doc.querySelector('#btnFwd').disabled, false)
+
+    // Ignored when target is an input element
+    const searchInput = doc.querySelector('#searchInput')
+    searchInput.dispatchEvent(new win.KeyboardEvent('keydown', { key: ']', metaKey: true, bubbles: true, cancelable: true }))
+    await new Promise((r) => setTimeout(r, 30))
+    assert.equal(new URLSearchParams(win.location.search).get('anchor'), firstAnchor)
+
+    win.dispatchEvent(new win.KeyboardEvent('keydown', { key: ']', metaKey: true, cancelable: true }))
+    await waitForAnchor(win, secondAnchor)
+
+    // Breadcrumb click uses history.go(delta)
+    const crumbs = [...doc.querySelectorAll('#breadcrumbs .crumb')]
+    assert.equal(crumbs.length, 2)
+    crumbs[0].click()
+    await waitForAnchor(win, firstAnchor)
+
+    await Promise.allSettled(mac.pendingFetches)
+    await new Promise((r) => setTimeout(r, 50))
+    mac.dom.window.close()
+
+    // 2. Windows/Linux: deep link + Alt+ArrowLeft / Alt+ArrowRight
+    const targetAnchor = graph.anchors.find((a) => a.id !== firstAnchor)?.id
+    assert(targetAnchor)
+    const winEnv = await mountViewer(running.url + '/?anchor=' + encodeURIComponent(targetAnchor), 'Win32')
+    const wWin = winEnv.dom.window
+    const wDoc = wWin.document
+    assert.equal(new URLSearchParams(wWin.location.search).get('anchor'), targetAnchor)
+    assert.equal(wWin.history.length, 1)
+
+    // Navigate to another anchor
+    let nextAnchor = null
+    for (const btn of [...wDoc.querySelectorAll('#leftList .item-btn')]) {
+      btn.click()
+      const cur = new URLSearchParams(wWin.location.search).get('anchor')
+      if (cur && cur !== targetAnchor) {
+        nextAnchor = cur
+        break
+      }
+    }
+    assert(nextAnchor)
+
+    wWin.dispatchEvent(new wWin.KeyboardEvent('keydown', { key: 'ArrowLeft', altKey: true, cancelable: true }))
+    await waitForAnchor(wWin, targetAnchor)
+
+    wWin.dispatchEvent(new wWin.KeyboardEvent('keydown', { key: 'ArrowRight', altKey: true, cancelable: true }))
+    await waitForAnchor(wWin, nextAnchor)
+
+    await Promise.allSettled(winEnv.pendingFetches)
+    await new Promise((r) => setTimeout(r, 50))
+    winEnv.dom.window.close()
+  } finally {
+    if (running) await running.close()
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
