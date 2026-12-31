@@ -58,7 +58,7 @@ try {
   assert.equal(
     codeChanged.links.filter((l) => l.status === 'review').length,
     2,
-    'expected guide.md explains and notes.txt verifies links to require review',
+    'expected guide.md explains and checklist.txt verifies links to require review',
   )
   // Step 2: update guide.md spec wording to match the new code
   fs.writeFileSync(

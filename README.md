@@ -125,7 +125,7 @@ node dist/cli.cjs links 'pricing.py::amount' --in --root examples/shop
 node dist/cli.cjs check --strict --root examples/shop
 ```
 
-This connects TypeScript `fetch("/total")` → Python `get_total` → `pricing.py::amount` ← `guide.md` ← `checkout.png` region + `notes.txt` verification checklist.
+This connects TypeScript `fetch("/total")` → Python `get_total` → `pricing.py::amount` ← `guide.md` ← `checkout.png` region + `checklist.txt` verification checklist.
 
 ---
 

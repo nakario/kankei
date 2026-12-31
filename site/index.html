@@ -47,28 +47,36 @@
 <div class="art" role="group" aria-label="Interactive example linking pricing logic to spec prose and verification notes. Click any file card to inspect in the demo.">
 <div class="artInner">
 <svg class="wires" viewBox="0 0 600 440" fill="none" aria-hidden="true">
-<path d="M279 76H426Q452 76 452 102V164" stroke="#159985"/>
-<path d="M110 355V255Q110 230 135 230H194" stroke="#4f70d8"/>
-<path class="thin" d="M452 302V353Q452 378 477 378H610M8 78H-38M54 305H-38"/>
-<circle cx="452" cy="118" r="5" fill="white" stroke="#159985"/>
-<circle cx="110" cy="282" r="5" fill="white" stroke="#4f70d8"/>
+<path d="M306 84H426Q452 84 452 110V164" stroke="#159985"/>
+<path d="M110 343V256Q110 230 136 230H194" stroke="#4f70d8"/>
+<circle cx="452" cy="124" r="5" fill="white" stroke="#159985"/>
+<circle cx="110" cy="286" r="5" fill="white" stroke="#4f70d8"/>
+<g class="wirePort" stroke="#159985" fill="#159985">
+<circle cx="306" cy="84" r="6.2" fill="white" stroke-width="1.3"/>
+<circle cx="306" cy="84" r="3.2" stroke="none"/>
+<circle cx="452" cy="164" r="6.2" fill="white" stroke-width="1.3"/>
+<circle cx="452" cy="164" r="3.2" stroke="none"/>
+</g>
+<g class="wirePort" stroke="#4f70d8" fill="#4f70d8">
+<circle cx="194" cy="230" r="6.2" fill="white" stroke-width="1.3"/>
+<circle cx="194" cy="230" r="3.2" stroke="none"/>
+<circle cx="110" cy="343" r="6.2" fill="white" stroke-width="1.3"/>
+<circle cx="110" cy="343" r="3.2" stroke="none"/>
+</g>
 </svg>
 <button data-file="guide.md" class="fileCard guide">
 <span class="fileTitle"><span class="kind md">M↓</span>guide.md <span class="dots"></span></span>
 <span class="quote"><mark>The total includes shipping.</mark></span>
-<span class="port"></span>
 </button>
 <span class="trace rule">explains</span>
 <button data-file="pricing.py" class="fileCard python">
 <span class="fileTitle"><span class="kind py">Py</span>pricing.py<span class="dots"></span></span>
 <span class="snippet"><b>1</b><span class="kw">def</span> <mark>amount</mark>(subtotal, shipping):<br><b>2</b>    <span class="kw">return</span> subtotal + shipping</span>
-<span class="port"></span><span class="port two"></span>
 </button>
 <span class="trace note">verifies</span>
-<button data-file="notes.txt" class="fileCard notes">
-<span class="fileTitle"><span class="kind txt">T</span>notes.txt<span class="dots"></span></span>
+<button data-file="checklist.txt" class="fileCard notes">
+<span class="fileTitle"><span class="kind txt">T</span>checklist.txt<span class="dots"></span></span>
 <span class="quote"><mark>Verify the order total matches the cart line items.</mark></span>
-<span class="port"></span>
 </button>
 </div>
 </div>

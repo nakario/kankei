@@ -14,7 +14,7 @@
       "size": 111
     },
     {
-      "path": "notes.txt",
+      "path": "checklist.txt",
       "revision": "sha256:a70c067e2bc9e32ed1aadb1981957ebc1494234f82c0ac402ce2fef97e3169cc",
       "format": "text",
       "size": 127
@@ -60,7 +60,7 @@
     },
     {
       "id": "a_ef3f732d-9a2b-45ab-92f8-227ccbed023c",
-      "path": "notes.txt",
+      "path": "checklist.txt",
       "kind": "paragraph",
       "status": "resolved",
       "label": "Verify the order total matches the cart line items.",

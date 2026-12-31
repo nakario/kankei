@@ -332,16 +332,14 @@ h1 span {
   height: 100%;
   position: absolute;
   inset: 0;
+  z-index: 2;
+  pointer-events: none;
   stroke-width: 2.1;
   overflow: visible;
 }
-.wires .thin {
-  stroke: #9cbabf;
-  stroke-dasharray: 5 6;
-  stroke-width: 1.3;
-}
 .fileCard {
   position: absolute;
+  z-index: 1;
   border: 1px solid #ccdce1;
   overflow: visible;
   box-shadow:
@@ -479,7 +477,7 @@ mark {
 .fileCard.notes {
   top: 78%;
   left: 4.6%;
-  width: 49%;
+  width: 78%;
   height: 22.5%;
 }
 .notes mark {
@@ -488,6 +486,7 @@ mark {
 }
 .trace {
   position: absolute;
+  z-index: 2;
   font: 500 2.28cqw var(--mono);
   border-radius: 0.8cqw;
   background: #effbf8;
@@ -496,45 +495,15 @@ mark {
   border: 1px solid #afdcd4;
 }
 .rule {
-  top: 23.6%;
+  top: 24.4%;
   left: 78.2%;
 }
 .note {
   left: 2.3%;
-  top: 61%;
+  top: 61.5%;
   color: #3457bb;
   border-color: #c3d1ee;
   background: #f4f7ff;
-}
-.port {
-  position: absolute;
-  width: 2.2cqw;
-  height: 2.2cqw;
-  background: #149482;
-  border: 0.46cqw solid white;
-  box-shadow: 0 0 0 1px #149482;
-  border-radius: 50%;
-}
-.guide .port {
-  top: 62%;
-  right: -1.15cqw;
-}
-.python .port {
-  left: 63.4%;
-  top: -1.25cqw;
-}
-.notes .port,
-.python .two {
-  background: #4f70d8;
-  box-shadow: 0 0 0 1px #4f70d8;
-}
-.notes .port {
-  top: -1.22cqw;
-  left: 25.5%;
-}
-.python .two {
-  left: -1.22cqw;
-  top: 44%;
 }
 
 .demo {

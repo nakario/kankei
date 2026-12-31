@@ -7,7 +7,7 @@ Links are persisted in `.kankei/links.json` (committed in Git) while the local T
 ## Try the Bundled Shop Example
 
 1. Open a trusted local workspace folder and run **Kankei: Create Shop Example** from the Command Palette.
-2. Put the cursor on `amount` in `pricing.py` and expand **Kankei** in Explorer to see incoming links from `server.py`, `guide.md`, and `notes.txt`.
+2. Put the cursor on `amount` in `pricing.py` and expand **Kankei** in Explorer to see incoming links from `server.py`, `guide.md`, and `checklist.txt`.
 3. Open `guide.md`, select `"The total includes shipping."`, and follow the incoming link to `checkout.png` to view the highlighted total region.
 4. Edit the sentence in `guide.md` and save. Run **Kankei: Review Changes** to confirm the relocated span first, then separately confirm or retire the relation.
 
