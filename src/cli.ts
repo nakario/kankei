@@ -25,7 +25,7 @@ import { discoverLinkCandidates, formatDiscoverReport } from './discover'
 import { SddPreset, isSddPreset } from './sdd'
 import { suggest } from './suggest'
 import { ensureSyncedIndex, indexWorkspace, reconcileWorkspace } from './relocate'
-import { initLinkbase, writeLinkbase } from './linkbase'
+import { initLinkbase, resolveWorkspaceRoot, writeLinkbase } from './linkbase'
 import { renderMarkdownReport } from './report'
 import { startWebServer } from './web'
 
@@ -206,6 +206,12 @@ async function main() {
     const res = await runDoctor({ scope: v.scope, root: v.root })
     return show(res, () => formatDoctorReport(res))
   }
+  if (cmd === 'mcp') {
+    arity(0)
+    const hasExplicitRoot = typeof v.root === 'string' && v.root.length > 0
+    const root = hasExplicitRoot ? v.root! : resolveWorkspaceRoot(process.cwd())
+    return serveMcp(new Workspace(root), { fixedRoot: hasExplicitRoot })
+  }
 
   const ws = new Workspace(v.root ?? '.')
   const [first, second, third] = args
@@ -303,9 +309,6 @@ async function main() {
       }
       return show(report, () => formatDiscoverReport(report))
     }
-    case 'mcp':
-      arity(0)
-      return serveMcp(ws)
     case 'view':
     case 'ui': {
       arity(0)

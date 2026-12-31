@@ -1,4 +1,6 @@
+import fs from 'node:fs'
 import readline from 'node:readline'
+import { fileURLToPath } from 'node:url'
 import { Workspace } from './storage'
 import { DurableOwner, Graph, Link, TOOL_VERSION, VERSION, anchorAt, fail, isCaptureOrSyntax, stats } from './model'
 import {
@@ -12,7 +14,7 @@ import {
   review,
 } from './actions'
 import { ensureSyncedIndex, indexWorkspace, reconcileWorkspace } from './relocate'
-import { listLinkbaseFiles, writeLinkbase } from './linkbase'
+import { findKankeiRoot, hasKankeiLinkbase, listLinkbaseFiles, writeLinkbase } from './linkbase'
 import { renderMarkdownReport } from './report'
 import { discoverLinkCandidates } from './discover'
 import { isStructuredFile, parseStructuredSections } from './structured'
@@ -476,13 +478,83 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
   }
 }
 
-export async function handleMcpMessage(ws: Workspace, line: string) {
-  let msg: any
-  try {
-    msg = JSON.parse(line)
-  } catch {
-    return { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }
+function uriOrPathToDir(value: unknown): string | undefined {
+  if (typeof value !== 'string' || !value.trim()) return undefined
+  let candidate: string
+  if (value.startsWith('file://')) {
+    try {
+      candidate = fileURLToPath(value)
+    } catch {
+      return undefined
+    }
+  } else {
+    candidate = value
   }
+  try {
+    const real = fs.realpathSync(candidate)
+    if (fs.statSync(real).isDirectory()) return real
+  } catch {
+    // Ignore non-existent or inaccessible paths.
+  }
+  return undefined
+}
+
+function dedupeDirs(rawItems: unknown[]): string[] {
+  const dirs: string[] = []
+  const seen = new Set<string>()
+  for (const item of rawItems) {
+    const dir = uriOrPathToDir(item)
+    if (dir && !seen.has(dir)) {
+      seen.add(dir)
+      dirs.push(dir)
+    }
+  }
+  return dirs
+}
+
+function extractInitRootCandidates(params: Record<string, any> | undefined): string[] {
+  if (!params || typeof params !== 'object') return []
+  const raw: unknown[] = []
+  if (Array.isArray(params.workspaceFolders)) {
+    for (const folder of params.workspaceFolders) {
+      if (typeof folder === 'string') {
+        raw.push(folder)
+      } else if (folder && typeof folder === 'object') {
+        if (typeof folder.uri === 'string') raw.push(folder.uri)
+        else if (typeof folder.path === 'string') raw.push(folder.path)
+      }
+    }
+  }
+  if (typeof params.rootUri === 'string') raw.push(params.rootUri)
+  if (typeof params.rootPath === 'string') raw.push(params.rootPath)
+  return dedupeDirs(raw)
+}
+
+function extractRootsListCandidates(result: unknown): string[] {
+  if (!result || typeof result !== 'object') return []
+  const roots = (result as { roots?: unknown }).roots
+  if (!Array.isArray(roots)) return []
+  const raw: unknown[] = []
+  for (const entry of roots) {
+    if (typeof entry === 'string') raw.push(entry)
+    else if (entry && typeof entry === 'object' && typeof (entry as any).uri === 'string') raw.push((entry as any).uri)
+  }
+  return dedupeDirs(raw)
+}
+
+function selectWorkspaceRoot(candidates: string[]): string | undefined {
+  if (candidates.length === 0) return undefined
+  for (const dir of candidates) {
+    if (hasKankeiLinkbase(dir)) return dir
+  }
+  for (const dir of candidates) {
+    const found = findKankeiRoot(dir)
+    if (found) return found
+  }
+  return candidates[0]
+}
+
+async function handleMcpRequest(ws: Workspace, msg: any) {
   if (!msg || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') {
     return { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request' } }
   }
@@ -551,11 +623,195 @@ export async function handleMcpMessage(ws: Workspace, line: string) {
   }
 }
 
-export async function serveMcp(ws: Workspace) {
-  const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity })
-  for await (const line of rl) {
-    if (!line.trim()) continue
-    const result = await handleMcpMessage(ws, line)
-    if (result) process.stdout.write(JSON.stringify(result) + '\n')
+export async function handleMcpMessage(ws: Workspace, line: string) {
+  let msg: any
+  try {
+    msg = JSON.parse(line)
+  } catch {
+    return { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }
   }
+  return handleMcpRequest(ws, msg)
+}
+
+export type ServeMcpOptions = {
+  fixedRoot?: boolean
+  input?: NodeJS.ReadableStream
+  output?: NodeJS.WritableStream
+  rootsTimeoutMs?: number
+}
+
+export async function serveMcp(ws: Workspace, opts?: ServeMcpOptions) {
+  let currentWs = ws
+  const fixedRoot = !!opts?.fixedRoot
+  const input = opts?.input ?? process.stdin
+  const output = opts?.output ?? process.stdout
+  const rootsTimeoutMs = opts?.rootsTimeoutMs ?? 5000
+
+  let clientSupportsRoots = false
+  let rootsRequested = false
+  let rootsGeneration = 0
+  let nextServerRequestId = 1
+  let pendingRootsRefresh: Promise<void> | undefined
+  let inputClosed = false
+
+  const pendingRequests = new Map<
+    string | number,
+    { resolve: (result: unknown) => void; reject: (err: Error) => void; timer: NodeJS.Timeout }
+  >()
+
+  const writeMessage = (msg: unknown) => {
+    output.write(JSON.stringify(msg) + '\n')
+  }
+
+  const applyRootCandidates = (candidates: string[]) => {
+    if (fixedRoot) return
+    const selected = selectWorkspaceRoot(candidates)
+    if (selected && selected !== currentWs.root) {
+      try {
+        currentWs = new Workspace(selected)
+      } catch {
+        // Keep current workspace if the candidate directory is unavailable.
+      }
+    }
+  }
+
+  const sendServerRequest = (method: string, params?: Record<string, unknown>): Promise<unknown> => {
+    if (inputClosed) return Promise.reject(new Error('MCP input stream closed'))
+    const id = `kankei-server-${nextServerRequestId++}`
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        pendingRequests.delete(id)
+        reject(new Error(`MCP request ${method} timed out`))
+      }, rootsTimeoutMs)
+      timer.unref?.()
+      pendingRequests.set(id, { resolve, reject, timer })
+      try {
+        writeMessage(params ? { jsonrpc: '2.0', id, method, params } : { jsonrpc: '2.0', id, method })
+      } catch (err: any) {
+        clearTimeout(timer)
+        pendingRequests.delete(id)
+        reject(err instanceof Error ? err : new Error(String(err)))
+      }
+    })
+  }
+
+  const startRootsRefresh = (): Promise<void> => {
+    if (fixedRoot) return Promise.resolve()
+    rootsRequested = true
+    const gen = ++rootsGeneration
+    const p = sendServerRequest('roots/list')
+      .then((res) => {
+        if (gen !== rootsGeneration) return
+        applyRootCandidates(extractRootsListCandidates(res))
+      })
+      .catch(() => {
+        // Keep current workspace as fallback when client does not respond or errors.
+      })
+      .finally(() => {
+        if (pendingRootsRefresh === p) pendingRootsRefresh = undefined
+      })
+    pendingRootsRefresh = p
+    return p
+  }
+
+  const ensureRootsSynced = async () => {
+    if (fixedRoot) return
+    if (clientSupportsRoots && !rootsRequested) {
+      startRootsRefresh()
+    }
+    while (pendingRootsRefresh) {
+      await pendingRootsRefresh
+    }
+  }
+
+  const rl = readline.createInterface({ input, crlfDelay: Infinity })
+  let queue = Promise.resolve()
+
+  await new Promise<void>((resolve) => {
+    rl.on('line', (line) => {
+      if (!line.trim()) return
+      let msg: any
+      try {
+        msg = JSON.parse(line)
+      } catch {
+        queue = queue.then(() => {
+          writeMessage({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } })
+        })
+        return
+      }
+
+      // Handle responses to server-initiated JSON-RPC requests immediately so we never deadlock.
+      if (
+        msg &&
+        typeof msg === 'object' &&
+        msg.jsonrpc === '2.0' &&
+        msg.method === undefined &&
+        msg.id !== undefined &&
+        ('result' in msg || 'error' in msg)
+      ) {
+        const pending = pendingRequests.get(msg.id)
+        if (pending) {
+          clearTimeout(pending.timer)
+          pendingRequests.delete(msg.id)
+          if ('error' in msg && msg.error) {
+            pending.reject(new Error(msg.error?.message ?? 'RPC error'))
+          } else {
+            pending.resolve(msg.result)
+          }
+        }
+        return
+      }
+
+      queue = queue.then(async () => {
+        if (!msg || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') {
+          writeMessage({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request' } })
+          return
+        }
+
+        if (msg.id === undefined) {
+          if (msg.method === 'notifications/initialized') {
+            if (!fixedRoot && clientSupportsRoots && !rootsRequested) {
+              startRootsRefresh()
+            }
+          } else if (msg.method === 'notifications/roots/list_changed') {
+            if (!fixedRoot) {
+              startRootsRefresh()
+            }
+          }
+          return
+        }
+
+        if (msg.method === 'initialize') {
+          if (msg.params && typeof msg.params === 'object') {
+            if (msg.params.capabilities && typeof msg.params.capabilities === 'object' && msg.params.capabilities.roots) {
+              clientSupportsRoots = true
+            }
+            if (!fixedRoot) {
+              applyRootCandidates(extractInitRootCandidates(msg.params))
+            }
+          }
+          const result = await handleMcpRequest(currentWs, msg)
+          if (result) writeMessage(result)
+          return
+        }
+
+        if (msg.method === 'tools/call') {
+          await ensureRootsSynced()
+        }
+
+        const result = await handleMcpRequest(currentWs, msg)
+        if (result) writeMessage(result)
+      })
+    })
+
+    rl.on('close', () => {
+      inputClosed = true
+      for (const pending of pendingRequests.values()) {
+        clearTimeout(pending.timer)
+        pending.reject(new Error('MCP input stream closed'))
+      }
+      pendingRequests.clear()
+      queue.finally(resolve)
+    })
+  })
 }
