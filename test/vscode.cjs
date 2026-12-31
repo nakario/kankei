@@ -68,7 +68,7 @@ exports.run = async () => {
   const plain = await select('checklist.txt', 'Verify the order total')
   assert.equal(await cmd('kankei.capture'), 1)
   provider.dispose()
-  assert(graph().links.some((l) => l.owner === 'lsp'))
+  assert(graph().links.some((l) => l.owner === 'capture'))
   const usages = v.languages.registerReferenceProvider(
     { scheme: 'file', language: 'python' },
     {

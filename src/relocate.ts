@@ -267,7 +267,7 @@ function matchDocument(
   return result
 }
 
-function lspRevisionChanged(prev?: Anchor, cur?: Anchor) {
+function captureRevisionChanged(prev?: Anchor, cur?: Anchor) {
   if (!prev || !cur) return false
   if (isExistenceBinding(prev.binding) || isExistenceBinding(cur.binding)) return false
   return prev.binding.revision !== cur.binding.revision
@@ -410,7 +410,7 @@ async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Prom
       (id) =>
         changed.has(id) ||
         current.get(id)?.status !== 'resolved' ||
-        (l.owner === 'lsp' && lspRevisionChanged(oldById.get(id), current.get(id))),
+        (l.owner === 'capture' && captureRevisionChanged(oldById.get(id), current.get(id))),
     )
     if (l.status === 'retired') return l
     return stale || !durable(l) ? { ...l, status: 'review' } : l
@@ -540,7 +540,7 @@ async function reconcileLinkedFast(ws: Workspace, base: Graph): Promise<Graph | 
       (id) =>
         changed.has(id) ||
         current.get(id)?.status !== 'resolved' ||
-        (l.owner === 'lsp' && lspRevisionChanged(oldById.get(id), current.get(id))),
+        (l.owner === 'capture' && captureRevisionChanged(oldById.get(id), current.get(id))),
     )
     if (l.status === 'retired') return l
     return stale ? { ...l, status: 'review' } : l

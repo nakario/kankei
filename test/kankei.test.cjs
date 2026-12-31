@@ -1907,25 +1907,25 @@ test('CLI links and MCP list_links exclude syntax and lsp code-to-code links by 
     runCli(f.root, ['link', 'docs/guide.md::calculates totals.', 'explains', 'src/math.ts::compute']).status,
     0,
   )
-  // Also add an lsp-owned code-to-code link to verify both syntax and lsp are filtered by default.
+  // Also add a capture-owned code-to-code link to verify both syntax and capture are filtered by default.
   await f.ws.update((g) =>
-    api.createLink(f.ws, g, api.locate(f.ws, g, 'src/app.ts::run'), api.locate(f.ws, g, 'src/math.ts::compute'), 'references', 'lsp'),
+    api.createLink(f.ws, g, api.locate(f.ws, g, 'src/app.ts::run'), api.locate(f.ws, g, 'src/math.ts::compute'), 'references', 'capture'),
   )
   api.writeLinkbase(f.ws, f.ws.load())
 
-  // Default CLI `kankei links` excludes syntax and lsp links.
+  // Default CLI `kankei links` excludes syntax and capture links.
   const cliDefault = JSON.parse(runCli(f.root, ['links', '--json']).stdout)
   assert.equal(cliDefault.length, 1)
   assert.equal(cliDefault[0].owner, 'human')
-  assert(!cliDefault.some((l) => l.owner === 'syntax' || l.owner === 'lsp'))
+  assert(!cliDefault.some((l) => l.owner === 'syntax' || l.owner === 'capture'))
 
-  // `kankei links --all` includes syntax and lsp links.
+  // `kankei links --all` includes syntax and capture links.
   const cliAll = JSON.parse(runCli(f.root, ['links', '--all', '--json']).stdout)
   assert(cliAll.some((l) => l.owner === 'human'))
   assert(cliAll.some((l) => l.owner === 'syntax'))
-  assert(cliAll.some((l) => l.owner === 'lsp'))
+  assert(cliAll.some((l) => l.owner === 'capture'))
 
-  // Default MCP `list_links` excludes syntax and lsp links (both workspace-wide and per-locator).
+  // Default MCP `list_links` excludes syntax and capture links (both workspace-wide and per-locator).
   const mcpDefault = await api.callMcpTool(f.ws, 'list_links', {})
   assert.equal(mcpDefault.length, 1)
   assert.equal(mcpDefault[0].link.owner, 'human')
@@ -1934,10 +1934,10 @@ test('CLI links and MCP list_links exclude syntax and lsp code-to-code links by 
   assert.equal(mcpLocatorDefault.length, 1)
   assert.equal(mcpLocatorDefault[0].link.owner, 'human')
 
-  // Opt-in `includeCodeLinks: true` includes syntax and lsp links.
+  // Opt-in `includeCodeLinks: true` includes syntax and capture links.
   const mcpAll = await api.callMcpTool(f.ws, 'list_links', { includeCodeLinks: true })
   assert(mcpAll.some((x) => x.link.owner === 'syntax'))
-  assert(mcpAll.some((x) => x.link.owner === 'lsp'))
+  assert(mcpAll.some((x) => x.link.owner === 'capture'))
 
   const mcpLocatorAll = await api.callMcpTool(f.ws, 'list_links', {
     locator: 'src/math.ts::compute',
@@ -1945,7 +1945,7 @@ test('CLI links and MCP list_links exclude syntax and lsp code-to-code links by 
     includeCodeLinks: true,
   })
   assert(mcpLocatorAll.some((x) => x.link.owner === 'syntax'))
-  assert(mcpLocatorAll.some((x) => x.link.owner === 'lsp'))
+  assert(mcpLocatorAll.some((x) => x.link.owner === 'capture'))
 })
 
 test('structured manifest sections (JSON/YAML/TOML) bind whole blocks, detect edits, and propose updated section candidates', async (t) => {

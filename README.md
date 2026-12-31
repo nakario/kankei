@@ -231,7 +231,7 @@ Clean PRs receive no comment spam. If a previous drift comment exists and the dr
 
 - **VS Code Extension** ([extension/README.md](extension/README.md)): Explorer backlinks view, Go to Definition / References integration, interactive image region overlay (PNG, JPEG, WebP), and review UI — automatically synced with `.kankei/links.json`.
 - **Additional tools & protocols**:
-  - Read-only LSP server (`kankei lsp`) and external LSP reference capture (`kankei capture`) — see [docs/lsp.md](docs/lsp.md)
+  - Read-only LSP server (`kankei lsp`) and external LSP / SCIP reference capture (`kankei capture`, `kankei capture --scip`) — see [docs/lsp.md](docs/lsp.md)
   - Local JSON-RPC 2.0 server (`kankei serve`) — see [docs/protocol.md](docs/protocol.md)
   - Independent Python stdlib SQLite projector — see [tools/kankei_sqlite.py](tools/kankei_sqlite.py)
   - Optional local Ollama relocation suggestions (`kankei suggest`) — see [docs/adapters.md](docs/adapters.md)

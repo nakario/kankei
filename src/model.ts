@@ -47,7 +47,7 @@ export type Anchor = {
   issue?: string
   candidates?: Candidate[]
 }
-export type DurableOwner = 'human' | 'agent' | 'lsp'
+export type DurableOwner = 'human' | 'agent' | 'capture'
 export type LinkOwner = DurableOwner | 'syntax' | 'http' | 'markdown' | 'mentions'
 export type Link = {
   id: string
@@ -120,8 +120,8 @@ export function shape(b: Selector | Binding): string {
 }
 export const pair = (l: Pick<Link, 'source' | 'target' | 'rel' | 'owner'>) =>
   JSON.stringify([l.source, l.target, l.rel, l.owner])
-export const durable = (l: Link) => l.owner === 'human' || l.owner === 'agent' || l.owner === 'lsp'
-export const isLspOrSyntax = (l: Pick<Link, 'owner'>) => l.owner === 'syntax' || l.owner === 'lsp'
+export const durable = (l: Link) => l.owner === 'human' || l.owner === 'agent' || l.owner === 'capture'
+export const isCaptureOrSyntax = (l: Pick<Link, 'owner'>) => l.owner === 'syntax' || l.owner === 'capture'
 export const findAnchor = (g: Graph, id: string) =>
   requireValue(
     g.anchors.find((a) => a.id === id),

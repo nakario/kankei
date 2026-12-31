@@ -1,6 +1,6 @@
 import { parseArgs } from 'node:util'
 import { Workspace, readGraph } from './storage'
-import { DurableOwner, Graph, Anchor, Link, TOOL_VERSION, VERSION, fail, isLspOrSyntax, stats } from './model'
+import { DurableOwner, Graph, Anchor, Link, TOOL_VERSION, VERSION, fail, isCaptureOrSyntax, stats } from './model'
 import {
   accept,
   createLink,
@@ -15,6 +15,7 @@ import {
   validateWorkspace,
 } from './actions'
 import { capture, serveLsp } from './lsp'
+import { captureScip } from './scip'
 import { serve } from './rpc'
 import { serveMcp } from './mcp'
 import { runHookCommand } from './hook'
@@ -68,6 +69,7 @@ Exchange & integrations:
   kankei suggest ID --model NAME       Ask local Ollama for relocation candidates
   kankei lsp                           Read-only LSP over stdio (Content-Length)
   kankei capture FILE LINE:COL -- SERVER [ARGS...]
+  kankei capture --scip INDEX.scip [--file PATH] [--symbol TEXT] [--include-same-file] [--max-links N] [--shard NAME]
   kankei serve                         Kankei JSON-RPC 2.0 over stdio (ndjson)
 
 LOCATOR = anchor ID, path (file content), path::path (file existence), dir/ (directory),
@@ -148,6 +150,11 @@ async function main() {
       'include-existing': { type: 'boolean' },
       port: { type: 'string' },
       host: { type: 'string' },
+      scip: { type: 'string' },
+      file: { type: 'string' },
+      symbol: { type: 'string' },
+      'include-same-file': { type: 'boolean' },
+      'max-links': { type: 'string' },
     },
   })
   if (v.version) return console.log(TOOL_VERSION)
@@ -323,11 +330,25 @@ async function main() {
       arity(0)
       return serveLsp(ws)
     case 'capture': {
+      if (v.scip !== undefined) {
+        arity(0)
+        const maxLinks = v['max-links'] !== undefined ? Number(v['max-links']) : undefined
+        if (maxLinks !== undefined && (!Number.isInteger(maxLinks) || maxLinks < 1))
+          fail('usage', 'Expected --max-links to be a positive integer')
+        const captured = await captureScip(ws, v.scip, {
+          file: v.file,
+          symbol: v.symbol,
+          includeSameFile: !!v['include-same-file'],
+          maxLinks,
+        })
+        writeLinkbase(ws, ws.load(), { shard: v.shard, linkIds: captured.links.map((l) => l.id) })
+        return show(captured)
+      }
       const delimiter = process.argv.indexOf('--')
       if (delimiter < 0 || args.length < 3 || process.argv.length - delimiter - 1 !== args.length - 2)
-        fail('usage', 'Specify a trusted executable after --')
+        fail('usage', 'Specify --scip FILE or a trusted executable after --')
       const captured = await capture(ws, first, second, args.slice(2))
-      writeLinkbase(ws, ws.load())
+      writeLinkbase(ws, ws.load(), { shard: v.shard, linkIds: captured.links.map((l) => l.id) })
       return show(captured)
     }
     case 'serve':
@@ -368,7 +389,7 @@ async function main() {
       if ((v.in && v.out) || (!first && (v.in || v.out))) fail('usage', '--in or --out requires one anchor')
       const g = ws.hasIndex() ? await ensureSyncedIndex(ws) : ws.load(),
         byId = new Map(g.anchors.map((a) => [a.id, a]))
-      const keep = (l: Link) => !!v.all || !isLspOrSyntax(l)
+      const keep = (l: Link) => !!v.all || !isCaptureOrSyntax(l)
       if (first) {
         const list = related(ws, g, resolveLocator(ws, g, first), v.in ? 'in' : v.out ? 'out' : 'both', v.rel).filter(
           (x) => keep(x.link),

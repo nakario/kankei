@@ -228,7 +228,11 @@ function writeJsonAtomic(filePath: string, data: Graph, tmpDir: string) {
   }
 }
 
-export function writeLinkbase(ws: Workspace, g: Graph, options?: { shard?: string; linkId?: string; force?: boolean }) {
+export function writeLinkbase(
+  ws: Workspace,
+  g: Graph,
+  options?: { shard?: string; linkId?: string; linkIds?: string[]; force?: boolean },
+) {
   const existingFiles = listLinkbaseFiles(ws)
   const hasDurable = g.links.some(durable)
   if (!hasDurable && !existingFiles.length && !options?.force && !options?.shard) return
@@ -240,8 +244,10 @@ export function writeLinkbase(ws: Workspace, g: Graph, options?: { shard?: strin
 
   const loaded = loadLinkbase(ws)
   const shardMap = new Map(loaded.shardByLinkId)
-  if (options?.shard && options.linkId) {
-    shardMap.set(options.linkId, path.join(LINKS_DIR, options.shard + '.json'))
+  if (options?.shard) {
+    const targetShard = path.join(LINKS_DIR, options.shard + '.json')
+    if (options.linkId) shardMap.set(options.linkId, targetShard)
+    for (const id of options.linkIds ?? []) shardMap.set(id, targetShard)
   }
 
   const cacheDir = ws.ensureCacheDir()

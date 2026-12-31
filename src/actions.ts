@@ -153,8 +153,8 @@ export function createLink(
   owner: DurableOwner = 'human',
   meta?: LinkMeta,
 ) {
-  if (!['human', 'agent', 'lsp'].includes(owner))
-    fail('badParams', 'Owner must be human, agent, or lsp')
+  if (!['human', 'agent', 'capture'].includes(owner))
+    fail('badParams', 'Owner must be human, agent, or capture')
   if (typeof rel !== 'string' || !/^[a-z][a-z0-9._-]{0,63}$/.test(rel))
     fail('badRelation', 'Use a lowercase relation, e.g. explains')
   const source = endpoint(ws, g, from),

@@ -84,7 +84,7 @@ export async function dispatch(ws: Workspace, method: string, p: Record<string, 
       const res = await ws.update((g) =>
         p.references.map((r: any) => {
           if (!r) fail('badParams', 'Expected source and target')
-          return createLink(ws, g, r.source, r.target, 'references', 'lsp')
+          return createLink(ws, g, r.source, r.target, 'references', 'capture')
         }),
       )
       syncIfLinkbase(ws)

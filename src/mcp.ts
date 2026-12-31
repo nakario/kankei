@@ -1,6 +1,6 @@
 import readline from 'node:readline'
 import { Workspace } from './storage'
-import { DurableOwner, Graph, Link, TOOL_VERSION, VERSION, anchorAt, fail, isLspOrSyntax, stats } from './model'
+import { DurableOwner, Graph, Link, TOOL_VERSION, VERSION, anchorAt, fail, isCaptureOrSyntax, stats } from './model'
 import {
   accept,
   createLink,
@@ -363,7 +363,7 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
         return { initialized: false, links: [], message: NOT_INITIALIZED_MESSAGE }
       }
       const g = await ensureIndexed(ws)
-      const keep = (l: Link) => !!args.includeCodeLinks || !isLspOrSyntax(l)
+      const keep = (l: Link) => !!args.includeCodeLinks || !isCaptureOrSyntax(l)
       if (args.locator) {
         const id = resolveLocator(ws, g, requireStr(args.locator, 'locator'))
         return related(ws, g, id, args.direction ?? 'both', args.rel).filter((x) => keep(x.link))

@@ -20,7 +20,7 @@ Kankei exchanges a UTF-8 JSON object scoped to a single workspace. The minimal v
 | `policy` | Optional digest of ignore rules and configuration used to build the workspace index |
 
 Kankei uses two-layer storage:
-- **Canonical Git-tracked linkbase**: `.kankei/links.json` (plus optional sharded `.kankei/links/*.json` files and `.kankei/.gitignore`) stored as deterministically sorted, pretty-printed Kankei JSON containing only durable links (`human`, `agent`, `lsp`) and their referenced anchors and resources.
+- **Canonical Git-tracked linkbase**: `.kankei/links.json` (plus optional sharded `.kankei/links/*.json` files and `.kankei/.gitignore`) stored as deterministically sorted, pretty-printed Kankei JSON containing only durable links (`human`, `agent`, `capture`) and their referenced anchors and resources.
 - **Local cache directory (gitignored via `.kankei/.gitignore`)**: `.kankei/cache/` containing `.kankei/cache/index.json` (both durable and auto-generated anchors/links for fast local navigation), incremental parse cache, lockfile, and atomic temp files.
 
 `kankei export` emits a portable subset of durable links and their endpoints in the same JSON format (recommended extension `.kankei` or `.json`).
@@ -94,7 +94,7 @@ Tools encountering an unrecognized extension `binding.kind` within a supported `
 | `explains` / `specifies` | Explanation or specification to implementation |
 | `illustrates` / `verifies` | Diagram/screenshot or test/checklist to target |
 
-Custom relations matching `^[a-z][a-z0-9._-]{0,63}$` are allowed. `owner` distinguishes durable links (`human`, `agent`, `lsp`) from regenerable adapter links (`syntax`, `markdown`, `mentions`, `http`). Optional metadata fields:
+Custom relations matching `^[a-z][a-z0-9._-]{0,63}$` are allowed. `owner` distinguishes durable links (`human`, `agent`, `capture`) from regenerable adapter links (`syntax`, `markdown`, `mentions`, `http`). Optional metadata fields:
 - `evidence` (up to 2,000 chars): technical generation rationale
 - `note` (up to 2,000 chars): durable human- and agent-readable contract statement describing what must stay aligned (shown in reviews, hooks, UIs, and Git PR diffs; preserved across confirmations unless updated)
 - `reviewedBy` (up to 120 chars): reviewer identifier (`human`, `agent`, username, etc.)

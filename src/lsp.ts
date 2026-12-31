@@ -246,7 +246,9 @@ export async function capture(ws: Workspace, file: string, at: string, argv: str
     await rpc.sendNotification('exit')
     return await ws.update((g) => {
       ws.current(file, resource.revision)
-      const links = [...specs.values()].map((s) => createLink(ws, g, s, target, 'references', 'lsp'))
+      const links = [...specs.values()].map((s) =>
+        createLink(ws, g, s, target, 'references', 'capture', { evidence: 'lsp' }),
+      )
       return { captured: links.length, links }
     })
   } finally {

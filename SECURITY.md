@@ -7,7 +7,7 @@
 - **Resource bounds**: Automatic traversal is bounded at 64 MiB total, 5,000 files, 50,000 directory entries, 2 MiB per text file, 32 MiB per asset, 80,000 anchors, and 96 MiB graph size. Narrow large repositories with `.kankeiignore`.
 - **Network & external process boundaries**:
   - Core commands (`init`, `index`, `check`, `link`, `review`, `mcp`, `serve`, `lsp`) make **zero outbound network requests** and require **no LLM API keys**.
-  - `kankei capture` executes the user-specified local LSP binary directly (without a shell) under user permissions; use only trusted servers and workspaces.
+  - `kankei capture` executes the user-specified local LSP binary directly (without a shell) under user permissions; use only trusted servers and workspaces. `kankei capture --scip` reads a local `.scip` Protobuf file (up to 64 MiB) offline without spawning external processes or making network requests.
   - `kankei suggest` (and explicit Ollama requests in VS Code) sends the old quote and current file text (<= 16 KiB) to loopback `127.0.0.1:11434/api/generate`. Verify your local Ollama model configuration and logging policy.
   - `scripts/action.mjs` contacts the GitHub API (`GITHUB_API_URL`) only when running inside GitHub Actions to post/update PR comments or download a tagged `kankei-cli-*.tgz` release asset.
 - **Stdio servers (`mcp`, `serve`, `lsp`)**: Stdio servers have no authentication and must not be exposed over a network. Restrict access to local clients authorized to read and update the workspace.
