@@ -78,12 +78,12 @@
 <section class="shell demo" id="demo">
 <div class="sectionHeader"><div><div class="overline">PLAYGROUND</div><h2>ドリフト検知をライブで体験</h2></div>
 <ol class="stepTrack" id="stepTrack" aria-label="ウォークスルーの進捗">
-<li data-step="base" data-state="current" aria-current="step"><span class="stepNum">1</span>リネーム</li>
-<li data-step="renamed" data-state="upcoming"><span class="stepNum">2</span>仕様を編集</li>
-<li data-step="changed" data-state="upcoming"><span class="stepNum">3</span>位置を確定</li>
-<li data-step="accepted" data-state="upcoming"><span class="stepNum">4</span>関係を終了</li>
+<li data-step="base" data-state="current" aria-current="step"><span class="stepNum">1</span>仕様を編集</li>
+<li data-step="changed" data-state="upcoming"><span class="stepNum">2</span>位置を確定</li>
+<li data-step="accepted" data-state="upcoming"><span class="stepNum">3</span>関係を終了</li>
+<li data-step="retired" data-state="upcoming"><span class="stepNum">4</span>リネーム追従</li>
 </ol></div>
-<p class="intro">番号付きガイドに沿って実際の編集サイクルを体験できます：関数のリネーム（CI の誤検知ゼロ）、仕様文の書き換え（ドリフト検知）、そして「位置の再確定」と「意味の承認」の分離。</p>
+<p class="intro">番号付きガイドに沿って実際の編集サイクルを体験できます：仕様文の書き換えで必要な変更を検知し、「位置の再確定」と「意味の承認」を分離して解消、最後に関数リネームでは誤検知ゼロで自動追従することを確認できます。</p>
 <div class="workbench">
 <div class="bar"><span class="folder"><svg viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v10H2Z"/></svg>shop</span><span class="meta" id="counts"></span><button class="guideToggle" id="guideToggle" type="button" hidden>ガイドを表示</button><button class="reset" id="reset" type="button"><svg><use href="#restart"/></svg>リセット</button></div>
 <div class="workspace">

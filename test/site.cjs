@@ -36,7 +36,10 @@ test('all local navigation, assets, fragments and downloads resolve', () => {
       assert(fs.existsSync(base + resolved), `${p} -> ${url} (${resolved})`)
       if (id) {
         const targetDoc = file ? html(resolved).window.document : doc
-        assert(targetDoc.getElementById(id) || targetDoc.getElementById(decodeURIComponent(id)), `${p} -> ${url}`)
+        assert(
+          targetDoc.getElementById(id) || targetDoc.getElementById(decodeURIComponent(id)),
+          `${p} -> ${url}`,
+        )
       }
     }
   }
@@ -68,15 +71,18 @@ function start(page = 'index.html') {
   }
   return { w, $, click }
 }
-test('live sample: definition, guide, PNG, guided popover walkthrough, reset and tabs', () => {
+test('live sample: guide, PNG, definition, guided popover walkthrough, reset and tabs', () => {
   const { w, $, click } = start()
-  assert.equal($('#num').textContent, '3')
+  assert.match($('#fileHead').textContent, /guide\.md/)
+  assert.equal($('#num').textContent, '2')
   assert.equal($('#tourPopover').dataset.step, 'base')
   assert($('#code .token.current.tourTarget'))
-  const id = $('#location').textContent.split(' ·')[0]
-  click('[data-file="guide.md"]')
-  assert.match($('#fileHead').textContent, /guide\.md/)
-  assert($('#files [data-path="pricing.py"].tourTarget'))
+  assert.match($('#code .current').textContent, /includes shipping/)
+  click('[data-file="pricing.py"]')
+  assert.match($('#fileHead').textContent, /pricing\.py/)
+  assert.equal($('#num').textContent, '3')
+  const defId = $('#location').textContent.split(' ·')[0]
+  assert($('#files [data-path="guide.md"].tourTarget'))
   click('[data-path="checkout.png"]')
   assert.equal($('#code img').getAttribute('src'), 'checkout.png')
   click('#links button')
@@ -86,13 +92,7 @@ test('live sample: definition, guide, PNG, guided popover walkthrough, reset and
   assert(!$('#guideToggle').hidden)
   click('#guideToggle')
   assert($('#guideToggle').hidden)
-  // Step 1 -> renamed
-  click('#tourAction')
-  assert.equal($('#tourPopover').dataset.step, 'renamed')
-  assert.equal($('#code .current').textContent, 'order_amount')
-  assert.equal($('#location').textContent.split(' ·')[0], id)
-  assert($('#files [data-path="guide.md"].tourTarget'))
-  // Steps 2, 3, 4 -> changed, accepted, retired
+  // Steps 1, 2, 3 -> changed, accepted, retired
   for (const name of ['changed', 'accepted', 'retired']) {
     click('#tourAction')
     assert.equal($('#tourPopover').dataset.step, name)
@@ -100,12 +100,21 @@ test('live sample: definition, guide, PNG, guided popover walkthrough, reset and
     assert.equal($('#num').textContent, name === 'retired' ? '1' : '2')
     if (name === 'changed') assert($('#code .token.review.tourTarget'))
     if (name === 'accepted') assert($('#links button[data-rel="explains"].tourTarget'))
-    if (name === 'retired') assert($('#reset.tourTarget'))
+    if (name === 'retired') assert($('#files [data-path="pricing.py"].tourTarget'))
   }
+  // Step 4 -> renamed (zero false positives, Anchor ID preserved)
+  click('#tourAction')
+  assert.equal($('#tourPopover').dataset.step, 'renamed')
+  assert.match($('#fileHead').textContent, /pricing\.py/)
+  assert.equal($('#code .current').textContent, 'order_amount')
+  assert.equal($('#location').textContent.split(' ·')[0], defId)
+  assert.equal($('#num').textContent, '2')
+  assert($('#reset.tourTarget'))
   // Reset back to Step 1
   click('#reset')
   assert.equal($('#tourPopover').dataset.step, 'base')
-  assert.equal($('#code .current').textContent, 'amount')
+  assert.match($('#fileHead').textContent, /guide\.md/)
+  assert.match($('#code .current').textContent, /includes shipping/)
   assert($('#code .token.current.tourTarget'))
   for (const tab of ['mcp', 'action', 'vscode', 'data', 'cli']) {
     click('[data-tool="' + tab + '"]')
@@ -117,7 +126,7 @@ test('Japanese site: localized UI, relative PNG asset, walkthrough flow, reset a
   const { w, $, click } = start('ja/index.html')
   assert.equal(w.document.documentElement.lang, 'ja')
   assert.match($('#counts').textContent, /7 ファイル/)
-  assert.equal($('#num').textContent, '3')
+  assert.equal($('#num').textContent, '2')
   assert.equal($('#tourPopover').dataset.step, 'base')
   assert.match($('#tourBadge').textContent, /ステップ 1 \/ 4/)
   click('[data-path="checkout.png"]')
@@ -128,9 +137,6 @@ test('Japanese site: localized UI, relative PNG asset, walkthrough flow, reset a
   click('#guideToggle')
   assert($('#guideToggle').hidden)
   click('#tourAction')
-  assert.equal($('#tourPopover').dataset.step, 'renamed')
-  assert.match($('#stage strong').textContent, /ドリフトゼロ/)
-  click('#tourAction')
   assert.equal($('#tourPopover').dataset.step, 'changed')
   assert.equal($('#tourAction').textContent, '位置を承認 →')
   click('#tourAction')
@@ -138,12 +144,17 @@ test('Japanese site: localized UI, relative PNG asset, walkthrough flow, reset a
   assert.equal($('#tourAction').textContent, '関係を終了 →')
   click('#tourAction')
   assert.equal($('#tourPopover').dataset.step, 'retired')
-  assert.equal($('#tourAction').textContent, '最初からやり直す')
+  assert.equal($('#tourAction').textContent, 'order_amount にリネーム →')
   assert.match($('#stage strong').textContent, /関係を終了/)
   assert.equal($('#num').textContent, '1')
+  click('#tourAction')
+  assert.equal($('#tourPopover').dataset.step, 'renamed')
+  assert.equal($('#tourAction').textContent, '最初からやり直す')
+  assert.match($('#stage strong').textContent, /ドリフトゼロ/)
+  assert.equal($('#num').textContent, '2')
   click('#reset')
   assert.equal($('#tourPopover').dataset.step, 'base')
-  assert.equal($('#code .current').textContent, 'amount')
+  assert.match($('#code .current').textContent, /includes shipping/)
   for (const tab of ['mcp', 'action', 'vscode', 'data', 'cli']) {
     click('[data-tool="' + tab + '"]')
     assert(!$('#' + tab).hidden)
@@ -151,7 +162,7 @@ test('Japanese site: localized UI, relative PNG asset, walkthrough flow, reset a
 })
 test('each file is interactive in each scenario', () => {
   const { w, $, click } = start()
-  for (const expected of ['base', 'renamed', 'changed']) {
+  for (const expected of ['base', 'changed', 'accepted', 'retired', 'renamed']) {
     assert.equal($('#tourPopover').dataset.step, expected)
     for (const file of Object.keys(w.KANKEI.base.files)) {
       click('[data-path="' + file + '"]')
@@ -162,6 +173,6 @@ test('each file is interactive in each scenario', () => {
         assert($('#links button'))
       }
     }
-    if (expected !== 'changed') click('#tourAction')
+    if (expected !== 'renamed') click('#tourAction')
   }
 })
