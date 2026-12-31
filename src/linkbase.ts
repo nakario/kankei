@@ -23,7 +23,11 @@ export function canonicalize(g: Graph, filter?: (l: Link) => boolean): Graph {
   const ids = new Set(links.flatMap((l) => [l.source, l.target]))
   const anchors = g.anchors.filter((a) => ids.has(a.id)).sort((a, b) => compareText(anchorSortKey(a), anchorSortKey(b)))
   const byId = new Map(anchors.map((a) => [a.id, a]))
-  const paths = new Set(anchors.map((a) => a.path))
+  const paths = new Set<string>()
+  for (const a of anchors) {
+    paths.add(a.path)
+    for (const c of a.candidates ?? []) if (c.path) paths.add(c.path)
+  }
   const resources = g.resources
     .filter((r) => paths.has(r.path))
     .sort((a, b) => compareText(a.path, b.path))
@@ -181,7 +185,7 @@ export function hydrateGraph(ws: Workspace, local: Graph, replaceDurable: boolea
 
   const anchorMap = new Map<string, Anchor>()
   for (const a of local.anchors) {
-    if (generatedIds.has(a.id) || !['selection', 'region', 'file'].includes(a.kind)) {
+    if (generatedIds.has(a.id) || !['selection', 'region', 'file', 'path', 'directory'].includes(a.kind)) {
       anchorMap.set(a.id, a)
     }
   }

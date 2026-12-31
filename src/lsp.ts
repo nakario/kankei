@@ -39,7 +39,7 @@ function locations(ws: Workspace, g: Graph, params: Request, open: Map<string, s
   const byte = offset(doc, params.position)
   const ids = new Set(
     anchorAt(g, p, byte)
-      .filter((a) => a.binding.revision === doc.info.revision)
+      .filter((a) => a.binding.kind === 'text' && a.binding.revision === doc.info.revision)
       .map((a) => a.id),
   )
   const outgoing = new Set<string>(),
@@ -53,7 +53,7 @@ function locations(ws: Workspace, g: Graph, params: Request, open: Map<string, s
       if (outgoing.has(a.id)) {
         try {
           const dest = verify(ws, a)
-          if (!open.has(a.path) || open.get(a.path) === localText(dest)) targets.add(a.id)
+          if (!dest || !open.has(a.path) || open.get(a.path) === localText(dest)) targets.add(a.id)
         } catch {
           /* ignore unconfirmed definitions */
         }
@@ -67,6 +67,7 @@ function locations(ws: Workspace, g: Graph, params: Request, open: Map<string, s
     if (!results.has(a.id) || b.kind !== 'text') continue
     try {
       const dest = verify(ws, a)
+      if (!dest) continue
       if (open.has(a.path) && open.get(a.path) !== localText(dest)) continue
       const uri = pathToFileURL(ws.absolute(a.path)).href
       rows.push({ uri, range: { start: dest.position(b.start), end: dest.position(b.end) } })

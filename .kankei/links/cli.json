@@ -45,15 +45,15 @@
     },
     {
       "path": "docs/protocol.md",
-      "revision": "sha256:63a87e0e321441d51ff7d059d28cb8532f09fe0e0b21fb5a091efdc2a303de04",
+      "revision": "sha256:784a25eea1a425087e464a2750181ae375f8e0c9d50efaf1b7d021f286974300",
       "format": "markdown",
-      "size": 4221
+      "size": 4603
     },
     {
       "path": "docs/spec.md",
-      "revision": "sha256:d677713ab4de038a4bfde805d7d835410e9066d360b9da6da91c682292835d0a",
+      "revision": "sha256:4290dc111631f3baf8d6899a7b2a3dc67d6dbe66706864b78c387b6a7133be3b",
       "format": "markdown",
-      "size": 13014
+      "size": 13757
     },
     {
       "path": "docs/verification.md",
@@ -99,9 +99,9 @@
     },
     {
       "path": "plugin/skills/kankei/SKILL.md",
-      "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+      "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
       "format": "markdown",
-      "size": 3095
+      "size": 3178
     },
     {
       "path": "skills/kankei-bootstrap/SKILL.md",
@@ -111,15 +111,15 @@
     },
     {
       "path": "skills/kankei/SKILL.md",
-      "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
+      "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
       "format": "markdown",
-      "size": 3095
+      "size": 3178
     },
     {
       "path": "src/cli.ts",
-      "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
+      "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
       "format": "typescript",
-      "size": 18418
+      "size": 18654
     }
   ],
   "anchors": [
@@ -1090,7 +1090,7 @@
       "label": "kankei serve",
       "binding": {
         "kind": "text",
-        "revision": "sha256:63a87e0e321441d51ff7d059d28cb8532f09fe0e0b21fb5a091efdc2a303de04",
+        "revision": "sha256:784a25eea1a425087e464a2750181ae375f8e0c9d50efaf1b7d021f286974300",
         "start": 80,
         "end": 92,
         "exact": "kankei serve",
@@ -1106,7 +1106,7 @@
       "label": "kankei mcp",
       "binding": {
         "kind": "text",
-        "revision": "sha256:63a87e0e321441d51ff7d059d28cb8532f09fe0e0b21fb5a091efdc2a303de04",
+        "revision": "sha256:784a25eea1a425087e464a2750181ae375f8e0c9d50efaf1b7d021f286974300",
         "start": 290,
         "end": 300,
         "exact": "kankei mcp",
@@ -1122,7 +1122,7 @@
       "label": "kankei export",
       "binding": {
         "kind": "text",
-        "revision": "sha256:d677713ab4de038a4bfde805d7d835410e9066d360b9da6da91c682292835d0a",
+        "revision": "sha256:4290dc111631f3baf8d6899a7b2a3dc67d6dbe66706864b78c387b6a7133be3b",
         "start": 1835,
         "end": 1848,
         "exact": "kankei export",
@@ -1378,9 +1378,9 @@
       "label": "kankei init",
       "binding": {
         "kind": "text",
-        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
-        "start": 2780,
-        "end": 2791,
+        "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
+        "start": 2863,
+        "end": 2874,
         "exact": "kankei init",
         "prefix": "tly drift. Avoid linking trivial boilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\n",
         "suffix": "\nkankei check --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID"
@@ -1394,9 +1394,9 @@
       "label": "kankei check",
       "binding": {
         "kind": "text",
-        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
-        "start": 2792,
-        "end": 2804,
+        "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
+        "start": 2875,
+        "end": 2887,
         "exact": "kankei check",
         "prefix": "void linking trivial boilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\n",
         "suffix": " --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --b"
@@ -1410,9 +1410,9 @@
       "label": "kankei review",
       "binding": {
         "kind": "text",
-        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
-        "start": 2814,
-        "end": 2827,
+        "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
+        "start": 2897,
+        "end": 2910,
         "exact": "kankei review",
         "prefix": "oilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\n",
         "suffix": "\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated"
@@ -1426,9 +1426,9 @@
       "label": "kankei accept",
       "binding": {
         "kind": "text",
-        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
-        "start": 2828,
-        "end": 2841,
+        "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
+        "start": 2911,
+        "end": 2924,
         "exact": "kankei accept",
         "prefix": "# CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\nkankei review\n",
         "suffix": " <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for "
@@ -1442,9 +1442,9 @@
       "label": "kankei confirm",
       "binding": {
         "kind": "text",
-        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
-        "start": 2864,
-        "end": 2878,
+        "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
+        "start": 2947,
+        "end": 2961,
         "exact": "kankei confirm",
         "prefix": "ble)\n\n```sh\nkankei init\nkankei check --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\n",
         "suffix": " <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for new shipping rule\"\nkankei link \"docs/"
@@ -1458,9 +1458,9 @@
       "label": "kankei link",
       "binding": {
         "kind": "text",
-        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
-        "start": 2956,
-        "end": 2967,
+        "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
+        "start": 3039,
+        "end": 3050,
         "exact": "kankei link",
         "prefix": "> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for new shipping rule\"\n",
         "suffix": " \"docs/spec.md::unique quote\" explains \"src/pricing.py::amount\" --owner agent --note \"Links paym"
@@ -1538,9 +1538,9 @@
       "label": "kankei init",
       "binding": {
         "kind": "text",
-        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
-        "start": 2780,
-        "end": 2791,
+        "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
+        "start": 2863,
+        "end": 2874,
         "exact": "kankei init",
         "prefix": "tly drift. Avoid linking trivial boilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\n",
         "suffix": "\nkankei check --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID"
@@ -1554,9 +1554,9 @@
       "label": "kankei check",
       "binding": {
         "kind": "text",
-        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
-        "start": 2792,
-        "end": 2804,
+        "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
+        "start": 2875,
+        "end": 2887,
         "exact": "kankei check",
         "prefix": "void linking trivial boilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\n",
         "suffix": " --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --b"
@@ -1570,9 +1570,9 @@
       "label": "kankei review",
       "binding": {
         "kind": "text",
-        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
-        "start": 2814,
-        "end": 2827,
+        "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
+        "start": 2897,
+        "end": 2910,
         "exact": "kankei review",
         "prefix": "oilerplate.\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\n",
         "suffix": "\nkankei accept <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated"
@@ -1586,9 +1586,9 @@
       "label": "kankei accept",
       "binding": {
         "kind": "text",
-        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
-        "start": 2828,
-        "end": 2841,
+        "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
+        "start": 2911,
+        "end": 2924,
         "exact": "kankei accept",
         "prefix": "# CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\nkankei review\n",
         "suffix": " <ANCHOR_ID> <TOKEN> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for "
@@ -1602,9 +1602,9 @@
       "label": "kankei confirm",
       "binding": {
         "kind": "text",
-        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
-        "start": 2864,
-        "end": 2878,
+        "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
+        "start": 2947,
+        "end": 2961,
         "exact": "kankei confirm",
         "prefix": "ble)\n\n```sh\nkankei init\nkankei check --strict\nkankei review\nkankei accept <ANCHOR_ID> <TOKEN> 1\n",
         "suffix": " <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for new shipping rule\"\nkankei link \"docs/"
@@ -1618,9 +1618,9 @@
       "label": "kankei link",
       "binding": {
         "kind": "text",
-        "revision": "sha256:fc2282c4d8988a068da5eb82f6d03bf3767fd7572727201fde376c87b3836136",
-        "start": 2956,
-        "end": 2967,
+        "revision": "sha256:8325ae42464e65dc34140f93e3d2ee04840e29420e18c35b0934873a4e3619f7",
+        "start": 3039,
+        "end": 3050,
         "exact": "kankei link",
         "prefix": "> 1\nkankei confirm <LINK_ID> <TOKEN> --by agent --note \"Updated guide.md for new shipping rule\"\n",
         "suffix": " \"docs/spec.md::unique quote\" explains \"src/pricing.py::amount\" --owner agent --note \"Links paym"
@@ -1634,9 +1634,9 @@
       "label": "if (cmd === 'hook')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 6722,
-        "end": 6741,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 6794,
+        "end": 6813,
         "exact": "if (cmd === 'hook')",
         "prefix": " if (args.length < n || args.length > max) fail('usage', 'See kankei --help for ' + cmd)\n  }\n\n  ",
         "suffix": " {\n    arity(0)\n    return runHookCommand({ agent: v.agent, event: v.event, root: v.root })\n  }\n"
@@ -1650,9 +1650,9 @@
       "label": "if (cmd === 'install')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 6839,
-        "end": 6861,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 6911,
+        "end": 6933,
         "exact": "if (cmd === 'install')",
         "prefix": "\n    arity(0)\n    return runHookCommand({ agent: v.agent, event: v.event, root: v.root })\n  }\n  ",
         "suffix": " {\n    arity(0)\n    const res = await runInstall({\n      target: v.target,\n      scope: v.scope,"
@@ -1666,9 +1666,9 @@
       "label": "if (cmd === 'uninstall')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 7399,
-        "end": 7423,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 7471,
+        "end": 7495,
         "exact": "if (cmd === 'uninstall')",
         "prefix": "inted)\n      return\n    }\n    return show(res, () => formatInstallReport('install', res))\n  }\n  ",
         "suffix": " {\n    arity(0)\n    const res = runUninstall({\n      target: v.target,\n      scope: v.scope,\n   "
@@ -1682,9 +1682,9 @@
       "label": "if (cmd === 'doctor')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 7671,
-        "end": 7692,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 7743,
+        "end": 7764,
         "exact": "if (cmd === 'doctor')",
         "prefix": "   root: v.root,\n    })\n    return show(res, () => formatInstallReport('uninstall', res))\n  }\n  ",
         "suffix": " {\n    arity(0)\n    const res = await runDoctor({ scope: v.scope, root: v.root })\n    return sho"
@@ -1698,9 +1698,9 @@
       "label": "case 'init':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 8732,
-        "end": 8744,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 8804,
+        "end": 8816,
         "exact": "case 'init':",
         "prefix": "nostics.map((d) => '\\n! ' + d.path + ' ' + d.message).join(''),\n    )\n  }\n\n  switch (cmd) {\n    ",
         "suffix": " {\n      arity(0)\n      const initResult = initLinkbase(ws)\n      const g = await indexWorkspace"
@@ -1714,9 +1714,9 @@
       "label": "case 'discover':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 9884,
-        "end": 9900,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 9956,
+        "end": 9972,
         "exact": "case 'discover':",
         "prefix": "me\" --note \"why\"',\n          '  kankei check --strict',\n        ].join('\\n'),\n      )\n    }\n    ",
         "suffix": " {\n      arity(0)\n      const limit = v.limit !== undefined ? Number(v.limit) : undefined\n      "
@@ -1730,9 +1730,9 @@
       "label": "case 'mcp':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 11430,
-        "end": 11441,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 11502,
+        "end": 11513,
         "exact": "case 'mcp':",
         "prefix": "h }),\n        )\n      }\n      return show(report, () => formatDiscoverReport(report))\n    }\n    ",
         "suffix": "\n      arity(0)\n      return serveMcp(ws)\n    case 'view':\n    case 'ui': {\n      arity(0)\n     "
@@ -1746,9 +1746,9 @@
       "label": "case 'lsp':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 12266,
-        "end": 12277,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 12338,
+        "end": 12349,
         "exact": "case 'lsp':",
         "prefix": "c':\n      arity(0)\n      return summarize(await indexWorkspace(ws, { syncLinkbase: true }))\n    ",
         "suffix": "\n      arity(0)\n      return serveLsp(ws)\n    case 'capture': {\n      const delimiter = process."
@@ -1762,9 +1762,9 @@
       "label": "case 'capture':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 12323,
-        "end": 12338,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 12395,
+        "end": 12410,
         "exact": "case 'capture':",
         "prefix": "space(ws, { syncLinkbase: true }))\n    case 'lsp':\n      arity(0)\n      return serveLsp(ws)\n    ",
         "suffix": " {\n      const delimiter = process.argv.indexOf('--')\n      if (delimiter < 0 || args.length < 3"
@@ -1778,9 +1778,9 @@
       "label": "case 'serve':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 12702,
-        "end": 12715,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 12774,
+        "end": 12787,
         "exact": "case 'serve':",
         "prefix": "second, args.slice(2))\n      writeLinkbase(ws, ws.load())\n      return show(captured)\n    }\n    ",
         "suffix": "\n      arity(0)\n      return serve(ws)\n    case 'index':\n      arity(0)\n      return summarize(a"
@@ -1794,9 +1794,9 @@
       "label": "case 'index':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 12758,
-        "end": 12771,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 12830,
+        "end": 12843,
         "exact": "case 'index':",
         "prefix": ")\n      return show(captured)\n    }\n    case 'serve':\n      arity(0)\n      return serve(ws)\n    ",
         "suffix": "\n      arity(0)\n      return summarize(await indexWorkspace(ws))\n    case 'check': {\n      arity"
@@ -1810,9 +1810,9 @@
       "label": "case 'check':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 12840,
-        "end": 12853,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 12912,
+        "end": 12925,
         "exact": "case 'check':",
         "prefix": "serve(ws)\n    case 'index':\n      arity(0)\n      return summarize(await indexWorkspace(ws))\n    ",
         "suffix": " {\n      arity(0)\n      if (v.format && !['text', 'json', 'markdown'].includes(v.format))\n      "
@@ -1826,9 +1826,9 @@
       "label": "case 'links':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 13800,
-        "end": 13813,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 13872,
+        "end": 13885,
         "exact": "case 'links':",
         "prefix": "(list, () => list.map((a) => [a.id, a.status, a.kind, desc(a)].join(' ')).join('\\n'))\n    }\n    ",
         "suffix": " {\n      arity(0, 1)\n      if ((v.in && v.out) || (!first && (v.in || v.out))) fail('usage', '--"
@@ -1842,9 +1842,9 @@
       "label": "case 'link':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 14576,
-        "end": 14588,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 14648,
+        "end": 14660,
         "exact": "case 'link':",
         "prefix": ".rel))\n      return show(list, () => list.map((l) => renderLink(l, byId)).join('\\n'))\n    }\n    ",
         "suffix": " {\n      arity(3)\n      await ensureSyncedIndex(ws)\n      const owner: DurableOwner = (v.owner a"
@@ -1858,9 +1858,9 @@
       "label": "case 'review':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 15321,
-        "end": 15335,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 15393,
+        "end": 15407,
         "exact": "case 'review':",
         "prefix": "g) => remove(g, first))\n      writeLinkbase(ws, ws.load())\n      return show(removed)\n    }\n    ",
         "suffix": " {\n      arity(0)\n      const g = ws.hasIndex() ? await ensureSyncedIndex(ws) : ws.load(),\n     "
@@ -1874,9 +1874,9 @@
       "label": "case 'accept':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 16907,
-        "end": 16921,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 17143,
+        "end": 17157,
         "exact": "case 'accept':",
         "prefix": "].join('\\n'),\n            ),\n          ].join('\\n') || 'No pending reviews.',\n      )\n    }\n    ",
         "suffix": "\n    case 'rebind': {\n      arity(3)\n      if (ws.hasIndex()) await ensureSyncedIndex(ws)\n      "
@@ -1890,9 +1890,9 @@
       "label": "case 'confirm':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 17349,
-        "end": 17364,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 17585,
+        "end": 17600,
         "exact": "case 'confirm':",
         "prefix": "t, second, to)\n      })\n      writeLinkbase(ws, ws.load())\n      return show(updated)\n    }\n    ",
         "suffix": "\n    case 'retire': {\n      arity(2)\n      if (ws.hasIndex()) await ensureSyncedIndex(ws)\n      "
@@ -1906,9 +1906,9 @@
       "label": "case 'suggest':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 17658,
-        "end": 17673,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 17894,
+        "end": 17909,
         "exact": "case 'suggest':",
         "prefix": "wedBy: v.by }),\n      )\n      writeLinkbase(ws, ws.load())\n      return show(updated)\n    }\n    ",
         "suffix": "\n      arity(1)\n      return show(await suggest(ws, first, v.model ?? ''))\n    case 'export': {\n"
@@ -1922,9 +1922,9 @@
       "label": "case 'export':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 17752,
-        "end": 17766,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 17988,
+        "end": 18002,
         "exact": "case 'export':",
         "prefix": "  case 'suggest':\n      arity(1)\n      return show(await suggest(ws, first, v.model ?? ''))\n    ",
         "suffix": " {\n      arity(0)\n      const g = ws.hasIndex() ? await ensureSyncedIndex(ws) : ws.load()\n      "
@@ -1938,9 +1938,9 @@
       "label": "case 'import':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:798decc255346d8f8df70fa089c596083ee1e41f8276ed220efc8eabdf99b6c9",
-        "start": 17909,
-        "end": 17923,
+        "revision": "sha256:78ee1c5aecd967de4bf700daf1a8ee4925147a8f6f32ce16c293232250361d3e",
+        "start": 18145,
+        "end": 18159,
         "exact": "case 'import':",
         "prefix": " ? await ensureSyncedIndex(ws) : ws.load()\n      return show(v.all ? g : portable(g))\n    }\n    ",
         "suffix": " {\n      arity(1)\n      await ensureSyncedIndex(ws)\n      const result = await ws.update((g) => "

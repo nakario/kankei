@@ -29,19 +29,21 @@ Kankei uses two-layer storage:
 
 `path` **MUST** be relative to the workspace root using `/` separators. Absolute paths, empty segments, `.`, `..`, backslashes, control characters, and colons are **MUST NOT** be used. The reference implementation also rejects symlinks, `.git`/`.kankei` directories, and Windows reserved filenames. Consumers **MUST NOT** pass received paths directly to shell commands or execute them as URIs.
 
-`revision` is `"sha256:"` followed by the 64-character lowercase hexadecimal SHA-256 digest of the raw file bytes without newline, Unicode, or BOM normalization. `size` is the exact byte length. `format` identifies the parser category (`python`, `typescript`, `tsx`, `javascript`, `go`, `rust`, `java`, `markdown`, `text`, `png`, `jpeg`, `webp`, `asset`). Revisions verify span location validity; they do not establish authorship or provenance trust.
+`revision` is `"sha256:"` followed by the 64-character lowercase hexadecimal SHA-256 digest of the raw file bytes without newline, Unicode, or BOM normalization. `size` is the exact byte length. `format` identifies the parser category (`python`, `typescript`, `tsx`, `javascript`, `go`, `rust`, `java`, `markdown`, `text`, `png`, `jpeg`, `webp`, `asset`, `directory`). Directory resources use `format: "directory"`, `size: 0`, and the fixed revision digest of `"directory"`. Revisions verify span location validity; they do not establish authorship or provenance trust.
 
 ## 3. Anchors
 
-`id` is a persistent identifier within a workspace graph that is preserved across renames and moves when identity is confirmed (the reference implementation uses `a_` + UUID). `kind` is one of `definition`, `use`, `heading`, `paragraph`, `mention`, `url`, `request`, `selection`, `file`, or `region`. `label` is display text. A definition and each of its call sites have distinct anchor IDs.
+`id` is a persistent identifier within a workspace graph that is preserved across renames and moves when identity is confirmed (the reference implementation uses `a_` + UUID). `kind` is one of `definition`, `use`, `heading`, `paragraph`, `mention`, `url`, `request`, `selection`, `file`, `path`, `directory`, or `region`. `label` is display text. A definition and each of its call sites have distinct anchor IDs.
 
-`binding` records the last confirmed location. All binding kinds require `kind` and `revision`. The containing file path is stored on the anchor's `path`.
+`binding` records the last confirmed location. Content-bound kinds (`text`, `rect`, `file`, and extension bindings) require `kind` and `revision`; existence-bound kinds (`path`, `directory`) require only `kind`. The containing file or directory path is stored on the anchor's `path`.
 
 | `binding.kind` | Required fields | Semantics |
 | --- | --- | --- |
-| `text` | `start, end, exact, prefix, suffix` | 0-based half-open UTF-8 byte span `[start, end)` on character boundaries, 1–16,384 bytes |
-| `rect` | `x, y, width, height` | Integer pixel rectangle from top-left origin of an orientation-corrected PNG, JPEG, or WebP image (`width >= 1`, `height >= 1`, within bounds) |
-| `file` | *(none)* | Entire file, format-agnostic |
+| `text` | `revision, start, end, exact, prefix, suffix` | 0-based half-open UTF-8 byte span `[start, end)` on character boundaries, 1–16,384 bytes |
+| `rect` | `revision, x, y, width, height` | Integer pixel rectangle from top-left origin of an orientation-corrected PNG, JPEG, or WebP image (`width >= 1`, `height >= 1`, within bounds) |
+| `file` | `revision` | Entire file contents, format-agnostic (drifts when file bytes change) |
+| `path` | *(none)* | File path/existence only (does not drift when file bytes change; transitions to `review`/`unresolved` on rename, move, or deletion) |
+| `directory` | *(none)* | Directory path/existence only (does not drift when files inside change; transitions to `review`/`unresolved` on rename, move, or deletion) |
 
 The UTF-8 bytes of `exact` **MUST** equal the source file's bytes in `[start, end)`. `prefix` and `suffix` hold up to 96 UTF-8 bytes immediately before/after `exact`, truncated on UTF-8 character boundaries (empty string allowed at file boundaries). For example, in `😀x`, `x` is byte span `[4, 5)` (whereas UTF-16 LSP coordinates are `[2, 3)`).
 
@@ -49,15 +51,15 @@ The UTF-8 bytes of `exact` **MUST** equal the source file's bytes in `[start, en
 
 | `status` | Reader behavior |
 | --- | --- |
-| `resolved` | Navigable if current file revision and binding still match |
-| `review` | Awaiting location confirmation; `candidates` contains proposed bindings and `reason` strings |
+| `resolved` | Navigable if current file/directory and binding still match |
+| `review` | Awaiting location confirmation; `candidates` contains proposed bindings (with optional `path` for cross-path moves) and `reason` strings |
 | `unresolved` | Target not found; retains last binding so users or agents can rebind explicitly |
 
 `issue` optionally describes why an anchor is pending. Readers **MUST NOT** display a stale binding as a current file location. When a file disappears, its path may be absent from `resources`.
 
 ### Extension Bindings and Forward Compatibility
 
-The core binding kinds defined by this specification are `text`, `rect`, and `file`. Future formats (such as PDF page regions or audio/video time ranges) may introduce additional `binding.kind` values matching `^[a-z][a-z0-9._-]{0,63}$` (excluding `text`, `rect`, and `file`). Extension bindings **MUST** include `kind` and `revision`, may carry arbitrary format-specific JSON fields, and **MUST** be attached to anchors with `anchor.kind` set to `region` or `selection`.
+The core binding kinds defined by this specification are `text`, `rect`, `file`, `path`, and `directory`. Future formats (such as PDF page regions or audio/video time ranges) may introduce additional `binding.kind` values matching `^[a-z][a-z0-9._-]{0,63}$` (excluding `text`, `rect`, `file`, `path`, and `directory`). Extension bindings **MUST** include `kind` and `revision`, may carry arbitrary format-specific JSON fields, and **MUST** be attached to anchors with `anchor.kind` set to `region` or `selection`.
 
 Tools encountering an unrecognized extension `binding.kind` within a supported `kankei` format version **MUST** follow these rules:
 

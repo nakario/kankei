@@ -2,13 +2,16 @@ import {
   Anchor,
   Binding,
   Candidate,
+  DIRECTORY_REVISION,
   Graph,
   Link,
+  Resource,
   TextBinding,
   VERSION,
   durable,
   empty,
   fresh,
+  isExistenceBinding,
   pair,
   shape,
   fail,
@@ -86,6 +89,14 @@ function pending(a: Anchor, issue: string, candidates: Candidate[] = []): Anchor
 }
 function relocateSelection(a: Anchor, doc: Document): Anchor {
   const old = a.binding
+  if (old.kind === 'path') {
+    if (a.status !== 'resolved')
+      return pending(a, 'File reappeared', [{ binding: { kind: 'path' }, reason: 'same path' }])
+    return { ...a, status: 'resolved', label: doc.path, binding: { kind: 'path' } }
+  }
+  if (old.kind === 'directory') {
+    return pending(a, 'Path is now a file, not a directory')
+  }
   if (old.kind === 'file') {
     if (a.status !== 'resolved')
       return pending(a, 'File reappeared', [{ binding: doc.bind(old), reason: 'same path' }])
@@ -135,7 +146,7 @@ function matchDocument(
   pinned: Set<string>,
   changed: Set<string>,
 ) {
-  const old = previous.filter((a) => a.status === 'resolved')
+  const old = previous.filter((a) => a.status === 'resolved' && !isExistenceBinding(a.binding))
   const assigned = new Set<Anchor>(),
     matched = new Set<string>()
   function bind(a: Anchor, b: Anchor) {
@@ -144,7 +155,8 @@ function matchDocument(
     matched.add(a.id)
     if (a.fingerprint && a.fingerprint !== b.fingerprint && (a.kind === 'definition' || a.kind === 'heading'))
       changed.add(a.id)
-    if (a.binding.kind === 'file' && a.binding.revision !== b.binding.revision) changed.add(a.id)
+    if (a.binding.kind === 'file' && b.binding.kind === 'file' && a.binding.revision !== b.binding.revision)
+      changed.add(a.id)
     if (
       doc.info.format === 'markdown' &&
       a.kind === 'paragraph' &&
@@ -160,7 +172,7 @@ function matchDocument(
     current = group(next, key)
   const sameRange = new Map(next.map((n) => [n.kind + shape(n.binding), n]))
   for (const a of old) {
-    if (a.binding.revision === doc.info.revision) {
+    if (!isExistenceBinding(a.binding) && a.binding.revision === doc.info.revision) {
       const b = sameRange.get(a.kind + shape(a.binding))
       if (b && !assigned.has(b)) bind(a, b)
       continue
@@ -203,12 +215,16 @@ function matchDocument(
   const result: Anchor[] = []
   for (const a of previous) {
     if (!pinned.has(a.id) || matched.has(a.id)) continue
-    if (a.status === 'resolved' && a.binding.revision === doc.info.revision) {
+    if (a.status === 'resolved' && a.binding.kind === 'path') {
+      result.push(a)
+    } else if (a.status === 'resolved' && !isExistenceBinding(a.binding) && a.binding.revision === doc.info.revision) {
       result.push(a)
     } else if (
       a.status === 'review' &&
-      a.candidates?.every((c) => c.binding.revision === doc.info.revision) &&
-      a.candidates.length
+      a.candidates?.length &&
+      a.candidates.every(
+        (c) => !c.path && !isExistenceBinding(c.binding) && c.binding.revision === doc.info.revision,
+      )
     ) {
       result.push(a)
     } else {
@@ -227,22 +243,46 @@ function matchDocument(
   return result
 }
 
+function lspRevisionChanged(prev?: Anchor, cur?: Anchor) {
+  if (!prev || !cur) return false
+  if (isExistenceBinding(prev.binding) || isExistenceBinding(cur.binding)) return false
+  return prev.binding.revision !== cur.binding.revision
+}
+
+function inferMovedDirectory(oldDir: string, moved: Map<string, string>, allDirs: Set<string>): string | undefined {
+  const prefix = oldDir + '/'
+  const destinations = new Set<string>()
+  for (const [oldFile, newFile] of moved) {
+    if (!oldFile.startsWith(prefix)) continue
+    const rel = oldFile.slice(prefix.length)
+    const suffix = '/' + rel
+    if (!newFile.endsWith(suffix)) return undefined
+    const dest = newFile.slice(0, newFile.length - suffix.length)
+    if (!dest) return undefined
+    destinations.add(dest)
+    if (destinations.size > 1) return undefined
+  }
+  if (destinations.size !== 1) return undefined
+  const [dest] = destinations
+  return allDirs.has(dest) ? dest : undefined
+}
+
 async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Promise<Graph> {
   const cfg = ws.config()
   const policy = ws.policy()
   const diagnostics: Graph['diagnostics'] = []
   const retained = new Set(g.links.filter(durable).flatMap((l) => [l.source, l.target]))
   const extra = new Set(g.anchors.filter((a) => retained.has(a.id)).map((a) => a.path))
-  const { docs, stamps, includeAsset } = ws.scan(extra, diagnostics, cfg)
+  const { docs, dirs, allDirs, stamps, includeAsset } = ws.scan(extra, diagnostics, cfg)
   const cache = loadParseCache(ws.cacheDir)
   const { all, edges, nextCache } = await discover(docs, cfg, includeAsset, cache)
-  const oldFiles = new Set(g.resources.map((d) => d.path))
+  const oldFiles = new Set(g.resources.filter((d) => d.format !== 'directory').map((d) => d.path))
   const freshFiles = group(
     [...docs.values()].filter((d) => !oldFiles.has(d.path)),
     (d) => d.info.revision,
   )
   const gone = group(
-    g.resources.filter((d) => !docs.has(d.path)),
+    g.resources.filter((d) => d.format !== 'directory' && !docs.has(d.path)),
     (d) => d.revision,
   )
   const moved = new Map<string, string>()
@@ -252,11 +292,16 @@ async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Prom
       moved.set(prev[0].path, possible[0].path)
   }
   const before = group(
-    g.anchors.map((a) => ({
-      ...a,
-      path: moved.get(a.path) ?? a.path,
-      label: a.kind === 'file' ? (moved.get(a.path) ?? a.label) : a.label,
-    })),
+    g.anchors
+      .filter((a) => a.binding.kind !== 'directory')
+      .map((a) => {
+        if (a.binding.kind === 'path') return a
+        return {
+          ...a,
+          path: moved.get(a.path) ?? a.path,
+          label: a.kind === 'file' ? (moved.get(a.path) ?? a.label) : a.label,
+        }
+      }),
     (a) => a.path,
   )
   const oldById = new Map(g.anchors.map((a) => [a.id, a]))
@@ -278,17 +323,51 @@ async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Prom
     if (!docs.has(p)) {
       for (const a of old)
         if (pinned.has(a.id)) {
-          anchors.push(pending(a, 'File missing, ignored or unavailable'))
+          if (a.binding.kind === 'path' && moved.has(p)) {
+            const dest = moved.get(p)!
+            anchors.push(
+              pending(a, 'File moved or renamed', [
+                { path: dest, binding: { kind: 'path' }, reason: 'moved file (identical content)' },
+              ]),
+            )
+          } else {
+            anchors.push(pending(a, 'File missing, ignored or unavailable'))
+          }
           changed.add(a.id)
         }
     }
+  const dirResources = new Map<string, Resource>(dirs)
+  for (const a of g.anchors) {
+    if (a.binding.kind !== 'directory' || !pinned.has(a.id)) continue
+    if (dirs.has(a.path)) {
+      if (a.status === 'resolved') {
+        anchors.push(a)
+      } else {
+        anchors.push(pending(a, 'Directory reappeared', [{ binding: { kind: 'directory' }, reason: 'same path' }]))
+        changed.add(a.id)
+      }
+    } else {
+      const dest = inferMovedDirectory(a.path, moved, allDirs)
+      if (dest) {
+        dirResources.set(dest, { path: dest, revision: DIRECTORY_REVISION, format: 'directory', size: 0 })
+        anchors.push(
+          pending(a, 'Directory moved or renamed', [
+            { path: dest, binding: { kind: 'directory' }, reason: 'moved directory (matching files)' },
+          ]),
+        )
+      } else {
+        anchors.push(pending(a, 'Directory missing, ignored or unavailable'))
+      }
+      changed.add(a.id)
+    }
+  }
   const current = new Map(anchors.map((a) => [a.id, a]))
   const links: Link[] = preserved.map((l) => {
     const stale = [l.source, l.target].some(
       (id) =>
         changed.has(id) ||
         current.get(id)?.status !== 'resolved' ||
-        (l.owner === 'lsp' && oldById.get(id)?.binding.revision !== current.get(id)?.binding.revision),
+        (l.owner === 'lsp' && lspRevisionChanged(oldById.get(id), current.get(id))),
     )
     if (l.status === 'retired') return l
     return stale || !durable(l) ? { ...l, status: 'review' } : l
@@ -313,7 +392,7 @@ async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Prom
   return {
     kankei: VERSION,
     policy,
-    resources: [...docs.values()].map((d) => d.info),
+    resources: [...[...docs.values()].map((d) => d.info), ...dirResources.values()],
     anchors,
     links,
     diagnostics,
@@ -333,36 +412,49 @@ async function reconcileLinkedFast(ws: Workspace, base: Graph): Promise<Graph | 
   }
   const pinned = new Set(durableLinks.flatMap((l) => [l.source, l.target]))
   const oldAnchors = base.anchors.filter((a) => pinned.has(a.id))
+  if (oldAnchors.some((a) => a.status !== 'resolved' && isExistenceBinding(a.binding))) {
+    return undefined
+  }
   const oldById = new Map(oldAnchors.map((a) => [a.id, a]))
-  const linkedPaths = [...new Set(oldAnchors.map((a) => a.path))].sort()
+  const before = group(oldAnchors, (a) => a.path)
+  const linkedPaths = [...before.keys()].sort()
 
   const docs = new Map<string, Document>()
+  const dirs = new Map<string, Resource>()
   for (const p of linkedPaths) {
-    let doc: Document
+    const groupAnchors = before.get(p) ?? []
+    const expectsDir = groupAnchors.some((a) => a.binding.kind === 'directory')
+    const expectsFile = groupAnchors.some((a) => a.binding.kind !== 'directory')
+    if (expectsDir && expectsFile) return undefined
     try {
-      doc = ws.read(p)
+      if (expectsDir) dirs.set(p, ws.readDirectory(p))
+      else docs.set(p, ws.read(p))
     } catch {
-      // Missing or unreadable linked file -> fall back to full scan for move detection.
+      // Missing or unreadable linked entry -> fall back to full scan for move detection.
       return undefined
     }
-    docs.set(p, doc)
   }
 
-  const before = group(oldAnchors, (a) => a.path)
   const dirtyDocs = new Map<string, Document>()
-  for (const p of linkedPaths) {
-    const doc = docs.get(p)!
+  for (const [p, doc] of docs) {
     const prev = before.get(p) ?? []
-    if (prev.some((a) => a.status !== 'resolved' || a.binding.revision !== doc.info.revision)) {
+    if (
+      prev.some(
+        (a) =>
+          a.status !== 'resolved' || (!isExistenceBinding(a.binding) && a.binding.revision !== doc.info.revision),
+      )
+    ) {
       dirtyDocs.set(p, doc)
     }
   }
+
+  const resources = linkedPaths.map((p) => dirs.get(p) ?? docs.get(p)!.info)
 
   // Zero-parse fast exit: every linked anchor is resolved at the file's current revision and no durable link needs review.
   if (dirtyDocs.size === 0 && durableLinks.every((l) => l.status !== 'review')) {
     return {
       kankei: VERSION,
-      resources: linkedPaths.map((p) => docs.get(p)!.info),
+      resources,
       anchors: oldAnchors,
       links: durableLinks,
       diagnostics: [],
@@ -395,7 +487,7 @@ async function reconcileLinkedFast(ws: Workspace, base: Graph): Promise<Graph | 
       (id) =>
         changed.has(id) ||
         current.get(id)?.status !== 'resolved' ||
-        (l.owner === 'lsp' && oldById.get(id)?.binding.revision !== current.get(id)?.binding.revision),
+        (l.owner === 'lsp' && lspRevisionChanged(oldById.get(id), current.get(id))),
     )
     if (l.status === 'retired') return l
     return stale ? { ...l, status: 'review' } : l
@@ -405,7 +497,7 @@ async function reconcileLinkedFast(ws: Workspace, base: Graph): Promise<Graph | 
   const keptAnchors = anchors.filter((a) => pinned.has(a.id))
   return {
     kankei: VERSION,
-    resources: linkedPaths.map((p) => docs.get(p)!.info),
+    resources,
     anchors: keptAnchors,
     links,
     diagnostics,

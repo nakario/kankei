@@ -52,7 +52,7 @@ def load(conn: sqlite3.Connection, graph: dict) -> None:
             conn.execute(
                 "INSERT INTO anchors VALUES (?, ?, ?, ?, ?, ?, ?)",
                 (a["id"], a["path"], a["kind"], a["label"], a["status"],
-                 b["revision"], json.dumps(b, ensure_ascii=False)),
+                 b.get("revision", ""), json.dumps(b, ensure_ascii=False)),
             )
         conn.executemany(
             "INSERT INTO links VALUES (:id,:source,:target,:rel,:owner,:status)",

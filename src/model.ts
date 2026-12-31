@@ -13,22 +13,28 @@ export type AnchorKind =
   | 'request'
   | 'selection'
   | 'file'
+  | 'path'
+  | 'directory'
   | 'region'
 export type Range = { kind: 'text'; start: number; end: number }
 export type Rect = { kind: 'rect'; x: number; y: number; width: number; height: number }
-export type Selector = Range | Rect | { kind: 'file' }
+export type Selector = Range | Rect | { kind: 'file' } | { kind: 'path' } | { kind: 'directory' }
 export type TextBinding = Range & { revision: string; exact: string; prefix: string; suffix: string }
 export type FileBinding = { kind: 'file'; revision: string }
 export type RectBinding = Rect & { revision: string }
-export type CoreBinding = TextBinding | FileBinding | RectBinding
+export type PathBinding = { kind: 'path' }
+export type DirectoryBinding = { kind: 'directory' }
+export type CoreBinding = TextBinding | FileBinding | RectBinding | PathBinding | DirectoryBinding
 // Unique-symbol brand keeps Binding a strict discriminated union for core kinds; at runtime kind is a validated string.
 declare const extensionBindingKind: unique symbol
 export type ExtensionBindingKind = typeof extensionBindingKind
 export type ExtensionBinding = { kind: ExtensionBindingKind; revision: string; [key: string]: unknown }
 export type Binding = CoreBinding | ExtensionBinding
+export const isExistenceBinding = (b: { kind: string | symbol }): b is PathBinding | DirectoryBinding =>
+  b.kind === 'path' || b.kind === 'directory'
 export const isCoreBinding = (b: { kind: string | symbol }): b is CoreBinding =>
-  b.kind === 'text' || b.kind === 'file' || b.kind === 'rect'
-export type Candidate = { binding: Binding; reason: string }
+  b.kind === 'text' || b.kind === 'file' || b.kind === 'rect' || b.kind === 'path' || b.kind === 'directory'
+export type Candidate = { path?: string; binding: Binding; reason: string }
 export type Anchor = {
   id: string
   path: string
@@ -76,7 +82,7 @@ export type Config = {
   services?: { name: string; clients: string[]; servers: string[] }[]
   limits?: ConfigLimits
 }
-export type Endpoint = string | { path: string; revision: string; selector: Selector }
+export type Endpoint = string | { path: string; revision?: string; selector: Selector }
 export function empty(): Graph {
   return { kankei: VERSION, resources: [], anchors: [], links: [], diagnostics: [] }
 }
@@ -87,6 +93,7 @@ export function requireValue<T>(v: T | undefined | null, code: string, message: 
   return v ?? fail(code, message)
 }
 export const hash = (bytes: Buffer | string) => 'sha256:' + createHash('sha256').update(bytes).digest('hex')
+export const DIRECTORY_REVISION = hash('directory')
 export const fresh = (type: 'a' | 'l') => type + '_' + randomUUID()
 export function shortLabel(text: string) {
   return Array.from(text.trim().replace(/\s+/gu, ' ')).slice(0, 120).join('') || '(selection)'
@@ -103,6 +110,8 @@ export function shape(b: Selector | Binding): string {
   if (b.kind === 'text') return 't' + b.start + '-' + b.end
   if (b.kind === 'rect') return 'r' + [b.x, b.y, b.width, b.height].join(',')
   if (b.kind === 'file') return 'f'
+  if (b.kind === 'path') return 'p'
+  if (b.kind === 'directory') return 'd'
   const rest = Object.fromEntries(Object.entries(b).filter(([k]) => k !== 'kind' && k !== 'revision'))
   return 'x:' + String(b.kind) + ':' + stableJson(rest)
 }

@@ -78,13 +78,25 @@
         },
         {
           "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "path" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "directory" } }
+        },
+        {
+          "type": "object",
           "additionalProperties": true,
           "required": ["kind", "revision"],
           "properties": {
             "kind": {
               "type": "string",
               "pattern": "^[a-z][a-z0-9._-]{0,63}$",
-              "not": { "enum": ["text", "file", "rect"] }
+              "not": { "enum": ["text", "file", "rect", "path", "directory"] }
             },
             "revision": { "$ref": "#/definitions/revision" }
           }
@@ -95,7 +107,11 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["binding", "reason"],
-      "properties": { "binding": { "$ref": "#/definitions/binding" }, "reason": { "type": "string" } }
+      "properties": {
+        "path": { "$ref": "#/definitions/path" },
+        "binding": { "$ref": "#/definitions/binding" },
+        "reason": { "type": "string" }
+      }
     },
     "anchor": {
       "type": "object",
@@ -115,6 +131,8 @@
             "request",
             "selection",
             "file",
+            "path",
+            "directory",
             "region"
           ]
         },
