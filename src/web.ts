@@ -1,0 +1,1720 @@
+import http from 'node:http'
+import path from 'node:path'
+import { randomBytes } from 'node:crypto'
+import {
+  Anchor,
+  Graph,
+  fail,
+  pendingAnchors,
+  stats,
+} from './model'
+import { inspectImage } from './document'
+import { Workspace, assertPath } from './storage'
+import { accept, decide, review } from './actions'
+import { ensureSyncedIndex, indexWorkspace } from './relocate'
+import { writeLinkbase } from './linkbase'
+
+export type WebServerOptions = {
+  host?: string
+  port?: number
+}
+
+export type RunningWebServer = {
+  server: http.Server
+  url: string
+  host: string
+  port: number
+  token: string
+  close: () => Promise<void>
+}
+
+const MAX_BODY = 64 * 1024
+
+function buildPayload(ws: Workspace, g: Graph) {
+  const rev = review(g)
+  const usedAnchorIds = new Set<string>()
+  for (const l of g.links) {
+    usedAnchorIds.add(l.source)
+    usedAnchorIds.add(l.target)
+  }
+  for (const a of pendingAnchors(g)) usedAnchorIds.add(a.id)
+  const anchors: Anchor[] = g.anchors.filter((a) => usedAnchorIds.has(a.id))
+  const usedPaths = new Set(anchors.map((a) => a.path))
+  const resources = g.resources.filter((r) => usedPaths.has(r.path))
+  const s = stats(g)
+  return {
+    workspaceName: path.basename(ws.root),
+    stats: s,
+    resources,
+    anchors,
+    links: g.links,
+    review: rev,
+    diagnostics: g.diagnostics,
+  }
+}
+
+async function loadGraph(ws: Workspace) {
+  return ws.hasIndex() ? await ensureSyncedIndex(ws) : await indexWorkspace(ws)
+}
+
+function sendJson(res: http.ServerResponse, status: number, body: unknown) {
+  const data = Buffer.from(JSON.stringify(body), 'utf8')
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': String(data.length),
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'no-referrer',
+    'X-Frame-Options': 'DENY',
+  })
+  res.end(data)
+}
+
+function sendText(res: http.ServerResponse, status: number, contentType: string, body: string, extra?: Record<string, string>) {
+  const data = Buffer.from(body, 'utf8')
+  res.writeHead(status, {
+    'Content-Type': contentType,
+    'Content-Length': String(data.length),
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'no-referrer',
+    'X-Frame-Options': 'DENY',
+    ...extra,
+  })
+  res.end(data)
+}
+
+async function readJsonBody(req: http.IncomingMessage): Promise<Record<string, unknown>> {
+  const chunks: Buffer[] = []
+  let total = 0
+  for await (const chunk of req) {
+    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
+    total += buf.length
+    if (total > MAX_BODY) fail('tooLarge', 'Request body too large')
+    chunks.push(buf)
+  }
+  if (!chunks.length) return {}
+  try {
+    const parsed = JSON.parse(Buffer.concat(chunks).toString('utf8'))
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) fail('badParams', 'Expected JSON object')
+    return parsed as Record<string, unknown>
+  } catch (e) {
+    if ((e as { code?: string }).code) throw e
+    fail('badParams', 'Invalid JSON body')
+  }
+}
+
+function decodeRawPath(pathname: string): string {
+  const rest = pathname.slice('/raw/'.length)
+  if (!rest) fail('unsafePath', 'Missing file path')
+  const parts = rest.split('/').map((seg) => {
+    try {
+      return decodeURIComponent(seg)
+    } catch {
+      fail('unsafePath', 'Malformed URI segment')
+    }
+  })
+  const rel = parts.join('/')
+  assertPath(rel)
+  return rel
+}
+
+const APP_CSS = `
+:root {
+  color-scheme: light dark;
+  --bg-light: #f8fafc;
+  --bg-dark: #0f172a;
+  --surface-light: #ffffff;
+  --surface-dark: #1e293b;
+  --surface-2-light: #f1f5f9;
+  --surface-2-dark: #0b1220;
+  --border-light: #e2e8f0;
+  --border-dark: #334155;
+  --text-light: #0f172a;
+  --text-dark: #f1f5f9;
+  --muted-light: #475569;
+  --muted-dark: #94a3b8;
+  --accent-light: #2563eb;
+  --accent-dark: #60a5fa;
+  --accent-bg-light: #eff6ff;
+  --accent-bg-dark: #1e3a5f;
+  --warn-light: #d97706;
+  --warn-dark: #fbbf24;
+  --warn-bg-light: #fffbeb;
+  --warn-bg-dark: #451a03;
+  --ok-light: #059669;
+  --ok-dark: #34d399;
+  --danger-light: #dc2626;
+  --danger-dark: #f87171;
+  --span-bg-light: #dbeafe;
+  --span-bg-dark: #1d4ed855;
+  --span-active-light: #bfdbfe;
+  --span-active-dark: #2563eb99;
+
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-2: var(--surface-2-light);
+  --border: var(--border-light);
+  --text: var(--text-light);
+  --muted: var(--muted-light);
+  --accent: var(--accent-light);
+  --accent-bg: var(--accent-bg-light);
+  --warn: var(--warn-light);
+  --warn-bg: var(--warn-bg-light);
+  --ok: var(--ok-light);
+  --danger: var(--danger-light);
+  --span-bg: var(--span-bg-light);
+  --span-active: var(--span-active-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-2: var(--surface-2-dark);
+    --border: var(--border-dark);
+    --text: var(--text-dark);
+    --muted: var(--muted-dark);
+    --accent: var(--accent-dark);
+    --accent-bg: var(--accent-bg-dark);
+    --warn: var(--warn-dark);
+    --warn-bg: var(--warn-bg-dark);
+    --ok: var(--ok-dark);
+    --danger: var(--danger-dark);
+    --span-bg: var(--span-bg-dark);
+    --span-active: var(--span-active-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-2: light-dark(var(--surface-2-light), var(--surface-2-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-bg: light-dark(var(--accent-bg-light), var(--accent-bg-dark));
+    --warn: light-dark(var(--warn-light), var(--warn-dark));
+    --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+    --ok: light-dark(var(--ok-light), var(--ok-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --span-bg: light-dark(var(--span-bg-light), var(--span-bg-dark));
+    --span-active: light-dark(var(--span-active-light), var(--span-active-dark));
+  }
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  accent-color: var(--accent);
+}
+
+.app {
+  display: grid;
+  grid-template-rows: 52px 1fr;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.ws-name {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pill.warn {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) { background: var(--surface-2); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); }
+.btn.danger { color: var(--danger); border-color: var(--danger); }
+.btn.danger:hover:not(:disabled) { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+
+.panes {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr) 340px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 1080px) {
+  .panes {
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-rows: 1fr 280px;
+  }
+  .right-pane {
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--surface);
+}
+.left-pane { border-right: 1px solid var(--border); }
+.center-pane { background: var(--surface-2); }
+.right-pane { border-left: 1px solid var(--border); }
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.tab {
+  flex: 1;
+  padding: 9px 8px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab[aria-selected="true"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.filter-row {
+  display: flex;
+  gap: 6px;
+}
+.input, .select {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+}
+.input:focus, .select:focus, .btn:focus-visible, .item-btn:focus-visible, .anchor-span:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.scroll {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  gap: 4px;
+}
+
+.item-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.item-btn:hover { background: var(--surface-2); }
+.item-btn.selected {
+  background: var(--accent-bg);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.item-btn.review-item {
+  border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+  background: var(--warn-bg);
+}
+
+.item-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.item-title {
+  font-weight: 600;
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.item-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item-note {
+  font-size: 11.5px;
+  color: var(--text);
+  opacity: 0.85;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.badge.rel { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); background: var(--accent-bg); }
+.badge.review { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
+.badge.retired { opacity: 0.6; text-decoration: line-through; }
+.badge.ok { color: var(--ok); }
+
+.viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+}
+.viewer-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.viewer-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.code-view {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  padding: 10px 0;
+  margin: 0;
+}
+.code-line {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  padding: 0 12px 0 0;
+}
+.code-line.active-line {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.ln {
+  text-align: right;
+  padding-right: 12px;
+  color: var(--muted);
+  user-select: none;
+  font-size: 11.5px;
+}
+.line-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.anchor-span {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  background: var(--span-bg);
+  border: none;
+  border-bottom: 2px solid var(--accent);
+  border-radius: 3px;
+  padding: 0 2px;
+  margin: 0;
+  cursor: pointer;
+}
+.anchor-span:hover { filter: brightness(0.95); }
+.anchor-span.current {
+  background: var(--span-active);
+  outline: 2px solid var(--accent);
+}
+.anchor-span.review {
+  background: var(--warn-bg);
+  border-bottom-color: var(--warn);
+}
+
+.image-stage {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.image-frame {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.image-frame img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.rect-box {
+  position: absolute;
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  cursor: pointer;
+  padding: 0;
+}
+.rect-box.current {
+  border-color: var(--warn);
+  border-width: 3px;
+  background: color-mix(in srgb, var(--warn) 22%, transparent);
+}
+
+.inspector {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.section-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card.warn {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+}
+.snippet {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.link-card {
+  padding: 9px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.link-card.clickable { cursor: pointer; }
+.link-card.clickable:hover { border-color: var(--accent); background: var(--accent-bg); }
+.link-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.empty {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.toast {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--surface);
+  font-size: 12.5px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  z-index: 50;
+}
+.toast.hidden { display: none; }
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  font-size: 11.5px;
+}
+.crumb {
+  border: none;
+  background: var(--surface-2);
+  color: var(--muted);
+  padding: 2px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 11.5px;
+}
+.crumb.active { color: var(--accent); font-weight: 600; background: var(--accent-bg); }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+`
+
+const APP_JS = `
+'use strict'
+const token = document.querySelector('meta[name="kankei-token"]')?.content || ''
+const isJaDefault = (navigator.language || '').toLowerCase().startsWith('ja')
+let lang = isJaDefault ? 'ja' : 'en'
+
+const T = {
+  ja: {
+    links: 'リンク',
+    files: 'ファイル',
+    review: '要確認',
+    searchPlaceholder: 'パス・シンボル・メモで検索…',
+    allRelations: 'すべての関係',
+    allOwners: 'すべての作成者',
+    durableOnly: '手動・エージェント・LSP',
+    generatedOnly: '自動抽出 (syntax/http/md)',
+    allStatuses: 'すべての状態',
+    back: '← 戻る',
+    forward: '進む →',
+    reindex: '索引を更新',
+    reindexing: '更新中…',
+    outgoing: 'リンク先 (Outgoing)',
+    incoming: 'リンク元 (Incoming)',
+    noLinks: '該当するリンクはありません。',
+    selectPrompt: '左の一覧からリンクまたはファイルを選択してください。',
+    pendingAnchor: '位置の再確認が必要',
+    pendingLink: '関係の再確認が必要',
+    acceptCandidate: 'この位置を採用',
+    confirmLink: '関係を確認 (Confirm)',
+    retireLink: '終了 (Retire)',
+    notePlaceholder: 'レビューメモ（任意）',
+    resolveAnchorFirst: '先にアンカーの位置を確定してください。',
+    siblings: '同じ対象にリンクしている他ファイル',
+    fileAnchor: 'ファイル全体へのリンク',
+    loadError: 'ファイルの読み込みに失敗しました',
+    reindexed: '索引を更新しました',
+    accepted: '位置を確定しました（関係の確認が残っています）',
+    confirmed: 'リンクを承認しました',
+    retired: 'リンクを終了しました',
+    jumpSource: 'リンク元へ',
+    jumpTarget: 'リンク先へ',
+    pendingCount: (n) => '要確認 ' + n + ' 件',
+    fileCount: (n) => n + ' ファイル',
+    linkCount: (n) => n + ' リンク',
+    historyLabel: '履歴:',
+  },
+  en: {
+    links: 'Links',
+    files: 'Files',
+    review: 'Review',
+    searchPlaceholder: 'Search path, label, note…',
+    allRelations: 'All relations',
+    allOwners: 'All owners',
+    durableOnly: 'Durable (human/agent/lsp)',
+    generatedOnly: 'Generated (syntax/http/md)',
+    allStatuses: 'All statuses',
+    back: '← Back',
+    forward: 'Forward →',
+    reindex: 'Re-index',
+    reindexing: 'Indexing…',
+    outgoing: 'Outgoing Links',
+    incoming: 'Incoming Links',
+    noLinks: 'No matching links.',
+    selectPrompt: 'Select a link or file from the left pane.',
+    pendingAnchor: 'Anchor location needs review',
+    pendingLink: 'Link relation needs review',
+    acceptCandidate: 'Accept location',
+    confirmLink: 'Confirm',
+    retireLink: 'Retire',
+    notePlaceholder: 'Review note (optional)',
+    resolveAnchorFirst: 'Accept anchor location(s) before confirming this link.',
+    siblings: 'Co-linked peers',
+    fileAnchor: 'File-level anchor',
+    loadError: 'Failed to load file',
+    reindexed: 'Index refreshed',
+    accepted: 'Location accepted (review relation separately)',
+    confirmed: 'Link confirmed',
+    retired: 'Link retired',
+    jumpSource: 'Go to source',
+    jumpTarget: 'Go to target',
+    pendingCount: (n) => n + ' pending',
+    fileCount: (n) => n + ' files',
+    linkCount: (n) => n + ' links',
+    historyLabel: 'History:',
+  },
+}
+const tr = (k, ...args) => {
+  const v = T[lang][k]
+  return typeof v === 'function' ? v(...args) : v
+}
+
+const state = {
+  data: null,
+  tab: 'links',
+  query: '',
+  rel: '',
+  owner: 'all',
+  status: 'non-retired',
+  selectedAnchorId: null,
+  selectedFile: null,
+  history: [],
+  historyIdx: -1,
+  fileCache: new Map(), // key: path + '@' + revision -> { kind, bytes?, text?, width?, height?, url? }
+  busy: false,
+}
+
+const $ = (s) => document.querySelector(s)
+const el = (tag, cls = '', text = '') => {
+  const n = document.createElement(tag)
+  if (cls) n.className = cls
+  if (text !== '') n.textContent = text
+  return n
+}
+
+let toastTimer = null
+function showToast(msg) {
+  const t = $('#toast')
+  t.textContent = msg
+  t.classList.remove('hidden')
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => t.classList.add('hidden'), 2800)
+}
+
+function isDurable(l) {
+  return l.owner === 'human' || l.owner === 'agent' || l.owner === 'lsp'
+}
+
+function anchorMap() {
+  const m = new Map()
+  for (const a of state.data?.anchors ?? []) m.set(a.id, a)
+  return m
+}
+
+function encodeRelPath(p) {
+  return '/raw/' + p.split('/').map(encodeURIComponent).join('/')
+}
+
+async function apiGet(url) {
+  const res = await fetch(url, { cache: 'no-store' })
+  const data = await res.json()
+  if (!res.ok) throw new Error(data.message || 'HTTP ' + res.status)
+  return data
+}
+
+async function apiPost(url, body) {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Kankei-Token': token },
+    body: JSON.stringify(body),
+  })
+  const data = await res.json()
+  if (!res.ok) throw new Error(data.message || 'HTTP ' + res.status)
+  return data
+}
+
+async function loadRawFile(filePath) {
+  const r = (state.data?.resources ?? []).find((x) => x.path === filePath)
+  const key = filePath + '@' + (r?.revision || 'live')
+  if (state.fileCache.has(key)) return state.fileCache.get(key)
+  const url = encodeRelPath(filePath)
+  const res = await fetch(url, { cache: 'no-store' })
+  if (!res.ok) throw new Error(tr('loadError') + ': ' + filePath)
+  const ct = res.headers.get('content-type') || ''
+  let entry
+  if (ct.startsWith('image/')) {
+    const w = Number(res.headers.get('x-image-width') || 0)
+    const h = Number(res.headers.get('x-image-height') || 0)
+    entry = { kind: 'image', url: url + '?v=' + encodeURIComponent(r?.revision || Date.now()), width: w, height: h }
+  } else {
+    const buf = new Uint8Array(await res.arrayBuffer())
+    entry = { kind: 'text', bytes: buf }
+  }
+  state.fileCache.set(key, entry)
+  return entry
+}
+
+function navigateToAnchor(anchorId, pushHistory = true) {
+  const a = anchorMap().get(anchorId)
+  if (!a) return
+  state.selectedAnchorId = a.id
+  state.selectedFile = a.path
+  if (pushHistory) {
+    if (state.history[state.historyIdx] !== a.id) {
+      state.history = state.history.slice(0, state.historyIdx + 1)
+      state.history.push(a.id)
+      if (state.history.length > 50) state.history.shift()
+      state.historyIdx = state.history.length - 1
+    }
+  }
+  renderAll()
+}
+
+function navigateToFile(filePath) {
+  state.selectedFile = filePath
+  const anchorsInFile = (state.data?.anchors ?? []).filter((a) => a.path === filePath)
+  if (anchorsInFile.length) {
+    navigateToAnchor(anchorsInFile[0].id, true)
+  } else {
+    state.selectedAnchorId = null
+    renderAll()
+  }
+}
+
+function filteredLinks() {
+  const d = state.data
+  if (!d) return []
+  const byId = anchorMap()
+  const q = state.query.trim().toLowerCase()
+  return d.links.filter((l) => {
+    if (state.status === 'non-retired' && l.status === 'retired') return false
+    if (state.status !== 'all' && state.status !== 'non-retired' && l.status !== state.status) return false
+    if (state.rel && l.rel !== state.rel) return false
+    if (state.owner === 'durable' && !isDurable(l)) return false
+    if (state.owner === 'generated' && isDurable(l)) return false
+    if (!q) return true
+    const s = byId.get(l.source)
+    const t = byId.get(l.target)
+    const hay = [l.rel, l.owner, l.note || '', l.evidence || '', s?.path || '', s?.label || '', t?.path || '', t?.label || ''].join(' ').toLowerCase()
+    return hay.includes(q)
+  })
+}
+
+function renderTopbar() {
+  const d = state.data
+  $('#wsName').textContent = d ? d.workspaceName : ''
+  const statsBox = $('#statsBox')
+  statsBox.replaceChildren()
+  if (d) {
+    statsBox.append(
+      el('span', 'pill', tr('fileCount', d.stats.files)),
+      el('span', 'pill', tr('linkCount', d.stats.links)),
+    )
+    const pending = d.review.anchors.length + d.review.links.length
+    if (pending > 0) {
+      const p = el('button', 'pill warn', tr('pendingCount', pending))
+      p.type = 'button'
+      p.addEventListener('click', () => {
+        state.tab = 'review'
+        renderLeft()
+        renderTopbar()
+      })
+      statsBox.append(p)
+    }
+  }
+  $('#btnBack').textContent = tr('back')
+  $('#btnBack').disabled = state.historyIdx <= 0
+  $('#btnFwd').textContent = tr('forward')
+  $('#btnFwd').disabled = state.historyIdx < 0 || state.historyIdx >= state.history.length - 1
+  $('#btnReindex').textContent = state.busy ? tr('reindexing') : tr('reindex')
+  $('#btnReindex').disabled = state.busy
+  $('#btnLang').textContent = lang === 'ja' ? 'EN' : '日本語'
+}
+
+function renderBreadcrumbs() {
+  const bar = $('#breadcrumbs')
+  bar.replaceChildren()
+  if (!state.history.length) {
+    bar.style.display = 'none'
+    return
+  }
+  bar.style.display = 'flex'
+  bar.append(el('span', '', tr('historyLabel')))
+  const byId = anchorMap()
+  const start = Math.max(0, state.history.length - 8)
+  for (let i = start; i < state.history.length; i++) {
+    const a = byId.get(state.history[i])
+    if (!a) continue
+    if (i > start) bar.append(el('span', '', '›'))
+    const b = el('button', 'crumb' + (i === state.historyIdx ? ' active' : ''), a.path.split('/').pop() + ' · ' + a.label.slice(0, 24))
+    b.type = 'button'
+    b.title = a.path + ' · ' + a.label
+    b.addEventListener('click', () => {
+      state.historyIdx = i
+      navigateToAnchor(a.id, false)
+    })
+    bar.append(b)
+  }
+}
+
+function renderLeft() {
+  const d = state.data
+  if (!d) return
+  const pendingCount = d.review.anchors.length + d.review.links.length
+  $('#tabLinks').textContent = tr('links') + ' (' + d.links.filter((l) => l.status !== 'retired').length + ')'
+  $('#tabFiles').textContent = tr('files') + ' (' + d.resources.length + ')'
+  $('#tabReview').textContent = tr('review') + (pendingCount ? ' (' + pendingCount + ')' : '')
+  $('#tabLinks').setAttribute('aria-selected', String(state.tab === 'links'))
+  $('#tabFiles').setAttribute('aria-selected', String(state.tab === 'files'))
+  $('#tabReview').setAttribute('aria-selected', String(state.tab === 'review'))
+  $('#searchInput').placeholder = tr('searchPlaceholder')
+
+  // Populate relation filter options
+  const relSel = $('#relFilter')
+  const prevRel = state.rel
+  const rels = Array.from(new Set(d.links.map((l) => l.rel))).sort()
+  relSel.replaceChildren(new Option(tr('allRelations'), ''))
+  for (const r of rels) relSel.append(new Option(r, r))
+  relSel.value = prevRel
+
+  const ownerSel = $('#ownerFilter')
+  ownerSel.options[0].text = tr('allOwners')
+  ownerSel.options[1].text = tr('durableOnly')
+  ownerSel.options[2].text = tr('generatedOnly')
+
+  const statusSel = $('#statusFilter')
+  statusSel.options[0].text = lang === 'ja' ? '有効・要確認' : 'Active + Review'
+  statusSel.options[1].text = tr('allStatuses')
+
+  const list = $('#leftList')
+  list.replaceChildren()
+  const byId = anchorMap()
+
+  if (state.tab === 'links') {
+    const links = filteredLinks()
+    if (!links.length) {
+      list.append(el('div', 'empty', tr('noLinks')))
+      return
+    }
+    for (const l of links) {
+      const s = byId.get(l.source)
+      const t = byId.get(l.target)
+      if (!s || !t) continue
+      const selected = state.selectedAnchorId === s.id || state.selectedAnchorId === t.id
+      const item = el('button', 'item-btn' + (selected ? ' selected' : '') + (l.status === 'review' ? ' review-item' : ''))
+      item.type = 'button'
+      const top = el('div', 'item-top')
+      top.append(
+        el('span', 'badge rel', l.rel),
+        el('span', 'item-title', s.path.split('/').pop() + ' → ' + t.path.split('/').pop()),
+      )
+      if (l.status === 'review') top.append(el('span', 'badge review', 'review'))
+      if (l.status === 'retired') top.append(el('span', 'badge retired', 'retired'))
+      item.append(top)
+      item.append(el('div', 'item-sub', s.path + ' · ' + s.label))
+      item.append(el('div', 'item-sub', '↳ ' + t.path + ' · ' + t.label))
+      if (l.note) item.append(el('div', 'item-note', l.note))
+      item.addEventListener('click', () => navigateToAnchor(s.id, true))
+      list.append(item)
+    }
+  } else if (state.tab === 'files') {
+    const q = state.query.trim().toLowerCase()
+    const counts = new Map()
+    const pendingByFile = new Map()
+    for (const l of d.links) {
+      if (l.status === 'retired') continue
+      const s = byId.get(l.source), t = byId.get(l.target)
+      for (const a of [s, t]) {
+        if (!a) continue
+        counts.set(a.path, (counts.get(a.path) || 0) + 1)
+        if (l.status === 'review' || a.status !== 'resolved') {
+          pendingByFile.set(a.path, (pendingByFile.get(a.path) || 0) + 1)
+        }
+      }
+    }
+    const files = d.resources
+      .filter((r) => !q || r.path.toLowerCase().includes(q))
+      .sort((a, b) => (pendingByFile.get(b.path) || 0) - (pendingByFile.get(a.path) || 0) || a.path.localeCompare(b.path))
+    if (!files.length) {
+      list.append(el('div', 'empty', tr('noLinks')))
+      return
+    }
+    for (const r of files) {
+      const item = el('button', 'item-btn' + (state.selectedFile === r.path ? ' selected' : ''))
+      item.type = 'button'
+      const top = el('div', 'item-top')
+      top.append(el('span', 'item-title', r.path))
+      const pCount = pendingByFile.get(r.path) || 0
+      if (pCount) top.append(el('span', 'badge review', String(pCount)))
+      top.append(el('span', 'badge', String(counts.get(r.path) || 0)))
+      item.append(top)
+      item.append(el('div', 'item-sub', r.format + ' · ' + r.size + ' B'))
+      item.addEventListener('click', () => navigateToFile(r.path))
+      list.append(item)
+    }
+  } else {
+    // Review tab
+    if (!d.review.anchors.length && !d.review.links.length) {
+      list.append(el('div', 'empty', lang === 'ja' ? '要確認の項目はありません。' : 'No pending review items.'))
+      return
+    }
+    for (const item of d.review.anchors) {
+      const a = item.anchor
+      const b = el('button', 'item-btn review-item' + (state.selectedAnchorId === a.id ? ' selected' : ''))
+      b.type = 'button'
+      const top = el('div', 'item-top')
+      top.append(el('span', 'badge review', lang === 'ja' ? '位置' : 'anchor'), el('span', 'item-title', a.path + ' · ' + a.label))
+      b.append(top)
+      if (a.issue) b.append(el('div', 'item-sub', a.issue))
+      b.addEventListener('click', () => navigateToAnchor(a.id, true))
+      list.append(b)
+    }
+    for (const item of d.review.links) {
+      const { link, source, target } = item
+      const b = el('button', 'item-btn review-item' + (state.selectedAnchorId === source.id ? ' selected' : ''))
+      b.type = 'button'
+      const top = el('div', 'item-top')
+      top.append(el('span', 'badge review', link.rel), el('span', 'item-title', source.path.split('/').pop() + ' → ' + target.path.split('/').pop()))
+      b.append(top)
+      b.append(el('div', 'item-sub', source.label + ' → ' + target.label))
+      if (link.note) b.append(el('div', 'item-note', link.note))
+      b.addEventListener('click', () => navigateToAnchor(source.id, true))
+      list.append(b)
+    }
+  }
+}
+
+function bindingOf(a) {
+  if (a.status === 'review' && a.candidates?.length) return a.candidates[0].binding
+  return a.binding
+}
+
+const decoder = new TextDecoder('utf-8')
+
+async function renderCenter() {
+  const headPath = $('#viewerPath')
+  const headMeta = $('#viewerMeta')
+  const body = $('#viewerBody')
+  const d = state.data
+  if (!d || !state.selectedFile) {
+    headPath.textContent = ''
+    headMeta.textContent = ''
+    body.replaceChildren(el('div', 'empty', tr('selectPrompt')))
+    return
+  }
+  const filePath = state.selectedFile
+  const activeAnchor = state.selectedAnchorId ? anchorMap().get(state.selectedAnchorId) : null
+  headPath.textContent = filePath
+  if (activeAnchor) {
+    const b = bindingOf(activeAnchor)
+    headMeta.textContent =
+      b.kind === 'text'
+        ? 'UTF-8 [' + b.start + ', ' + b.end + ')'
+        : b.kind === 'rect'
+          ? 'xywh=' + [b.x, b.y, b.width, b.height].join(',')
+          : b.kind
+  } else {
+    headMeta.textContent = ''
+  }
+
+  let raw
+  try {
+    raw = await loadRawFile(filePath)
+  } catch (e) {
+    body.replaceChildren(el('div', 'empty', String(e.message || e)))
+    return
+  }
+  // Guard against stale async completion
+  if (state.selectedFile !== filePath) return
+
+  body.replaceChildren()
+  const fileAnchors = d.anchors.filter((a) => a.path === filePath)
+
+  if (raw.kind === 'image') {
+    const stage = el('div', 'image-stage')
+    const frame = el('div', 'image-frame')
+    const img = document.createElement('img')
+    img.src = raw.url
+    img.alt = filePath
+    frame.append(img)
+    const rectAnchors = fileAnchors.filter((a) => bindingOf(a).kind === 'rect')
+    if (raw.width > 0 && raw.height > 0) {
+      for (const a of rectAnchors) {
+        const b = bindingOf(a)
+        const box = el('button', 'rect-box' + (a.id === state.selectedAnchorId ? ' current' : ''))
+        box.type = 'button'
+        box.title = a.label + ' (xywh=' + [b.x, b.y, b.width, b.height].join(',') + ')'
+        box.style.left = (b.x * 100) / raw.width + '%'
+        box.style.top = (b.y * 100) / raw.height + '%'
+        box.style.width = (b.width * 100) / raw.width + '%'
+        box.style.height = (b.height * 100) / raw.height + '%'
+        box.addEventListener('click', () => navigateToAnchor(a.id, true))
+        frame.append(box)
+      }
+    }
+    stage.append(frame)
+    body.append(stage)
+    return
+  }
+
+  // Render UTF-8 text lines using exact byte offsets
+  const bytes = raw.bytes
+  const textAnchors = fileAnchors
+    .filter((a) => bindingOf(a).kind === 'text')
+    .map((a) => ({ a, b: bindingOf(a) }))
+    .sort((x, y) => x.b.start - y.b.start || x.b.end - y.b.end)
+
+  if (activeAnchor && bindingOf(activeAnchor).kind === 'file') {
+    const banner = el('div', 'card', tr('fileAnchor') + ': ' + filePath)
+    banner.style.margin = '10px 14px 0'
+    body.append(banner)
+  }
+
+  const pre = el('div', 'code-view')
+  let lineStart = 0
+  let lineNum = 1
+  let activeEl = null
+
+  for (let i = 0; i <= bytes.length; i++) {
+    if (i < bytes.length && bytes[i] !== 0x0a) continue
+    let lineEnd = i
+    if (lineEnd > lineStart && bytes[lineEnd - 1] === 0x0d) lineEnd--
+    const row = el('div', 'code-line')
+    row.append(el('span', 'ln', String(lineNum)))
+    const cell = el('span', 'line-text')
+
+    // Collect anchors overlapping [lineStart, lineEnd)
+    const overlapping = textAnchors.filter((x) => x.b.end > lineStart && x.b.start < lineEnd)
+    if (!overlapping.length) {
+      cell.textContent = decoder.decode(bytes.subarray(lineStart, lineEnd))
+    } else {
+      // Non-overlapping greedy render preferring the selected anchor first
+      const prioritized = [...overlapping].sort((x, y) => {
+        if (x.a.id === state.selectedAnchorId) return -1
+        if (y.a.id === state.selectedAnchorId) return 1
+        return x.b.start - y.b.start
+      })
+      const chosen = []
+      for (const item of prioritized) {
+        const s = Math.max(lineStart, item.b.start)
+        const e = Math.min(lineEnd, item.b.end)
+        if (s >= e) continue
+        if (chosen.some((c) => s < c.e && e > c.s)) continue
+        chosen.push({ s, e, a: item.a })
+      }
+      chosen.sort((x, y) => x.s - y.s)
+      let cursor = lineStart
+      for (const seg of chosen) {
+        if (seg.s > cursor) cell.append(decoder.decode(bytes.subarray(cursor, seg.s)))
+        const btn = el(
+          'button',
+          'anchor-span' + (seg.a.id === state.selectedAnchorId ? ' current' : '') + (seg.a.status !== 'resolved' ? ' review' : ''),
+          decoder.decode(bytes.subarray(seg.s, seg.e)),
+        )
+        btn.type = 'button'
+        btn.title = seg.a.label
+        btn.addEventListener('click', () => navigateToAnchor(seg.a.id, true))
+        if (seg.a.id === state.selectedAnchorId) {
+          row.classList.add('active-line')
+          if (!activeEl) activeEl = row
+        }
+        cell.append(btn)
+        cursor = seg.e
+      }
+      if (cursor < lineEnd) cell.append(decoder.decode(bytes.subarray(cursor, lineEnd)))
+    }
+
+    row.append(cell)
+    pre.append(row)
+    lineStart = i + 1
+    lineNum++
+  }
+
+  body.append(pre)
+  if (activeEl) {
+    activeEl.scrollIntoView({ block: 'center', behavior: 'auto' })
+  }
+}
+
+async function handleAccept(anchorId, reviewToken, choiceIdx) {
+  state.busy = true
+  renderTopbar()
+  try {
+    state.data = await apiPost('/api/accept', { id: anchorId, token: reviewToken, choice: choiceIdx })
+    showToast(tr('accepted'))
+    renderAll()
+  } catch (e) {
+    showToast(String(e.message || e))
+  } finally {
+    state.busy = false
+    renderTopbar()
+  }
+}
+
+async function handleDecide(linkId, reviewToken, decision, note) {
+  state.busy = true
+  renderTopbar()
+  try {
+    state.data = await apiPost('/api/decide', {
+      id: linkId,
+      token: reviewToken,
+      decision,
+      note: note || undefined,
+      reviewedBy: 'human',
+    })
+    showToast(decision === 'confirm' ? tr('confirmed') : tr('retired'))
+    renderAll()
+  } catch (e) {
+    showToast(String(e.message || e))
+  } finally {
+    state.busy = false
+    renderTopbar()
+  }
+}
+
+function renderInspector() {
+  const box = $('#inspector')
+  box.replaceChildren()
+  const d = state.data
+  if (!d || !state.selectedAnchorId) {
+    box.append(el('div', 'empty', tr('selectPrompt')))
+    return
+  }
+  const byId = anchorMap()
+  const a = byId.get(state.selectedAnchorId)
+  if (!a) {
+    box.append(el('div', 'empty', tr('selectPrompt')))
+    return
+  }
+
+  // Anchor header card
+  const head = el('div', 'card')
+  const top = el('div', 'item-top')
+  top.append(el('span', 'badge', a.kind), el('span', 'item-title', a.label))
+  if (a.status !== 'resolved') top.append(el('span', 'badge review', a.status))
+  head.append(top, el('div', 'item-sub', a.path))
+  const b = bindingOf(a)
+  if (b.kind === 'text') {
+    head.append(el('div', 'snippet', b.exact))
+  } else if (b.kind === 'rect') {
+    head.append(el('div', 'snippet', 'xywh=' + [b.x, b.y, b.width, b.height].join(', ')))
+  }
+  box.append(head)
+
+  // Pending anchor location review
+  const revAnchor = d.review.anchors.find((x) => x.anchor.id === a.id)
+  if (revAnchor) {
+    const card = el('div', 'card warn')
+    card.append(el('div', 'item-title', tr('pendingAnchor')))
+    if (a.issue) card.append(el('div', 'item-sub', a.issue))
+    for (const [idx, c] of (a.candidates || []).entries()) {
+      const cand = el('div', 'snippet', c.binding.kind === 'text' ? (c.binding.prefix + '【' + c.binding.exact + '】' + c.binding.suffix) : JSON.stringify(c.binding))
+      const btn = el('button', 'btn primary', tr('acceptCandidate') + ' #' + (idx + 1) + ' (' + c.reason + ')')
+      btn.type = 'button'
+      btn.disabled = state.busy
+      btn.addEventListener('click', () => handleAccept(a.id, revAnchor.token, idx))
+      card.append(cand, btn)
+    }
+    box.append(card)
+  }
+
+  // Related links
+  const outgoing = d.links.filter((l) => l.status !== 'retired' && l.source === a.id)
+  const incoming = d.links.filter((l) => l.status !== 'retired' && l.target === a.id)
+
+  const renderLinkSection = (heading, links, dir) => {
+    const sec = el('section')
+    sec.append(el('h3', 'section-title', heading + ' (' + links.length + ')'))
+    if (!links.length) {
+      sec.append(el('div', 'item-sub', '—'))
+      box.append(sec)
+      return
+    }
+    for (const l of links) {
+      const other = byId.get(dir === 'out' ? l.target : l.source)
+      if (!other) continue
+      const revLink = d.review.links.find((x) => x.link.id === l.id)
+      const card = el('div', 'link-card' + (revLink ? '' : ' clickable'))
+      const row = el('div', 'item-top')
+      row.append(el('span', 'badge rel', l.rel), el('span', 'item-title', other.path + ' · ' + other.label))
+      if (l.status === 'review') row.append(el('span', 'badge review', 'review'))
+      card.append(row)
+      card.append(el('div', 'item-sub', 'owner: ' + l.owner + (l.reviewedBy ? ' · reviewedBy: ' + l.reviewedBy : '')))
+      if (l.note) card.append(el('div', 'item-note', l.note))
+      if (l.evidence) card.append(el('div', 'item-sub', 'evidence: ' + l.evidence))
+
+      if (!revLink) {
+        card.tabIndex = 0
+        card.setAttribute('role', 'button')
+        card.addEventListener('click', () => navigateToAnchor(other.id, true))
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            navigateToAnchor(other.id, true)
+          }
+        })
+      } else {
+        // Review controls for pending durable link
+        const jumpBtn = el('button', 'btn', dir === 'out' ? tr('jumpTarget') : tr('jumpSource'))
+        jumpBtn.type = 'button'
+        jumpBtn.addEventListener('click', () => navigateToAnchor(other.id, true))
+
+        const noteInput = el('input', 'input')
+        noteInput.type = 'text'
+        noteInput.value = l.note || ''
+        noteInput.placeholder = tr('notePlaceholder')
+        noteInput.setAttribute('aria-label', tr('notePlaceholder'))
+
+        const canConfirm = revLink.source.status === 'resolved' && revLink.target.status === 'resolved'
+        const confirmBtn = el('button', 'btn primary', tr('confirmLink'))
+        confirmBtn.type = 'button'
+        confirmBtn.disabled = state.busy || !canConfirm
+        confirmBtn.addEventListener('click', () => handleDecide(l.id, revLink.token, 'confirm', noteInput.value.trim()))
+
+        const retireBtn = el('button', 'btn danger', tr('retireLink'))
+        retireBtn.type = 'button'
+        retireBtn.disabled = state.busy
+        retireBtn.addEventListener('click', () => handleDecide(l.id, revLink.token, 'retire', noteInput.value.trim()))
+
+        noteInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault()
+            if (e.isComposing || e.keyCode === 229) return
+            if (canConfirm && !state.busy) handleDecide(l.id, revLink.token, 'confirm', noteInput.value.trim())
+          }
+        })
+
+        if (!canConfirm) card.append(el('div', 'item-sub', tr('resolveAnchorFirst')))
+        card.append(noteInput)
+        const actions = el('div', 'link-actions')
+        actions.append(confirmBtn, retireBtn, jumpBtn)
+        card.append(actions)
+
+        if (revLink.siblings?.length) {
+          const sibTitle = el('div', 'item-sub', tr('siblings') + ':')
+          card.append(sibTitle)
+          for (const sib of revLink.siblings) {
+            const sb = el('button', 'btn', sib.peer.path + ' · ' + sib.peer.label + ' [' + sib.link.rel + ']')
+            sb.type = 'button'
+            sb.addEventListener('click', () => navigateToAnchor(sib.peer.id, true))
+            card.append(sb)
+          }
+        }
+      }
+      sec.append(card)
+    }
+    box.append(sec)
+  }
+
+  renderLinkSection(tr('outgoing'), outgoing, 'out')
+  renderLinkSection(tr('incoming'), incoming, 'in')
+}
+
+function renderAll() {
+  renderTopbar()
+  renderBreadcrumbs()
+  renderLeft()
+  renderCenter()
+  renderInspector()
+}
+
+async function init() {
+  $('#tabLinks').addEventListener('click', () => { state.tab = 'links'; renderLeft() })
+  $('#tabFiles').addEventListener('click', () => { state.tab = 'files'; renderLeft() })
+  $('#tabReview').addEventListener('click', () => { state.tab = 'review'; renderLeft() })
+  $('#searchInput').addEventListener('input', (e) => { state.query = e.target.value; renderLeft() })
+  $('#searchInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      if (e.isComposing || e.keyCode === 229) return
+      const first = $('#leftList .item-btn')
+      if (first) first.click()
+    }
+  })
+  $('#relFilter').addEventListener('change', (e) => { state.rel = e.target.value; renderLeft() })
+  $('#ownerFilter').addEventListener('change', (e) => { state.owner = e.target.value; renderLeft() })
+  $('#statusFilter').addEventListener('change', (e) => { state.status = e.target.value; renderLeft() })
+
+  $('#btnBack').addEventListener('click', () => {
+    if (state.historyIdx > 0) {
+      state.historyIdx--
+      navigateToAnchor(state.history[state.historyIdx], false)
+    }
+  })
+  $('#btnFwd').addEventListener('click', () => {
+    if (state.historyIdx < state.history.length - 1) {
+      state.historyIdx++
+      navigateToAnchor(state.history[state.historyIdx], false)
+    }
+  })
+  $('#btnLang').addEventListener('click', () => {
+    lang = lang === 'ja' ? 'en' : 'ja'
+    renderAll()
+  })
+  $('#btnReindex').addEventListener('click', async () => {
+    state.busy = true
+    renderTopbar()
+    try {
+      state.data = await apiPost('/api/index', {})
+      state.fileCache.clear()
+      showToast(tr('reindexed'))
+      renderAll()
+    } catch (e) {
+      showToast(String(e.message || e))
+    } finally {
+      state.busy = false
+      renderTopbar()
+    }
+  })
+
+  try {
+    state.data = await apiGet('/api/graph')
+    if (state.data.review.anchors.length || state.data.review.links.length) {
+      const first = state.data.review.anchors[0]?.anchor.id || state.data.review.links[0]?.source.id
+      if (first) navigateToAnchor(first, true)
+      else renderAll()
+    } else if (state.data.links.length) {
+      navigateToAnchor(state.data.links[0].source, true)
+    } else {
+      renderAll()
+    }
+  } catch (e) {
+    showToast(String(e.message || e))
+  }
+}
+
+init()
+`
+
+function renderIndexHtml(token: string) {
+  return `<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="kankei-token" content="${token}">
+  <title>Kankei — Link Explorer</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Kankei</span>
+        <span class="ws-name" id="wsName"></span>
+      </div>
+      <div class="stats" id="statsBox"></div>
+      <div class="nav-controls">
+        <button type="button" class="btn" id="btnBack" disabled>← Back</button>
+        <button type="button" class="btn" id="btnFwd" disabled>Forward →</button>
+        <button type="button" class="btn" id="btnReindex">Re-index</button>
+        <button type="button" class="btn" id="btnLang">EN</button>
+      </div>
+    </header>
+    <div class="panes">
+      <aside class="pane left-pane" aria-label="Links and Files">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab" id="tabLinks" role="tab" aria-selected="true">Links</button>
+          <button type="button" class="tab" id="tabFiles" role="tab" aria-selected="false">Files</button>
+          <button type="button" class="tab" id="tabReview" role="tab" aria-selected="false">Review</button>
+        </div>
+        <div class="filters">
+          <label for="searchInput" class="visually-hidden">Search</label>
+          <input id="searchInput" class="input" type="search" autocomplete="off">
+          <div class="filter-row">
+            <select id="relFilter" class="select" aria-label="Relation filter"><option value="">All relations</option></select>
+            <select id="ownerFilter" class="select" aria-label="Owner filter">
+              <option value="all">All owners</option>
+              <option value="durable">Durable</option>
+              <option value="generated">Generated</option>
+            </select>
+            <select id="statusFilter" class="select" aria-label="Status filter">
+              <option value="non-retired">Active + Review</option>
+              <option value="all">All statuses</option>
+            </select>
+          </div>
+        </div>
+        <div class="scroll"><div class="list" id="leftList"></div></div>
+      </aside>
+      <main class="pane center-pane">
+        <div class="breadcrumbs" id="breadcrumbs" style="display:none"></div>
+        <div class="viewer-header">
+          <span class="viewer-path" id="viewerPath"></span>
+          <span class="viewer-meta" id="viewerMeta"></span>
+        </div>
+        <div class="scroll" id="viewerBody"></div>
+      </main>
+      <aside class="pane right-pane" aria-label="Inspector">
+        <div class="scroll"><div class="inspector" id="inspector"></div></div>
+      </aside>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
+`
+}
+
+export async function startWebServer(ws: Workspace, options: WebServerOptions = {}): Promise<RunningWebServer> {
+  const host = options.host ?? '127.0.0.1'
+  const requestedPort = options.port ?? 4321
+  const token = randomBytes(24).toString('hex')
+  const indexHtml = renderIndexHtml(token)
+
+  // Ensure initial index exists
+  await loadGraph(ws)
+
+  const requireToken = (req: http.IncomingMessage) => {
+    const sent = req.headers['x-kankei-token']
+    if (typeof sent !== 'string' || sent !== token) fail('forbidden', 'Missing or invalid session token')
+  }
+
+  const server = http.createServer(async (req, res) => {
+    try {
+      const method = req.method ?? 'GET'
+      const parsed = new URL(req.url ?? '/', `http://${host}`)
+      const pathname = parsed.pathname
+
+      if (method === 'GET' && pathname === '/') {
+        return sendText(res, 200, 'text/html; charset=utf-8', indexHtml, {
+          'Content-Security-Policy':
+            "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'",
+        })
+      }
+      if (method === 'GET' && pathname === '/app.css') {
+        return sendText(res, 200, 'text/css; charset=utf-8', APP_CSS)
+      }
+      if (method === 'GET' && pathname === '/app.js') {
+        return sendText(res, 200, 'application/javascript; charset=utf-8', APP_JS)
+      }
+      if (method === 'GET' && pathname === '/api/graph') {
+        const g = await loadGraph(ws)
+        return sendJson(res, 200, buildPayload(ws, g))
+      }
+      if (method === 'GET' && pathname.startsWith('/raw/')) {
+        const rel = decodeRawPath(pathname)
+        const doc = ws.read(rel)
+        const img = inspectImage(doc.data)
+        if (img) {
+          res.writeHead(200, {
+            'Content-Type': img.mime,
+            'Content-Length': String(doc.data.length),
+            'Cache-Control': 'no-store',
+            'X-Content-Type-Options': 'nosniff',
+            'X-Image-Width': String(img.width),
+            'X-Image-Height': String(img.height),
+            'Referrer-Policy': 'no-referrer',
+            'X-Frame-Options': 'DENY',
+          })
+          res.end(doc.data)
+          return
+        }
+        res.writeHead(200, {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Content-Length': String(doc.data.length),
+          'Cache-Control': 'no-store',
+          'X-Content-Type-Options': 'nosniff',
+          'Referrer-Policy': 'no-referrer',
+          'X-Frame-Options': 'DENY',
+        })
+        res.end(doc.data)
+        return
+      }
+      if (method === 'POST' && pathname === '/api/index') {
+        requireToken(req)
+        const g = await indexWorkspace(ws)
+        return sendJson(res, 200, buildPayload(ws, g))
+      }
+      if (method === 'POST' && pathname === '/api/accept') {
+        requireToken(req)
+        const body = await readJsonBody(req)
+        const id = typeof body.id === 'string' ? body.id : fail('badParams', 'Expected anchor id')
+        const revToken = typeof body.token === 'string' ? body.token : fail('badParams', 'Expected review token')
+        const choice = typeof body.choice === 'number' ? body.choice : fail('badParams', 'Expected candidate index')
+        await ws.update((g) => accept(ws, g, id, revToken, choice))
+        const updated = ws.load()
+        writeLinkbase(ws, updated)
+        return sendJson(res, 200, buildPayload(ws, updated))
+      }
+      if (method === 'POST' && pathname === '/api/decide') {
+        requireToken(req)
+        const body = await readJsonBody(req)
+        const id = typeof body.id === 'string' ? body.id : fail('badParams', 'Expected link id')
+        const revToken = typeof body.token === 'string' ? body.token : fail('badParams', 'Expected review token')
+        const decision =
+          body.decision === 'confirm' || body.decision === 'retire'
+            ? body.decision
+            : fail('badChoice', 'Expected confirm or retire')
+        const note = typeof body.note === 'string' ? body.note : undefined
+        const reviewedBy = typeof body.reviewedBy === 'string' ? body.reviewedBy : 'human'
+        await ws.update((g) => decide(ws, g, id, revToken, decision, { note, reviewedBy }))
+        const updated = ws.load()
+        writeLinkbase(ws, updated)
+        return sendJson(res, 200, buildPayload(ws, updated))
+      }
+
+      return sendJson(res, 404, { code: 'notFound', message: 'Not found' })
+    } catch (e) {
+      const err = e as { code?: string; message?: string }
+      const status =
+        err.code === 'forbidden'
+          ? 403
+          : err.code === 'notFound' || err.code === 'ENOENT'
+            ? 404
+            : err.code === 'unsafePath' || err.code === 'badParams' || err.code === 'badChoice' || err.code === 'badState'
+              ? 400
+              : err.code === 'revisionMismatch' || err.code === 'busy'
+                ? 409
+                : 500
+      return sendJson(res, status, { code: err.code ?? 'error', message: err.message ?? String(e) })
+    }
+  })
+
+  const listenOn = (port: number) =>
+    new Promise<number>((resolve, reject) => {
+      const onError = (err: NodeJS.ErrnoException) => {
+        server.off('listening', onListen)
+        reject(err)
+      }
+      const onListen = () => {
+        server.off('error', onError)
+        const addr = server.address()
+        resolve(typeof addr === 'object' && addr ? addr.port : port)
+      }
+      server.once('error', onError)
+      server.once('listening', onListen)
+      server.listen(port, host)
+    })
+
+  let actualPort: number
+  try {
+    actualPort = await listenOn(requestedPort)
+  } catch (e) {
+    if (options.port === undefined && (e as NodeJS.ErrnoException).code === 'EADDRINUSE') {
+      actualPort = await listenOn(0)
+    } else {
+      throw e
+    }
+  }
+
+  const url = `http://${host}:${actualPort}`
+  const close = () =>
+    new Promise<void>((resolve, reject) => {
+      server.close((err) => (err ? reject(err) : resolve()))
+    })
+
+  return { server, url, host, port: actualPort, token, close }
+}

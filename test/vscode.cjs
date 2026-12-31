@@ -43,6 +43,11 @@ exports.run = async () => {
     refs.some((l) => l.uri.fsPath === source.document.uri.fsPath),
     'reference to prose',
   )
+  const lenses = await cmd('vscode.executeCodeLensProvider', source.document.uri)
+  assert(
+    lenses.some((l) => l.command?.command === 'kankei.open' || l.command?.command === 'kankei.linksAtAnchor'),
+    'codeLens on linked prose',
+  )
   const ts = await select('client.ts', 'fetch("/total")')
   const http = await cmd('vscode.executeDefinitionProvider', ts.document.uri, ts.selection.start)
   assert(

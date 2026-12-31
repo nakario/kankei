@@ -25,6 +25,7 @@ import { suggest } from './suggest'
 import { ensureSyncedIndex, indexWorkspace, reconcileWorkspace } from './relocate'
 import { initLinkbase, writeLinkbase } from './linkbase'
 import { renderMarkdownReport } from './report'
+import { startWebServer } from './web'
 
 const help = `Kankei ${TOOL_VERSION} (format ${VERSION}) — Keep code, specs, and tests from drifting
 
@@ -41,6 +42,8 @@ Core workflow:
   kankei check [--strict] [--fast] [--format text|json|markdown] [--no-sync]
                                        Detect link/spec drift against current files
   kankei sync                          Flush cleanly relocated durable links to .kankei/links.json
+  kankei view [--port PORT] [--host 127.0.0.1]
+                                       Start local web viewer to browse, traverse, and review links
   kankei mcp                           Start MCP stdio server for AI coding agents
   kankei hook [--agent NAME] [--event stop|post-tool]
                                        Agent lifecycle hook runner (reads event JSON on stdin)
@@ -140,6 +143,8 @@ async function main() {
       'no-git': { type: 'boolean' },
       apply: { type: 'boolean' },
       'include-existing': { type: 'boolean' },
+      port: { type: 'string' },
+      host: { type: 'string' },
     },
   })
   if (v.version) return console.log(TOOL_VERSION)
@@ -284,6 +289,23 @@ async function main() {
     case 'mcp':
       arity(0)
       return serveMcp(ws)
+    case 'view':
+    case 'ui': {
+      arity(0)
+      const port = v.port !== undefined ? Number(v.port) : undefined
+      if (port !== undefined && (!Number.isInteger(port) || port < 0 || port > 65535))
+        fail('usage', 'Expected --port to be an integer between 0 and 65535')
+      const running = await startWebServer(ws, { host: v.host, port })
+      console.log(`Kankei viewer running at ${running.url} (Ctrl+C to stop)`)
+      await new Promise<void>((resolve) => {
+        const shutdown = () => {
+          running.close().finally(resolve)
+        }
+        process.once('SIGINT', shutdown)
+        process.once('SIGTERM', shutdown)
+      })
+      return
+    }
     case 'sync':
       arity(0)
       return summarize(await indexWorkspace(ws, { syncLinkbase: true }))
