@@ -551,6 +551,49 @@ h2 {
   letter-spacing: -0.035em;
   margin-top: 12px;
 }
+.scenarioTabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #d5dfe7;
+  border-radius: 10px;
+  background: var(--back);
+  flex-wrap: wrap;
+}
+.scenarioTabs button {
+  padding: 7px 14px;
+  border-radius: 7px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #46576c;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+.scenarioTabs button:hover {
+  color: var(--ink);
+  background: #e9f0f5;
+}
+.scenarioTabs button[aria-selected='true'] {
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: 0 2px 6px #14203526;
+}
+.demoSubbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 14px 0 20px;
+}
+.demoSubbar .intro {
+  margin: 0;
+  flex: 1 1 320px;
+}
 .stepTrack {
   list-style: none;
   padding: 5px 8px;
@@ -887,20 +930,128 @@ h2 {
   color: #465d7c;
   font-size: 0.9rem;
 }
+.reviewBar {
+  padding: 14px 16px;
+  border-top: 1px solid #eadbb2;
+  background: #fffaf0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reviewBar .reviewHint {
+  font-size: 0.78rem;
+  color: #7c4d0f;
+  line-height: 1.45;
+}
+.reviewActionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #007363;
+  color: #ffffff;
+  box-shadow: 0 2px 6px #005b4f2b;
+  transition:
+    background 0.15s,
+    transform 0.12s;
+}
+.reviewActionBtn:hover {
+  background: #005e51;
+}
+.reviewActionBtn[data-kind='retire'] {
+  background: #b96d0b;
+  box-shadow: 0 2px 6px #8d530a2b;
+}
+.reviewActionBtn[data-kind='retire']:hover {
+  background: #9a5807;
+}
+.reviewActionBtn.pressed {
+  transform: scale(0.96);
+  background: #058a76;
+}
 .preview {
   position: relative;
   width: min(93%, 430px);
   margin: auto;
+  border-radius: 10px;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
 }
 .preview img {
   display: block;
   width: 100%;
+  border-radius: 8px;
 }
-.preview span {
+.preview > span {
   position: absolute;
   outline: 3px solid #e77825;
   border-radius: 6px;
   background: #fc88260a;
+}
+.preview.dropActive {
+  outline: 2.5px dashed var(--accent);
+  outline-offset: 6px;
+  box-shadow: 0 0 0 6px #006f601a;
+}
+.preview.dropFlash {
+  box-shadow: 0 0 0 5px #00a88f55;
+}
+.dropOverlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: #0b263085;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 650 0.85rem var(--mono);
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+.dragGhost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 28;
+  width: 148px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 14px 30px #0f172a3d;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(0.92);
+  transition:
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+  will-change: transform, opacity;
+}
+.dragGhost.visible {
+  opacity: 0.96;
+}
+.dragGhost img {
+  display: block;
+  width: 100%;
+  border-radius: 5px;
+  border: 1px solid #dce4eb;
+}
+.dragGhost span {
+  display: block;
+  margin-top: 5px;
+  font: 600 0.7rem var(--mono);
+  color: #172137;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .stage {
   background: #edf9f6;

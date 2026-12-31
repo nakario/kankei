@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="424" viewBox="0 0 720 424">
+<rect width="720" height="424" fill="#eff3f8"/>
+<rect x="24" y="24" width="672" height="376" rx="24" fill="#fff"/>
+<g font-family="Inter, system-ui, -apple-system, sans-serif" fill="#152539" font-size="26">
+<text x="68" y="94" font-weight="700" font-size="30">Order Summary</text>
+<text x="68" y="164">Subtotal</text><text x="648" y="164" text-anchor="end">$48.00</text>
+<text x="68" y="224">Shipping</text><text x="648" y="224" text-anchor="end" fill="#526176">Billed separately</text>
+<path stroke="#ccd2da" stroke-width="2" d="M68 260H648"/>
+<rect x="48" y="280" width="624" height="96" rx="12" fill="#e6f9f3"/>
+<g font-weight="700" fill="#076757">
+<text x="68" y="340">Total (excl. shipping)</text><text x="648" y="340" font-size="34" text-anchor="end">$48.00</text>
+</g></g></svg>

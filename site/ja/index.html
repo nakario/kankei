@@ -77,13 +77,15 @@
 
 <section class="shell demo" id="demo">
 <div class="sectionHeader"><div><div class="overline">PLAYGROUND</div><h2>ドリフト検知をライブで体験</h2></div>
-<ol class="stepTrack" id="stepTrack" aria-label="ウォークスルーの進捗">
-<li data-step="base" data-state="current" aria-current="step"><button type="button" data-goto="base"><span class="stepNum">1</span>コード変更</button></li>
-<li data-step="code_changed" data-state="upcoming"><button type="button" data-goto="code_changed"><span class="stepNum">2</span>仕様を修正</button></li>
-<li data-step="spec_updated" data-state="upcoming"><button type="button" data-goto="spec_updated"><span class="stepNum">3</span>整合を確認</button></li>
-<li data-step="confirmed" data-state="upcoming"><button type="button" data-goto="confirmed"><span class="stepNum">4</span>リネーム追従</button></li>
-</ol></div>
-<p class="intro">ガイドに沿って開発サイクルを体験できます：価格計算コードを変更して関連する仕様書・チェックリストを検知 → 該当箇所へ移動して修正 → 確認して整合性を回復 → 最後に関数リネームでは誤検知ゼロで追従することを確認できます。</p>
+<div class="scenarioTabs" id="scenarioTabs" role="tablist" aria-label="デモシナリオ">
+<button type="button" role="tab" data-scenario="fix" aria-selected="true">仕様変更と修正</button>
+<button type="button" role="tab" data-scenario="refactor" aria-selected="false">リネーム自動追従</button>
+<button type="button" role="tab" data-scenario="retire" aria-selected="false">不要リンクの終了</button>
+</div></div>
+<div class="demoSubbar">
+<p class="intro" id="scenarioIntro">価格計算コードを変更し、仕様書とスクリーンショットの更新漏れを検知 → 修正・画像差替え → 確認ボタンで整合性を回復する一連の流れを体験できます。</p>
+<ol class="stepTrack" id="stepTrack" aria-label="ウォークスルーの進捗"></ol>
+</div>
 <div class="workbench">
 <div class="bar"><span class="folder"><svg viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v10H2Z"/></svg>shop</span><span class="meta" id="counts"></span><span class="statusPill" id="statusPill" aria-live="polite"></span><button class="guideToggle" id="guideToggle" type="button" hidden>ガイドを表示</button><button class="reset" id="reset" type="button"><svg><use href="#restart"/></svg>リセット</button></div>
 <div class="workspace">
@@ -91,7 +93,7 @@
 <div class="editor"><div class="fileHead" id="fileHead"></div>
 <div class="content" id="code" tabindex="0" aria-label="ファイル内容"></div>
 <div class="anchorInfo" id="location"></div></div>
-<div class="relations"><h3><svg><use href="#link"/></svg>関連リンク <span id="num"></span></h3><div id="links"></div></div>
+<div class="relations"><h3><svg><use href="#link"/></svg>関連リンク <span id="num"></span></h3><div id="links"></div><div id="reviewBar" class="reviewBar" hidden></div></div>
 </div>
 <div class="stage" id="stage" aria-live="polite"></div>
 </div>
