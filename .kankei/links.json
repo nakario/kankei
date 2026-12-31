@@ -81,9 +81,9 @@
     },
     {
       "path": "src/hook.ts",
-      "revision": "sha256:565ed9eb45a0338a6439959ab81eee41a6ec7872d2662e7563f6166a7387815a",
+      "revision": "sha256:423a1dc5b116221aa0fd5372cb9cecb6f40a12d5c8b1c466a926e84b3e4db22e",
       "format": "typescript",
-      "size": 10885
+      "size": 10140
     },
     {
       "path": "src/install.ts",
@@ -93,15 +93,15 @@
     },
     {
       "path": "src/linkbase.ts",
-      "revision": "sha256:83020ff3bc2759ecf5550b6480414b82e0ac64b75d6f9c71f27a7a9e4f4b6d01",
+      "revision": "sha256:e8cbdd9713f751f7b6b27e0de4c3281c5fe8b5b991822494137dbfc46138ea16",
       "format": "typescript",
-      "size": 11477
+      "size": 13173
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:6ef604e389050f27bb2f493ceb6b7a627704828691689a0cef567cb1fe5eecbf",
+      "revision": "sha256:d004c0813270734e45531b2e282f07950775475ed03628f4d313890271288926",
       "format": "typescript",
-      "size": 21029
+      "size": 28951
     },
     {
       "path": "src/relocate.ts",
@@ -476,9 +476,9 @@
       "label": "evaluateHook",
       "binding": {
         "kind": "text",
-        "revision": "sha256:565ed9eb45a0338a6439959ab81eee41a6ec7872d2662e7563f6166a7387815a",
-        "start": 6872,
-        "end": 6884,
+        "revision": "sha256:423a1dc5b116221aa0fd5372cb9cecb6f40a12d5c8b1c466a926e84b3e4db22e",
+        "start": 6127,
+        "end": 6139,
         "exact": "evaluateHook",
         "prefix": "stdout: string\n  stderr?: string\n  drifted: boolean\n  skipped?: string\n}\n\nexport async function ",
         "suffix": "(\n  payload: Record<string, any>,\n  opts?: { agent?: string; event?: string; root?: string; cwd?"
@@ -510,7 +510,7 @@
       "label": "canonicalize",
       "binding": {
         "kind": "text",
-        "revision": "sha256:83020ff3bc2759ecf5550b6480414b82e0ac64b75d6f9c71f27a7a9e4f4b6d01",
+        "revision": "sha256:e8cbdd9713f751f7b6b27e0de4c3281c5fe8b5b991822494137dbfc46138ea16",
         "start": 687,
         "end": 699,
         "exact": "canonicalize",
@@ -527,7 +527,7 @@
       "label": "initLinkbase",
       "binding": {
         "kind": "text",
-        "revision": "sha256:83020ff3bc2759ecf5550b6480414b82e0ac64b75d6f9c71f27a7a9e4f4b6d01",
+        "revision": "sha256:e8cbdd9713f751f7b6b27e0de4c3281c5fe8b5b991822494137dbfc46138ea16",
         "start": 9675,
         "end": 9687,
         "exact": "initLinkbase",
@@ -544,9 +544,9 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:6ef604e389050f27bb2f493ceb6b7a627704828691689a0cef567cb1fe5eecbf",
-        "start": 10812,
-        "end": 10823,
+        "revision": "sha256:d004c0813270734e45531b2e282f07950775475ed03628f4d313890271288926",
+        "start": 10913,
+        "end": 10924,
         "exact": "callMcpTool",
         "prefix": "tializedWorkspace(ws)) fail('notInitialized', NOT_INITIALIZED_MESSAGE)\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
@@ -561,14 +561,14 @@
       "label": "handleMcpMessage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:6ef604e389050f27bb2f493ceb6b7a627704828691689a0cef567cb1fe5eecbf",
-        "start": 18399,
-        "end": 18415,
+        "revision": "sha256:d004c0813270734e45531b2e282f07950775475ed03628f4d313890271288926",
+        "start": 22979,
+        "end": 22995,
         "exact": "handleMcpMessage",
-        "prefix": "default:\n      fail('methodNotFound', 'Unknown MCP tool: ' + name)\n  }\n}\n\nexport async function ",
+        "prefix": "03,\n        message: e.message ?? 'Internal error',\n      },\n    }\n  }\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, line: string) {\n  let msg: any\n  try {\n    msg = JSON.parse(line)\n  } catch {\n  "
       },
-      "fingerprint": "sha256:f789be78e97e5dd113de8dbc5c9df406a9738138f6acd7d0d2c5ba02181f0784"
+      "fingerprint": "sha256:77c66cd5f7854dc56a20d0fa8b3b20ad8736cd2d34c0b35f6c91e04c6dcca422"
     },
     {
       "id": "a_460ae745-571f-42b9-a61e-d3a1bef83c86",

@@ -325,3 +325,69 @@ export function initLinkbase(ws: Workspace): { createdLinksFile: boolean; gitign
   cleanupLegacyCache(ws)
   return { createdLinksFile, gitignoreUpdated }
 }
+
+export function hasKankeiLinkbase(dir: string): boolean {
+  const kankeiDir = path.join(dir, '.kankei')
+  try {
+    if (fs.existsSync(kankeiDir) && fs.lstatSync(kankeiDir).isDirectory()) {
+      const ws = new Workspace(dir)
+      return listLinkbaseFiles(ws).length > 0
+    }
+  } catch {
+    // Ignore unreadable directories.
+  }
+  return false
+}
+
+export function findKankeiRoot(startDir: string): string | undefined {
+  let dir: string
+  try {
+    dir = fs.realpathSync(startDir)
+  } catch {
+    return undefined
+  }
+  while (true) {
+    if (hasKankeiLinkbase(dir)) return dir
+    // Stop at repository root boundary so unrelated parent folders are never picked up.
+    try {
+      if (fs.existsSync(path.join(dir, '.git'))) return undefined
+    } catch {
+      // Ignore unreadable directories while walking upward.
+    }
+    const parent = path.dirname(dir)
+    if (parent === dir) return undefined
+    dir = parent
+  }
+}
+
+export function findGitRoot(startDir: string): string | undefined {
+  let dir: string
+  try {
+    dir = fs.realpathSync(startDir)
+  } catch {
+    return undefined
+  }
+  while (true) {
+    try {
+      if (fs.existsSync(path.join(dir, '.git'))) return dir
+    } catch {
+      // Ignore unreadable directories while walking upward.
+    }
+    const parent = path.dirname(dir)
+    if (parent === dir) return undefined
+    dir = parent
+  }
+}
+
+export function resolveWorkspaceRoot(startDir: string = process.cwd()): string {
+  const kankeiRoot = findKankeiRoot(startDir)
+  if (kankeiRoot) return kankeiRoot
+  const gitRoot = findGitRoot(startDir)
+  if (gitRoot) return gitRoot
+  try {
+    return fs.realpathSync(startDir)
+  } catch {
+    return path.resolve(startDir)
+  }
+}
+

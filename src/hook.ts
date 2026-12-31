@@ -1,41 +1,17 @@
-import fs from 'node:fs'
 import path from 'node:path'
 import { Graph, stats } from './model'
 import { Workspace } from './storage'
 import { review } from './actions'
 import { reconcileWorkspace } from './relocate'
-import { listLinkbaseFiles } from './linkbase'
+import { findKankeiRoot, listLinkbaseFiles } from './linkbase'
+
+export { findKankeiRoot }
 
 export type HookAgent = 'claude' | 'codex' | 'cursor' | 'gemini' | 'antigravity'
 export type HookEvent = 'stop' | 'post-tool'
 
 const VALID_AGENTS = new Set<string>(['claude', 'codex', 'cursor', 'gemini', 'antigravity'])
 const VALID_EVENTS = new Set<string>(['stop', 'post-tool'])
-
-export function findKankeiRoot(startDir: string): string | undefined {
-  let dir: string
-  try {
-    dir = fs.realpathSync(startDir)
-  } catch {
-    return undefined
-  }
-  while (true) {
-    const kankeiDir = path.join(dir, '.kankei')
-    try {
-      if (fs.existsSync(kankeiDir) && fs.lstatSync(kankeiDir).isDirectory()) {
-        const ws = new Workspace(dir)
-        if (listLinkbaseFiles(ws).length > 0) return dir
-      }
-    } catch {
-      // Ignore unreadable directories while walking upward.
-    }
-    // Stop at repository root boundary so unrelated parent folders are never picked up.
-    if (fs.existsSync(path.join(dir, '.git'))) return undefined
-    const parent = path.dirname(dir)
-    if (parent === dir) return undefined
-    dir = parent
-  }
-}
 
 export function detectHookContext(
   payload: Record<string, any>,
