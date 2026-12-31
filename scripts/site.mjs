@@ -48,6 +48,19 @@ try {
   }
   const base = snapshot('base')
   assert.equal(base.links.length, 8)
+  // Step 1: change pricing.py logic (return subtotal + shipping -> return subtotal)
+  fs.writeFileSync(
+    temp + '/pricing.py',
+    fs.readFileSync(temp + '/pricing.py', 'utf8').replace('subtotal + shipping', 'subtotal'),
+  )
+  await api.indexWorkspace(ws)
+  const codeChanged = snapshot('code_changed')
+  assert.equal(
+    codeChanged.links.filter((l) => l.status === 'review').length,
+    2,
+    'expected guide.md explains and notes.txt verifies links to require review',
+  )
+  // Step 2: update guide.md spec wording to match the new code
   fs.writeFileSync(
     temp + '/guide.md',
     fs
@@ -55,15 +68,21 @@ try {
       .replace('The total includes shipping.', 'Shipping is billed separately.'),
   )
   await api.indexWorkspace(ws)
-  const changed = snapshot('changed')
-  const r = api.review(changed).anchors[0]
-  assert.equal(r.anchor.candidates[0].binding.exact, 'Shipping is billed separately.')
-  await ws.update((g) => api.accept(ws, g, r.anchor.id, r.token, 0))
-  const accepted = snapshot('accepted')
-  const decision = api.review(accepted).links.find((x) => x.link.rel === 'explains')
-  assert(decision)
-  await ws.update((g) => api.decide(ws, g, decision.link.id, decision.token, 'retire'))
-  const retired = snapshot('retired')
+  const specUpdated = snapshot('spec_updated')
+  const relocated = api.review(specUpdated).anchors[0]
+  assert.equal(relocated.anchor.candidates[0].binding.exact, 'Shipping is billed separately.')
+  // Step 3: accept relocated spec span and confirm reviewed links (back to 0 pending)
+  await ws.update((g) => api.accept(ws, g, relocated.anchor.id, relocated.token, 0))
+  for (const item of api.review(ws.load()).links) {
+    await ws.update((g) =>
+      api.decide(ws, g, item.link.id, item.token, 'confirm', {
+        note: 'Pricing logic and guide updated for separate shipping',
+      }),
+    )
+  }
+  const confirmed = snapshot('confirmed')
+  assert.equal(confirmed.links.filter((l) => l.status === 'review').length, 0)
+  // Step 4: rename amount -> order_amount (AST fingerprint tracks with zero drift)
   for (const file of ['pricing.py', 'server.py']) {
     const p = temp + '/' + file
     fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('amount', 'order_amount'))
@@ -71,7 +90,8 @@ try {
   await api.indexWorkspace(ws)
   const renamed = snapshot('renamed')
   assert.equal(scenarios.renamed.definition, scenarios.base.definition)
-  assert.deepEqual(renamed.links.map((l) => l.id).sort(), retired.links.map((l) => l.id).sort())
+  assert.equal(renamed.links.filter((l) => l.status === 'review').length, 0)
+  assert.deepEqual(renamed.links.map((l) => l.id).sort(), confirmed.links.map((l) => l.id).sort())
   fs.writeFileSync(out + '/snapshots.js', 'window.KANKEI=' + JSON.stringify(scenarios) + ';\n')
 } finally {
   fs.rmSync(temp, { recursive: true, force: true })

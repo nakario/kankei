@@ -8,8 +8,9 @@ const copy = {
   en: {
     screenshotAlt: 'Checkout confirmation screenshot with the total region highlighted.',
     inspectSpan: 'Inspect links for this span',
-    counts: (active, pending) =>
-      '7 files · ' + active + ' active links' + (pending ? ' · ' + pending + ' pending review' : ''),
+    counts: (active) => '7 files · ' + active + ' active links',
+    statusOk: '✓ All links verified',
+    statusReview: (n) => '⚠ ' + n + ' pending review',
     review: 'review',
     outgoing: 'outgoing',
     incoming: 'incoming',
@@ -19,61 +20,61 @@ const copy = {
       base: {
         badge: 'Step 1 of 4',
         toggle: 'Show Step 1/4',
-        title: 'Edit spec wording in guide.md',
-        body: 'Rewrite "The total includes shipping." to "Shipping is billed separately." Watch Kankei catch the edit and flag linked files.',
-        action: 'Edit spec wording →',
+        title: 'Edit pricing logic in pricing.py',
+        body: 'Change return subtotal + shipping to return subtotal. Watch Kankei flag the affected spec and checklist.',
+        action: 'Edit pricing.py →',
       },
-      changed: {
+      code_changed: {
         badge: 'Step 2 of 4 · Drift',
         toggle: 'Show Step 2/4',
-        title: 'Drift caught — confirm the span',
-        body: 'Kankei caught the edit and flagged pricing.py & checkout.png for review. First, approve the relocated span.',
-        action: 'Accept Location →',
+        title: 'Drift caught — update guide.md',
+        body: 'guide.md and notes.txt are now flagged for review. Jump to guide.md via Linked Items and update the spec.',
+        action: 'Jump & update guide.md →',
       },
-      accepted: {
-        badge: 'Step 3 of 4 · Meaning',
+      spec_updated: {
+        badge: 'Step 3 of 4 · Confirm',
         toggle: 'Show Step 3/4',
-        title: 'Review the pricing.py link',
-        body: 'Location confirmed, but pricing.py still adds shipping. Retire this obsolete explains relation without editing source files.',
-        action: 'Retire Relation →',
+        title: 'Confirm code & spec are in sync',
+        body: 'guide.md now matches pricing.py (and checkout.png was flagged too). Confirm the updated links to clear review.',
+        action: 'Confirm Sync →',
       },
-      retired: {
+      confirmed: {
         badge: 'Step 4 of 4 · No Noise',
         toggle: 'Show Step 4/4',
         title: 'Now try a refactor: rename amount',
-        body: 'Real drift was caught! Switch to pricing.py and rename amount → order_amount to see AST tracking avoid false positives.',
+        body: 'Back to all green! Rename amount → order_amount in pricing.py to see AST tracking avoid false positives.',
         action: 'Rename to order_amount →',
       },
       renamed: {
         badge: 'Complete',
         toggle: 'Show Summary',
         title: 'Zero false positives — complete',
-        body: 'Anchor ID stayed intact and the remaining links (server.py, notes.txt) stayed active. Explore any file or replay.',
+        body: 'Anchor ID stayed intact and all 8 links remain verified. Explore any file or click any step above to replay.',
         action: 'Start Over',
       },
     },
     notes: (defId) => ({
       base: [
-        'Spec linked to code and screenshot',
-        '"The total includes shipping." in guide.md links to pricing.py (explains) and checkout.png (illustrates). Follow Step 1 to edit it and see drift detection.',
+        'Code linked to spec, checklist, and caller',
+        'pricing.py::amount has 3 incoming links (server.py, guide.md, notes.txt). Follow Step 1 to change its logic and see drift detection.',
       ],
-      changed: [
-        'Drift detected — linked files need review',
-        'The original sentence in guide.md changed. Kankei flagged the span and proposed "Shipping is billed separately." Confirm the relocated span first.',
+      code_changed: [
+        'Drift detected — spec & checklist need review',
+        'pricing.py no longer adds shipping, so Kankei flagged guide.md (explains) and notes.txt (verifies). Click Step 2 to jump to guide.md and update it.',
       ],
-      accepted: [
-        'Span relocated — does the meaning still match?',
-        'pricing.py still adds shipping, while the edited guide says shipping is billed separately. Retire this obsolete relation or update the code/spec.',
+      spec_updated: [
+        'Spec updated — confirm to restore green status',
+        'guide.md now says "Shipping is billed separately.", and its linked checkout.png screenshot is also surfaced. Confirm the review to mark all links verified.',
       ],
-      retired: [
-        'Relation retired without touching source files',
-        'The obsolete pricing.py link was retired in .kankei/links.json. Next, try Step 4 to see how Kankei handles a harmless rename in pricing.py without CI noise.',
+      confirmed: [
+        'All links verified — zero drift, zero source pollution',
+        'The updated pricing.py ↔ guide.md link stays active in .kankei/links.json. Next, try Step 4 to see a harmless rename produce zero CI noise.',
       ],
       renamed: [
         'Zero drift after renaming amount → order_amount',
         'Anchor ID ' +
           defId +
-          ' stayed intact via AST fingerprint matching. Both remaining incoming links (server.py, notes.txt) stay active with zero CI false positives.',
+          ' stayed intact via AST fingerprint matching. All 8 links remain verified with zero CI false positives.',
       ],
     }),
     copied: 'Copied to clipboard.',
@@ -82,8 +83,9 @@ const copy = {
   ja: {
     screenshotAlt: '合計欄の矩形領域がハイライトされたチェックアウト確認画面のスクリーンショット。',
     inspectSpan: 'この範囲のリンクを確認',
-    counts: (active, pending) =>
-      '7 ファイル · 有効なリンク ' + active + ' 件' + (pending ? ' · 要確認 ' + pending + ' 件' : ''),
+    counts: (active) => '7 ファイル · 有効なリンク ' + active + ' 件',
+    statusOk: '✓ 整合性 OK',
+    statusReview: (n) => '⚠ 要確認 ' + n + ' 件',
     review: '要確認',
     outgoing: '参照先',
     incoming: '被参照',
@@ -93,61 +95,61 @@ const copy = {
       base: {
         badge: 'ステップ 1 / 4',
         toggle: 'ステップ 1/4 を表示',
-        title: 'guide.md の仕様文を書き換え',
-        body: '"The total includes shipping." を送料別に書き換えます。必要な変更箇所が Kankei に検知される様子を確認しましょう。',
-        action: '仕様文を書き換える →',
+        title: 'pricing.py の計算ロジックを変更',
+        body: 'return subtotal + shipping を return subtotal に書き換えます。関連する仕様書とチェックリストが検知されます。',
+        action: 'pricing.py を変更 →',
       },
-      changed: {
+      code_changed: {
         badge: 'ステップ 2 / 4 · ドリフト検知',
         toggle: 'ステップ 2/4 を表示',
-        title: 'ドリフト検知 — まず位置を確定',
-        body: '仕様変更を検知し、関連する pricing.py と checkout.png が要確認になりました。まず新しい範囲の位置を承認します。',
-        action: '位置を承認 →',
+        title: 'ドリフト検知 — guide.md を修正',
+        body: 'guide.md と notes.txt に要確認が点灯しました。関連リンクから guide.md へ移動し、仕様文を修正します。',
+        action: 'guide.md を修正 →',
       },
-      accepted: {
-        badge: 'ステップ 3 / 4 · 意味の確認',
+      spec_updated: {
+        badge: 'ステップ 3 / 4 · 整合を確認',
         toggle: 'ステップ 3/4 を表示',
-        title: 'pricing.py へのリンクを確認',
-        body: '位置は確定しましたが、pricing.py は送料を加算したままです。元ファイルを触らず古くなった explains 関係を終了します。',
-        action: '関係を終了 →',
+        title: '修正を確認して整合性を回復',
+        body: 'guide.md を修正しました（連動する checkout.png も検知されています）。更新を確認してリンクを健全な状態に戻します。',
+        action: '整合を確認 →',
       },
-      retired: {
+      confirmed: {
         badge: 'ステップ 4 / 4 · 誤検知ゼロ',
         toggle: 'ステップ 4/4 を表示',
         title: 'リネームでは誤検知しないことを確認',
-        body: '意味の乖離は検知できました。次は pricing.py に移り amount → order_amount へリネームして、AST 自動追従を確認します。',
+        body: 'すべて整合性 OK に戻りました！最後に pricing.py で amount → order_amount にリネームして誤検知ゼロを確認します。',
         action: 'order_amount にリネーム →',
       },
       renamed: {
         badge: '完了',
         toggle: '完了サマリーを表示',
         title: '誤検知ゼロで自動追従 — 完了',
-        body: 'アンカー ID は変わらず、残りのリンク（server.py・notes.txt）は有効なまま維持されました。自由にファイル探索ややり直しができます。',
+        body: 'アンカー ID は変わらず、全 8 件のリンクは有効なまま維持されました。自由にファイル探索やステップ移動ができます。',
         action: '最初からやり直す',
       },
     },
     notes: (defId) => ({
       base: [
-        '仕様文がコードとスクリーンショットに紐づいています',
-        'guide.md の "The total includes shipping." は pricing.py（explains）と checkout.png（illustrates）にリンクされています。ステップ 1 で仕様を書き換えてドリフト検知を体験しましょう。',
+        'コードが仕様書・確認リスト・呼び出し元に紐づいています',
+        'pricing.py の amount には 3 件の被参照リンク（server.py・guide.md・notes.txt）があります。ステップ 1 でロジックを変更してドリフト検知を体験しましょう。',
       ],
-      changed: [
-        'ドリフトを検知 — 関連ファイルに確認が必要',
-        'guide.md の元の文が書き換えられました。Kankei が変更を検知し、"Shipping is billed separately." を候補提示しています。まず新しい位置を確定します。',
+      code_changed: [
+        'ドリフトを検知 — 仕様書と確認リストに確認が必要',
+        'pricing.py が送料を加算しなくなったため、guide.md（explains）と notes.txt（verifies）が要確認になりました。ステップ 2 で guide.md へ移動して修正します。',
       ],
-      accepted: [
-        '位置を確定しました — 意味は今も一致していますか？',
-        'pricing.py は送料を加算したままですが、変更後の guide.md は「送料別」と記述しています。古い関係を終了（retire）するか、コード／仕様を修正します。',
+      spec_updated: [
+        '仕様書を修正 — 確認して整合性 OK に戻します',
+        'guide.md を「送料別」に更新しました。連動するスクリーンショット（checkout.png）も右ペインで検知されています。確認を完了して整合性を回復しましょう。',
       ],
-      retired: [
-        '元のファイルを一切変更せずに関係を終了',
-        '古い pricing.py へのリンクを .kankei/links.json 側で終了しました。次はステップ 4 で、pricing.py の関数リネームが誤検知ゼロで追従することを確認できます。',
+      confirmed: [
+        '整合性 OK — 元ファイルを汚さずリンクを維持',
+        'pricing.py ↔ guide.md の関係は切らずに有効なまま更新されました。次はステップ 4 で、関数リネームが誤検知ゼロで追従することを確認できます。',
       ],
       renamed: [
         'amount → order_amount のリネームでもドリフトゼロ',
         'アンカー ID ' +
           defId +
-          ' は AST フィンガープリント照合により自動追従しました。残りの被参照リンク 2 件（server.py・notes.txt）は有効なままで、CI の誤検知はゼロです。',
+          ' は AST フィンガープリント照合により自動追従しました。全 8 件のリンクは有効なままで、CI の誤検知はゼロです。',
       ],
     }),
     copied: 'クリップボードにコピーしました。',
@@ -172,7 +174,7 @@ function button(cls, label, fn) {
   b.addEventListener('click', fn)
   return b
 }
-const stepOrder = ['base', 'changed', 'accepted', 'retired', 'renamed']
+const stepOrder = ['base', 'code_changed', 'spec_updated', 'confirmed', 'renamed']
 const supportsPopover =
   typeof HTMLElement !== 'undefined' && typeof HTMLElement.prototype.showPopover === 'function'
 const supportsAnchor =
@@ -181,7 +183,7 @@ const supportsAnchor =
   CSS.supports('position-area: block-end') &&
   CSS.supports('position-visibility: anchors-visible')
 let mode = 'base',
-  current = db?.base?.rule,
+  current = db?.base?.definition,
   tourDismissed = false,
   demoInView = typeof IntersectionObserver !== 'function',
   activeTarget = null,
@@ -255,11 +257,17 @@ function codePanel(g, a) {
   const active = visible(g, file).sort((x, y) => locationOf(x).start - locationOf(y).start)
   const program = ['ts', 'py'].includes(ext(file))
   const decode = (bytes) => new TextDecoder().decode(bytes)
+  const changedLine = {
+    code_changed: file === 'pricing.py' ? 2 : 0,
+    spec_updated: file === 'guide.md' ? 5 : 0,
+    renamed: file === 'pricing.py' ? 1 : 0,
+  }[mode]
   const lines = g.files[file].trimEnd().split('\n')
   let offset = 0
   for (const [lineNum, line] of lines.entries()) {
     const el = element('div', 'line'),
       contents = element('span')
+    if (lineNum + 1 === changedLine) el.classList.add('changed')
     el.append(element('span', 'ln', String(lineNum + 1)), contents)
     const bytes = new TextEncoder().encode(line)
     let at = 0
@@ -303,36 +311,36 @@ function stepConfig(g) {
   const configs = {
     base: {
       ...copy.steps.base,
-      next: 'changed',
+      next: 'code_changed',
       tone: 'default',
       findTarget: () => {
-        const tok = $(`#code .token[data-anchor-id="${g.rule}"]`)
+        const tok = $(`#code .token[data-anchor-id="${g.definition}"]`)
         if (tok) return { el: tok, side: 'bottom' }
-        return { el: $('#files [data-path="guide.md"]'), side: narrow ? 'bottom' : 'right' }
+        return { el: $('#files [data-path="pricing.py"]'), side: narrow ? 'bottom' : 'right' }
       },
     },
-    changed: {
-      ...copy.steps.changed,
-      next: 'accepted',
+    code_changed: {
+      ...copy.steps.code_changed,
+      next: 'spec_updated',
       tone: 'review',
       findTarget: () => {
-        const tok = $(`#code .token[data-anchor-id="${g.rule}"]`)
-        if (tok) return { el: tok, side: 'bottom' }
-        return { el: $('#files [data-path="guide.md"]'), side: narrow ? 'bottom' : 'right' }
-      },
-    },
-    accepted: {
-      ...copy.steps.accepted,
-      next: 'retired',
-      tone: 'review',
-      findTarget: () => {
-        const item = $('#links button[data-rel="explains"]')
+        const item = $('#links button[data-path="guide.md"]')
         if (item) return { el: item, side: narrow ? 'bottom' : 'left' }
+        return { el: $('#files [data-path="pricing.py"]'), side: narrow ? 'bottom' : 'right' }
+      },
+    },
+    spec_updated: {
+      ...copy.steps.spec_updated,
+      next: 'confirmed',
+      tone: 'review',
+      findTarget: () => {
+        const tok = $(`#code .token[data-anchor-id="${g.rule}"]`)
+        if (tok) return { el: tok, side: 'bottom' }
         return { el: $('#files [data-path="guide.md"]'), side: narrow ? 'bottom' : 'right' }
       },
     },
-    retired: {
-      ...copy.steps.retired,
+    confirmed: {
+      ...copy.steps.confirmed,
       next: 'renamed',
       tone: 'default',
       findTarget: () => {
@@ -487,7 +495,12 @@ function render() {
     a = g.anchors[current]
   const active = g.links.filter((l) => l.status === 'active').length
   const pending = g.links.filter((l) => l.status === 'review').length
-  $('#counts').textContent = copy.counts(active, pending)
+  $('#counts').textContent = copy.counts(active)
+  const pill = $('#statusPill')
+  if (pill) {
+    pill.textContent = pending ? copy.statusReview(pending) : copy.statusOk
+    pill.dataset.state = pending ? 'review' : 'ok'
+  }
   $$('#files button').forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.path === a.path)))
   const sel = $('#files [aria-pressed="true"]')
   $('#files').scrollLeft = sel.offsetLeft - $('#files').offsetLeft - 12
@@ -524,12 +537,12 @@ function render() {
     wrap = element('div')
   wrap.append(element('strong', '', title), element('p', '', detail))
   stage.replaceChildren(wrap)
-  stage.classList.toggle('review', ['changed', 'accepted'].includes(mode))
+  stage.classList.toggle('review', ['code_changed', 'spec_updated'].includes(mode))
   updateTour(g)
 }
 function setMode(next) {
   mode = next
-  show(mode === 'renamed' ? db[mode].definition : db[mode].rule)
+  show(['spec_updated', 'confirmed'].includes(mode) ? db[mode].rule : db[mode].definition)
 }
 function ensureCursor() {
   const wb = $('.workbench')
@@ -600,14 +613,14 @@ async function clickCursor(cur, seq) {
   cur.classList.remove('clicking')
   return ok
 }
-async function animateTextEdit(tok, newText, charMs, seq) {
-  tok.classList.add('selecting')
+async function animateTextEdit(el, newText, charMs, seq) {
+  el.classList.add('selecting')
   if (!(await wait(460, seq))) return false
-  tok.classList.remove('selecting')
-  tok.classList.add('editing')
+  el.classList.remove('selecting')
+  el.classList.add('editing')
   const textNode = document.createTextNode('')
   const caret = element('span', 'editCaret')
-  tok.replaceChildren(textNode, caret)
+  el.replaceChildren(textNode, caret)
   if (!(await wait(160, seq))) return false
   for (let i = 1; i <= newText.length; i++) {
     if (seq !== animSeq) return false
@@ -615,6 +628,39 @@ async function animateTextEdit(tok, newText, charMs, seq) {
     if (!(await wait(charMs, seq))) return false
   }
   return wait(280, seq)
+}
+function wrapInlineTarget(lineNum, substring) {
+  const line = $(`#code .line:nth-child(${lineNum})`)
+  if (!line) return null
+  const content = line.children[1]
+  if (!content) return null
+  for (const node of Array.from(content.childNodes)) {
+    if (node.nodeType !== 3) continue
+    const idx = node.textContent.indexOf(substring)
+    if (idx === -1) continue
+    const before = node.textContent.slice(0, idx)
+    const after = node.textContent.slice(idx + substring.length)
+    const span = element('span', 'inlineEdit', substring)
+    const frag = document.createDocumentFragment()
+    if (before) frag.append(document.createTextNode(before))
+    frag.append(span)
+    if (after) frag.append(document.createTextNode(after))
+    node.replaceWith(frag)
+    return span
+  }
+  return null
+}
+async function ensureFile(cur, targetFile, seq, pauseMs = 650, preferLink = false) {
+  const curPath = db[mode].anchors[current]?.path
+  if (curPath === targetFile) return true
+  const trigger =
+    (preferLink && $(`#links button[data-path="${targetFile}"]`)) ||
+    $(`#files button[data-path="${targetFile}"]`)
+  if (!trigger) return true
+  if (!(await moveCursorTo(cur, trigger, seq))) return false
+  if (!(await clickCursor(cur, seq))) return false
+  showFile(targetFile)
+  return wait(pauseMs, seq)
 }
 async function runStepTransition(next) {
   if (!shouldAnimate() || next === 'base') {
@@ -640,46 +686,37 @@ async function runStepTransition(next) {
   cur.classList.add('visible')
   if (!(await wait(80, seq))) return
 
-  const edits = {
-    changed: { file: 'guide.md', anchorKey: 'rule', toText: 'Shipping is billed separately.', charMs: 26 },
-    renamed: { file: 'pricing.py', anchorKey: 'definition', toText: 'order_amount', charMs: 52 },
-  }
-  const edit = edits[next]
-  if (edit) {
-    const curPath = db[mode].anchors[current]?.path
-    if (curPath !== edit.file) {
-      const fileBtn = $(`#files button[data-path="${edit.file}"]`)
-      if (fileBtn) {
-        if (!(await moveCursorTo(cur, fileBtn, seq))) return
-        if (!(await clickCursor(cur, seq))) return
-        showFile(edit.file)
-        if (!(await wait(650, seq))) return
-      }
-    }
-    const tok = $(`#code .token[data-anchor-id="${db[mode][edit.anchorKey]}"]`)
-    if (tok) {
-      if (!(await moveCursorTo(cur, tok, seq))) return
-      if (!(await clickCursor(cur, seq))) return
-      if (!(await animateTextEdit(tok, edit.toText, edit.charMs, seq))) return
-    }
-  } else if (next === 'accepted' || next === 'retired') {
-    const curPath = db[mode].anchors[current]?.path
-    if (curPath !== 'guide.md') {
-      const fileBtn = $('#files button[data-path="guide.md"]')
-      if (fileBtn) {
-        if (!(await moveCursorTo(cur, fileBtn, seq))) return
-        if (!(await clickCursor(cur, seq))) return
-        showFile('guide.md')
-        if (!(await wait(420, seq))) return
-      }
-    }
-    const target =
-      next === 'accepted'
-        ? $(`#code .token[data-anchor-id="${db[mode].rule}"]`)
-        : $('#links button[data-rel="explains"]')
+  if (next === 'code_changed') {
+    if (!(await ensureFile(cur, 'pricing.py', seq, 650))) return
+    const target = wrapInlineTarget(2, 'subtotal + shipping')
     if (target) {
       if (!(await moveCursorTo(cur, target, seq))) return
       if (!(await clickCursor(cur, seq))) return
+      if (!(await animateTextEdit(target, 'subtotal', 55, seq))) return
+    }
+  } else if (next === 'spec_updated') {
+    if (!(await ensureFile(cur, 'guide.md', seq, 650, true))) return
+    const tok = $(`#code .token[data-anchor-id="${db[mode].rule}"]`)
+    if (tok) {
+      if (!(await moveCursorTo(cur, tok, seq))) return
+      if (!(await clickCursor(cur, seq))) return
+      if (!(await animateTextEdit(tok, 'Shipping is billed separately.', 26, seq))) return
+    }
+  } else if (next === 'confirmed') {
+    if (!(await ensureFile(cur, 'guide.md', seq, 420))) return
+    const target =
+      $('#links button[data-rel="explains"]') || $(`#code .token[data-anchor-id="${db[mode].rule}"]`)
+    if (target) {
+      if (!(await moveCursorTo(cur, target, seq))) return
+      if (!(await clickCursor(cur, seq))) return
+    }
+  } else if (next === 'renamed') {
+    if (!(await ensureFile(cur, 'pricing.py', seq, 650))) return
+    const tok = $(`#code .token[data-anchor-id="${db[mode].definition}"]`)
+    if (tok) {
+      if (!(await moveCursorTo(cur, tok, seq))) return
+      if (!(await clickCursor(cur, seq))) return
+      if (!(await animateTextEdit(tok, 'order_amount', 52, seq))) return
     }
   }
 
@@ -699,6 +736,13 @@ for (const path of files) {
   b.append(badge(path), path)
   $('#files').append(b)
 }
+$$('#stepTrack [data-goto]').forEach((btn) =>
+  btn.addEventListener('click', () => {
+    cancelAnimation()
+    tourDismissed = false
+    setMode(btn.dataset.goto)
+  }),
+)
 $$('[data-file]').forEach((el) =>
   el.addEventListener('click', () => {
     cancelAnimation()
