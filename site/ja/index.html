@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja" data-asset-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kankei — コード・仕様書・テストの乖離を防ぐ</title>
+<meta name="description" content="元ファイルを汚さない Git ネイティブなファイル横断リンクグラフ、LLM キー不要の決定論的 CI ドリフト検知、AI コーディングエージェント向け MCP サーバー、VS Code 拡張。">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../index.html">
+<link rel="alternate" hreflang="ja" href="index.html">
+<link rel="stylesheet" href="../style.css">
+<script src="../snapshots.js" defer></script>
+<script src="../app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6M7 11l-2 2a4 4 0 0 0 6 6l2-2M17 13l2-2a4 4 0 0 0-6-6l-2 2"/></symbol>
+</svg>
+<header id="top">
+<div class="shell nav">
+<a class="brand" href="#top"><img src="../mark.svg" alt="" width="38" height="38">Kankei</a>
+<nav aria-label="メインナビゲーション"><a href="#demo">デモ</a><a href="#start">はじめに</a><a href="guide.html">日本語ガイド</a><a href="../spec.html">仕様</a></nav>
+<div class="navEnd">
+<div class="langSwitch" role="group" aria-label="言語切替"><a href="../index.html" lang="en">EN</a><a href="index.html" lang="ja" aria-current="page">日本語</a></div>
+<a class="btn dark compact" href="../kankei-0.5.0.zip" download><svg><use href="#download"/></svg>ダウンロード</a>
+</div>
+</div>
+</header>
+
+<main>
+<section class="mast">
+<div class="shell hero">
+<div class="heroText">
+<div class="eyebrow"><span class="release">v0.5.0</span> KANKEI (関係) · スタンドオフ・リンクグラフ</div>
+<h1>コードと仕様書の<br><span>乖離</span>を防ぐ。</h1>
+<p><strong>Kankei</strong>（関係）は、コード・Markdown 仕様書・テスト・画像領域（PNG / JPEG / WebP）の正確な範囲どうしを <code>.kankei/links.json</code> で結びつけます。元ファイルへの埋め込み不要、CI での LLM API キー不要、AI コーディングエージェント向けの MCP ネイティブ対応。</p>
+<div class="actions">
+<a class="btn accent" href="#demo"><svg><use href="#play"/></svg>デモを試す</a>
+<a class="btn outline" href="#start"><svg><use href="#book"/></svg>5分で始める</a>
+</div>
+</div>
+<div class="art" role="group" aria-label="価格計算ロジックと仕様文・確認項目を結びつけるインタラクティブ例。ファイルカードをクリックするとデモで確認できます。">
+<div class="artInner">
+<svg class="wires" viewBox="0 0 600 440" fill="none" aria-hidden="true">
+<path d="M279 76H426Q452 76 452 102V164" stroke="#159985"/>
+<path d="M110 355V255Q110 230 135 230H194" stroke="#4f70d8"/>
+<path class="thin" d="M452 302V353Q452 378 477 378H610M8 78H-38M54 305H-38"/>
+<circle cx="452" cy="118" r="5" fill="white" stroke="#159985"/>
+<circle cx="110" cy="282" r="5" fill="white" stroke="#4f70d8"/>
+</svg>
+<button data-file="guide.md" class="fileCard guide">
+<span class="fileTitle"><span class="kind md">M↓</span>guide.md <span class="dots"></span></span>
+<span class="quote"><mark>The total includes shipping.</mark></span>
+<span class="port"></span>
+</button>
+<span class="trace rule">explains</span>
+<button data-file="pricing.py" class="fileCard python">
+<span class="fileTitle"><span class="kind py">Py</span>pricing.py<span class="dots"></span></span>
+<span class="snippet"><b>1</b><span class="kw">def</span> <mark>amount</mark>(subtotal, shipping):<br><b>2</b>    <span class="kw">return</span> subtotal + shipping</span>
+<span class="port"></span><span class="port two"></span>
+</button>
+<span class="trace note">verifies</span>
+<button data-file="notes.txt" class="fileCard notes">
+<span class="fileTitle"><span class="kind txt">T</span>notes.txt<span class="dots"></span></span>
+<span class="quote"><mark>Verify the order total matches the cart line items.</mark></span>
+<span class="port"></span>
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="shell demo" id="demo">
+<div class="sectionHeader"><div><div class="overline">PLAYGROUND</div><h2>ドリフト検知をライブで体験</h2></div>
+<ol class="stepTrack" id="stepTrack" aria-label="ウォークスルーの進捗">
+<li data-step="base" data-state="current" aria-current="step"><span class="stepNum">1</span>リネーム</li>
+<li data-step="renamed" data-state="upcoming"><span class="stepNum">2</span>仕様を編集</li>
+<li data-step="changed" data-state="upcoming"><span class="stepNum">3</span>位置を確定</li>
+<li data-step="accepted" data-state="upcoming"><span class="stepNum">4</span>関係を終了</li>
+</ol></div>
+<p class="intro">番号付きガイドに沿って実際の編集サイクルを体験できます：関数のリネーム（CI の誤検知ゼロ）、仕様文の書き換え（ドリフト検知）、そして「位置の再確定」と「意味の承認」の分離。</p>
+<div class="workbench">
+<div class="bar"><span class="folder"><svg viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v10H2Z"/></svg>shop</span><span class="meta" id="counts"></span><button class="guideToggle" id="guideToggle" type="button" hidden>ガイドを表示</button><button class="reset" id="reset" type="button"><svg><use href="#restart"/></svg>リセット</button></div>
+<div class="workspace">
+<div id="files" role="group" aria-label="ファイルを選択"></div>
+<div class="editor"><div class="fileHead" id="fileHead"></div>
+<div class="content" id="code" tabindex="0" aria-label="ファイル内容"></div>
+<div class="anchorInfo" id="location"></div></div>
+<div class="relations"><h3><svg><use href="#link"/></svg>関連リンク <span id="num"></span></h3><div id="links"></div></div>
+</div>
+<div class="stage" id="stage" aria-live="polite"></div>
+</div>
+<div id="tourPopover" class="tourPopover" popover="manual" role="dialog" aria-modal="false" aria-labelledby="tourTitle" aria-describedby="tourBody">
+<div class="tourBubble">
+<div class="tourHead"><span class="tourBadge" id="tourBadge">ステップ 1 / 4</span><button class="tourClose" id="tourClose" type="button" aria-label="ウォークスルーガイドを閉じる">&times;</button></div>
+<h3 class="tourTitle" id="tourTitle"></h3>
+<p class="tourBody" id="tourBody"></p>
+<div class="tourFoot"><button class="tourAction" id="tourAction" type="button"></button></div>
+</div>
+</div>
+<p class="caption">同梱の shop サンプルワークスペースから実際に生成した Kankei スナップショットで動作しています。</p>
+</section>
+
+<section class="overview">
+<div class="shell">
+<div class="overline">HOW IT WORKS</div><h2>元ファイルを汚さず、CI で整合性を守り続ける。</h2>
+<div class="explain">
+<div><div class="illustration"><span class="mini">guide.md</span><svg><use href="#link"/></svg><span class="mini mono">.kankei/links.json</span></div><h3>元ファイルを一切汚さない</h3><p>永続リンクはソート済みで PR レビューしやすい <code>.kankei/links.json</code>（または分割された <code>.kankei/links/*.json</code>）に集約。ソースファイルにコメントタグを埋め込まず、リネームや無変更のファイル移動にも自動追従します。</p><a href="../spec.html">フォーマット仕様を読む（英語）</a></div>
+<div><div class="illustration"><span class="mini">CI</span><span class="inlineCode">AST + SHA-256</span><span class="mini">PR</span></div><h3>LLM キー不要の決定論的 CI</h3><p>Tree-sitter の構文フィンガープリントと UTF-8 バイト範囲で、処理変更や文章修正をトークン課金ゼロで正確に検知。GitHub Action が PR ごとに 1 件の簡潔なレポートを自動更新し、警告／失敗モードを選べます。</p><a href="../adapters.html">対応言語・アダプタを見る（英語）</a></div>
+<div><div class="illustration"><span class="mini ok">MCP Agent</span><span class="mini pending">PR Diff Review</span></div><h3>AI エージェント向け MCP ネイティブ</h3><p>コーディングエージェントが <code>kankei mcp</code> 経由で影響調査・リンク作成・理由（<code>note</code>）付きドリフト解消を実施。人間は Git の PR diff でコード・仕様書・判断理由をまとめてレビューできます。</p><a href="../skill.html">エージェント用スキルを見る（英語）</a></div>
+</div>
+</div>
+</section>
+
+<section class="compare" id="compare">
+<div class="shell">
+<div class="overline">WHERE KANKEI FITS</div>
+<h2>既存ツールが守りきれない境界のために。</h2>
+<p class="intro">マルチリポのコード呼び出し関係には SpannerCG / SCIP、仕様作成の前半工程には SDD ツールを使い、コード・仕様書・テスト・UI スクリーンショットを繋ぐゼロインフラのドリフト検知ゲートとして Kankei を組み合わせられます。</p>
+<div tabindex="0" role="region" aria-labelledby="compare-caption" class="compareWrap">
+<table class="compareTable">
+<caption id="compare-caption" class="srOnly">Kankei と決定論的ドリフト CLI、コードグラフ MCP、仕様駆動開発ツール、LLM ドリフト SaaS の比較</caption>
+<thead>
+<tr>
+<th scope="col">ツール / カテゴリ</th>
+<th scope="col">主な対象</th>
+<th scope="col">元ファイル改変</th>
+<th scope="col">LLM不要のCI</th>
+<th scope="col">Kankeiとの棲み分け</th>
+</tr>
+</thead>
+<tbody>
+<tr class="isKankei">
+<th scope="row">Kankei</th>
+<td>コード・仕様・テスト・HTTP・画像矩形 (PNG/JPEG/WebP)</td>
+<td>なし (<code>.kankei/links.json</code>)</td>
+<td>はい (<code>--fast</code> &lt; 5 ms)</td>
+<td>完全非侵襲、位置と意味の承認分離、5 エージェント MCP + Stop フック</td>
+</tr>
+<tr>
+<th scope="row">決定論的ドリフト CLI<br><small>fiberplane/drift, artgraph, ContextGit</small></th>
+<td>コード &harr; Markdown / 要求 ID</td>
+<td>Markdown や <code>@impl</code> タグ</td>
+<td>はい</td>
+<td>最直接競合。Kankei は元ファイル無改変・画像矩形・5 エージェント統合で差別化</td>
+</tr>
+<tr>
+<th scope="row">コードグラフ MCP<br><small>Google SpannerCG, SCIP, Serena</small></th>
+<td>コード &harr; コード (マルチリポ)</td>
+<td>最小 / なし</td>
+<td>読取専用グラフ</td>
+<td>補完関係：コード呼び出しグラフはそちら、仕様・テスト・UI のドリフト検知は Kankei</td>
+</tr>
+<tr>
+<th scope="row">仕様駆動開発 (SDD)<br><small>Spec Kit, Kiro, OpenSpec, Tessl</small></th>
+<td>仕様 &rarr; 計画 &rarr; 実装</td>
+<td>仕様テンプレート</td>
+<td>LLM プロンプト</td>
+<td>補完関係：マージ後の後半工程のドリフト検証を Kankei が決定論的に担保</td>
+</tr>
+<tr>
+<th scope="row">LLM ドリフト SaaS<br><small>DeepDocs, Moxie, DocDrift, Dosu</small></th>
+<td>コード &harr; ドキュメント / Wiki</td>
+<td>修正 PR を自動作成</td>
+<td>いいえ (トークン / 席課金)</td>
+<td>Kankei は無料・MIT の CI ゲートを提供し、修正はローカルのエージェントが MCP で実施</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="compareFoot"><a href="guide.html">日本語ガイドを読む</a> · <a href="../comparison.html">詳細な比較・SDD 3分連携レシピ（英語）</a></p>
+</div>
+</section>
+
+<section id="start">
+<div class="shell install">
+<div><div class="overline">GET STARTED</div><h2>5分で Kankei を試す</h2>
+<p>MIT ライセンス。Node.js 20.19 以降があればローカルでも CI でも外部サービス不要で動作します。</p>
+<a class="btn light" href="../kankei-0.5.0.zip" download><svg><use href="#download"/></svg>リリースをダウンロード<span>ZIP</span></a>
+<p class="small">ソースコード、同梱 CLI、MCP サーバー、GitHub Action、VSIX、オープン JSON Schema を収録</p></div>
+<div class="instructions">
+<div class="toolTabs" role="group" aria-label="導入方法">
+<button data-tool="cli" aria-pressed="true">CLI &amp; CI</button>
+<button data-tool="mcp" aria-pressed="false">MCP</button>
+<button data-tool="action" aria-pressed="false">GitHub Action</button>
+<button data-tool="vscode" aria-pressed="false">VS Code</button>
+<button data-tool="data" aria-pressed="false">スキーマ &amp; データ</button>
+</div>
+<div id="cli" class="tool">
+<p><code>.kankei/links.json</code> を初期化し、仕様書やテストとコードを結びつけて決定論的にドリフトを検査します。</p>
+<div class="terminal"><pre id="commands">kankei init
+kankei link 'docs/billing.md::Total includes shipping.' explains 'src/pricing.py::amount' --note 'Keep billing guide aligned'
+kankei links 'src/pricing.py::amount' --in
+kankei check --strict --format markdown</pre><button id="copyBtn" aria-label="コマンドをコピー"><svg><use href="#copy"/></svg></button></div>
+<a href="../kankei-cli-0.5.0.tgz" download><svg><use href="#download"/></svg>CLI パッケージをダウンロード (.tgz)</a>
+<small id="copyStatus" aria-live="polite"><code>kankei</code> CLI、MCP サーバー、LSP ブリッジを導入します。</small>
+</div>
+<div id="mcp" class="tool" hidden>
+<p>1 コマンドで Claude Code・Codex・Cursor・Gemini CLI・Antigravity へ MCP サーバー・スキル・自動 Stop フックを一括設定できます：</p>
+<div class="terminal"><pre>npx kankei install
+# 任意: Git pre-commit フック追加やプロジェクトローカル設定
+npx kankei install --scope local --git-hook --yes</pre></div>
+<a href="../skill.html"><svg><use href="#book"/></svg>同梱の SKILL.md を読む（英語）</a>
+<small>11 個の MCP ツールを提供し、<code>.kankei/links.json</code> が無いリポジトリでは無音終了します。</small>
+</div>
+<div id="action" class="tool" hidden>
+<p>Pull Request ごとに 1 件の簡潔なドリフトレポートを自動投稿・更新します（LLM API キー不要）：</p>
+<div class="terminal"><pre>- uses: actions/checkout@v4
+- uses: nakario/kankei@v0.5.0
+  with:
+    fail-on-drift: 'false' # マージを止める場合は 'true'
+    comment: 'true'</pre></div>
+<small>ドリフトが無い PR には不要なコメントを出さず、修正後は自動で All Links Verified に更新されます。</small>
+</div>
+<div id="vscode" class="tool" hidden>
+<ol><li>VSIX をダウンロードし、VS Code の拡張機能ビューから <strong>VSIX からのインストール...</strong> を選びます。</li><li>信頼済みのローカルワークスペースを開き、<strong>Kankei: Create Shop Example</strong>（または <strong>Index Workspace</strong>）を実行します。</li><li><code>pricing.py</code> の <code>amount</code> にカーソルを置き、エクスプローラーの <strong>Kankei</strong> ビューを開きます。</li></ol>
+<a href="../kankei-0.5.0.vsix" download><svg><use href="#download"/></svg>VSIX をダウンロード (v0.5.0)</a>
+<small>MIT ライセンス。<code>.kankei/links.json</code> と自動同期します。VS Code 1.99 以降が必要です。</small>
+</div>
+<div id="data" class="tool" hidden>
+<p>オープンな Kankei 交換フォーマットのサンプルリンク集と JSON Schema：</p>
+<a href="../shop.kankei" download><svg><use href="#download"/></svg>shop.kankei</a>
+<a href="../kankei.schema.json" download><svg><use href="#download"/></svg>kankei.schema.json</a>
+<small>リンクファイルにはソース抜粋と相対パスが含まれます。公開前に内容をご確認ください。</small>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="shell"><a class="brand" href="#top"><img src="../mark.svg" alt="" width="32" height="32">Kankei</a>
+<span>Kankei（関係） · MIT ライセンス</span><nav><a href="guide.html">日本語ガイド</a><a href="../comparison.html">比較</a><a href="../spec.html">仕様</a><a href="../protocol.html">JSON-RPC</a><a href="../security.html">セキュリティ</a><a href="../SHA256SUMS" download>SHA-256</a></nav></div></footer>
+</body></html>

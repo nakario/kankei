@@ -8,8 +8,7 @@ const api = createRequire(import.meta.url)('../dist/core.cjs')
 const out = 'artifacts/site'
 fs.rmSync(out, { recursive: true, force: true })
 fs.mkdirSync(out, { recursive: true })
-for (const file of fs.readdirSync('site'))
-  if (!file.endsWith('.tpl')) fs.copyFileSync('site/' + file, out + '/' + file)
+fs.cpSync('site', out, { recursive: true, filter: (src) => !src.endsWith('.tpl') })
 const version = JSON.parse(fs.readFileSync('package.json', 'utf8')).version
 for (const file of [
   `kankei-${version}.vsix`,
@@ -78,7 +77,43 @@ try {
   fs.rmSync(temp, { recursive: true, force: true })
 }
 
-const md = new MarkdownIt({ html: false, linkify: false })
+function slugify(text) {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .replace(/\s+/g, '-')
+}
+function renderMarkdown(raw) {
+  const md = new MarkdownIt({ html: false, linkify: false })
+  const seen = new Map()
+  const defaultOpen =
+    md.renderer.rules.heading_open ||
+    ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options))
+  md.renderer.rules.heading_open = (tokens, idx, options, env, self) => {
+    const inline = tokens[idx + 1]
+    const text = inline?.children ? inline.children.map((c) => c.content).join('') : inline?.content || ''
+    const base = slugify(text)
+    if (base) {
+      const count = seen.get(base) || 0
+      seen.set(base, count + 1)
+      tokens[idx].attrSet('id', count ? `${base}-${count}` : base)
+    }
+    return defaultOpen(tokens, idx, options, env, self)
+  }
+  return md
+    .render(raw)
+    .replaceAll('<table>', '<div class="overflow"><table>')
+    .replaceAll('</table>', '</table></div>')
+}
+
+const tpl = fs.readFileSync('site/docs.tpl', 'utf8')
+function fillTemplate(vars) {
+  let html = tpl
+  for (const [k, v] of Object.entries(vars)) html = html.replaceAll(`@@${k}@@`, () => v)
+  return html
+}
+
 const pages = [
   ['comparison', 'Comparison & SDD'],
   ['skill', 'MCP Agent Skill'],
@@ -95,25 +130,82 @@ for (const [page, name] of pages) {
     page === 'security' ? 'SECURITY.md' : page === 'skill' ? 'skills/kankei/SKILL.md' : 'docs/' + page + '.md'
   let raw = fs.readFileSync(src, 'utf8')
   if (page === 'skill') raw = raw.replace(/^---[\s\S]*?---\r?\n/, '')
-  const html = md
-    .render(raw)
-    .replaceAll('<table>', '<div class="overflow"><table>')
-    .replaceAll('</table>', '</table></div>')
+  const html = renderMarkdown(raw)
     .replace(
       /href="(comparison|spec|protocol|adapters|lsp|plan|verification)\.md(#[^"]*)?"/g,
       'href="$1.html$2"',
     )
     .replace(/href="\.\.\/schema\/kankei\.schema\.json"/g, 'href="kankei.schema.json"')
-  const nav = pages
-    .map(([p, n]) => `<a href="${p}.html" ${p === page ? 'aria-current="page"' : ''}>${n}</a>`)
-    .join('')
-  const tpl = fs.readFileSync('site/docs.tpl', 'utf8')
+  const nav =
+    pages
+      .map(([p, n]) => `<a href="${p}.html" ${p === page ? 'aria-current="page"' : ''}>${n}</a>`)
+      .join('') + '<a href="ja/guide.html" lang="ja">日本語ガイド</a>'
   fs.writeFileSync(
     out + '/' + page + '.html',
-    tpl
-      .replace('@@TITLE@@', name)
-      .replace('@@NAV@@', nav)
-      .replace('@@BODY@@', () => html),
+    fillTemplate({
+      LANG: 'en',
+      TITLE: name,
+      BASE: '',
+      HOME: 'index.html',
+      PRIMARY_ARIA: 'Primary',
+      DEMO_LABEL: 'Demo',
+      START_LABEL: 'Get Started',
+      THIRD_HREF: 'skill.html',
+      THIRD_LABEL: 'MCP Skill',
+      SPEC_LABEL: 'Spec',
+      LANG_SWITCH:
+        '<div class="langSwitch" role="group" aria-label="Language"><a href="index.html" lang="en" aria-current="page">EN</a><a href="ja/guide.html" lang="ja">日本語</a></div>',
+      DOWNLOAD_LABEL: 'Download Bundle',
+      SIDEBAR_OVERLINE: 'KANKEI DOCS',
+      NAV_ARIA: 'Reference',
+      NAV: nav,
+      BODY: html,
+      FOOTER_TAGLINE: 'Kankei (<span lang="ja">関係</span>, “relationship”) · MIT License',
+      BACK_DEMO: 'Back to Demo',
+    }),
   )
 }
-console.log('Built 5 indexed demo states and ' + pages.length + ' reference pages.')
+
+const jaGuideRaw = fs.readFileSync('README.ja.md', 'utf8')
+const jaGuideHtml = renderMarkdown(jaGuideRaw)
+  .replace(/href="README\.md(#[^"]*)?"/g, 'href="../index.html$1"')
+  .replace(
+    /href="docs\/(comparison|spec|protocol|adapters|lsp|plan|verification)\.md(#[^"]*)?"/g,
+    'href="../$1.html$2"',
+  )
+  .replace(/href="skills\/kankei\/SKILL\.md(#[^"]*)?"/g, 'href="../skill.html$1"')
+  .replace(/href="SECURITY\.md(#[^"]*)?"/g, 'href="../security.html$1"')
+  .replace(/href="schema\/kankei\.schema\.json"/g, 'href="../kankei.schema.json"')
+  .replace(
+    /href="(skills\/kankei-bootstrap\/SKILL\.md|extension\/README\.md|tools\/kankei_sqlite\.py|KANKEI\.md|CONTRIBUTING\.md|CHANGELOG\.md|LICENSE\.txt)(#[^"]*)?"/g,
+    'href="https://github.com/nakario/kankei/blob/main/$1$2"',
+  )
+const jaNav =
+  '<a href="guide.html" aria-current="page">日本語ガイド</a>' +
+  pages.map(([p, n]) => `<a href="../${p}.html" lang="en">${n}</a>`).join('')
+fs.mkdirSync(out + '/ja', { recursive: true })
+fs.writeFileSync(
+  out + '/ja/guide.html',
+  fillTemplate({
+    LANG: 'ja',
+    TITLE: '日本語ガイド',
+    BASE: '../',
+    HOME: 'index.html',
+    PRIMARY_ARIA: 'メインナビゲーション',
+    DEMO_LABEL: 'デモ',
+    START_LABEL: 'はじめに',
+    THIRD_HREF: 'guide.html',
+    THIRD_LABEL: '日本語ガイド',
+    SPEC_LABEL: '仕様',
+    LANG_SWITCH:
+      '<div class="langSwitch" role="group" aria-label="言語切替"><a href="../index.html" lang="en">EN</a><a href="guide.html" lang="ja" aria-current="page">日本語</a></div>',
+    DOWNLOAD_LABEL: 'ダウンロード',
+    SIDEBAR_OVERLINE: 'KANKEI ドキュメント',
+    NAV_ARIA: 'リファレンス',
+    NAV: jaNav,
+    BODY: jaGuideHtml,
+    FOOTER_TAGLINE: 'Kankei（関係） · MIT ライセンス',
+    BACK_DEMO: 'デモに戻る',
+  }),
+)
+console.log('Built 5 indexed demo states, ' + pages.length + ' English reference pages, and Japanese guide.')

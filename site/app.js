@@ -2,6 +2,158 @@
 const $ = (sel) => document.querySelector(sel)
 const $$ = (sel) => Array.from(document.querySelectorAll(sel))
 const db = window.KANKEI
+const lang = document.documentElement.lang?.toLowerCase().startsWith('ja') ? 'ja' : 'en'
+const assetBase = document.documentElement.dataset.assetBase || ''
+const copy = {
+  en: {
+    screenshotAlt: 'Checkout confirmation screenshot with the total region highlighted.',
+    inspectSpan: 'Inspect links for this span',
+    counts: (active, pending) =>
+      '7 files · ' + active + ' active links' + (pending ? ' · ' + pending + ' pending review' : ''),
+    review: 'review',
+    outgoing: 'outgoing',
+    incoming: 'incoming',
+    retiredEmpty: 'This relation has been retired.',
+    selectOthers: 'Select any underlined span to jump.',
+    steps: {
+      base: {
+        badge: 'Step 1 of 4',
+        toggle: 'Show Step 1/4',
+        title: 'Rename amount in pricing.py',
+        body: 'Refactor amount → order_amount in pricing.py & server.py. Kankei tracks the AST fingerprint so links stay intact.',
+        action: 'Rename to order_amount →',
+      },
+      renamed: {
+        badge: 'Step 2 of 4',
+        toggle: 'Show Step 2/4',
+        title: 'Edit spec wording in guide.md',
+        body: 'Zero drift on rename! Next, rewrite "The total includes shipping." in guide.md to trigger semantic drift detection.',
+        action: 'Edit spec wording →',
+      },
+      changed: {
+        badge: 'Step 3 of 4 · Drift',
+        toggle: 'Show Step 3/4',
+        title: 'Confirm the relocated span',
+        body: 'Kankei caught the wording edit and proposed "Shipping is billed separately." Approve the new location first.',
+        action: 'Accept Location →',
+      },
+      accepted: {
+        badge: 'Step 4 of 4 · Meaning',
+        toggle: 'Show Step 4/4',
+        title: 'Review the pricing.py link',
+        body: 'Location confirmed, but pricing.py still adds shipping. Retire this obsolete explains relation.',
+        action: 'Retire Relation →',
+      },
+      retired: {
+        badge: 'Complete',
+        toggle: 'Show Summary',
+        title: 'Workflow complete',
+        body: 'The stale link was retired in .kankei/links.json without mutating source files. Explore any file or replay.',
+        action: 'Start Over',
+      },
+    },
+    notes: (defId) => ({
+      base: [
+        'From code definition to specs, tests, and callers',
+        'amount has 3 incoming links (server.py, guide.md, notes.txt). Follow Step 1 to rename it, or click any file to explore.',
+      ],
+      renamed: [
+        'Zero drift after renaming amount → order_amount',
+        'Anchor ID ' +
+          defId +
+          ' stayed intact via AST fingerprint matching. All 3 incoming links remain active with zero CI false positives.',
+      ],
+      changed: [
+        'Drift detected — confirm the new span first',
+        'The original sentence in guide.md changed. Review the proposed span ("Shipping is billed separately.") before deciding whether the relation still holds.',
+      ],
+      accepted: [
+        'Span relocated — does the meaning still match?',
+        'pricing.py still adds shipping, while the edited guide says shipping is billed separately. Retire this obsolete relation or update the code/spec.',
+      ],
+      retired: [
+        'Relation retired without touching source files',
+        'The screenshot link remains independent and pending review. Neither guide.md nor pricing.py was mutated.',
+      ],
+    }),
+    copied: 'Copied to clipboard.',
+    copyFallback: 'Press Ctrl/Cmd+C to copy the selected commands.',
+  },
+  ja: {
+    screenshotAlt: '合計欄の矩形領域がハイライトされたチェックアウト確認画面のスクリーンショット。',
+    inspectSpan: 'この範囲のリンクを確認',
+    counts: (active, pending) =>
+      '7 ファイル · 有効なリンク ' + active + ' 件' + (pending ? ' · 要確認 ' + pending + ' 件' : ''),
+    review: '要確認',
+    outgoing: '参照先',
+    incoming: '被参照',
+    retiredEmpty: 'この関係は終了（retire）されました。',
+    selectOthers: '下線付きの範囲をクリックして移動できます。',
+    steps: {
+      base: {
+        badge: 'ステップ 1 / 4',
+        toggle: 'ステップ 1/4 を表示',
+        title: 'pricing.py の amount をリネーム',
+        body: 'pricing.py と server.py で amount → order_amount に変更します。Kankei は AST フィンガープリントで自動追従します。',
+        action: 'order_amount にリネーム →',
+      },
+      renamed: {
+        badge: 'ステップ 2 / 4',
+        toggle: 'ステップ 2/4 を表示',
+        title: 'guide.md の仕様文を書き換え',
+        body: 'リネームではドリフトゼロ！次に guide.md の "The total includes shipping." を書き換えて意味的なドリフトを検知させます。',
+        action: '仕様文を書き換える →',
+      },
+      changed: {
+        badge: 'ステップ 3 / 4 · ドリフト検知',
+        toggle: 'ステップ 3/4 を表示',
+        title: '移動後の範囲を確定',
+        body: '文章の変更を検知し、"Shipping is billed separately." を候補提示しました。まず新しい位置を承認します。',
+        action: '位置を承認 →',
+      },
+      accepted: {
+        badge: 'ステップ 4 / 4 · 意味の確認',
+        toggle: 'ステップ 4/4 を表示',
+        title: 'pricing.py へのリンクを確認',
+        body: '位置は確定しましたが、pricing.py は送料を加算したままです。古くなった explains 関係を終了（retire）します。',
+        action: '関係を終了 →',
+      },
+      retired: {
+        badge: '完了',
+        toggle: '完了サマリーを表示',
+        title: '一連のフローが完了しました',
+        body: '元ファイルを一切書き換えずに .kankei/links.json 側で古いリンクを終了しました。自由にファイル探索ややり直しができます。',
+        action: '最初からやり直す',
+      },
+    },
+    notes: (defId) => ({
+      base: [
+        'コード定義から仕様書・テスト・呼び出し元を横断',
+        'amount には 3 件の被参照リンク（server.py・guide.md・notes.txt）があります。ステップ 1 に沿ってリネームするか、任意のファイルをクリックして探索できます。',
+      ],
+      renamed: [
+        'amount → order_amount のリネームでもドリフトゼロ',
+        'アンカー ID ' +
+          defId +
+          ' は AST フィンガープリント照合により自動追従しました。3 件のリンクはすべて有効なままで、CI の誤検知はゼロです。',
+      ],
+      changed: [
+        'ドリフトを検知 — まず新しい位置を確定',
+        'guide.md の元の文が書き換えられました。関係が今も正しいか判断する前に、移動候補（"Shipping is billed separately."）を確認して位置を確定します。',
+      ],
+      accepted: [
+        '位置を確定しました — 意味は今も一致していますか？',
+        'pricing.py は送料を加算したままですが、変更後の guide.md は「送料別」と記述しています。古い関係を終了（retire）するか、コード／仕様を修正します。',
+      ],
+      retired: [
+        '元のファイルを一切変更せずに関係を終了',
+        'スクリーンショット側のリンクは独立して要確認のまま残ります。guide.md も pricing.py も書き換えられていません。',
+      ],
+    }),
+    copied: 'クリップボードにコピーしました。',
+    copyFallback: 'Ctrl/Cmd+C で選択中のコマンドをコピーしてください。',
+  },
+}[lang]
 const files = ['pricing.py', 'server.py', 'client.ts', 'guide.md', 'shipping.md', 'notes.txt', 'checkout.png']
 const ext = (p) => p.split('.').pop()
 function element(tag, cls = '', text = '') {
@@ -86,8 +238,8 @@ function codePanel(g, a) {
   if (b.kind === 'rect') {
     const preview = element('figure', 'preview')
     const img = element('img')
-    img.alt = 'Checkout confirmation screenshot with the total region highlighted.'
-    img.src = file
+    img.alt = copy.screenshotAlt
+    img.src = assetBase + file
     const overlay = element('span')
     Object.assign(overlay.style, {
       left: (b.x * 100) / 720 + '%',
@@ -119,7 +271,7 @@ function codePanel(g, a) {
         $('#code .current')?.focus({ preventScroll: true })
       })
       token.dataset.anchorId = anchor.id
-      token.title = 'Inspect links for this span'
+      token.title = copy.inspectSpan
       token.setAttribute('aria-pressed', String(anchor.id === a.id))
       if (anchor.id === a.id) {
         el.classList.add('selected')
@@ -148,11 +300,7 @@ function stepConfig(g) {
   const narrow = isNarrow()
   const configs = {
     base: {
-      badge: 'Step 1 of 4',
-      toggle: 'Show Step 1/4',
-      title: 'Rename amount in pricing.py',
-      body: 'Refactor amount → order_amount in pricing.py & server.py. Kankei tracks the AST fingerprint so links stay intact.',
-      action: 'Rename to order_amount →',
+      ...copy.steps.base,
       next: 'renamed',
       tone: 'default',
       findTarget: () => {
@@ -162,11 +310,7 @@ function stepConfig(g) {
       },
     },
     renamed: {
-      badge: 'Step 2 of 4',
-      toggle: 'Show Step 2/4',
-      title: 'Edit spec wording in guide.md',
-      body: 'Zero drift on rename! Next, rewrite "The total includes shipping." in guide.md to trigger semantic drift detection.',
-      action: 'Edit spec wording →',
+      ...copy.steps.renamed,
       next: 'changed',
       tone: 'default',
       findTarget: () => {
@@ -176,11 +320,7 @@ function stepConfig(g) {
       },
     },
     changed: {
-      badge: 'Step 3 of 4 · Drift',
-      toggle: 'Show Step 3/4',
-      title: 'Confirm the relocated span',
-      body: 'Kankei caught the wording edit and proposed "Shipping is billed separately." Approve the new location first.',
-      action: 'Accept Location →',
+      ...copy.steps.changed,
       next: 'accepted',
       tone: 'review',
       findTarget: () => {
@@ -190,11 +330,7 @@ function stepConfig(g) {
       },
     },
     accepted: {
-      badge: 'Step 4 of 4 · Meaning',
-      toggle: 'Show Step 4/4',
-      title: 'Review the pricing.py link',
-      body: 'Location confirmed, but pricing.py still adds shipping. Retire this obsolete explains relation.',
-      action: 'Retire Relation →',
+      ...copy.steps.accepted,
       next: 'retired',
       tone: 'review',
       findTarget: () => {
@@ -204,11 +340,7 @@ function stepConfig(g) {
       },
     },
     retired: {
-      badge: 'Complete',
-      toggle: 'Show Summary',
-      title: 'Workflow complete',
-      body: 'The stale link was retired in .kankei/links.json without mutating source files. Explore any file or replay.',
-      action: 'Start Over',
+      ...copy.steps.retired,
       next: 'base',
       tone: 'default',
       findTarget: () => ({ el: $('#reset'), side: 'bottom-end' }),
@@ -353,8 +485,7 @@ function render() {
     a = g.anchors[current]
   const active = g.links.filter((l) => l.status === 'active').length
   const pending = g.links.filter((l) => l.status === 'review').length
-  $('#counts').textContent =
-    '7 files · ' + active + ' active links' + (pending ? ' · ' + pending + ' pending review' : '')
+  $('#counts').textContent = copy.counts(active, pending)
   $$('#files button').forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.path === a.path)))
   const sel = $('#files [aria-pressed="true"]')
   $('#files').scrollLeft = sel.offsetLeft - $('#files').offsetLeft - 12
@@ -375,41 +506,17 @@ function render() {
     item.dataset.path = other.path
     const head = element('span', 'rel')
     head.append(badge(other.path), other.path)
-    if (edge.status === 'review') head.append(element('span', 'state', 'review'))
+    if (edge.status === 'review') head.append(element('span', 'state', copy.review))
     const detail = element('span', 'relation')
-    detail.append(out ? 'outgoing' : 'incoming', element('code', '', edge.rel))
+    detail.append(out ? copy.outgoing : copy.incoming, element('code', '', edge.rel))
     item.append(head, detail)
     item.title = other.label
     list.append(item)
   }
-  if (!rows.length) list.append(element('p', '', 'This relation has been retired.'))
-  if (visible(g, a.path).length > 1)
-    list.append(element('p', 'others', 'Select any underlined span to jump.'))
+  if (!rows.length) list.append(element('p', '', copy.retiredEmpty))
+  if (visible(g, a.path).length > 1) list.append(element('p', 'others', copy.selectOthers))
   const stage = $('#stage')
-  const notes = {
-    base: [
-      'From code definition to specs, tests, and callers',
-      'amount has 3 incoming links (server.py, guide.md, notes.txt). Follow Step 1 to rename it, or click any file to explore.',
-    ],
-    renamed: [
-      'Zero drift after renaming amount → order_amount',
-      'Anchor ID ' +
-        g.definition.slice(0, 10) +
-        ' stayed intact via AST fingerprint matching. All 3 incoming links remain active with zero CI false positives.',
-    ],
-    changed: [
-      'Drift detected — confirm the new span first',
-      'The original sentence in guide.md changed. Review the proposed span ("Shipping is billed separately.") before deciding whether the relation still holds.',
-    ],
-    accepted: [
-      'Span relocated — does the meaning still match?',
-      'pricing.py still adds shipping, while the edited guide says shipping is billed separately. Retire this obsolete relation or update the code/spec.',
-    ],
-    retired: [
-      'Relation retired without touching source files',
-      'The screenshot link remains independent and pending review. Neither guide.md nor pricing.py was mutated.',
-    ],
-  }
+  const notes = copy.notes(g.definition.slice(0, 10))
   const [title, detail] = notes[mode],
     wrap = element('div')
   wrap.append(element('strong', '', title), element('p', '', detail))
@@ -481,13 +588,13 @@ $$('[data-tool]').forEach((btn) =>
 $('#copyBtn').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText($('#commands').textContent)
-    $('#copyStatus').textContent = 'Copied to clipboard.'
+    $('#copyStatus').textContent = copy.copied
   } catch {
     const r = document.createRange()
     r.selectNodeContents($('#commands'))
     window.getSelection().removeAllRanges()
     window.getSelection().addRange(r)
-    $('#copyStatus').textContent = 'Press Ctrl/Cmd+C to copy the selected commands.'
+    $('#copyStatus').textContent = copy.copyFallback
   }
 })
 if (db) setMode('base')
