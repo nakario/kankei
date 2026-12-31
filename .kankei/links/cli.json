@@ -9,15 +9,15 @@
     },
     {
       "path": "README.ja.md",
-      "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
+      "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
       "format": "markdown",
-      "size": 18158
+      "size": 18196
     },
     {
       "path": "README.md",
-      "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
+      "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
       "format": "markdown",
-      "size": 15000
+      "size": 15041
     },
     {
       "path": "SECURITY.md",
@@ -194,9 +194,9 @@
       "label": "kankei init",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 4274,
-        "end": 4285,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 4312,
+        "end": 4323,
         "exact": "kankei init",
         "prefix": "node dist/cli.cjs` を使ってください。\n\n### 1. リポジトリを初期化する\n\n```sh\n",
         "suffix": "\n```\n\nGit 管理する `.kankei/links.json` と `.kankei/.gitignore` が作成されます（`.k"
@@ -210,9 +210,9 @@
       "label": "kankei link",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 4785,
-        "end": 4796,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 4823,
+        "end": 4834,
         "exact": "kankei link",
         "prefix": "案させられます。\n\n```sh\nkankei discover\n```\n\n直接リンクを作成する場合は `",
         "suffix": " <元> <関係> <先>` を実行します。\n\n```sh\n# 仕様書の 1 文を関数定義へリン"
@@ -226,9 +226,9 @@
       "label": "kankei links",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 5919,
-        "end": 5931,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 5957,
+        "end": 5969,
         "exact": "kankei links",
         "prefix": "に、その関数に依存している仕様書やテストを逆引きできます。\n\n```sh\n",
         "suffix": " 'src/pricing.py::amount' --in\n```\n\n編集後や CI で、リンク先に乖離が起きてい"
@@ -242,9 +242,9 @@
       "label": "kankei check",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 6060,
-        "end": 6072,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 6098,
+        "end": 6110,
         "exact": "kankei check",
         "prefix": "`\n\n編集後や CI で、リンク先に乖離が起きていないか検査します。\n\n```sh\n",
         "suffix": " --strict\n\n# 大規模リポジトリ向け: リンク対象ファイルを優先検査（ファ"
@@ -258,9 +258,9 @@
       "label": "kankei review",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 7007,
-        "end": 7020,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 7045,
+        "end": 7058,
         "exact": "kankei review",
         "prefix": "プ 1: 要確認一覧を表示し、移動・編集されたアンカーの候補 1 を承認\n",
         "suffix": "\nkankei accept <ANCHOR_ID> <ANCHOR_TOKEN> 1\n\n# ステップ 2: 位置確定後の最新トーク"
@@ -274,9 +274,9 @@
       "label": "kankei accept",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 7021,
-        "end": 7034,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 7059,
+        "end": 7072,
         "exact": "kankei accept",
         "prefix": "認一覧を表示し、移動・編集されたアンカーの候補 1 を承認\nkankei review\n",
         "suffix": " <ANCHOR_ID> <ANCHOR_TOKEN> 1\n\n# ステップ 2: 位置確定後の最新トークンを再取"
@@ -290,9 +290,9 @@
       "label": "kankei confirm",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 7202,
-        "end": 7216,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 7240,
+        "end": 7254,
         "exact": "kankei confirm",
         "prefix": "トークンを再取得し、リンクを承認（または retire で終了）\nkankei review\n",
         "suffix": " <LINK_ID> <NEW_LINK_TOKEN> --note \"送料別の仕様に合わせて billing.md を更新済み"
@@ -306,9 +306,9 @@
       "label": "dist/cli.cjs index",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 7697,
-        "end": 7715,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 7735,
+        "end": 7753,
         "exact": "dist/cli.cjs index",
         "prefix": "梱のサンプルワークスペースを試せます。\n\n```sh\nnpm ci && npm run build\nnode ",
         "suffix": " --root examples/shop\nnode dist/cli.cjs import examples/shop/shop.kankei --root examples/shop\nno"
@@ -322,9 +322,9 @@
       "label": "dist/cli.cjs import",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 7742,
-        "end": 7761,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 7780,
+        "end": 7799,
         "exact": "dist/cli.cjs import",
         "prefix": "せます。\n\n```sh\nnpm ci && npm run build\nnode dist/cli.cjs index --root examples/shop\nnode ",
         "suffix": " examples/shop/shop.kankei --root examples/shop\nnode dist/cli.cjs links 'pricing.py::amount' --i"
@@ -338,9 +338,9 @@
       "label": "kankei install",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 8434,
-        "end": 8448,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 8472,
+        "end": 8486,
         "exact": "kankei install",
         "prefix": "ェント用スキル・自動ドリフト検査フックを一括設定できます。\n\n```sh\n",
         "suffix": "\n```\n\n対応対象: **Claude Code**（`claude`）、**Codex CLI**（`codex`）、**Cursor**（`c"
@@ -354,9 +354,9 @@
       "label": "kankei doctor",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 10151,
-        "end": 10164,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 10189,
+        "end": 10202,
         "exact": "kankei doctor",
         "prefix": "クスペースの健全性・エージェント設定・未リンクの docs/tests を診断\n",
         "suffix": "\n\n# Kankei の設定のみを安全に削除（他の MCP サーバーやフックは保持）\nk"
@@ -370,9 +370,9 @@
       "label": "kankei uninstall",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 10259,
-        "end": 10275,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 10297,
+        "end": 10313,
         "exact": "kankei uninstall",
         "prefix": "r\n\n# Kankei の設定のみを安全に削除（他の MCP サーバーやフックは保持）\n",
         "suffix": "\n```\n\nエージェント向けの運用スキルとして [skills/kankei/SKILL.md](skills/kankei"
@@ -386,9 +386,9 @@
       "label": "kankei mcp",
       "binding": {
         "kind": "text",
-        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
-        "start": 10771,
-        "end": 10781,
+        "revision": "sha256:888a993c17f8f50023bae023cc93fb7c9b8eeaa1d5130f849fafbdba8e53be13",
+        "start": 10809,
+        "end": 10819,
         "exact": "kankei mcp",
         "prefix": "バーを設定する場合\n\n任意の MCP クライアントから標準入出力サーバー `",
         "suffix": "` を利用できます。\n\n```json\n{\n  \"mcpServers\": {\n    \"kankei\": {\n      \"command\": \"npx\",\n"
@@ -402,9 +402,9 @@
       "label": "kankei init",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 3262,
-        "end": 3273,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 3303,
+        "end": 3314,
         "exact": "kankei init",
         "prefix": "d` (and substitute `node dist/cli.cjs` for `kankei`).\n\n### 1. Initialize your repository\n\n```sh\n",
         "suffix": "\n```\n\nThis creates `.kankei/links.json` (commit this to Git) and `.kankei/.gitignore` (commit th"
@@ -418,9 +418,9 @@
       "label": "kankei discover",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 3606,
-        "end": 3621,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 3647,
+        "end": 3662,
         "exact": "kankei discover",
         "prefix": " propose a small starter set of high-signal doc-to-code links in an existing repository:\n\n```sh\n",
         "suffix": "\n```\n\nOr link exact spans directly using `kankei link <from> <relation> <to>`:\n\n```sh\n# Link a s"
@@ -434,9 +434,9 @@
       "label": "kankei link",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 3755,
-        "end": 3766,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 3796,
+        "end": 3807,
         "exact": "kankei link",
         "prefix": "ng `kankei link <from> <relation> <to>`:\n\n```sh\n# Link a spec sentence to a function definition\n",
         "suffix": " 'docs/billing.md::Total includes shipping.' explains 'src/pricing.py::amount' \\\n  --note 'Payme"
@@ -450,9 +450,9 @@
       "label": "kankei links",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 4600,
-        "end": 4612,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 4641,
+        "end": 4653,
         "exact": "kankei links",
         "prefix": "ct drift\n\nBefore editing a function, see every spec, test, or caller that depends on it:\n\n```sh\n",
         "suffix": " 'src/pricing.py::amount' --in\n```\n\nAfter making edits (locally or in CI), check whether any lin"
@@ -466,9 +466,9 @@
       "label": "kankei check",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 4733,
-        "end": 4745,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 4774,
+        "end": 4786,
         "exact": "kankei check",
         "prefix": " --in\n```\n\nAfter making edits (locally or in CI), check whether any linked span drifted:\n\n```sh\n",
         "suffix": " --strict\n\n# Large repos: inspect linked files first (falls back to full scan if a file moved)\nk"
@@ -482,9 +482,9 @@
       "label": "kankei review",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 5479,
-        "end": 5492,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 5520,
+        "end": 5533,
         "exact": "kankei review",
         "prefix": "wers.\n\n```sh\n# Step 1: list pending items, then accept candidate #1 for the moved/edited anchor\n",
         "suffix": "\nkankei accept <ANCHOR_ID> <ANCHOR_TOKEN> 1\n\n# Step 2: reload review for the fresh link token, t"
@@ -498,9 +498,9 @@
       "label": "kankei accept",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 5493,
-        "end": 5506,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 5534,
+        "end": 5547,
         "exact": "kankei accept",
         "prefix": " Step 1: list pending items, then accept candidate #1 for the moved/edited anchor\nkankei review\n",
         "suffix": " <ANCHOR_ID> <ANCHOR_TOKEN> 1\n\n# Step 2: reload review for the fresh link token, then confirm (o"
@@ -514,9 +514,9 @@
       "label": "kankei confirm",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 5639,
-        "end": 5653,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 5680,
+        "end": 5694,
         "exact": "kankei confirm",
         "prefix": " 2: reload review for the fresh link token, then confirm (or retire) the relation\nkankei review\n",
         "suffix": " <LINK_ID> <NEW_LINK_TOKEN> --note \"Updated billing.md for separate shipping fee\"\n```\n\nEvery lin"
@@ -530,9 +530,9 @@
       "label": "dist/cli.cjs index",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 6018,
-        "end": 6036,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 6059,
+        "end": 6077,
         "exact": "dist/cli.cjs index",
         "prefix": "initializing your own repo? Try the bundled shop workspace:\n\n```sh\nnpm ci && npm run build\nnode ",
         "suffix": " --root examples/shop\nnode dist/cli.cjs import examples/shop/shop.kankei --root examples/shop\nno"
@@ -546,9 +546,9 @@
       "label": "dist/cli.cjs import",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 6063,
-        "end": 6082,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 6104,
+        "end": 6123,
         "exact": "dist/cli.cjs import",
         "prefix": "hop workspace:\n\n```sh\nnpm ci && npm run build\nnode dist/cli.cjs index --root examples/shop\nnode ",
         "suffix": " examples/shop/shop.kankei --root examples/shop\nnode dist/cli.cjs links 'pricing.py::amount' --i"
@@ -562,9 +562,9 @@
       "label": "kankei install",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 6601,
-        "end": 6615,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 6642,
+        "end": 6656,
         "exact": "kankei install",
         "prefix": " skills, and automatic drift-check hooks into all detected coding agents in one command:\n\n```sh\n",
         "suffix": "\n```\n\nSupported targets: **Claude Code** (`claude`), **Codex CLI** (`codex`), **Cursor** (`curso"
@@ -578,9 +578,9 @@
       "label": "kankei hook",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 6924,
-        "end": 6935,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 6965,
+        "end": 6976,
         "exact": "kankei hook",
         "prefix": "ook` / `--target git`).\n\n- **Automatic end-of-turn drift check (default `--hook stop`)**: Runs `",
         "suffix": "` when an agent finishes a turn. In repositories without `.kankei/links.json`, it exits silently"
@@ -594,9 +594,9 @@
       "label": "kankei doctor",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 7992,
-        "end": 8005,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 8033,
+        "end": 8046,
         "exact": "kankei doctor",
         "prefix": "de links\nkankei discover\n\n# Diagnose workspace linkbase, agent configs, and unlinked docs/tests\n",
         "suffix": "\n\n# Cleanly remove only Kankei's entries (preserves other MCP servers & hooks)\nkankei uninstall\n"
@@ -610,9 +610,9 @@
       "label": "kankei uninstall",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 8084,
-        "end": 8100,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 8125,
+        "end": 8141,
         "exact": "kankei uninstall",
         "prefix": "sts\nkankei doctor\n\n# Cleanly remove only Kankei's entries (preserves other MCP servers & hooks)\n",
         "suffix": "\n```\n\nKankei ships two agent skills — [skills/kankei/SKILL.md](skills/kankei/SKILL.md) (daily "
@@ -626,9 +626,9 @@
       "label": "kankei mcp",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 8463,
-        "end": 8473,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 8504,
+        "end": 8514,
         "exact": "kankei mcp",
         "prefix": "ifests under `plugin/`.\n\n### Manual MCP Configuration\n\nIf you prefer configuring MCP manually, `",
         "suffix": "` runs a standard stdio MCP server compatible with any MCP client:\n\n```json\n{\n  \"mcpServers\": {\n"
@@ -642,9 +642,9 @@
       "label": "kankei lsp",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 10776,
-        "end": 10786,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 10817,
+        "end": 10827,
         "exact": "kankei lsp",
         "prefix": "ynced with `.kankei/links.json`.\n- **Additional tools & protocols**:\n  - Read-only LSP server (`",
         "suffix": "`) and external LSP reference capture (`kankei capture`) — see [docs/lsp.md](docs/lsp.md)\n  - "
@@ -658,9 +658,9 @@
       "label": "kankei capture",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 10826,
-        "end": 10840,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 10867,
+        "end": 10881,
         "exact": "kankei capture",
         "prefix": "ols & protocols**:\n  - Read-only LSP server (`kankei lsp`) and external LSP reference capture (`",
         "suffix": "`) — see [docs/lsp.md](docs/lsp.md)\n  - Local JSON-RPC 2.0 server (`kankei serve`) — see [do"
@@ -674,9 +674,9 @@
       "label": "kankei serve",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 10910,
-        "end": 10922,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 10951,
+        "end": 10963,
         "exact": "kankei serve",
         "prefix": "e capture (`kankei capture`) — see [docs/lsp.md](docs/lsp.md)\n  - Local JSON-RPC 2.0 server (`",
         "suffix": "`) — see [docs/protocol.md](docs/protocol.md)\n  - Independent Python stdlib SQLite projector "
@@ -690,9 +690,9 @@
       "label": "kankei suggest",
       "binding": {
         "kind": "text",
-        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
-        "start": 11125,
-        "end": 11139,
+        "revision": "sha256:a449779fb4091b8076d227e8d078fd5853fab62a4e28dd6d131d093d1fda48a4",
+        "start": 11166,
+        "end": 11180,
         "exact": "kankei suggest",
         "prefix": "ls/kankei_sqlite.py](tools/kankei_sqlite.py)\n  - Optional local Ollama relocation suggestions (`",
         "suffix": "`) — see [docs/adapters.md](docs/adapters.md)\n\n---\n\n## What Kankei Stores in Your Repository\n\n"

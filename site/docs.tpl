@@ -6,4 +6,4 @@
 <a class="btn dark compact" href="kankei-0.5.0.zip" download>Download Bundle</a></div></header>
 <main class="shell reference"><aside><div class="overline">KANKEI DOCS</div><nav aria-label="Reference">@@NAV@@</nav></aside>
 <article>@@BODY@@</article></main>
-<footer><div class="shell"><a class="brand" href="index.html"><img src="mark.svg" alt="" width="32" height="32">Kankei</a><span>Kankei · MIT License</span><nav><a href="index.html#demo">Back to Demo</a><a href="index.html#start">Get Started</a></nav></div></footer></body></html>
+<footer><div class="shell"><a class="brand" href="index.html"><img src="mark.svg" alt="" width="32" height="32">Kankei</a><span>Kankei (<span lang="ja">関係</span>, “relationship”) · MIT License</span><nav><a href="index.html#demo">Back to Demo</a><a href="index.html#start">Get Started</a></nav></div></footer></body></html>
