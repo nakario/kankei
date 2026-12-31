@@ -136,19 +136,23 @@ const NON_EN_LOCALE_CODES = new Set([
 ])
 
 function isNonEnLocaleToken(raw: string): boolean {
-  const lower = raw.toLowerCase().replace('_', '-')
-  const primary = lower.split('-')[0]
+  const normalized = raw.replace('_', '-')
+  const parts = normalized.split('-')
+  const primary = parts[0].toLowerCase()
   if (primary === 'en') return false
-  return NON_EN_LOCALE_CODES.has(primary)
+  if (NON_EN_LOCALE_CODES.has(primary)) return true
+  // Also recognize ISO-639-3 language + uppercase region tags such as `ckb-IR` or `fil-PH`.
+  if (parts.length === 2 && /^[a-z]{3}$/.test(primary) && /^[A-Z]{2}$/.test(parts[1])) return true
+  return false
 }
 
 export function isTranslationDoc(rel: string): boolean {
-  // Directory-based locale under docs/, doc/, i18n/, l10n/: e.g. docs/ja/..., docs/zh-hant/...
-  const dirMatch = /(^|\/)(?:docs?|i18n|l10n)\/([a-z]{2}(?:[-_][a-zA-Z0-9]{2,4})?)\//i.exec(rel)
+  // Directory-based locale under docs/, doc/, i18n/, l10n/: e.g. docs/ja/..., docs/zh-hant/..., docs/ckb-IR/...
+  const dirMatch = /(^|\/)(?:docs?|i18n|l10n)\/([a-z]{2,3}(?:[-_][a-zA-Z0-9]{2,4})?)\//i.exec(rel)
   if (dirMatch && isNonEnLocaleToken(dirMatch[2])) return true
   // Filename-suffix locale: e.g. README.ja.md, doc/README-ja.md, README_ZH.md, README_zh-CN.md
   const base = path.posix.basename(rel)
-  const suffixMatch = /[._-]([a-z]{2}(?:[-_][a-zA-Z0-9]{2,4})?)\.(?:md|markdown|mdx|rst|adoc|asciidoc)$/i.exec(base)
+  const suffixMatch = /[._-]([a-z]{2,3}(?:[-_][a-zA-Z0-9]{2,4})?)\.(?:md|markdown|mdx|rst|adoc|asciidoc)$/i.exec(base)
   if (suffixMatch && isNonEnLocaleToken(suffixMatch[1])) return true
   return false
 }

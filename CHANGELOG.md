@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 · Precision-First Discovery, Sibling Ripple Visibility & 30-OSS Hardening
+
+- Added precision-first automatic link discovery (`kankei discover` CLI & MCP `discover_links`, 11 MCP tools total): combines Layer 1 shared contract tokens (env vars, namespaced identifiers, CLI flags, build constraints), Layer 2 format-aware cross-references (Sphinx/RST roles & double-backticks, Javadoc, AsciiDoc `{Symbol}`, qualified backticks, fenced code blocks, 1-hop helpers), and Layer 3 Git co-change history. Defaults to a concise high-signal starter set (`--limit 8`) with progressive expansion (`starter` → `expand`), priority-based ranking for translations/templates/versioned docs, monorepo package affinity, readable `path::Symbol@L<line>` locators, and detected AI coding agent review guidance.
+- Added co-linked / sibling ripple-impact visibility across `kankei review`, `kankei check --format markdown` (PR comments), `kankei hook`, and MCP `check_drift` / `list_reviews`: when one side drifts (e.g. English `README.md`), active sibling links sharing an endpoint (e.g. `README.ja.md` or tests linked to the same code anchor) are automatically surfaced.
+- Improved drift accuracy & CI ergonomics across 30 real-world OSS repositories:
+  - Markdown/RST/AsciiDoc section-body `fingerprint` hashes on `#heading` anchors, adjacent block-context tracking, `.asciidoc` format support, YAML/TOML frontmatter masking, MkDocs/VitePress `{#id}` explicit heading IDs, inline HTML heading tag cleanup, and extensionless relative doc link resolution.
+  - Expanded AST-fingerprinted definitions for Go (`var`/`const`/`type`, Go 1.26 `new(expr)`), TypeScript/JS (top-level `const`/`let`/`var`, `enum`, `.d.ts` ambient `declare`/`namespace` declarations, TS 4.7+ variance modifiers, error-tolerant definition extraction), Rust (`struct`/`enum`/`trait`/`type`/`const`/`static`, same-file `impl` folded into `struct`/`enum` fingerprints), Python (`class`, module assignments), and Java (`class`/`interface`/`enum`/`static final` fields).
+  - Made `kankei check --fast` the GitHub Action default (`fast: 'true'`), gated `--strict` (`exit 2`) on actual link/anchor drift while keeping advisory diagnostics visible, added configurable `limits.maxAnchorsPerFile` with graceful prose capping and `Top dirs:` hints on `tooLarge`, and fixed stale-cache link resurrection after manual edits to `.kankei/links.json`.
+- Added JPEG and WebP image region support (`xywh=x,y,w,h` with EXIF orientation awareness) alongside PNG, consolidated ephemeral cache into `.kankei/cache/` with self-contained `.kankei/.gitignore`, defined extension binding forward-compatibility rules, and restructured README and docs for first-time readers.
+
 ## 0.4.0 · Multi-Agent Automation, Fast-Path Scale & VS Code v0.3 UX
 
 - Added `kankei install` / `kankei uninstall` one-command setup for Claude Code, Codex CLI, Cursor, Gemini CLI, Antigravity, and optional Git `pre-commit` hooks (global default, `--scope local`, `--hook stop|post-tool|both|none`, `--print-config`, idempotent & sibling-preserving).

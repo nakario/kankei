@@ -1,6 +1,6 @@
 {
   "name": "kankei",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Keep code, specs, tests, and screenshots from drifting using Kankei's standoff linkbase and deterministic drift detection.",
   "mcpServers": {
     "kankei": {

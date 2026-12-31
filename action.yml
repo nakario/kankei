@@ -26,7 +26,7 @@ inputs:
     required: false
     default: 'true'
   version:
-    description: Optional Kankei release tag (e.g. v0.4.0) when running from a tagged release without bundled dist/
+    description: Optional Kankei release tag (e.g. v0.5.0) when running from a tagged release without bundled dist/
     required: false
     default: ''
 
