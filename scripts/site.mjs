@@ -82,7 +82,7 @@ const md = new MarkdownIt({ html: false, linkify: false })
 const pages = [
   ['comparison', 'Comparison & SDD'],
   ['skill', 'MCP Agent Skill'],
-  ['spec', 'Kankei v0.3 Spec'],
+  ['spec', 'Format Spec'],
   ['protocol', 'JSON-RPC'],
   ['adapters', 'Adapters'],
   ['lsp', 'LSP Bridge'],

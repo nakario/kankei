@@ -3,15 +3,15 @@
   "resources": [
     {
       "path": "README.ja.md",
-      "revision": "sha256:62660453b3330631403671cd2f0d2939875c5d9b7b3ad3cd31636ed5d2ca79ff",
+      "revision": "sha256:c6b7cece0ac92f44289437564502994ca0cef369a16279cbe32228aab60633ff",
       "format": "markdown",
-      "size": 7817
+      "size": 18158
     },
     {
       "path": "README.md",
-      "revision": "sha256:3cd5dfaefc7cfaf4dd8d244525a5a0cb5b5160343374ddd4530ac790c0c94484",
+      "revision": "sha256:42b1f2121a34459c702bfba7f71626e07fee11c920f8587157e2a068e0755cbd",
       "format": "markdown",
-      "size": 12912
+      "size": 15000
     },
     {
       "path": "SECURITY.md",
@@ -27,15 +27,15 @@
     },
     {
       "path": "docs/protocol.md",
-      "revision": "sha256:9c80fa5cc561443a5ea15891d453d93951f7a36eef7d07f75e4f8df1b26b989e",
+      "revision": "sha256:63a87e0e321441d51ff7d059d28cb8532f09fe0e0b21fb5a091efdc2a303de04",
       "format": "markdown",
-      "size": 4225
+      "size": 4221
     },
     {
       "path": "docs/spec.md",
-      "revision": "sha256:d76cedf6ff3f79266a52ce27560ea725d46e67c1b6b4f5f9329f27ad93522508",
+      "revision": "sha256:d677713ab4de038a4bfde805d7d835410e9066d360b9da6da91c682292835d0a",
       "format": "markdown",
-      "size": 12883
+      "size": 13014
     },
     {
       "path": "scripts/action.mjs",
@@ -130,106 +130,106 @@
   ],
   "anchors": [
     {
-      "id": "a_884b5f08-f368-4f15-a31a-6f993cd31e25",
+      "id": "a_5497cd2e-b02e-4a46-a857-336f090fdccf",
       "path": "README.ja.md",
       "kind": "heading",
       "status": "resolved",
-      "label": "特長",
+      "label": "AI コーディングエージェント連携",
       "binding": {
         "kind": "text",
-        "revision": "sha256:62660453b3330631403671cd2f0d2939875c5d9b7b3ad3cd31636ed5d2ca79ff",
-        "start": 538,
-        "end": 544,
-        "exact": "特長",
-        "prefix": "schema/kankei.schema.json) · [エージェント用スキル](skills/kankei/SKILL.md)\n\n---\n\n## ",
-        "suffix": "\n\n- **CI に LLM API キー不要・完全決定論的**: ファイルの SHA-256、UTF-8 バイ"
+        "revision": "sha256:c6b7cece0ac92f44289437564502994ca0cef369a16279cbe32228aab60633ff",
+        "start": 8179,
+        "end": 8224,
+        "exact": "AI コーディングエージェント連携",
+        "prefix": "txt` の確認リストが双方向に繋がっている様子を確認できます。\n\n---\n\n## ",
+        "suffix": "\n\n次の 1 コマンドで、環境内にあるコーディングエージェントへ MCP サ"
       },
-      "fingerprint": "sha256:0cc1034676d0d9e63724bad79e9cf3ae8bef58b4c1cd42df5af9c1732ae484d1"
+      "fingerprint": "sha256:aee8426dacfacd87d6498281283f399b4cb662e1eb3f3dcb77c858f981c768f3"
     },
     {
       "id": "a_b34e841e-f8ec-4a9f-bed3-92bb81943672",
       "path": "README.ja.md",
       "kind": "heading",
       "status": "resolved",
-      "label": "GitHub Action（PR コメント自動投稿 & CI ゲート）",
+      "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:62660453b3330631403671cd2f0d2939875c5d9b7b3ad3cd31636ed5d2ca79ff",
-        "start": 2928,
-        "end": 2989,
-        "exact": "GitHub Action（PR コメント自動投稿 & CI ゲート）",
-        "prefix": " <LINK_ID> <NEW_LINK_TOKEN> --note \"送料別の仕様へガイドを更新済み\"\n```\n\n---\n\n## ",
-        "suffix": "\n\n```yaml\nname: Kankei Drift Check\non:\n  pull_request:\n\npermissions:\n  contents: read\n  pull-req"
+        "revision": "sha256:c6b7cece0ac92f44289437564502994ca0cef369a16279cbe32228aab60633ff",
+        "start": 11957,
+        "end": 11970,
+        "exact": "GitHub Action",
+        "prefix": "| `sync_links` | 自動追従した永続リンクを `.kankei/links.json` へ反映 |\n\n---\n\n## ",
+        "suffix": "\n\n`.github/workflows/kankei.yml` を追加すると、Pull Request ごとに `.kankei/links.json"
       },
-      "fingerprint": "sha256:2932b9ea533f8c97681e6daee881c4d966c68fbdf94e749d5f8fd0edc01c638a"
+      "fingerprint": "sha256:559d2f137881b8d849f2509a17131bb5f21688108d53419e3007b4aeccccadff"
     },
     {
-      "id": "a_5497cd2e-b02e-4a46-a857-336f090fdccf",
+      "id": "a_884b5f08-f368-4f15-a31a-6f993cd31e25",
       "path": "README.ja.md",
       "kind": "heading",
       "status": "resolved",
-      "label": "AI コーディングエージェント自動導入（ワンコマンド + 自動検査フック）",
+      "label": "リポジトリに作成されるファイル",
       "binding": {
         "kind": "text",
-        "revision": "sha256:62660453b3330631403671cd2f0d2939875c5d9b7b3ad3cd31636ed5d2ca79ff",
-        "start": 3363,
-        "end": 3462,
-        "exact": "AI コーディングエージェント自動導入（ワンコマンド + 自動検査フック）",
-        "prefix": "' # まずは警告モード。厳格運用なら 'true'\n          comment: 'true'\n```\n\n---\n\n## ",
-        "suffix": "\n\n```sh\n# 検出したエージェント（Claude Code / Codex / Cursor / Gemini CLI / Antigravi"
+        "revision": "sha256:c6b7cece0ac92f44289437564502994ca0cef369a16279cbe32228aab60633ff",
+        "start": 13718,
+        "end": 13763,
+        "exact": "リポジトリに作成されるファイル",
+        "prefix": "よる移動候補提案（`kankei suggest`）— [docs/adapters.md](docs/adapters.md)\n\n---\n\n## ",
+        "suffix": "\n\nKankei は「Git 管理する永続リンク正本」と「ローカル専用キャッシュ"
       },
-      "fingerprint": "sha256:2be99973a647398368a1a1d44bfb667dee374ed3e09d8121e2facdcd0bafa3c7"
-    },
-    {
-      "id": "a_1ec28a21-019a-48a1-bf39-4d6c68e78d19",
-      "path": "README.md",
-      "kind": "heading",
-      "status": "resolved",
-      "label": "GitHub Action (PR Drift Comments & CI Gate)",
-      "binding": {
-        "kind": "text",
-        "revision": "sha256:3cd5dfaefc7cfaf4dd8d244525a5a0cb5b5160343374ddd4530ac790c0c94484",
-        "start": 3943,
-        "end": 3986,
-        "exact": "GitHub Action (PR Drift Comments & CI Gate)",
-        "prefix": "` (Git canonical linkbase) and `.kankei/cache/index.json` (local cache) automatically.\n\n---\n\n## ",
-        "suffix": "\n\nAdd `.github/workflows/kankei.yml` to your repository. On every pull request, Kankei reconcile"
-      },
-      "fingerprint": "sha256:aa01a89e997100c862b0110eeea9e03f05aabe2fa79b54606d1061a18d7127cc"
+      "fingerprint": "sha256:712f7a29d36db78b34d6c276ac7f96a828cf01991a42553ecf307957e767c082"
     },
     {
       "id": "a_81196151-a5b8-4ad5-9a2e-c9059af03a44",
       "path": "README.md",
       "kind": "heading",
       "status": "resolved",
-      "label": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
+      "label": "AI Coding Agents",
       "binding": {
         "kind": "text",
-        "revision": "sha256:3cd5dfaefc7cfaf4dd8d244525a5a0cb5b5160343374ddd4530ac790c0c94484",
-        "start": 4774,
-        "end": 4829,
-        "exact": "AI Coding Agents (One-Command Setup & Auto-Check Hooks)",
-        "prefix": "ted and the drift is fixed, the existing comment is updated to **All Links Verified**.\n\n---\n\n## ",
-        "suffix": "\n\nWire Kankei's MCP server, agent skill (`SKILL.md`), and automatic drift-check hooks into all d"
+        "revision": "sha256:42b1f2121a34459c702bfba7f71626e07fee11c920f8587157e2a068e0755cbd",
+        "start": 6439,
+        "end": 6455,
+        "exact": "AI Coding Agents",
+        "prefix": "amount` ← `guide.md` ← `checkout.png` region + `notes.txt` verification checklist.\n\n---\n\n## ",
+        "suffix": "\n\nWire Kankei's MCP server, bundled agent workflow skills, and automatic drift-check hooks into "
       },
-      "fingerprint": "sha256:8b6100285d730b402c7b4559133300819899d44cc05537c265f729795837ef1f"
+      "fingerprint": "sha256:9812f6e216d0646492eb1df5dd093f8b071c13637625320f7cadce530da5d48c"
+    },
+    {
+      "id": "a_1ec28a21-019a-48a1-bf39-4d6c68e78d19",
+      "path": "README.md",
+      "kind": "heading",
+      "status": "resolved",
+      "label": "GitHub Action",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:42b1f2121a34459c702bfba7f71626e07fee11c920f8587157e2a068e0755cbd",
+        "start": 9609,
+        "end": 9622,
+        "exact": "GitHub Action",
+        "prefix": "te` |\n| `sync_links` | Flush cleanly relocated durable links to `.kankei/links.json` |\n\n---\n\n## ",
+        "suffix": "\n\nAdd `.github/workflows/kankei.yml` to check links on every pull request. Kankei reconciles `.k"
+      },
+      "fingerprint": "sha256:733b5bc67a7b88be6c115bb4f22ec35d9d987d7ef042bf0c60f089a3204dad28"
     },
     {
       "id": "a_71639d46-2f96-4686-b590-bc7bccd05e8f",
       "path": "README.md",
       "kind": "heading",
       "status": "resolved",
-      "label": "Two-Layer Storage & Large Repo Sharding",
+      "label": "What Kankei Stores in Your Repository",
       "binding": {
         "kind": "text",
-        "revision": "sha256:3cd5dfaefc7cfaf4dd8d244525a5a0cb5b5160343374ddd4530ac790c0c94484",
-        "start": 8895,
-        "end": 8934,
-        "exact": "Two-Layer Storage & Large Repo Sharding",
-        "prefix": "::amount` <- `guide.md` <- `checkout.png` region + `notes.txt` verification checklist.\n\n---\n\n## ",
-        "suffix": "\n\n| Layer | Path | Git | Contents |\n| --- | --- | --- | --- |\n| Canonical linkbase | `.kankei/li"
+        "revision": "sha256:42b1f2121a34459c702bfba7f71626e07fee11c920f8587157e2a068e0755cbd",
+        "start": 11196,
+        "end": 11233,
+        "exact": "What Kankei Stores in Your Repository",
+        "prefix": "relocation suggestions (`kankei suggest`) — see [docs/adapters.md](docs/adapters.md)\n\n---\n\n## ",
+        "suffix": "\n\nKankei separates durable links (committed to Git) from local index caches (automatically ignor"
       },
-      "fingerprint": "sha256:cf5fc8ac63b6146aeef252dbb133fff401ffe44a7b0e8982985dc805b99401a8"
+      "fingerprint": "sha256:2fca2fa22e0b4e066f5d2a380856931261fd6123a83dd005a0b0f72bb0af3866"
     },
     {
       "id": "a_e57c64e6-2456-4b52-a3ef-0e83539b2e68",
@@ -272,9 +272,9 @@
       "label": "Methods",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9c80fa5cc561443a5ea15891d453d93951f7a36eef7d07f75e4f8df1b26b989e",
-        "start": 1024,
-        "end": 1031,
+        "revision": "sha256:63a87e0e321441d51ff7d059d28cb8532f09fe0e0b21fb5a091efdc2a303de04",
+        "start": 1020,
+        "end": 1027,
         "exact": "Methods",
         "prefix": "sonrpc\":\"2.0\",\"id\":4,\"method\":\"link/list\",\"params\":{\"id\":\"ANCHOR_ID\",\"direction\":\"in\"}}\n```\n\n## ",
         "suffix": "\n\n| Method | Params | Result |\n| --- | --- | --- |\n| `initialize` | optional | `kankei, methods,"
@@ -289,9 +289,9 @@
       "label": "1. What Is Exchanged",
       "binding": {
         "kind": "text",
-        "revision": "sha256:d76cedf6ff3f79266a52ce27560ea725d46e67c1b6b4f5f9329f27ad93522508",
-        "start": 346,
-        "end": 366,
+        "revision": "sha256:d677713ab4de038a4bfde805d7d835410e9066d360b9da6da91c682292835d0a",
+        "start": 477,
+        "end": 497,
         "exact": "1. What Is Exchanged",
         "prefix": "hema in [`schema/kankei.schema.json`](../schema/kankei.schema.json) (JSON Schema draft-07).\n\n## ",
         "suffix": "\n\nKankei exchanges a UTF-8 JSON object scoped to a single workspace. The minimal valid document "
@@ -306,9 +306,9 @@
       "label": "3. Anchors",
       "binding": {
         "kind": "text",
-        "revision": "sha256:d76cedf6ff3f79266a52ce27560ea725d46e67c1b6b4f5f9329f27ad93522508",
-        "start": 2732,
-        "end": 2742,
+        "revision": "sha256:d677713ab4de038a4bfde805d7d835410e9066d360b9da6da91c682292835d0a",
+        "start": 2863,
+        "end": 2873,
         "exact": "3. Anchors",
         "prefix": "isions verify span location validity; they do not establish authorship or provenance trust.\n\n## ",
         "suffix": "\n\n`id` is a persistent identifier within a workspace graph that is preserved across renames and "
@@ -323,9 +323,9 @@
       "label": "5. State Transitions and Consistency",
       "binding": {
         "kind": "text",
-        "revision": "sha256:d76cedf6ff3f79266a52ce27560ea725d46e67c1b6b4f5f9329f27ad93522508",
-        "start": 8333,
-        "end": 8369,
+        "revision": "sha256:d677713ab4de038a4bfde805d7d835410e9066d360b9da6da91c682292835d0a",
+        "start": 8464,
+        "end": 8500,
         "exact": "5. State Transitions and Consistency",
         "prefix": "tc.)\n\n`owner` and `reviewedBy` are informational labels, not cryptographic identity proofs.\n\n## ",
         "suffix": "\n\n1. Readers **MUST** limit normal navigation to `active` links whose endpoints are both `resolv"

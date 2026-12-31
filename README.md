@@ -2,37 +2,63 @@
 
 **Keep code, specs, tests, and screenshots from drifting — without modifying source files or calling an LLM in CI.**
 
-Kankei is a Git-native CLI, MCP server, GitHub Action, and VS Code extension built around an open, schema-validated standoff link graph (`0.3`). Link exact spans across polyglot code, Markdown specs, tests, plain text, and image regions (PNG, JPEG, WebP) in a clean, PR-reviewable `.kankei/links.json` file.
+When code changes, the docs, tests, and screenshots that describe it quietly go out of date. **Kankei** links exact spans across your repository — functions, spec sentences, Markdown headings, tests, and screenshot regions — and automatically detects when a linked item changes, without putting magic comments or tags into your source files.
 
-[日本語ガイド (Japanese)](README.ja.md) · [Kankei v0.3 Spec](docs/spec.md) · [Agent Skill](skills/kankei/SKILL.md) · [JSON Schema](schema/kankei.schema.json)
+Links live in a clean, PR-reviewable `.kankei/links.json` file that works across the CLI, GitHub Actions, VS Code, and AI coding agents (via MCP).
+
+[日本語ガイド (Japanese)](README.ja.md) · [Quick Start](#quick-start) · [AI Coding Agents](#ai-coding-agents) · [GitHub Action](#github-action) · [Documentation](#documentation)
+
+---
+
+## How It Works
+
+Instead of embedding fragile link IDs or comments inside your files, Kankei tracks relationships externally:
+
+```text
+docs/billing.md  ("Total includes shipping.") ──explains──▶ src/pricing.py (amount)
+tests/checklist.txt ("Verify total...")       ──verifies──▶ src/pricing.py (amount)
+docs/checkout.png (region around total UI)   ─illustrates─▶ docs/billing.md ("Total includes shipping.")
+```
+
+Whenever files are edited, Kankei reconciles those links deterministically:
+
+- **Pure rename or unchanged file move** (`amount` → `order_amount`, body unchanged): Kankei follows the move automatically with **zero false alarms**.
+- **Behavior edit or spec wording change** (editing `amount`'s body or rewriting the billing sentence): Kankei flags the affected links and shows the exact spans that may now be out of sync.
+- **Separate location vs. meaning review**: Confirming where an edited span moved and confirming whether the relationship still holds are two distinct steps — rewording a paragraph never silently auto-approves its meaning.
 
 ---
 
 ## Why Kankei?
 
-- **Deterministic & zero LLM API keys in CI**: Detects spec, test, and doc drift using SHA-256 file revisions, UTF-8 byte spans, surrounding context, and Tree-sitter AST fingerprints. Fast, reproducible, zero token cost on every PR.
-- **Zero source-file pollution**: Never embed fragile magic comments or link IDs in your code or docs. Links live outside source files in `.kankei/links.json`, survive function renames and unchanged file moves, and support bidirectional lookup (`--in` / `--out`).
-- **Location vs. meaning separation**: Moving or rewording a paragraph never silently auto-approves its meaning. Kankei separates relocating a span from confirming whether the relation still holds.
-- **MCP-native for AI coding agents**: Coding agents (Claude Code, Cursor, Codex, Antigravity) query impact, author links, update docs, and resolve drift via `kankei mcp`. Humans review code, docs, and the `.kankei/links.json` rationale (`note`, `owner`, `reviewedBy`) together in the Git PR diff.
-- **Open format underneath**: Built on [Kankei v0.3](docs/spec.md) — an editor- and vendor-neutral JSON format backed by JSON Schema.
+- **Zero source-file pollution**: Never embed magic comments, frontmatter markers, or link IDs in your code, docs, or images. Links live outside source files in `.kankei/links.json` and support bidirectional lookup.
+- **Fast & deterministic in CI (no LLM API keys)**: Detects drift using SHA-256 file hashes, exact UTF-8 byte spans, surrounding context, and Tree-sitter syntax fingerprints — reproducible, sub-second, and zero token cost on every PR.
+- **Works across code, prose, and images**: Supports Python, TypeScript/JavaScript, Go, Rust, Java, Markdown, reStructuredText, AsciiDoc, plain text, and image regions (PNG, JPEG, WebP).
+- **Built for both humans and AI coding agents**: Coding agents (Claude Code, Codex CLI, Cursor, Gemini CLI, Antigravity) can check impact, update docs, and resolve drift through MCP and automatic hooks, while humans review code, docs, and link rationales together in the Git PR diff.
+- **Open, vendor-neutral format**: Stored as plain, schema-validated JSON with standalone CLI, LSP, JSON-RPC, and SQLite tooling — no cloud database or vendor lock-in.
 
 ---
 
-## 5-Minute Quick Start
+## Quick Start
 
-Requires Node.js 20.19+. From a source checkout, run `npm ci && npm run build` first (or use `npx kankei` once published).
+Requires **Node.js 20.19+**. Use `npx kankei` once published, or build from a source checkout with `npm ci && npm run build` (and substitute `node dist/cli.cjs` for `kankei`).
 
-### 1. Initialize a repository
+### 1. Initialize your repository
 
 ```sh
 kankei init
 ```
 
-This creates:
-- `.kankei/links.json` — **commit this to Git** (sorted, pretty-printed canonical linkbase; large teams can also split files into `.kankei/links/*.json`)
-- `.kankei/.gitignore` — **commit this to Git** (ignores `.kankei/cache/` so all local ephemeral files stay untracked without editing your repository root `.gitignore`)
+This creates `.kankei/links.json` (commit this to Git) and `.kankei/.gitignore` (commit this too — it keeps local cache files untracked without touching your root `.gitignore`).
 
-### 2. Link specs, tests, and screenshots to code
+### 2. Create your first links
+
+You can let Kankei propose a small starter set of high-signal doc-to-code links in an existing repository:
+
+```sh
+kankei discover
+```
+
+Or link exact spans directly using `kankei link <from> <relation> <to>`:
 
 ```sh
 # Link a spec sentence to a function definition
@@ -44,43 +70,138 @@ kankei link 'tests/checklist.txt::Verify total matches cart items.' verifies 'sr
 
 # Link a screenshot region (PNG, JPEG, or WebP) to the spec sentence
 kankei link 'docs/checkout.png::xywh=48,280,624,96' illustrates 'docs/billing.md::Total includes shipping.'
+```
 
-# Reverse lookup: what specs, tests, and callers depend on pricing.py::amount?
+Locators work with symbols (`file::symbol`), unique text quotes (`file::exact text`), Markdown headings (`file::#heading-slug`), line ranges (`file::L10-L20`), whole files (`file`), or image pixel boxes (`image.png::xywh=x,y,w,h`).
+
+### 3. Check impact and detect drift
+
+Before editing a function, see every spec, test, or caller that depends on it:
+
+```sh
 kankei links 'src/pricing.py::amount' --in
 ```
 
-### 3. Detect drift on every edit and PR
+After making edits (locally or in CI), check whether any linked span drifted:
 
 ```sh
 kankei check --strict
-# Large repos: inspect linked files first (falls back to full scan on file moves)
+
+# Large repos: inspect linked files first (falls back to full scan if a file moved)
 kankei check --fast --strict
-```
 
-- **Pure function rename** (`amount` -> `order_amount` with unchanged body): auto-relocates with **zero false positives**.
-- **Behavior change** (editing the body of `amount`) or **spec wording change**: flags affected links for review and prints the exact impacted spans.
-- **PR-ready Markdown summary**:
-
-```sh
+# Generate a PR-ready Markdown report
 kankei check --format markdown
 ```
 
-### 4. Resolve drift (human CLI or AI agent via MCP)
+### 4. Review and resolve drift
+
+When a linked span changes, Kankei walks you through two short steps so location updates never silently approve semantic changes:
+
+1. **Confirm the new location** (`accept`) — verify where the edited text or symbol now lives.
+2. **Confirm or retire the relation** (`confirm` / `retire`) — verify that the linked code, spec, or test still agrees, and attach a `--note` explaining the change for PR reviewers.
 
 ```sh
+# Step 1: list pending items, then accept candidate #1 for the moved/edited anchor
 kankei review
 kankei accept <ANCHOR_ID> <ANCHOR_TOKEN> 1
+
+# Step 2: reload review for the fresh link token, then confirm (or retire) the relation
 kankei review
 kankei confirm <LINK_ID> <NEW_LINK_TOKEN> --note "Updated billing.md for separate shipping fee"
 ```
 
-Every curation command updates both `.kankei/links.json` (Git canonical linkbase) and `.kankei/cache/index.json` (local cache) automatically.
+Every link or review command automatically updates both `.kankei/links.json` and the local cache.
+
+### Try the Bundled Example (No Setup Needed)
+
+Want to see Kankei in action before initializing your own repo? Try the bundled shop workspace:
+
+```sh
+npm ci && npm run build
+node dist/cli.cjs index --root examples/shop
+node dist/cli.cjs import examples/shop/shop.kankei --root examples/shop
+node dist/cli.cjs links 'pricing.py::amount' --in --root examples/shop
+node dist/cli.cjs check --strict --root examples/shop
+```
+
+This connects TypeScript `fetch("/total")` → Python `get_total` → `pricing.py::amount` ← `guide.md` ← `checkout.png` region + `notes.txt` verification checklist.
 
 ---
 
-## GitHub Action (PR Drift Comments & CI Gate)
+## AI Coding Agents
 
-Add `.github/workflows/kankei.yml` to your repository. On every pull request, Kankei reconciles `.kankei/links.json` against the PR files, posts (or updates) a single PR comment listing affected specs/tests/docs, and optionally blocks merge on unreviewed drift:
+Wire Kankei's MCP server, bundled agent workflow skills, and automatic drift-check hooks into all detected coding agents in one command:
+
+```sh
+kankei install
+```
+
+Supported targets: **Claude Code** (`claude`), **Codex CLI** (`codex`), **Cursor** (`cursor`), **Gemini CLI** (`gemini`), **Antigravity** (`antigravity`), plus an optional **Git `pre-commit` hook** (`--git-hook` / `--target git`).
+
+- **Automatic end-of-turn drift check (default `--hook stop`)**: Runs `kankei hook` when an agent finishes a turn. In repositories without `.kankei/links.json`, it exits silently with zero overhead. If unreviewed drift remains in a Kankei-enabled repo, it feeds a concise summary back to the agent once (with built-in infinite-loop guards) so the agent updates docs and resolves drift before handing off.
+- **Global by default (`--scope global`)**: Install once and every repository with `.kankei/links.json` is automatically covered. Pass `--scope local` to write shareable project-level configs instead.
+
+Common agent setup and maintenance commands:
+
+```sh
+# Non-interactive install for specific agents + Git pre-commit hook
+kankei install --target claude,cursor --git-hook --yes
+
+# Also check drift after file edits (PostToolUse / AfterTool)
+kankei install --hook both --yes
+
+# Preview config snippet without modifying any files
+kankei install --print-config claude
+
+# Propose a starter set (or next expansion batch) of high-signal doc↔code links
+kankei discover
+
+# Diagnose workspace linkbase, agent configs, and unlinked docs/tests
+kankei doctor
+
+# Cleanly remove only Kankei's entries (preserves other MCP servers & hooks)
+kankei uninstall
+```
+
+Kankei ships two agent skills — [skills/kankei/SKILL.md](skills/kankei/SKILL.md) (daily drift workflow) and [skills/kankei-bootstrap/SKILL.md](skills/kankei-bootstrap/SKILL.md) (interactive starter-link onboarding) — along with native multi-agent plugin manifests under `plugin/`.
+
+### Manual MCP Configuration
+
+If you prefer configuring MCP manually, `kankei mcp` runs a standard stdio MCP server compatible with any MCP client:
+
+```json
+{
+  "mcpServers": {
+    "kankei": {
+      "command": "npx",
+      "args": ["-y", "kankei", "mcp"]
+    }
+  }
+}
+```
+
+### Exposed MCP Tools
+
+| Tool | Purpose |
+| --- | --- |
+| `index_workspace` | Re-index files and reconcile `.kankei/links.json` |
+| `check_drift` | Detect drifted anchors and relations (JSON or Markdown report) |
+| `discover_links` | Propose a small starter set or next expansion batch of high-signal doc↔code candidates |
+| `find_anchors` | Search definitions, headings, paragraphs, or byte spans |
+| `list_links` | Bidirectional impact analysis (`in` / `out` / `both`) |
+| `create_link` | Author a durable link (`owner: "agent"`, `note`, optional `shard`) |
+| `remove_link` | Delete a durable link |
+| `list_reviews` | List pending anchors, relocation candidates, relations, and fresh tokens |
+| `accept_anchor` | Accept a relocation candidate or rebind to a new span |
+| `decide_link` | `confirm` or `retire` a relation with a PR-reviewable `note` |
+| `sync_links` | Flush cleanly relocated durable links to `.kankei/links.json` |
+
+---
+
+## GitHub Action
+
+Add `.github/workflows/kankei.yml` to check links on every pull request. Kankei reconciles `.kankei/links.json` against the PR files, posts (or updates) a single PR comment listing affected specs, tests, and docs, and optionally blocks merges when unreviewed drift remains:
 
 ```yaml
 name: Kankei Drift Check
@@ -102,113 +223,31 @@ jobs:
           comment: 'true'
 ```
 
-Clean PRs receive no comment spam; if a previous drift comment existed and the drift is fixed, the existing comment is updated to **All Links Verified**.
+Clean PRs receive no comment spam. If a previous drift comment exists and the drift is fixed, the same comment is updated to **All Links Verified**.
 
 ---
 
-## AI Coding Agents (One-Command Setup & Auto-Check Hooks)
+## VS Code Extension & Other Integrations
 
-Wire Kankei's MCP server, agent skill (`SKILL.md`), and automatic drift-check hooks into all detected coding agents in one command:
-
-```sh
-kankei install
-```
-
-Supported targets: **Claude Code** (`claude`), **Codex CLI** (`codex`), **Cursor** (`cursor`), **Gemini CLI** (`gemini`), **Antigravity** (`antigravity`), and optional **Git `pre-commit` hook** (`--git-hook` / `--target git`).
-
-- **Automatic end-of-turn drift check (default `--hook stop`)**: Runs `kankei hook` when an agent finishes a turn. In repositories without `.kankei/links.json`, the hook exits silently with zero overhead. If unreviewed drift remains in a Kankei-enabled repo, the hook feeds a concise summary back to the agent once (with infinite-loop guards via `stop_hook_active` / `continuationActive` / `loop_limit`) so it resolves drift before handing off.
-- **Global by default (`--scope global`)**: Install once and every repository containing `.kankei/links.json` is automatically protected. Use `--scope local` to write shareable project configs (`.mcp.json`, `.claude/`, `.cursor/`, `.gemini/`, `.codex/`, `.agents/`).
-- **Flexible flags**:
-  ```sh
-  # Non-interactive install for specific targets + Git pre-commit hook
-  kankei install --target claude,cursor --git-hook --yes
-
-  # Also inject drift notices after file edits (PostToolUse / AfterTool)
-  kankei install --hook both --yes
-
-  # Print config snippet without touching files
-  kankei install --print-config claude
-
-  # Propose a small starter set (or next expansion batch) of high-signal doc↔code links
-  kankei discover
-
-  # Diagnose workspace linkbase, agent configs, and unlinked docs/tests
-  kankei doctor
-
-  # Cleanly remove only Kankei's entries (preserves other MCP servers & hooks)
-  kankei uninstall
-  ```
-
-- **Native plugin bundle**: The repository also ships multi-agent plugin manifests under `plugin/` (`.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `plugin/gemini-extension.json`, `plugin/mcp.json`, `plugin/mcp_config.json`, `plugin/hooks/hooks.json`) along with two agent skills: [skills/kankei/SKILL.md](skills/kankei/SKILL.md) (daily drift workflow) and [skills/kankei-bootstrap/SKILL.md](skills/kankei-bootstrap/SKILL.md) (interactive initial-link onboarding).
-
-### Manual MCP Configuration
-
-If you prefer manual configuration, Kankei's stdio MCP server (`kankei mcp`) works with any MCP client:
-
-```json
-{
-  "mcpServers": {
-    "kankei": {
-      "command": "npx",
-      "args": ["-y", "kankei", "mcp"]
-    }
-  }
-}
-```
-
-### Exposed MCP Tools
-
-| Tool | Purpose |
-| --- | --- |
-| `index_workspace` | Re-index files and reconcile `.kankei/links.json` |
-| `check_drift` | Detect drifted anchors/relations (JSON or Markdown report) |
-| `discover_links` | Propose a small starter set or next expansion batch of high-signal doc↔code candidates |
-| `find_anchors` | Search definitions, headings, paragraphs, or byte spans |
-| `list_links` | Bidirectional impact analysis (`in` / `out` / `both`) |
-| `create_link` | Author a durable link (`owner: "agent"`, `note`, optional `shard`) |
-| `remove_link` | Delete a durable link |
-| `list_reviews` | List pending anchors, candidates, relations, and fresh tokens |
-| `accept_anchor` | Accept a relocation candidate or rebind to a new span |
-| `decide_link` | `confirm` or `retire` a relation with a PR-reviewable `note` |
-| `sync_links` | Flush cleanly relocated durable links to `.kankei/links.json` |
-
-Bundled agent workflow instructions live in [skills/kankei/SKILL.md](skills/kankei/SKILL.md) and are installed automatically by `kankei install`.
+- **VS Code Extension** ([extension/README.md](extension/README.md)): Explorer backlinks view, Go to Definition / References integration, interactive image region overlay (PNG, JPEG, WebP), and review UI — automatically synced with `.kankei/links.json`.
+- **Additional tools & protocols**:
+  - Read-only LSP server (`kankei lsp`) and external LSP reference capture (`kankei capture`) — see [docs/lsp.md](docs/lsp.md)
+  - Local JSON-RPC 2.0 server (`kankei serve`) — see [docs/protocol.md](docs/protocol.md)
+  - Independent Python stdlib SQLite projector — see [tools/kankei_sqlite.py](tools/kankei_sqlite.py)
+  - Optional local Ollama relocation suggestions (`kankei suggest`) — see [docs/adapters.md](docs/adapters.md)
 
 ---
 
-## Try the Bundled Shop Example
+## What Kankei Stores in Your Repository
 
-```sh
-npm ci && npm run build
-node dist/cli.cjs index --root examples/shop
-node dist/cli.cjs import examples/shop/shop.kankei --root examples/shop
-node dist/cli.cjs links 'pricing.py::amount' --in --root examples/shop
-node dist/cli.cjs check --strict --root examples/shop
-```
-
-This connects TypeScript `fetch("/total")` -> Python `get_total` -> `pricing.py::amount` <- `guide.md` <- `checkout.png` region + `notes.txt` verification checklist.
-
----
-
-## Two-Layer Storage & Large Repo Sharding
+Kankei separates durable links (committed to Git) from local index caches (automatically ignored):
 
 | Layer | Path | Git | Contents |
 | --- | --- | --- | --- |
 | Canonical linkbase | `.kankei/links.json` (plus optional `.kankei/links/*.json` and `.kankei/.gitignore`) | **Committed** | Durable links (`human`, `agent`, `lsp`), pinned anchors, review notes, sorted pretty JSON |
 | Local cache | `.kankei/cache/` (`index.json`, `parse-cache.json`, lockfile) | **Gitignored** (via `.kankei/.gitignore`) | Auto-extracted Tree-sitter symbols, calls, Markdown links, HTTP routes, incremental parse cache |
 
-For large monorepos, pass `--shard <name>` (CLI or MCP `create_link`) to store domain links in `.kankei/links/<name>.json` and avoid cross-team merge conflicts. Kankei automatically loads and reconciles `.kankei/links.json` plus all `.kankei/links/*.json` files.
-
----
-
-## VS Code Extension & Ecosystem Tools
-
-- **VS Code Extension** ([extension/README.md](extension/README.md)): Explorer backlinks view, Go to Definition / References integration, interactive image region overlay (PNG/JPEG/WebP), and review UI. Automatically stays in sync with `.kankei/links.json`.
-- **Additional integrations**:
-  - Read-only LSP server (`kankei lsp`) & external LSP reference capture (`kankei capture`)
-  - Kankei JSON-RPC 2.0 server (`kankei serve`, see [docs/protocol.md](docs/protocol.md))
-  - Python stdlib SQLite projector ([tools/kankei_sqlite.py](tools/kankei_sqlite.py))
-  - Optional local Ollama relocation candidates (`kankei suggest`)
+For large monorepos, pass `--shard <name>` (via CLI or MCP `create_link`) to store domain links in `.kankei/links/<name>.json` and avoid cross-team merge conflicts. Kankei automatically loads and reconciles `.kankei/links.json` alongside all `.kankei/links/*.json` files.
 
 ---
 
@@ -218,28 +257,40 @@ Kankei focuses on the **boundaries between code and non-code artifacts** — kee
 
 | Category / Tool | Primary Scope | Modifies Source/Docs? | Deterministic CI (No LLM) | How It Relates to Kankei |
 | --- | --- | --- | --- | --- |
-| **Kankei (v0.4.0)** | Code ↔ Specs ↔ Tests ↔ HTTP ↔ **image regions (PNG/JPEG/WebP)** | **No** (`.kankei/links.json`) | **Yes** (`--fast` < 5 ms on 5k files) | Standoff spans, separated location/meaning approval, 5-agent MCP + hooks |
+| **Kankei** | Code ↔ Specs ↔ Tests ↔ HTTP ↔ **image regions (PNG/JPEG/WebP)** | **No** (`.kankei/links.json`) | **Yes** (`--fast` < 5 ms on 5k files) | Standoff spans, separated location/meaning approval, 5-agent MCP + hooks |
 | **Deterministic Drift CLIs** (`fiberplane/drift`, `artgraph`, `ContextGit`) | Code ↔ Markdown / Requirement IDs | Yes (frontmatter or `// @impl` tags) | Yes | Closest peers; Kankei avoids source pollution, adds image rects (PNG/JPEG/WebP), location/meaning split, and 5-agent hooks |
 | **Code-Graph MCPs** (`Google SpannerCG`, `SCIP`, `Serena`, `GitNexus`) | **Code ↔ Code** (up to 35+ langs, multi-repo) | Minimal / None | N/A (read-only code graph) | **Complementary**: use SpannerCG/SCIP for cross-repo call graphs, Kankei for zero-infra spec/test/UI drift gates |
 | **Spec-Driven Dev (SDD)** (`Spec Kit`, `Kiro`, `OpenSpec`, `Tessl`) | Spec → Plan → Tasks → Code (**front half**) | Spec templates | Mostly LLM prompts for drift | **Complementary**: Kankei provides the deterministic **back-half** drift gate after implementation |
 | **LLM Drift SaaS** (`DeepDocs`, `Moxie Docs`, `DocDrift`, `Dosu`) & **Post-Swimm** | Code ↔ Docs / External wikis | Opens doc PRs | No (LLM token/seat cost) | Kankei gives a free, MIT-licensed, reproducible CI gate while local agents update docs via MCP |
 
-See **[docs/comparison.md](docs/comparison.md)** for the full matrix, a **3-minute SDD integration recipe** (Spec Kit / Kiro / OpenSpec), and our roadmap for optional **SCIP** index import alongside Tree-sitter.
+See **[docs/comparison.md](docs/comparison.md)** for the full comparison matrix, a **3-minute SDD integration recipe** (Spec Kit / Kiro / OpenSpec), and the roadmap for optional **SCIP** index import alongside Tree-sitter.
 
 ---
 
 ## Documentation
 
-- [Kankei v0.3 Specification](docs/spec.md) & [JSON Schema](schema/kankei.schema.json)
+**Guides & Workflows**
+- [Japanese Guide (日本語ガイド)](README.ja.md)
 - [Comparison, SDD Recipe & Stack Fit](docs/comparison.md)
-- [Roadmap & Design Plan](docs/plan.md)
-- [AI Agent Skill Template](skills/kankei/SKILL.md)
+- [AI Agent Daily Workflow Skill](skills/kankei/SKILL.md)
+- [AI Agent Bootstrap Skill](skills/kankei-bootstrap/SKILL.md)
+- [Vision, Design Principles & Roadmap](docs/plan.md)
+
+**Integrations**
+- [VS Code Extension Guide](extension/README.md)
 - [Supported Languages & Adapters](docs/adapters.md)
-- [JSON-RPC & Locators](docs/protocol.md)
 - [LSP Integration](docs/lsp.md)
+- [JSON-RPC & Locators](docs/protocol.md)
+
+**Specifications & Reference**
+- [Exchange Format Specification](docs/spec.md) & [JSON Schema](schema/kankei.schema.json)
+- [Testing & Verification](docs/verification.md)
+- [Full Documentation Index](KANKEI.md)
+
+**Project**
 - [Security & Data Handling](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
-- [Japanese Guide (日本語)](README.ja.md)
+- [Changelog](CHANGELOG.md)
 
 ## License
 

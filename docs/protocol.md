@@ -1,4 +1,4 @@
-# Kankei 0.3 JSON-RPC & Locators
+# Kankei JSON-RPC & Locators
 
 Start the Kankei JSON-RPC 2.0 server with:
 
