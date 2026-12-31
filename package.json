@@ -1,6 +1,6 @@
 {
   "name": "kankei",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Keep code, specs, tests, and screenshots from drifting — standoff linkbase & drift detection for humans and AI agents",
   "license": "MIT",
   "repository": {
@@ -38,7 +38,7 @@
     "test": "npm run check && npm run build && node --test test/*.test.cjs",
     "demo": "node dist/cli.cjs index --root examples/shop",
     "test:vscode": "node scripts/test-vscode.mjs",
-    "vsix": "node -e \"require(\\\"fs\\\").mkdirSync(\\\"artifacts\\\",{recursive:true})\" && cd extension && vsce package --no-dependencies --allow-missing-repository --out ../artifacts/kankei-0.4.0.vsix",
+    "vsix": "node -e \"require(\\\"fs\\\").mkdirSync(\\\"artifacts\\\",{recursive:true})\" && cd extension && vsce package --no-dependencies --allow-missing-repository --out ../artifacts/kankei-0.5.0.vsix",
     "test:python": "python3 -m unittest discover -s test -p \"*_test.py\"",
     "release": "npm test && npm run test:python && npm run vsix && python3 scripts/release.py",
     "site": "node scripts/site.mjs",

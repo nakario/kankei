@@ -3,13 +3,13 @@
   "resources": [
     {
       "path": "README.ja.md",
-      "revision": "sha256:c6b7cece0ac92f44289437564502994ca0cef369a16279cbe32228aab60633ff",
+      "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
       "format": "markdown",
       "size": 18158
     },
     {
       "path": "README.md",
-      "revision": "sha256:42b1f2121a34459c702bfba7f71626e07fee11c920f8587157e2a068e0755cbd",
+      "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
       "format": "markdown",
       "size": 15000
     },
@@ -63,9 +63,9 @@
     },
     {
       "path": "src/discover.ts",
-      "revision": "sha256:b61c7919fdd6d08146df708b1ac35179cf743ddd7d044122e5ce032dbff9ba87",
+      "revision": "sha256:c9c3e28c3dc8980d6fd8e784df2d97f5bf96330f6143c69cdb86c53b72784e20",
       "format": "typescript",
-      "size": 51867
+      "size": 52137
     },
     {
       "path": "src/doctor.ts",
@@ -137,7 +137,7 @@
       "label": "AI コーディングエージェント連携",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c6b7cece0ac92f44289437564502994ca0cef369a16279cbe32228aab60633ff",
+        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
         "start": 8179,
         "end": 8224,
         "exact": "AI コーディングエージェント連携",
@@ -154,14 +154,14 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c6b7cece0ac92f44289437564502994ca0cef369a16279cbe32228aab60633ff",
+        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
         "start": 11957,
         "end": 11970,
         "exact": "GitHub Action",
         "prefix": "| `sync_links` | 自動追従した永続リンクを `.kankei/links.json` へ反映 |\n\n---\n\n## ",
         "suffix": "\n\n`.github/workflows/kankei.yml` を追加すると、Pull Request ごとに `.kankei/links.json"
       },
-      "fingerprint": "sha256:559d2f137881b8d849f2509a17131bb5f21688108d53419e3007b4aeccccadff"
+      "fingerprint": "sha256:278ec67ee08e2342592429f3d4b55a25e5517c10684940b62b0409eab97fa8f5"
     },
     {
       "id": "a_884b5f08-f368-4f15-a31a-6f993cd31e25",
@@ -171,7 +171,7 @@
       "label": "リポジトリに作成されるファイル",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c6b7cece0ac92f44289437564502994ca0cef369a16279cbe32228aab60633ff",
+        "revision": "sha256:93119f1eea86177f171d823a27ac2b8fc65fd26373dcbfd9c1d45a8069dd9dc0",
         "start": 13718,
         "end": 13763,
         "exact": "リポジトリに作成されるファイル",
@@ -188,7 +188,7 @@
       "label": "AI Coding Agents",
       "binding": {
         "kind": "text",
-        "revision": "sha256:42b1f2121a34459c702bfba7f71626e07fee11c920f8587157e2a068e0755cbd",
+        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
         "start": 6439,
         "end": 6455,
         "exact": "AI Coding Agents",
@@ -205,14 +205,14 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:42b1f2121a34459c702bfba7f71626e07fee11c920f8587157e2a068e0755cbd",
+        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
         "start": 9609,
         "end": 9622,
         "exact": "GitHub Action",
         "prefix": "te` |\n| `sync_links` | Flush cleanly relocated durable links to `.kankei/links.json` |\n\n---\n\n## ",
         "suffix": "\n\nAdd `.github/workflows/kankei.yml` to check links on every pull request. Kankei reconciles `.k"
       },
-      "fingerprint": "sha256:733b5bc67a7b88be6c115bb4f22ec35d9d987d7ef042bf0c60f089a3204dad28"
+      "fingerprint": "sha256:daaccfaa6ed2bec77188165c4a7970cae4da535531f4b0fc7ef04bb4d967e714"
     },
     {
       "id": "a_71639d46-2f96-4686-b590-bc7bccd05e8f",
@@ -222,7 +222,7 @@
       "label": "What Kankei Stores in Your Repository",
       "binding": {
         "kind": "text",
-        "revision": "sha256:42b1f2121a34459c702bfba7f71626e07fee11c920f8587157e2a068e0755cbd",
+        "revision": "sha256:239a7f9cef21f0b2ed51c1b2c08062407b3f40ae494b7791c17b8c872329e495",
         "start": 11196,
         "end": 11233,
         "exact": "What Kankei Stores in Your Repository",
@@ -425,9 +425,9 @@
       "label": "discoverLinkCandidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b61c7919fdd6d08146df708b1ac35179cf743ddd7d044122e5ce032dbff9ba87",
-        "start": 32585,
-        "end": 32607,
+        "revision": "sha256:c9c3e28c3dc8980d6fd8e784df2d97f5bf96330f6143c69cdb86c53b72784e20",
+        "start": 32855,
+        "end": 32877,
         "exact": "discoverLinkCandidates",
         "prefix": "atch {\n        return undefined\n      }\n    }\n    return undefined\n  }\n}\n\nexport async function ",
         "suffix": "(\n  ws: Workspace,\n  options: DiscoverOptions = {},\n): Promise<DiscoverReport> {\n  const limit ="
@@ -641,7 +641,7 @@
       "owner": "agent",
       "rel": "explains",
       "status": "active",
-      "note": "Japanese README GitHub Action guide must stay aligned with upsertPrComment (co-linked with README.md)",
+      "note": "Updated README.ja.md GitHub Action example tag to v0.5.0; upsertPrComment behavior unchanged",
       "reviewedBy": "agent"
     },
     {
@@ -681,7 +681,7 @@
       "owner": "human",
       "rel": "explains",
       "status": "active",
-      "note": "README PR comment behavior must match GitHub Action upsert logic",
+      "note": "Updated README.md GitHub Action example tag to v0.5.0; upsertPrComment behavior unchanged",
       "reviewedBy": "agent"
     },
     {

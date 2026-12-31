@@ -23,7 +23,7 @@
 <div class="shell nav">
 <a class="brand" href="#top"><img src="mark.svg" alt="" width="38" height="38">Kankei</a>
 <nav aria-label="Primary"><a href="#demo">Demo</a><a href="#start">Get Started</a><a href="skill.html">MCP Skill</a><a href="spec.html">Spec</a></nav>
-<a class="btn dark compact" href="kankei-0.4.0.zip" download><svg><use href="#download"/></svg>Download Bundle</a>
+<a class="btn dark compact" href="kankei-0.5.0.zip" download><svg><use href="#download"/></svg>Download Bundle</a>
 </div>
 </header>
 
@@ -31,7 +31,7 @@
 <section class="mast">
 <div class="shell hero">
 <div class="heroText">
-<div class="eyebrow"><span class="release">v0.4.0</span> KANKEI · STANDOFF LINK GRAPH</div>
+<div class="eyebrow"><span class="release">v0.5.0</span> KANKEI · STANDOFF LINK GRAPH</div>
 <h1>Keep code and specs<br>from <span>drifting</span>.</h1>
 <p>Link exact spans across code, Markdown specs, tests, and image regions (PNG, JPEG, WebP) in <code>.kankei/links.json</code> — zero source-file pollution, no LLM API keys in CI, and MCP-native for AI coding agents.</p>
 <div class="actions">
@@ -165,7 +165,7 @@
 <div class="shell install">
 <div><div class="overline">GET STARTED</div><h2>Try Kankei in 5 minutes</h2>
 <p>MIT licensed. Works locally and in CI with Node.js 20.19+ and zero external runtime services.</p>
-<a class="btn light" href="kankei-0.4.0.zip" download><svg><use href="#download"/></svg>Download Release<span>ZIP</span></a>
+<a class="btn light" href="kankei-0.5.0.zip" download><svg><use href="#download"/></svg>Download Release<span>ZIP</span></a>
 <p class="small">Source, bundled CLI, MCP server, GitHub Action, VSIX, and open JSON Schema</p></div>
 <div class="instructions">
 <div class="toolTabs" role="group" aria-label="Setup method">
@@ -181,7 +181,7 @@
 kankei link 'docs/billing.md::Total includes shipping.' explains 'src/pricing.py::amount' --note 'Keep billing guide aligned'
 kankei links 'src/pricing.py::amount' --in
 kankei check --strict --format markdown</pre><button id="copyBtn" aria-label="Copy commands"><svg><use href="#copy"/></svg></button></div>
-<a href="kankei-cli-0.4.0.tgz" download><svg><use href="#download"/></svg>Download CLI package (.tgz)</a>
+<a href="kankei-cli-0.5.0.tgz" download><svg><use href="#download"/></svg>Download CLI package (.tgz)</a>
 <small id="copyStatus" aria-live="polite">Installs the <code>kankei</code> CLI, MCP server, and LSP bridge.</small>
 </div>
 <div id="mcp" class="tool" hidden>
@@ -195,7 +195,7 @@ npx kankei install --scope local --git-hook --yes</pre></div>
 <div id="action" class="tool" hidden>
 <p>Post or update one clean PR drift report on every pull request — no LLM API keys required:</p>
 <div class="terminal"><pre>- uses: actions/checkout@v4
-- uses: nakario/kankei@v0.4.0
+- uses: nakario/kankei@v0.5.0
   with:
     fail-on-drift: 'false' # set 'true' to gate merges
     comment: 'true'</pre></div>
@@ -203,7 +203,7 @@ npx kankei install --scope local --git-hook --yes</pre></div>
 </div>
 <div id="vscode" class="tool" hidden>
 <ol><li>Download the VSIX and choose <strong>Install from VSIX...</strong> in the VS Code Extensions view.</li><li>Open a trusted local workspace and run <strong>Kankei: Create Shop Example</strong> (or <strong>Index Workspace</strong>).</li><li>Place the cursor on <code>amount</code> in <code>pricing.py</code> and open <strong>Kankei</strong> in Explorer.</li></ol>
-<a href="kankei-0.4.0.vsix" download><svg><use href="#download"/></svg>Download VSIX (v0.4.0)</a>
+<a href="kankei-0.5.0.vsix" download><svg><use href="#download"/></svg>Download VSIX (v0.5.0)</a>
 <small>MIT licensed. Automatically syncs with <code>.kankei/links.json</code>. Requires VS Code 1.99+.</small>
 </div>
 <div id="data" class="tool" hidden>

@@ -217,7 +217,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: nakario/kankei@v0.4.0
+      - uses: nakario/kankei@v0.5.0
         with:
           fail-on-drift: 'false' # Start in warn mode; set to 'true' to gate merges
           comment: 'true'

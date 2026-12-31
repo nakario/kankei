@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Kankei — standoff linkbase and deterministic drift detection for code, specs, tests, and screenshots.",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "plugins": [
     {
       "name": "kankei",
       "source": "./plugin",
       "description": "MCP server, agent skills (kankei & kankei-bootstrap), and automatic end-of-turn drift-check Stop hook.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "license": "MIT",
       "keywords": ["kankei", "drift-detection", "mcp", "traceability", "specs"]
     }
