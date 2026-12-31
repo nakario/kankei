@@ -46,6 +46,7 @@ try {
       )
       const manual = graph.links.find((l) => l.rel === 'explains')
       const illus = graph.links.find((l) => l.rel === 'illustrates')
+      const check = graph.links.find((l) => l.rel === 'verifies')
       const anchors = Object.fromEntries(graph.anchors.map((a) => [a.id, a]))
       scenarios[key] = {
         files,
@@ -54,6 +55,7 @@ try {
         definition: manual.target,
         rule: manual.source,
         screenshot: illus.source,
+        checklist: check.source,
         imageSrc,
       }
       return graph
@@ -129,27 +131,31 @@ try {
     assert.deepEqual(renamed.links.map((l) => l.id).sort(), scenarios.base.links.map((l) => l.id).sort())
   })
 
-  // Scenario 3: Retire Obsolete Link (spec wording changes without code change -> retire stale link)
+  // Scenario 3: Retire Completed Task Link (checklist item finished -> retire one-off verifies link)
   await withClonedWorkspace(async (temp, ws, snapshot) => {
     fs.writeFileSync(
-      temp + '/guide.md',
+      temp + '/checklist.txt',
       fs
-        .readFileSync(temp + '/guide.md', 'utf8')
-        .replace('The total includes shipping.', 'Shipping is billed separately.'),
+        .readFileSync(temp + '/checklist.txt', 'utf8')
+        .replace(
+          'Verify the order total matches the cart line items.',
+          '[Done] Order total verified for release.',
+        ),
     )
     await api.indexWorkspace(ws)
-    const retireSpec = snapshot('retire_spec')
-    const reloc = api.review(retireSpec).anchors[0]
-    assert.equal(reloc.anchor.candidates[0].binding.exact, 'Shipping is billed separately.')
+    const retireTask = snapshot('retire_task')
+    const reloc = api.review(retireTask).anchors[0]
+    assert.equal(reloc.anchor.candidates[0].binding.exact, '[Done] Order total verified for release.')
     await ws.update((g) => api.accept(ws, g, reloc.anchor.id, reloc.token, 0))
-    const decision = api.review(ws.load()).links.find((x) => x.link.rel === 'explains')
+    const decision = api.review(ws.load()).links.find((x) => x.link.rel === 'verifies')
     assert(decision)
     await ws.update((g) =>
       api.decide(ws, g, decision.link.id, decision.token, 'retire', {
-        note: 'Guide now describes separate shipping; pricing.py link retired',
+        note: 'Pre-release verification completed; retired one-off checklist link',
       }),
     )
-    snapshot('retired')
+    const retired = snapshot('retired')
+    assert.equal(retired.links.filter((l) => l.status === 'review').length, 0)
   })
 
   fs.writeFileSync(out + '/snapshots.js', 'window.KANKEI=' + JSON.stringify(scenarios) + ';\n')

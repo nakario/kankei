@@ -91,36 +91,36 @@ const copy = {
       },
       retire: {
         intro:
-          'When a spec intentionally diverges and an old link no longer applies, retire it cleanly in .kankei/links.json without mutating source files.',
-        labels: ['Edit spec', 'Retire link'],
+          'When a one-off pre-release checklist item is completed, retire its link cleanly in .kankei/links.json so it no longer triggers drift.',
+        labels: ['Complete task', 'Retire link'],
         steps: {
           base: {
             badge: 'Step 1 of 2',
             toggle: 'Show Step 1/2',
-            title: 'Rewrite spec wording in guide.md',
-            body: 'Change "The total includes shipping." to "Shipping is billed separately." without changing pricing.py.',
-            action: 'Edit guide.md →',
+            title: 'Mark pre-release task complete',
+            body: 'Check off "Verify the order total matches the cart line items." in checklist.txt once release verification is done.',
+            action: 'Mark task done →',
           },
-          retire_spec: {
+          retire_task: {
             badge: 'Step 2 of 2 · Retire',
             toggle: 'Show Step 2/2',
-            title: 'Retire the obsolete pricing.py link',
-            body: 'pricing.py still adds shipping, so this explains relation is obsolete. Click Retire Link in the panel.',
+            title: 'Retire the completed task link',
+            body: 'This one-off verification is finished and no longer needs drift tracking. Click Retire Completed Link in the panel.',
             action: 'Click Retire Link →',
           },
           retired: {
             badge: 'Complete',
             toggle: 'Show Summary',
-            title: 'Obsolete relation retired',
-            body: 'The stale link was retired in .kankei/links.json with a review note, leaving guide.md and pricing.py untouched.',
+            title: 'Completed task link retired',
+            body: 'The one-off checklist link was retired in .kankei/links.json with a note — 0 pending reviews and zero contradictions.',
             action: 'Start Over',
           },
         },
         reviewBar: {
-          retire_spec: {
+          retire_task: {
             kind: 'retire',
-            hint: 'pricing.py still adds shipping. Retire the obsolete explains link without editing source files.',
-            label: '✕ Retire Stale Link',
+            hint: 'Release verification is done. Retire this one-off verifies link so future pricing edits will not flag it.',
+            label: '✕ Retire Completed Link',
           },
         },
       },
@@ -152,13 +152,13 @@ const copy = {
           defId +
           ' stayed intact via AST fingerprint matching. All 8 links remain verified with zero CI false positives.',
       ],
-      retire_spec: [
-        'Drift detected — decide whether to update or retire',
-        'guide.md changed while pricing.py still adds shipping. Click Retire Stale Link in the right panel to retire the obsolete explains relation.',
+      retire_task: [
+        'Checklist item completed — retire its one-off link',
+        'The pre-release check in checklist.txt is done. Click Retire Completed Link in the right panel to stop tracking this finished task.',
       ],
       retired: [
-        'Relation retired without touching source files',
-        'The obsolete pricing.py link was retired in .kankei/links.json while checkout.png remains independently tracked.',
+        'Completed task link retired — all remaining links verified',
+        'The one-off checklist.txt link was retired in .kankei/links.json while pricing.py, guide.md, and checkout.png stay fully in sync.',
       ],
     }),
     copied: 'Copied to clipboard.',
@@ -250,36 +250,36 @@ const copy = {
       },
       retire: {
         intro:
-          '仕様が変わり古いリンクが不要になった場合は、元ファイルを変更せずに .kankei/links.json 側で関係を終了（retire）できます。',
-        labels: ['仕様を変更', '関係を終了'],
+          'リリース前チェックリストなどの一時的なタスクが完了したら、元ファイルを汚さず .kankei/links.json 側でリンクを終了（retire）できます。',
+        labels: ['タスクを完了', '関係を終了'],
         steps: {
           base: {
             badge: 'ステップ 1 / 2',
             toggle: 'ステップ 1/2 を表示',
-            title: 'guide.md の仕様文を書き換え',
-            body: 'pricing.py は変えずに "The total includes shipping." を送料別へ書き換えます。',
-            action: 'guide.md を編集 →',
+            title: 'リリース前チェックを完了にする',
+            body: 'checklist.txt の確認項目を完了（[Done]）に書き換えます。',
+            action: 'タスクを完了にする →',
           },
-          retire_spec: {
+          retire_task: {
             badge: 'ステップ 2 / 2 · 関係終了',
             toggle: 'ステップ 2/2 を表示',
-            title: '古くなった pricing.py リンクを終了',
-            body: 'pricing.py は送料加算のままのため explains 関係が古くなりました。右パネルの終了ボタンを押します。',
+            title: '完了したタスクのリンクを終了',
+            body: 'この一時チェックは完了し、今後のドリフト監視は不要です。右パネルの終了ボタンを押します。',
             action: '終了ボタンを押す →',
           },
           retired: {
             badge: '完了',
             toggle: '完了サマリーを表示',
-            title: '不要な関係を終了しました',
-            body: 'guide.md も pricing.py も汚さずに .kankei/links.json 側で古いリンクを終了しました。',
+            title: '完了済みリンクを終了しました',
+            body: '元ファイルや仕様に矛盾を残さず、.kankei/links.json 側で一時リンクを終了しました（要確認 0 件）。',
             action: '最初からやり直す',
           },
         },
         reviewBar: {
-          retire_spec: {
+          retire_task: {
             kind: 'retire',
-            hint: 'pricing.py は送料加算のままです。元ファイルを触らず古くなった explains 関係を終了します。',
-            label: '✕ 古い関係を終了',
+            hint: 'リリース前確認が完了しました。今後のコード変更で不要な警告が出ないよう verifies リンクを終了します。',
+            label: '✕ 完了済みリンクを終了',
           },
         },
       },
@@ -311,13 +311,13 @@ const copy = {
           defId +
           ' は AST フィンガープリント照合により自動追従しました。全 8 件のリンクは有効なままで、CI の誤検知はゼロです。',
       ],
-      retire_spec: [
-        'ドリフトを検知 — 修正するか関係を終了するか選択',
-        'guide.md だけ変更され pricing.py と乖離しました。右パネルの「古い関係を終了」ボタンで explains リンクを終了します。',
+      retire_task: [
+        'チェック項目が完了 — 一時リンクを終了',
+        'checklist.txt のリリース前確認が完了しました。右パネルの「完了済みリンクを終了」ボタンで監視対象から外します。',
       ],
       retired: [
-        '元ファイルを一切変更せずに関係を終了',
-        '古い pricing.py へのリンクを .kankei/links.json 側で終了しました。checkout.png 側のリンクは独立して維持されます。',
+        '完了済みタスクのリンクを終了 — 全リンク整合性 OK',
+        'pricing.py・guide.md・checkout.png の整合性を保ったまま、一時チェック項目のリンクだけを .kankei/links.json 側で終了しました。',
       ],
     }),
     copied: 'クリップボードにコピーしました。',
@@ -340,8 +340,8 @@ const SCENARIOS = {
     focus: (_m, g) => g.definition,
   },
   retire: {
-    modes: ['base', 'retire_spec', 'retired'],
-    focus: (_m, g) => g.rule,
+    modes: ['base', 'retire_task', 'retired'],
+    focus: (_m, g) => g.checklist,
   },
 }
 
@@ -399,6 +399,7 @@ function showFile(file) {
     'pricing.py': g.definition,
     'guide.md': g.rule,
     'checkout.png': g.screenshot,
+    'checklist.txt': g.checklist,
     'server.py': anchors.find((a) => a.label === 'get_total')?.id,
     'client.ts': anchors.find((a) => a.kind === 'request')?.id,
   }[file]
@@ -458,7 +459,7 @@ function codePanel(g, a) {
   const changedLine = {
     code_changed: file === 'pricing.py' ? 2 : 0,
     spec_updated: file === 'guide.md' ? 5 : 0,
-    retire_spec: file === 'guide.md' ? 5 : 0,
+    retire_task: file === 'checklist.txt' ? 2 : 0,
     renamed: file === 'pricing.py' ? 1 : 0,
   }[mode]
   const lines = g.files[file].trimEnd().split('\n')
@@ -514,7 +515,7 @@ function stepConfig(g) {
   const next = idx >= 0 && idx < modes.length - 1 ? modes[idx + 1] : 'base'
   const text = scCopy.steps[mode]
   if (!text) return null
-  const isReview = ['code_changed', 'spec_updated', 'image_updated', 'retire_spec'].includes(mode)
+  const isReview = ['code_changed', 'spec_updated', 'image_updated', 'retire_task'].includes(mode)
   const findTarget = () => {
     if (idx === modes.length - 1) return { el: $('#reset'), side: 'bottom-end' }
     if (mode === 'code_changed') {
@@ -527,15 +528,15 @@ function stepConfig(g) {
       if (item) return { el: item, side: narrow ? 'bottom' : 'left' }
       return { el: $('#files [data-path="checkout.png"]'), side: narrow ? 'bottom' : 'right' }
     }
-    if (mode === 'image_updated' || mode === 'retire_spec') {
+    if (mode === 'image_updated' || mode === 'retire_task') {
       const btn = $('#reviewActionBtn')
       if (btn) return { el: btn, side: narrow ? 'bottom' : 'left' }
       return { el: $('#files [data-path="checkout.png"]'), side: narrow ? 'bottom' : 'right' }
     }
     if (scenario === 'retire') {
-      const tok = $(`#code .token[data-anchor-id="${g.rule}"]`)
+      const tok = $(`#code .token[data-anchor-id="${g.checklist}"]`)
       if (tok) return { el: tok, side: 'bottom' }
-      return { el: $('#files [data-path="guide.md"]'), side: narrow ? 'bottom' : 'right' }
+      return { el: $('#files [data-path="checklist.txt"]'), side: narrow ? 'bottom' : 'right' }
     }
     const tok = $(`#code .token[data-anchor-id="${g.definition}"]`)
     if (tok) return { el: tok, side: 'bottom' }
@@ -768,7 +769,7 @@ function render() {
   stage.replaceChildren(wrap)
   stage.classList.toggle(
     'review',
-    ['code_changed', 'spec_updated', 'image_updated', 'retire_spec'].includes(mode),
+    ['code_changed', 'spec_updated', 'image_updated', 'retire_task'].includes(mode),
   )
   updateTour(g)
 }
@@ -992,13 +993,21 @@ async function runStepTransition(next) {
       if (!(await clickCursor(cur, seq))) return
       if (!(await animateTextEdit(target, 'subtotal', 55, seq))) return
     }
-  } else if (next === 'spec_updated' || next === 'retire_spec') {
-    if (!(await ensureFile(cur, 'guide.md', seq, 650, next === 'spec_updated'))) return
+  } else if (next === 'spec_updated') {
+    if (!(await ensureFile(cur, 'guide.md', seq, 650, true))) return
     const tok = $(`#code .token[data-anchor-id="${db[mode].rule}"]`)
     if (tok) {
       if (!(await moveCursorTo(cur, tok, seq))) return
       if (!(await clickCursor(cur, seq))) return
       if (!(await animateTextEdit(tok, 'Shipping is billed separately.', 26, seq))) return
+    }
+  } else if (next === 'retire_task') {
+    if (!(await ensureFile(cur, 'checklist.txt', seq, 650))) return
+    const tok = $(`#code .token[data-anchor-id="${db[mode].checklist}"]`)
+    if (tok) {
+      if (!(await moveCursorTo(cur, tok, seq))) return
+      if (!(await clickCursor(cur, seq))) return
+      if (!(await animateTextEdit(tok, '[Done] Order total verified for release.', 24, seq))) return
     }
   } else if (next === 'image_updated') {
     if (!(await ensureFile(cur, 'checkout.png', seq, 650, true))) return
