@@ -395,7 +395,25 @@ async function main() {
                   )
                   .join(''),
             ),
-            ...r.links.map(({ link, token }) => renderLink(link, map) + '  token ' + token),
+            ...r.links.map(({ link, token, siblings }) =>
+              [
+                renderLink(link, map) + '  token ' + token,
+                ...siblings.map(
+                  (s) =>
+                    '  ↳ Also linked to ' +
+                    s.shared.path +
+                    ' (' +
+                    s.shared.label +
+                    '): ' +
+                    s.peer.path +
+                    ' (' +
+                    s.peer.label +
+                    ') [' +
+                    s.link.rel +
+                    ']',
+                ),
+              ].join('\n'),
+            ),
           ].join('\n') || 'No pending reviews.',
       )
     }

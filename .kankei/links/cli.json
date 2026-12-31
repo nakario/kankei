@@ -93,9 +93,9 @@
     },
     {
       "path": "plugin/skills/kankei-bootstrap/SKILL.md",
-      "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
+      "revision": "sha256:38027af8b473d0712d0504c63ec79bc7c28fdb4b2090be752a082282bc1658e9",
       "format": "markdown",
-      "size": 3988
+      "size": 4270
     },
     {
       "path": "plugin/skills/kankei/SKILL.md",
@@ -105,9 +105,9 @@
     },
     {
       "path": "skills/kankei-bootstrap/SKILL.md",
-      "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
+      "revision": "sha256:38027af8b473d0712d0504c63ec79bc7c28fdb4b2090be752a082282bc1658e9",
       "format": "markdown",
-      "size": 3988
+      "size": 4270
     },
     {
       "path": "skills/kankei/SKILL.md",
@@ -117,9 +117,9 @@
     },
     {
       "path": "src/cli.ts",
-      "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+      "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
       "format": "typescript",
-      "size": 16831
+      "size": 17348
     }
   ],
   "anchors": [
@@ -1314,7 +1314,7 @@
       "label": "kankei doctor --json",
       "binding": {
         "kind": "text",
-        "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
+        "revision": "sha256:38027af8b473d0712d0504c63ec79bc7c28fdb4b2090be752a082282bc1658e9",
         "start": 780,
         "end": 800,
         "exact": "kankei doctor --json",
@@ -1330,7 +1330,7 @@
       "label": "kankei init",
       "binding": {
         "kind": "text",
-        "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
+        "revision": "sha256:38027af8b473d0712d0504c63ec79bc7c28fdb4b2090be752a082282bc1658e9",
         "start": 871,
         "end": 882,
         "exact": "kankei init",
@@ -1346,9 +1346,9 @@
       "label": "kankei link",
       "binding": {
         "kind": "text",
-        "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
-        "start": 3378,
-        "end": 3389,
+        "revision": "sha256:38027af8b473d0712d0504c63ec79bc7c28fdb4b2090be752a082282bc1658e9",
+        "start": 3428,
+        "end": 3439,
         "exact": "kankei link",
         "prefix": "<domain>.json`.\n\n## 4. Apply Approved Links & Verify Zero Drift\n\n1. Call MCP `create_link` (or `",
         "suffix": " ... --owner agent --note \"...\"`) ONLY for user-approved links.\n2. Run MCP `check_drift` (`fast:"
@@ -1362,9 +1362,9 @@
       "label": "kankei check",
       "binding": {
         "kind": "text",
-        "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
-        "start": 3497,
-        "end": 3509,
+        "revision": "sha256:38027af8b473d0712d0504c63ec79bc7c28fdb4b2090be752a082282bc1658e9",
+        "start": 3547,
+        "end": 3559,
         "exact": "kankei check",
         "prefix": " agent --note \"...\"`) ONLY for user-approved links.\n2. Run MCP `check_drift` (`fast: true`) or `",
         "suffix": " --fast --strict` and verify 0 pending anchors and 0 pending relations.\n3. Remind the user to co"
@@ -1474,7 +1474,7 @@
       "label": "kankei doctor --json",
       "binding": {
         "kind": "text",
-        "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
+        "revision": "sha256:38027af8b473d0712d0504c63ec79bc7c28fdb4b2090be752a082282bc1658e9",
         "start": 780,
         "end": 800,
         "exact": "kankei doctor --json",
@@ -1490,7 +1490,7 @@
       "label": "kankei init",
       "binding": {
         "kind": "text",
-        "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
+        "revision": "sha256:38027af8b473d0712d0504c63ec79bc7c28fdb4b2090be752a082282bc1658e9",
         "start": 871,
         "end": 882,
         "exact": "kankei init",
@@ -1506,9 +1506,9 @@
       "label": "kankei link",
       "binding": {
         "kind": "text",
-        "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
-        "start": 3378,
-        "end": 3389,
+        "revision": "sha256:38027af8b473d0712d0504c63ec79bc7c28fdb4b2090be752a082282bc1658e9",
+        "start": 3428,
+        "end": 3439,
         "exact": "kankei link",
         "prefix": "<domain>.json`.\n\n## 4. Apply Approved Links & Verify Zero Drift\n\n1. Call MCP `create_link` (or `",
         "suffix": " ... --owner agent --note \"...\"`) ONLY for user-approved links.\n2. Run MCP `check_drift` (`fast:"
@@ -1522,9 +1522,9 @@
       "label": "kankei check",
       "binding": {
         "kind": "text",
-        "revision": "sha256:07b229b9284e409afae40e0ce305db38a6cef74330e62041555f7cfd61e3b4fc",
-        "start": 3497,
-        "end": 3509,
+        "revision": "sha256:38027af8b473d0712d0504c63ec79bc7c28fdb4b2090be752a082282bc1658e9",
+        "start": 3547,
+        "end": 3559,
         "exact": "kankei check",
         "prefix": " agent --note \"...\"`) ONLY for user-approved links.\n2. Run MCP `check_drift` (`fast: true`) or `",
         "suffix": " --fast --strict` and verify 0 pending anchors and 0 pending relations.\n3. Remind the user to co"
@@ -1634,7 +1634,7 @@
       "label": "if (cmd === 'hook')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 6449,
         "end": 6468,
         "exact": "if (cmd === 'hook')",
@@ -1650,7 +1650,7 @@
       "label": "if (cmd === 'install')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 6566,
         "end": 6588,
         "exact": "if (cmd === 'install')",
@@ -1666,7 +1666,7 @@
       "label": "if (cmd === 'uninstall')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 7126,
         "end": 7150,
         "exact": "if (cmd === 'uninstall')",
@@ -1682,7 +1682,7 @@
       "label": "if (cmd === 'doctor')",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 7398,
         "end": 7419,
         "exact": "if (cmd === 'doctor')",
@@ -1698,7 +1698,7 @@
       "label": "case 'init':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 8459,
         "end": 8471,
         "exact": "case 'init':",
@@ -1714,7 +1714,7 @@
       "label": "case 'discover':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 9611,
         "end": 9627,
         "exact": "case 'discover':",
@@ -1730,7 +1730,7 @@
       "label": "case 'mcp':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 11157,
         "end": 11168,
         "exact": "case 'mcp':",
@@ -1746,7 +1746,7 @@
       "label": "case 'lsp':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 11319,
         "end": 11330,
         "exact": "case 'lsp':",
@@ -1762,7 +1762,7 @@
       "label": "case 'capture':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 11376,
         "end": 11391,
         "exact": "case 'capture':",
@@ -1778,7 +1778,7 @@
       "label": "case 'serve':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 11755,
         "end": 11768,
         "exact": "case 'serve':",
@@ -1794,7 +1794,7 @@
       "label": "case 'index':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 11811,
         "end": 11824,
         "exact": "case 'index':",
@@ -1810,7 +1810,7 @@
       "label": "case 'check':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 11893,
         "end": 11906,
         "exact": "case 'check':",
@@ -1826,7 +1826,7 @@
       "label": "case 'links':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 12853,
         "end": 12866,
         "exact": "case 'links':",
@@ -1842,7 +1842,7 @@
       "label": "case 'link':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 13506,
         "end": 13518,
         "exact": "case 'link':",
@@ -1858,7 +1858,7 @@
       "label": "case 'review':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
         "start": 14251,
         "end": 14265,
         "exact": "case 'review':",
@@ -1874,11 +1874,11 @@
       "label": "case 'accept':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
-        "start": 15320,
-        "end": 15334,
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
+        "start": 15837,
+        "end": 15851,
         "exact": "case 'accept':",
-        "prefix": " map) + '  token ' + token),\n          ].join('\\n') || 'No pending reviews.',\n      )\n    }\n    ",
+        "prefix": "].join('\\n'),\n            ),\n          ].join('\\n') || 'No pending reviews.',\n      )\n    }\n    ",
         "suffix": "\n    case 'rebind': {\n      arity(3)\n      if (ws.hasIndex()) await ensureSyncedIndex(ws)\n      "
       },
       "status": "resolved"
@@ -1890,9 +1890,9 @@
       "label": "case 'confirm':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
-        "start": 15762,
-        "end": 15777,
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
+        "start": 16279,
+        "end": 16294,
         "exact": "case 'confirm':",
         "prefix": "t, second, to)\n      })\n      writeLinkbase(ws, ws.load())\n      return show(updated)\n    }\n    ",
         "suffix": "\n    case 'retire': {\n      arity(2)\n      if (ws.hasIndex()) await ensureSyncedIndex(ws)\n      "
@@ -1906,9 +1906,9 @@
       "label": "case 'suggest':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
-        "start": 16071,
-        "end": 16086,
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
+        "start": 16588,
+        "end": 16603,
         "exact": "case 'suggest':",
         "prefix": "wedBy: v.by }),\n      )\n      writeLinkbase(ws, ws.load())\n      return show(updated)\n    }\n    ",
         "suffix": "\n      arity(1)\n      return show(await suggest(ws, first, v.model ?? ''))\n    case 'export': {\n"
@@ -1922,9 +1922,9 @@
       "label": "case 'export':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
-        "start": 16165,
-        "end": 16179,
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
+        "start": 16682,
+        "end": 16696,
         "exact": "case 'export':",
         "prefix": "  case 'suggest':\n      arity(1)\n      return show(await suggest(ws, first, v.model ?? ''))\n    ",
         "suffix": " {\n      arity(0)\n      const g = ws.hasIndex() ? await ensureSyncedIndex(ws) : ws.load()\n      "
@@ -1938,9 +1938,9 @@
       "label": "case 'import':",
       "binding": {
         "kind": "text",
-        "revision": "sha256:625e8571b2a856449d975bee49d9260256294edb75be0857fbd7762f17fec214",
-        "start": 16322,
-        "end": 16336,
+        "revision": "sha256:642602a19f2d0a77d15fedd04a4817baa66ad1c1c17d1796d9e9aa16842ca4f9",
+        "start": 16839,
+        "end": 16853,
         "exact": "case 'import':",
         "prefix": " ? await ensureSyncedIndex(ws) : ws.load()\n      return show(v.all ? g : portable(g))\n    }\n    ",
         "suffix": " {\n      arity(1)\n      await ensureSyncedIndex(ws)\n      const result = await ws.update((g) => "

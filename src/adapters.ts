@@ -144,8 +144,23 @@ export async function discover(
     }
     all.set(p, f)
     const maxAnchors = config.limits?.maxAnchors ?? 80000
-    if ((count += f.items.length) > maxAnchors)
-      fail('tooLarge', `More than ${maxAnchors} anchors. Use .kankeiignore or kankei.config.json limits`)
+    if ((count += f.items.length) > maxAnchors) {
+      const byDir = new Map<string, number>()
+      for (const [fp, facts] of all) {
+        const topDir = fp.includes('/') ? fp.split('/')[0] + '/' : '(root)'
+        byDir.set(topDir, (byDir.get(topDir) ?? 0) + facts.items.length)
+      }
+      const topDirs = [...byDir.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4)
+        .map(([d, n]) => `${d} (${n})`)
+        .join(', ')
+      const hint = topDirs ? ` Top dirs: ${topDirs}.` : ''
+      fail(
+        'tooLarge',
+        `More than ${maxAnchors} anchors.${hint} Use .kankeiignore or kankei.config.json limits`,
+      )
+    }
     for (const { a, scope } of f.definitions) {
       add(defs, key(p, scope, a.label), a)
       add(names, a.label, a)
@@ -256,7 +271,22 @@ export async function discover(
         f.warn('Invalid URL ' + url)
         continue
       }
-      const destination = name ? path.join(path.dirname(p), name) : p
+      const rawDest = name ? path.join(path.dirname(p), name) : p
+      let destination = rawDest
+      if (name && !all.has(destination)) {
+        // Resolve extensionless VitePress / Docusaurus / MkDocs doc links (e.g. `./features`, `./guide/`).
+        const trimmed = destination.replace(/\/+$/, '')
+        const candidates = [
+          trimmed + '.md',
+          trimmed + '.mdx',
+          trimmed + '.markdown',
+          path.join(trimmed, 'index.md'),
+          path.join(trimmed, 'index.mdx'),
+          path.join(trimmed, 'README.md'),
+        ]
+        const resolved = candidates.find((c) => all.has(c))
+        if (resolved) destination = resolved
+      }
       if (!fragment && !all.has(destination)) {
         const asset = includeAsset(destination)
         if (asset) all.set(destination, new Facts(asset))

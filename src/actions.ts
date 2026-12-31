@@ -118,8 +118,23 @@ export function createLink(
   return link
 }
 
+export type ReviewSibling = {
+  link: Link
+  shared: Anchor
+  peer: Anchor
+}
+
 export function review(g: Graph) {
   const byId = new Map(g.anchors.map((a) => [a.id, a]))
+  const activeDurableByAnchor = new Map<string, Link[]>()
+  for (const l of g.links) {
+    if (!durable(l) || l.status !== 'active') continue
+    for (const id of [l.source, l.target]) {
+      const list = activeDurableByAnchor.get(id)
+      if (list) list.push(l)
+      else activeDurableByAnchor.set(id, [l])
+    }
+  }
   return {
     anchors: pendingAnchors(g).map((a) => ({ anchor: a, token: reviewKey(a) })),
     links: g.links
@@ -127,7 +142,20 @@ export function review(g: Graph) {
       .map((link) => {
         const source = byId.get(link.source)!,
           target = byId.get(link.target)!
-        return { link, source, target, token: reviewKey([link, source, target]) }
+        const siblings: ReviewSibling[] = []
+        const seen = new Set<string>([link.id])
+        for (const shared of [target, source]) {
+          for (const sib of activeDurableByAnchor.get(shared.id) ?? []) {
+            if (seen.has(sib.id)) continue
+            seen.add(sib.id)
+            const peerId = sib.source === shared.id ? sib.target : sib.source
+            const peer = byId.get(peerId)
+            if (peer) siblings.push({ link: sib, shared, peer })
+            if (siblings.length >= 8) break
+          }
+          if (siblings.length >= 8) break
+        }
+        return { link, source, target, token: reviewKey([link, source, target]), siblings }
       }),
   }
 }

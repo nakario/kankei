@@ -150,11 +150,21 @@ export function formatDriftReason(g: Graph): string {
   if (q.anchors.length > maxItems) {
     lines.push(`- ...and ${q.anchors.length - maxItems} more pending anchors`)
   }
-  for (const { link, source, target } of q.links.slice(0, maxItems)) {
+  const seenSibs = new Set<string>()
+  let sibCount = 0
+  for (const { link, source, target, siblings } of q.links.slice(0, maxItems)) {
     const note = link.note ? ` [note: ${link.note}]` : ''
     lines.push(
       `- Affected relation: \`${source.path}\` (${source.label}) --${link.rel}--> \`${target.path}\` (${target.label})${note}`,
     )
+    for (const s of siblings) {
+      if (seenSibs.has(s.link.id) || sibCount >= 6) continue
+      seenSibs.add(s.link.id)
+      sibCount++
+      lines.push(
+        `  - Also linked to \`${s.shared.path}\` (${s.shared.label}): \`${s.peer.path}\` (${s.peer.label}) [${s.link.rel}] — check if it also needs an update`,
+      )
+    }
   }
   if (q.links.length > maxItems) {
     lines.push(`- ...and ${q.links.length - maxItems} more affected relations`)

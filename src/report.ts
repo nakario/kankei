@@ -69,6 +69,31 @@ export function renderMarkdownReport(g: Graph): string {
       lines.push(`| ${src} | \`${escapeMd(link.rel)}\` | ${dst} | \`${escapeMd(link.owner)}\` | ${note} |`)
     }
     lines.push('')
+
+    const seenSibs = new Set<string>()
+    const sibRows: string[] = []
+    for (const item of q.links) {
+      for (const s of item.siblings) {
+        if (seenSibs.has(s.link.id)) continue
+        seenSibs.add(s.link.id)
+        const sharedCol = `\`${escapeMd(s.shared.path)}\`: ${escapeMd(s.shared.label)}`
+        const peerCol = `\`${escapeMd(s.peer.path)}\`: ${escapeMd(s.peer.label)}`
+        const noteCol = s.link.note ? escapeMd(s.link.note) : '—'
+        sibRows.push(`| ${sharedCol} | ${peerCol} | \`${escapeMd(s.link.rel)}\` | ${noteCol} |`)
+      }
+    }
+    if (sibRows.length) {
+      lines.push(
+        '### Potentially Related (Co-Linked Endpoints)',
+        '',
+        'These active links share an endpoint with a pending relation above—check whether they also need updates (e.g. translations, sibling docs, or tests):',
+        '',
+        '| Shared Anchor | Co-Linked Peer | Relation | Note |',
+        '| --- | --- | --- | --- |',
+        ...sibRows,
+        '',
+      )
+    }
   }
 
   if (g.diagnostics.length) {
