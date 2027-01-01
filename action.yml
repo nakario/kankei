@@ -29,6 +29,26 @@ inputs:
     description: Optional Kankei release tag (e.g. v0.5.0) when running from a tagged release without bundled dist/
     required: false
     default: ''
+  coverage:
+    description: Compute segment-level document link coverage and append it to the job summary and PR comment
+    required: false
+    default: 'false'
+  min-coverage:
+    description: Optional minimum coverage percentage (0-100); fail with exit code 2 if below threshold (implies coverage=true)
+    required: false
+    default: ''
+  coverage-granularity:
+    description: Coverage granularity ('segment' or 'block')
+    required: false
+    default: 'segment'
+  coverage-badge:
+    description: Optional output file path for a generated SVG coverage badge (implies coverage=true)
+    required: false
+    default: ''
+  coverage-badge-json:
+    description: Optional output file path for a Shields.io endpoint JSON badge (implies coverage=true)
+    required: false
+    default: ''
 
 outputs:
   drifted:
@@ -43,6 +63,15 @@ outputs:
   diagnostics:
     description: Number of workspace diagnostics
     value: ${{ steps.check.outputs.diagnostics }}
+  coverage-percent:
+    description: Document link coverage percentage (when coverage is enabled)
+    value: ${{ steps.check.outputs.coverage-percent }}
+  uncovered-segments:
+    description: Number of uncovered document segments (when coverage is enabled)
+    value: ${{ steps.check.outputs.uncovered-segments }}
+  needs-human-segments:
+    description: Number of document segments awaiting a human hint (when coverage is enabled)
+    value: ${{ steps.check.outputs.needs-human-segments }}
 
 runs:
   using: composite
@@ -55,5 +84,10 @@ runs:
         INPUT_COMMENT: ${{ inputs.comment }}
         INPUT_FAST: ${{ inputs.fast }}
         INPUT_VERSION: ${{ inputs.version }}
+        INPUT_COVERAGE: ${{ inputs.coverage }}
+        INPUT_MIN_COVERAGE: ${{ inputs.min-coverage }}
+        INPUT_COVERAGE_GRANULARITY: ${{ inputs.coverage-granularity }}
+        INPUT_COVERAGE_BADGE: ${{ inputs.coverage-badge }}
+        INPUT_COVERAGE_BADGE_JSON: ${{ inputs.coverage-badge-json }}
         GITHUB_TOKEN: ${{ inputs.github-token }}
       run: node "${{ github.action_path }}/scripts/action.mjs"

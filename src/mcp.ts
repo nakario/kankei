@@ -7,6 +7,7 @@ import {
   accept,
   createLink,
   decide,
+  endpoint,
   locate,
   related,
   remove,
@@ -20,6 +21,15 @@ import { discoverLinkCandidates } from './discover'
 import { isStructuredFile, parseStructuredSections } from './structured'
 import { SddPreset, isSddPreset } from './sdd'
 import { formatWebSectionLocators, isWebPageFile } from './webpage'
+import {
+  CoverageGranularity,
+  CoverageUnitStatus,
+  MarkCoverageItem,
+  clearCoverageAnnotations,
+  computeCoverage,
+  formatCoverageMarkdown,
+  upsertCoverageAnnotations,
+} from './coverage'
 
 const DEFAULT_PROTOCOL_VERSION = '2025-03-26'
 
@@ -272,6 +282,190 @@ export const MCP_TOOLS = [
       additionalProperties: false,
     },
   },
+  {
+    name: 'inspect_coverage',
+    description:
+      'Measure segment-level (dense mode: sentences, list items, table rows, and UI text segments) or block-level link coverage across documentation files (Markdown, RST, AsciiDoc, text, HTML, JSX, TSX) and list uncovered segments, needs-human items, and stale annotations.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        path: {
+          type: 'string',
+          description: 'Optional workspace-relative file path or directory prefix to scope coverage.',
+        },
+        granularity: {
+          type: 'string',
+          enum: ['segment', 'block'],
+          description: 'Coverage granularity (default segment; in segment mode, multi-segment block links do not mark individual segments covered).',
+        },
+        status: {
+          type: 'string',
+          enum: ['all', 'uncovered', 'needs-human', 'exempt', 'covered'],
+          description: 'Filter returned segments by status (default uncovered when includeSegments is true, or all).',
+        },
+        includeSegments: {
+          type: 'boolean',
+          description: 'Whether to include per-segment details with ready-to-use locators (default true).',
+        },
+        limit: {
+          type: 'integer',
+          minimum: 1,
+          maximum: 200,
+          description: 'Maximum segment items to return across files (default 50).',
+        },
+        offset: {
+          type: 'integer',
+          minimum: 0,
+          description: 'Number of matching segment items to skip for pagination (default 0).',
+        },
+        format: {
+          type: 'string',
+          enum: ['json', 'markdown'],
+          description: 'Optional report format (default json).',
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'mark_coverage',
+    description:
+      'Persistently mark one or more document segments in .kankei/coverage.json as exempt (non-claim/glue text) or needs-human (cannot be resolved by AI; ask human for a hint). Automatically becomes stale if the segment text is later edited.',
+    inputSchema: {
+      type: 'object',
+      required: ['items'],
+      properties: {
+        items: {
+          type: 'array',
+          minItems: 1,
+          maxItems: 100,
+          items: {
+            type: 'object',
+            required: ['locator', 'status', 'reason'],
+            properties: {
+              locator: {
+                type: 'string',
+                description: 'Text span locator for the segment (e.g. locator from inspect_coverage, path::quote, or path::bytes=start,end).',
+              },
+              status: {
+                type: 'string',
+                enum: ['exempt', 'needs-human'],
+              },
+              reason: {
+                type: 'string',
+                description: 'Why the segment is exempt, or what hint/clarification is needed from a human.',
+              },
+              hint: {
+                type: 'string',
+                description: 'Optional human-provided hint or context.',
+              },
+              owner: {
+                type: 'string',
+                enum: ['agent', 'human'],
+                description: 'Annotation owner (default agent).',
+              },
+            },
+            additionalProperties: false,
+          },
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'clear_coverage',
+    description:
+      'Remove specific coverage annotations by ID and/or prune stale annotations whose segment text changed or disappeared.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        ids: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Annotation IDs (c_...) to remove from .kankei/coverage.json.',
+        },
+        pruneStale: {
+          type: 'boolean',
+          description: 'When true, automatically remove all stale annotations whose segments changed or were deleted.',
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'batch_create_links',
+    description:
+      'Create multiple durable links in one call (ideal for dense segment-level linking) and persist to .kankei/links.json. Returns created links and any per-item errors.',
+    inputSchema: {
+      type: 'object',
+      required: ['links'],
+      properties: {
+        links: {
+          type: 'array',
+          minItems: 1,
+          maxItems: 100,
+          items: {
+            type: 'object',
+            required: ['from', 'rel', 'to'],
+            properties: {
+              from: { type: 'string' },
+              rel: { type: 'string' },
+              to: { type: 'string' },
+              owner: { type: 'string', enum: ['agent', 'human'] },
+              note: { type: 'string' },
+              evidence: { type: 'string' },
+              reviewedBy: { type: 'string' },
+              shard: { type: 'string' },
+            },
+            additionalProperties: false,
+          },
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'batch_resolve_reviews',
+    description:
+      'Resolve multiple pending anchors and/or pending relations in one call (ideal for maintaining dense links after edits). Anchors are resolved first and link review tokens are refreshed automatically when omitted.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        anchors: {
+          type: 'array',
+          maxItems: 100,
+          items: {
+            type: 'object',
+            required: ['id'],
+            properties: {
+              id: { type: 'string' },
+              token: { type: 'string', description: 'Optional review token from list_reviews (auto-refreshed if omitted).' },
+              candidateIndex: { type: 'integer', minimum: 0 },
+              locator: { type: 'string' },
+            },
+            additionalProperties: false,
+          },
+        },
+        links: {
+          type: 'array',
+          maxItems: 100,
+          items: {
+            type: 'object',
+            required: ['id', 'decision'],
+            properties: {
+              id: { type: 'string' },
+              token: { type: 'string', description: 'Optional review token from list_reviews (auto-refreshed after anchor resolution if omitted).' },
+              decision: { type: 'string', enum: ['confirm', 'retire'] },
+              note: { type: 'string' },
+              reviewedBy: { type: 'string' },
+            },
+            additionalProperties: false,
+          },
+        },
+      },
+      additionalProperties: false,
+    },
+  },
 ] as const
 
 function requireStr(v: unknown, name: string) {
@@ -498,6 +692,224 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
         useGit: args.useGit !== undefined ? !!args.useGit : true,
         includeExisting: !!args.includeExisting,
       })
+    }
+    case 'inspect_coverage': {
+      if (!isInitializedWorkspace(ws)) {
+        return { initialized: false, message: NOT_INITIALIZED_MESSAGE }
+      }
+      const granularity = (args.granularity ?? 'segment') as CoverageGranularity
+      if (granularity !== 'segment' && granularity !== 'block')
+        fail('badParams', 'granularity must be segment or block')
+      const status = (args.status ?? 'uncovered') as CoverageUnitStatus | 'all'
+      if (!['all', 'covered', 'uncovered', 'needs-human', 'exempt'].includes(status))
+        fail('badParams', 'status must be all, covered, uncovered, needs-human, or exempt')
+      const includeSegments = args.includeSegments !== undefined ? !!args.includeSegments : true
+      const limit =
+        args.limit !== undefined
+          ? Number.isInteger(args.limit) && args.limit >= 1 && args.limit <= 200
+            ? args.limit
+            : fail('badParams', 'limit must be an integer between 1 and 200')
+          : 50
+      const offset =
+        args.offset !== undefined
+          ? Number.isInteger(args.offset) && args.offset >= 0
+            ? args.offset
+            : fail('badParams', 'offset must be a non-negative integer')
+          : 0
+      const g = await ensureIndexed(ws)
+      const report = computeCoverage(ws, g, {
+        path: typeof args.path === 'string' ? args.path : undefined,
+        granularity,
+        status,
+        includeSegments,
+        limit,
+        offset,
+      })
+      if (args.format === 'markdown') {
+        return { summary: report.summary, markdown: formatCoverageMarkdown(report) }
+      }
+      return report
+    }
+    case 'mark_coverage': {
+      requireInitialized(ws)
+      if (!Array.isArray(args.items) || args.items.length === 0 || args.items.length > 100)
+        fail('badParams', 'items must be a non-empty array of up to 100 entries')
+      const g = await ensureIndexed(ws)
+      const resolvedItems: MarkCoverageItem[] = []
+      const errors: { index: number; locator?: string; code: string; message: string }[] = []
+      for (let i = 0; i < args.items.length; i++) {
+        const item = args.items[i]
+        try {
+          if (!item || typeof item !== 'object') fail('badParams', 'Expected object item')
+          const locator = requireStr(item.locator, 'locator')
+          const st = item.status
+          if (st !== 'exempt' && st !== 'needs-human') fail('badParams', 'status must be exempt or needs-human')
+          const reason = requireStr(item.reason, 'reason')
+          const ep = endpoint(ws, g, locate(ws, g, locator))
+          if (ep.binding.kind !== 'text') fail('badSelector', 'Coverage annotations require a text span locator')
+          resolvedItems.push({
+            path: ep.path,
+            binding: ep.binding,
+            status: st,
+            reason,
+            hint: typeof item.hint === 'string' ? item.hint : undefined,
+            owner: item.owner === 'human' ? 'human' : 'agent',
+          })
+        } catch (err: any) {
+          errors.push({
+            index: i,
+            locator: typeof item?.locator === 'string' ? item.locator : undefined,
+            code: err.code ?? 'error',
+            message: err.message ?? String(err),
+          })
+        }
+      }
+      const saved = resolvedItems.length ? upsertCoverageAnnotations(ws, resolvedItems) : { saved: [], total: 0 }
+      return { saved: saved.saved, total: saved.total, errors }
+    }
+    case 'clear_coverage': {
+      requireInitialized(ws)
+      const ids = Array.isArray(args.ids) ? args.ids.filter((x: unknown): x is string => typeof x === 'string') : []
+      const pruneStale = !!args.pruneStale
+      if (!ids.length && !pruneStale) fail('badParams', 'Provide ids and/or pruneStale: true')
+      const g = await ensureIndexed(ws)
+      return clearCoverageAnnotations(ws, g, { ids, pruneStale })
+    }
+    case 'batch_create_links': {
+      requireInitialized(ws)
+      if (!Array.isArray(args.links) || args.links.length === 0 || args.links.length > 100)
+        fail('badParams', 'links must be a non-empty array of up to 100 entries')
+      await ensureIndexed(ws)
+      const created: Link[] = []
+      const errors: { index: number; from?: string; to?: string; code: string; message: string }[] = []
+      const shardGroups = new Map<string, string[]>()
+      const defaultLinkIds: string[] = []
+
+      await ws.update((g) => {
+        for (let i = 0; i < args.links.length; i++) {
+          const item = args.links[i]
+          try {
+            if (!item || typeof item !== 'object') fail('badParams', 'Expected link object')
+            const fromStr = requireStr(item.from, 'from')
+            const relStr = requireStr(item.rel, 'rel')
+            const toStr = requireStr(item.to, 'to')
+            const owner: DurableOwner = item.owner === 'human' ? 'human' : 'agent'
+            const from = locate(ws, g, fromStr)
+            const to = locate(ws, g, toStr)
+            const l = createLink(ws, g, from, to, relStr, owner, {
+              note: item.note,
+              evidence: item.evidence,
+              reviewedBy: item.reviewedBy ?? owner,
+            })
+            created.push(l)
+            if (typeof item.shard === 'string' && item.shard) {
+              const arr = shardGroups.get(item.shard)
+              if (arr) arr.push(l.id)
+              else shardGroups.set(item.shard, [l.id])
+            } else {
+              defaultLinkIds.push(l.id)
+            }
+          } catch (err: any) {
+            errors.push({
+              index: i,
+              from: typeof item?.from === 'string' ? item.from : undefined,
+              to: typeof item?.to === 'string' ? item.to : undefined,
+              code: err.code ?? 'error',
+              message: err.message ?? String(err),
+            })
+          }
+        }
+      })
+
+      if (created.length) {
+        const latest = ws.load()
+        for (const [shard, linkIds] of shardGroups) {
+          writeLinkbase(ws, latest, { shard, linkIds })
+        }
+        if (defaultLinkIds.length) {
+          writeLinkbase(ws, latest, { linkIds: defaultLinkIds })
+        }
+      }
+      return { created, errors }
+    }
+    case 'batch_resolve_reviews': {
+      requireInitialized(ws)
+      const anchorItems = Array.isArray(args.anchors) ? args.anchors : []
+      const linkItems = Array.isArray(args.links) ? args.links : []
+      if (!anchorItems.length && !linkItems.length)
+        fail('badParams', 'Provide at least one anchor or link item to resolve')
+
+      const resolvedAnchors: any[] = []
+      const resolvedLinks: any[] = []
+      const errors: { kind: 'anchor' | 'link'; index: number; id?: string; code: string; message: string }[] = []
+
+      await ws.update((g) => {
+        // 1. Resolve anchors first
+        for (let i = 0; i < anchorItems.length; i++) {
+          const item = anchorItems[i]
+          try {
+            if (!item || typeof item !== 'object') fail('badParams', 'Expected anchor object')
+            const id = requireStr(item.id, 'id')
+            const hasIdx = item.candidateIndex !== undefined
+            const hasLoc = item.locator !== undefined
+            if (hasIdx === hasLoc) fail('badParams', 'Provide exactly one of candidateIndex or locator')
+            let token = typeof item.token === 'string' && item.token ? item.token : undefined
+            if (!token) {
+              const found = review(g).anchors.find((x) => x.anchor.id === id)
+              if (!found) fail('notPending', 'Anchor is not awaiting review: ' + id)
+              token = found.token
+            }
+            const choice = hasIdx ? Number(item.candidateIndex) : locate(ws, g, requireStr(item.locator, 'locator'))
+            if (typeof choice === 'string') fail('badParams', 'Provide a file locator, not an anchor ID')
+            resolvedAnchors.push(accept(ws, g, id, token, choice))
+          } catch (err: any) {
+            errors.push({
+              kind: 'anchor',
+              index: i,
+              id: typeof item?.id === 'string' ? item.id : undefined,
+              code: err.code ?? 'error',
+              message: err.message ?? String(err),
+            })
+          }
+        }
+
+        // 2. Resolve links (refreshing tokens after anchor resolution when omitted)
+        for (let i = 0; i < linkItems.length; i++) {
+          const item = linkItems[i]
+          try {
+            if (!item || typeof item !== 'object') fail('badParams', 'Expected link object')
+            const id = requireStr(item.id, 'id')
+            const decision = item.decision
+            if (decision !== 'confirm' && decision !== 'retire')
+              fail('badParams', 'decision must be confirm or retire')
+            let token = typeof item.token === 'string' && item.token ? item.token : undefined
+            if (!token) {
+              const found = review(g).links.find((x) => x.link.id === id)
+              if (!found) fail('notPending', 'Link is not awaiting review: ' + id)
+              token = found.token
+            }
+            resolvedLinks.push(
+              decide(ws, g, id, token, decision, {
+                note: item.note,
+                reviewedBy: item.reviewedBy ?? 'agent',
+              }),
+            )
+          } catch (err: any) {
+            errors.push({
+              kind: 'link',
+              index: i,
+              id: typeof item?.id === 'string' ? item.id : undefined,
+              code: err.code ?? 'error',
+              message: err.message ?? String(err),
+            })
+          }
+        }
+      })
+
+      if (resolvedAnchors.length || resolvedLinks.length) {
+        writeLinkbase(ws, ws.load())
+      }
+      return { anchors: resolvedAnchors, links: resolvedLinks, errors }
     }
     default:
       fail('methodNotFound', 'Unknown MCP tool: ' + name)

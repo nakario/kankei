@@ -159,20 +159,53 @@ async function main() {
   const failOnDrift = (process.env.INPUT_FAIL_ON_DRIFT || 'false').toLowerCase() === 'true'
   const shouldComment = (process.env.INPUT_COMMENT || 'true').toLowerCase() === 'true'
   const fast = (process.env.INPUT_FAST || 'true').toLowerCase() !== 'false'
+  const minCoverage = (process.env.INPUT_MIN_COVERAGE || '').trim()
+  const coverageBadge = (process.env.INPUT_COVERAGE_BADGE || '').trim()
+  const coverageBadgeJson = (process.env.INPUT_COVERAGE_BADGE_JSON || '').trim()
+  const coverageGranularity = (process.env.INPUT_COVERAGE_GRANULARITY || 'segment').trim() || 'segment'
+  const runCoverage =
+    (process.env.INPUT_COVERAGE || 'false').toLowerCase() === 'true' ||
+    Boolean(minCoverage || coverageBadge || coverageBadgeJson)
+
   const invocation = await resolveCliInvocation()
   const baseArgs = ['check', '--root', root, ...(fast ? ['--fast'] : [])]
 
   const jsonRes = runCli(invocation, [...baseArgs, '--format', 'json'])
   const summary = JSON.parse(jsonRes.stdout)
   const mdRes = runCli(invocation, [...baseArgs, '--format', 'markdown'])
-  const markdown = mdRes.stdout
+  let markdown = mdRes.stdout
 
-  appendOutput(process.env.GITHUB_OUTPUT, [
+  const outputs = [
     `drifted=${summary.drifted ? 'true' : 'false'}`,
     `pending-anchors=${summary.pendingAnchors ?? 0}`,
     `pending-links=${summary.pendingLinks ?? 0}`,
     `diagnostics=${summary.diagnostics ?? 0}`,
-  ])
+  ]
+
+  let coverageFailed = false
+  if (runCoverage) {
+    const covBase = ['coverage', '--root', root, '--granularity', coverageGranularity]
+    const covJsonArgs = [
+      ...covBase,
+      '--format',
+      'json',
+      ...(coverageBadge ? ['--badge', coverageBadge] : []),
+      ...(coverageBadgeJson ? ['--badge-json', coverageBadgeJson] : []),
+      ...(minCoverage ? ['--min-coverage', minCoverage] : []),
+    ]
+    const covJsonRes = runCli(invocation, covJsonArgs)
+    if (covJsonRes.status === 2) coverageFailed = true
+    const covReport = JSON.parse(covJsonRes.stdout)
+    const covMdRes = runCli(invocation, [...covBase, '--format', 'markdown'])
+    markdown = `${markdown.trimEnd()}\n\n---\n\n${covMdRes.stdout}`
+    outputs.push(
+      `coverage-percent=${covReport.summary?.coveragePercent ?? 0}`,
+      `uncovered-segments=${covReport.summary?.uncovered ?? 0}`,
+      `needs-human-segments=${covReport.summary?.needsHuman ?? 0}`,
+    )
+  }
+
+  appendOutput(process.env.GITHUB_OUTPUT, outputs)
 
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, markdown + '\n', 'utf8')
@@ -195,7 +228,7 @@ async function main() {
           prNumber,
           token,
           body: markdown,
-          drifted: !!summary.drifted,
+          drifted: Boolean(summary.drifted || coverageFailed),
         })
         console.error(`Kankei PR comment ${res.action}.`)
       } catch (err) {
@@ -204,7 +237,7 @@ async function main() {
     }
   }
 
-  if (failOnDrift && summary.drifted) {
+  if ((failOnDrift && summary.drifted) || coverageFailed) {
     process.exitCode = 2
   }
 }
