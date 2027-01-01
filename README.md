@@ -196,12 +196,40 @@ If you prefer configuring MCP manually, `kankei mcp` runs a standard stdio MCP s
 | `accept_anchor` | Accept a relocation candidate or rebind to a new span |
 | `decide_link` | `confirm` or `retire` a relation (preserves existing contract `note` unless updated) |
 | `sync_links` | Flush cleanly relocated durable links to `.kankei/links.json` |
+| `inspect_coverage` | Measure segment-level (or block-level) doc coverage across Markdown/RST/AsciiDoc/text/HTML/JSX/TSX |
+| `mark_coverage` | Persistently mark segments as `exempt` (non-claim) or `needs-human` (ask human for a hint) in `.kankei/coverage.json` |
+| `clear_coverage` | Remove coverage annotations by ID or prune stale ones after edits |
+| `batch_create_links` | Create multiple durable links in one call (ideal for dense segment-level linking) |
+| `batch_resolve_reviews` | Resolve multiple drifted anchors and pending relations in one call (auto-refreshes tokens) |
+
+---
+
+## Dense Mode (Segment-Level Document Coverage)
+
+When you have an AI coding agent available to maintain links, you can go beyond coarse block/heading links and run **dense mode**: Kankei splits documentation and UI copy (Markdown, RST, AsciiDoc, plain text, HTML, JSX, TSX) into **segments** (sentences, list items, table rows, and visible UI text) and tracks whether each linkable segment is covered.
+
+```sh
+# Initialize with dense mode enabled (.kankei/coverage.json)
+npx kankei init --dense
+
+# Inspect segment-level coverage (multi-segment block/heading links do not mask uncovered segments)
+npx kankei coverage
+npx kankei coverage --format markdown --badge badges/doc-coverage.svg --badge-json badges/doc-coverage.json
+npx kankei coverage --min-coverage 90   # Exit with code 2 if below threshold
+
+# Persistently mark non-claim glue text or escalate unresolvable segments for a human hint
+npx kankei exempt "docs/guide.md::Welcome to the guide." --reason "Introductory greeting"
+npx kankei escalate "docs/guide.md::Retries use exponential backoff." --reason "No retry logic found in src/client.ts"
+npx kankei coverage-clear --prune       # Clean up stale annotations after text edits
+```
+
+With the bundled `kankei-dense` skill, your AI agent iterates through `inspect_coverage`, links every factual segment in batches via `batch_create_links`, marks glue text as `exempt`, and escalates anything it cannot resolve as `needs-human` so you only provide hints for the hard cases. Whenever an `exempt` or `needs-human` segment is later edited, Kankei automatically detects the text change and returns it to `uncovered`. When code or docs change later, the agent resolves drift in bulk via `batch_resolve_reviews`.
 
 ---
 
 ## GitHub Action
 
-Add `.github/workflows/kankei.yml` to check links on every pull request. Kankei reconciles `.kankei/links.json` against the PR files, posts (or updates) a single PR comment listing affected specs, tests, and docs, and optionally blocks merges when unreviewed drift remains:
+Add `.github/workflows/kankei.yml` to check links on every pull request. Kankei reconciles `.kankei/links.json` against the PR files, posts (or updates) a single PR comment listing affected specs, tests, and docs, and optionally blocks merges when unreviewed drift remains or segment coverage drops below a threshold:
 
 ```yaml
 name: Kankei Drift Check
@@ -221,9 +249,15 @@ jobs:
         with:
           fail-on-drift: 'false' # Start in warn mode; set to 'true' to gate merges
           comment: 'true'
+          # Optional dense-mode coverage reporting, badge output, and threshold gate:
+          # coverage: 'true'
+          # min-coverage: '80'
+          # coverage-granularity: 'segment' # or 'block'
+          # coverage-badge: 'badges/doc-coverage.svg'
+          # coverage-badge-json: 'badges/doc-coverage.json'
 ```
 
-Clean PRs receive no comment spam. If a previous drift comment exists and the drift is fixed, the same comment is updated to **All Links Verified**.
+Clean PRs receive no comment spam. If a previous drift comment exists and the drift is fixed, the same comment is updated to **All Links Verified**. When `coverage: 'true'` (or `min-coverage` / badge inputs) is set, Kankei also appends the coverage table and exports `coverage-percent`, `uncovered-segments`, and `needs-human-segments` step outputs.
 
 ---
 
@@ -240,11 +274,12 @@ Clean PRs receive no comment spam. If a previous drift comment exists and the dr
 
 ## What Kankei Stores in Your Repository
 
-Kankei separates durable links (committed to Git) from local index caches (automatically ignored):
+Kankei separates durable links and coverage annotations (committed to Git) from local index caches (automatically ignored):
 
 | Layer | Path | Git | Contents |
 | --- | --- | --- | --- |
 | Canonical linkbase | `.kankei/links.json` (plus optional `.kankei/links/*.json` and `.kankei/.gitignore`) | **Committed** | Durable links (`human`, `agent`, `lsp`), pinned anchors, contract notes, sorted pretty JSON |
+| Coverage annotations (optional) | `.kankei/coverage.json` | **Committed** | Dense mode setting plus `exempt` / `needs-human` segment annotations with text bindings (auto-stale on edit) |
 | Local cache | `.kankei/cache/` (`index.json`, `parse-cache.json`, lockfile) | **Gitignored** (via `.kankei/.gitignore`) | Auto-extracted Tree-sitter symbols, calls, Markdown links, HTTP routes, incremental parse cache |
 
 For large monorepos, pass `--shard <name>` (via CLI or MCP `create_link`) to store domain links in `.kankei/links/<name>.json` and avoid cross-team merge conflicts. Kankei automatically loads and reconciles `.kankei/links.json` alongside all `.kankei/links/*.json` files.

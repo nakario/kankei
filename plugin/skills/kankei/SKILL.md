@@ -24,9 +24,11 @@ Check what specs, tests, or screenshots depend on the code or document you are a
    - Update the corresponding spec, documentation, or test so it accurately reflects the new behavior.
    - If a span moved or was reworded, resolve the anchor position first via `accept_anchor` (`candidateIndex` or explicit `locator`).
    - Reload `list_reviews` to get the fresh link token, then call `decide_link` with `decision: "confirm"` (or `"retire"` if the relation is obsolete). Omit `note` on normal confirms to keep the existing durable contract note; pass `note` only if the contract itself changed or when retiring.
-3. Re-run `check_drift` until `drifted: false`.
+   - When many anchors/relations drift at once (especially in **dense mode**), use `batch_resolve_reviews` to resolve anchors and confirm/retire links in a single call.
+3. If `.kankei/coverage.json` exists with `"mode": "dense"`, also run `inspect_coverage` on edited docs (Markdown, RST, AsciiDoc, text, HTML, JSX, TSX) to link newly added or rewritten segments via `batch_create_links`, mark non-claim glue text as `exempt`, or escalate unresolvable claims as `needs-human` via `mark_coverage` (see the `kankei-dense` skill).
+4. Re-run `check_drift` until `drifted: false`.
 
-> **Durable notes:** When calling `create_link`, write a concise contract statement in `note` (what invariant must stay aligned between the two spans). On `decide_link`, omit `note` unless the contract itself changed or you are retiring the link—avoid overwriting the contract with one-off PR change logs.
+> **Durable notes:** When calling `create_link` (or `batch_create_links`), write a concise contract statement in `note` (what invariant must stay aligned between the two spans). On `decide_link` / `batch_resolve_reviews`, omit `note` unless the contract itself changed or you are retiring the link—avoid overwriting the contract with one-off PR change logs.
 
 ## 3. Bootstrapping Links in a New Repository
 

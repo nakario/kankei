@@ -196,12 +196,40 @@ kankei uninstall
 | `accept_anchor` | 移動候補の承認または新しい範囲への再紐付け |
 | `decide_link` | リンクを `confirm` または `retire`（`note` 省略時は既存の契約メモを維持） |
 | `sync_links` | 自動追従した永続リンクを `.kankei/links.json` へ反映 |
+| `inspect_coverage` | Markdown / RST / AsciiDoc / テキスト / HTML / JSX / TSX のセグメント単位（またはブロック単位）カバレッジを計測 |
+| `mark_coverage` | セグメントを `exempt`（対象外）または `needs-human`（人間へヒント依頼）として `.kankei/coverage.json` に永続化 |
+| `clear_coverage` | カバレッジ注釈を ID 指定で削除、または編集で古くなった注釈を一括削除 |
+| `batch_create_links` | 複数の永続リンクを1回の呼び出しでまとめて作成（dense モード向け） |
+| `batch_resolve_reviews` | 複数のドリフトアンカーとリンクを1回の呼び出しで一括解決（トークン自動更新） |
+
+---
+
+## Dense モード（セグメント単位のドキュメントカバレッジ）
+
+AI コーディングエージェントにリンク作成・追従を任せられる環境では、見出しやブロック単位より細かい **dense モード** を使えます。Kankei はドキュメントや UI コピー（Markdown / RST / AsciiDoc / テキスト / HTML / JSX / TSX）を **セグメント**（文・箇条書き項目・テーブル行・可視 UI テキスト）に分解し、どこにリンク漏れがあるかを計測します。
+
+```sh
+# dense モードを有効にして初期化（.kankei/coverage.json を作成）
+npx kankei init --dense
+
+# セグメント単位のカバレッジを確認（見出しリンクや複数セグメントのブロックリンクだけではカバー済みにしない）
+npx kankei coverage
+npx kankei coverage --format markdown --badge badges/doc-coverage.svg --badge-json badges/doc-coverage.json
+npx kankei coverage --min-coverage 90   # 下回ると終了コード 2 で失敗
+
+# つなぎ文を理由付きで対象外にしたり、AI で解決できない箇所を人間にエスカレーション
+npx kankei exempt "docs/guide.md::Welcome to the guide." --reason "Introductory greeting"
+npx kankei escalate "docs/guide.md::Retries use exponential backoff." --reason "src/client.ts にリトライ実装が見当たりません"
+npx kankei coverage-clear --prune       # 文面変更で古くなった注釈を掃除
+```
+
+同梱の `kankei-dense` スキルを使うと、AI エージェントが `inspect_coverage` で未カバーのセグメントを順に潰し、`batch_create_links` で一括リンク、つなぎ文は `exempt`、どうしてもコードベースから解決できない箇所だけ `needs-human` として人間にヒントを依頼する運用が回せます。`exempt` / `needs-human` にしたセグメントでも、あとで文面が書き換われば自動で `uncovered` に復帰します。また、修正に伴う大量のドリフトも `batch_resolve_reviews` で AI が一気に解消できます。
 
 ---
 
 ## GitHub Action
 
-`.github/workflows/kankei.yml` を追加すると、Pull Request ごとに `.kankei/links.json` を照合し、影響を受ける仕様書・テスト・ドキュメントを 1 件の PR コメントとして自動投稿・更新します。
+`.github/workflows/kankei.yml` を追加すると、Pull Request ごとに `.kankei/links.json` を照合し、影響を受ける仕様書・テスト・ドキュメントを 1 件の PR コメントとして自動投稿・更新します。必要に応じてカバレッジレポート・バッジ出力や最小カバレッジによるマージゲートも有効にできます。
 
 ```yaml
 name: Kankei Drift Check
@@ -221,9 +249,15 @@ jobs:
         with:
           fail-on-drift: 'false' # まずは警告モード。マージを止める場合は 'true'
           comment: 'true'
+          # dense モードのカバレッジ出力・バッジ生成・しきい値ゲート（任意）:
+          # coverage: 'true'
+          # min-coverage: '80'
+          # coverage-granularity: 'segment' # または 'block'
+          # coverage-badge: 'badges/doc-coverage.svg'
+          # coverage-badge-json: 'badges/doc-coverage.json'
 ```
 
-ドリフトが無い PR には不要なコメントを出しません。以前ドリフト警告が出ていた PR で問題が解消された場合は、同じコメントが **All Links Verified** へ自動更新されます。
+ドリフトが無い PR には不要なコメントを出しません。以前ドリフト警告が出ていた PR で問題が解消された場合は、同じコメントが **All Links Verified** へ自動更新されます。`coverage: 'true'`（または `min-coverage` / バッジ出力）を指定すると、カバレッジ表も追記され、`coverage-percent` / `uncovered-segments` / `needs-human-segments` が出力されます。
 
 ---
 
@@ -240,11 +274,12 @@ jobs:
 
 ## リポジトリに作成されるファイル
 
-Kankei は「Git 管理する永続リンク正本」と「ローカル専用キャッシュ」を明確に分けて管理します。
+Kankei は「Git 管理する永続リンク・カバレッジ注釈」と「ローカル専用キャッシュ」を明確に分けて管理します。
 
 | 層 | パス | Git 管理 | 内容 |
 | --- | --- | --- | --- |
 | リンク正本 | `.kankei/links.json`（必要に応じて `.kankei/links/*.json` と `.kankei/.gitignore`） | **コミットする** | 永続リンク（`human` / `agent` / `lsp`）、アンカー情報、契約メモ（`note`）、整形済みソート JSON |
+| カバレッジ注釈（任意） | `.kankei/coverage.json` | **コミットする** | dense モード設定と `exempt` / `needs-human` セグメント注釈（テキストバインディング付き、編集時に自動失効） |
 | ローカルキャッシュ | `.kankei/cache/`（`index.json`、`parse-cache.json`、ロックファイル） | **自動除外**（`.kankei/.gitignore`） | Tree-sitter で自動抽出したシンボル・呼び出し・Markdown リンク・HTTP ルート・差分解析キャッシュ |
 
 大規模なモノレポでは、CLI や MCP の `create_link` に `--shard <name>` を指定することでドメインごとに `.kankei/links/<name>.json` へ分割でき、チーム間のマージ競合を防げます。Kankei は `.kankei/links.json` と `.kankei/links/*.json` をすべて自動で読み込みます。

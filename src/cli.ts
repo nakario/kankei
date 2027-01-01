@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { Workspace, readGraph } from './storage'
 import { DurableOwner, Graph, Anchor, Link, TOOL_VERSION, VERSION, fail, isCaptureOrSyntax, stats } from './model'
@@ -5,6 +7,7 @@ import {
   accept,
   createLink,
   decide,
+  endpoint,
   locate,
   merge,
   portable,
@@ -28,13 +31,33 @@ import { ensureSyncedIndex, indexWorkspace, reconcileWorkspace } from './relocat
 import { initLinkbase, resolveWorkspaceRoot, writeLinkbase } from './linkbase'
 import { renderMarkdownReport } from './report'
 import { startWebServer } from './web'
+import {
+  CoverageGranularity,
+  CoverageUnitStatus,
+  clearCoverageAnnotations,
+  computeCoverage,
+  formatCoverageMarkdown,
+  formatCoverageText,
+  initDenseCoverageStore,
+  renderCoverageBadgeJson,
+  renderCoverageBadgeSvg,
+  upsertCoverageAnnotations,
+} from './coverage'
 
 const help = `Kankei ${TOOL_VERSION} (format ${VERSION}) — Keep code, specs, and tests from drifting
 
 Core workflow:
-  kankei init                          Initialize .kankei/ (links.json, .gitignore & index)
+  kankei init [--dense]                Initialize .kankei/ (links.json, .gitignore & index; --dense enables segment coverage mode)
   kankei discover [--limit N] [--min-score S] [--path DIR] [--preset sdd|spec-kit|kiro|openspec] [--no-git] [--apply] [--shard NAME]
                                        Discover high-signal starter (or next expansion) doc↔code link candidates
+  kankei coverage [PATH] [--granularity segment|block] [--status all|uncovered|needs-human|exempt|covered]
+                  [--format text|json|markdown] [--badge FILE.svg] [--badge-json FILE.json] [--label TEXT] [--min-coverage N] [--limit N]
+                                       Measure segment-level link coverage across docs (Markdown/RST/AsciiDoc/HTML/JSX/TSX)
+  kankei exempt LOCATOR --reason TEXT [--owner agent|human]
+                                       Mark a non-claim segment as intentionally exempt in .kankei/coverage.json
+  kankei escalate LOCATOR --reason TEXT [--hint TEXT] [--owner agent|human]
+                                       Mark an unresolved segment as needing a human hint in .kankei/coverage.json
+  kankei coverage-clear [ID] [--prune] Remove coverage annotation(s) or prune stale ones after edits
   kankei install [--target LIST] [--scope global|local] [--hook stop|post-tool|both|none] [--git-hook] [--yes]
                                        Configure MCP, skill, and auto-check hooks for AI coding agents
   kankei uninstall [--target LIST] [--scope global|local] [--git-hook]
@@ -155,6 +178,16 @@ async function main() {
       symbol: { type: 'string' },
       'include-same-file': { type: 'boolean' },
       'max-links': { type: 'string' },
+      dense: { type: 'boolean' },
+      granularity: { type: 'string' },
+      status: { type: 'string' },
+      badge: { type: 'string' },
+      'badge-json': { type: 'string' },
+      label: { type: 'string' },
+      'min-coverage': { type: 'string' },
+      reason: { type: 'string' },
+      hint: { type: 'string' },
+      prune: { type: 'boolean' },
     },
   })
   if (v.version) return console.log(TOOL_VERSION)
@@ -245,26 +278,117 @@ async function main() {
     case 'init': {
       arity(0)
       const initResult = initLinkbase(ws)
+      const denseResult = v.dense ? initDenseCoverageStore(ws) : undefined
       const g = await indexWorkspace(ws)
       const s = stats(g)
-      return show({ ...initResult, ...s }, () =>
+      return show({ ...initResult, ...(denseResult ? { dense: denseResult } : {}), ...s }, () =>
         [
           'Initialized Kankei (' + VERSION + ') in ' + ws.root,
           initResult.createdLinksFile
             ? '  + Created .kankei/links.json (commit this file to Git)'
             : '  · Using existing linkbase in .kankei/',
+          ...(denseResult
+            ? [
+                denseResult.created
+                  ? '  + Created .kankei/coverage.json (dense mode enabled; commit this file to Git)'
+                  : '  · Enabled dense mode in .kankei/coverage.json',
+              ]
+            : []),
           initResult.gitignoreUpdated
             ? '  + Updated .kankei/.gitignore to ignore local cache (.kankei/cache/)'
             : '  · .kankei/.gitignore unchanged',
           '  · Indexed ' + s.files + ' files, ' + s.anchors + ' anchors, ' + s.links + ' active links',
           '',
           'Next steps:',
-          '  kankei discover  # Propose a small starter set of high-signal doc↔code links (AI agent review recommended)',
+          denseResult
+            ? '  kankei coverage  # Inspect segment-level doc coverage and uncovered claims (use kankei-dense skill with an AI agent)'
+            : '  kankei discover  # Propose a small starter set of high-signal doc↔code links (AI agent review recommended)',
           '  kankei install   # Wire MCP, skill, and auto-check Stop hook into your AI coding agents',
           '  kankei link "docs/spec.md::unique quote" explains "src/app.ts::fnName" --note "why"',
           '  kankei check --strict',
         ].join('\n'),
       )
+    }
+    case 'coverage': {
+      arity(0, 1)
+      if (v.format && !['text', 'json', 'markdown'].includes(v.format))
+        fail('usage', 'Expected --format text, json, or markdown')
+      const granularity = (v.granularity ?? 'segment') as CoverageGranularity
+      if (granularity !== 'segment' && granularity !== 'block')
+        fail('usage', 'Expected --granularity segment or block')
+      const status = (v.status ?? 'all') as CoverageUnitStatus | 'all'
+      if (!['all', 'covered', 'uncovered', 'needs-human', 'exempt'].includes(status))
+        fail('usage', 'Expected --status all, covered, uncovered, needs-human, or exempt')
+      const limit = v.limit !== undefined ? Number(v.limit) : undefined
+      if (limit !== undefined && (!Number.isInteger(limit) || limit < 1))
+        fail('usage', 'Expected --limit to be a positive integer')
+      const minCoverage = v['min-coverage'] !== undefined ? Number(v['min-coverage']) : undefined
+      if (minCoverage !== undefined && (!Number.isFinite(minCoverage) || minCoverage < 0 || minCoverage > 100))
+        fail('usage', 'Expected --min-coverage to be a number between 0 and 100')
+
+      const g = await ensureSyncedIndex(ws)
+      const report = computeCoverage(ws, g, {
+        path: first ?? v.path,
+        granularity,
+        status,
+        limit,
+      })
+
+      if (v.badge) {
+        const outFile = path.resolve(ws.root, v.badge)
+        fs.mkdirSync(path.dirname(outFile), { recursive: true })
+        fs.writeFileSync(outFile, renderCoverageBadgeSvg(report, v.label))
+      }
+      if (v['badge-json']) {
+        const outFile = path.resolve(ws.root, v['badge-json'])
+        fs.mkdirSync(path.dirname(outFile), { recursive: true })
+        fs.writeFileSync(outFile, JSON.stringify(renderCoverageBadgeJson(report, v.label), null, 2) + '\n')
+      }
+      if (minCoverage !== undefined && report.summary.coveragePercent < minCoverage) {
+        process.exitCode = 2
+      }
+      if (v.format === 'markdown') {
+        process.stdout.write(formatCoverageMarkdown(report))
+        return
+      }
+      if (v.json || v.format === 'json') {
+        return console.log(JSON.stringify(report, null, 2))
+      }
+      return console.log(formatCoverageText(report))
+    }
+    case 'exempt':
+    case 'escalate': {
+      arity(1)
+      if (!v.reason || !v.reason.trim()) fail('usage', `Expected --reason TEXT for kankei ${cmd}`)
+      const g = await ensureSyncedIndex(ws)
+      const resolved = endpoint(ws, g, locate(ws, g, first))
+      if (resolved.binding.kind !== 'text') fail('badSelector', 'Coverage annotations require a text span locator')
+      const owner = v.owner === 'human' ? 'human' : 'agent'
+      const result = upsertCoverageAnnotations(ws, [
+        {
+          path: resolved.path,
+          binding: resolved.binding,
+          status: cmd === 'exempt' ? 'exempt' : 'needs-human',
+          reason: v.reason,
+          hint: v.hint,
+          owner,
+        },
+      ])
+      return show(result, () =>
+        result.saved
+          .map((a) => `${a.id} [${a.status}] ${a.path} [${a.binding.start},${a.binding.end}) — ${a.reason}`)
+          .join('\n'),
+      )
+    }
+    case 'coverage-clear': {
+      arity(0, 1)
+      if (!first && !v.prune) fail('usage', 'Specify an annotation ID or --prune')
+      const g = await ensureSyncedIndex(ws)
+      const result = clearCoverageAnnotations(ws, g, {
+        ids: first ? [first] : [],
+        pruneStale: !!v.prune,
+      })
+      return show(result, () => `Removed ${result.removed.length} coverage annotation(s); ${result.remaining} remaining.`)
     }
     case 'discover': {
       arity(0)

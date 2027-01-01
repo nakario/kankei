@@ -3,15 +3,15 @@
   "resources": [
     {
       "path": "README.ja.md",
-      "revision": "sha256:855c453446effe867bf07eaf350645f619dee4f55ae99baeaf71cdcacf02cba3",
+      "revision": "sha256:b7cd5067a185cd43fc8e8d5f31338579abb2b21b0b17daa897c9a35337b60a73",
       "format": "markdown",
-      "size": 18645
+      "size": 22416
     },
     {
       "path": "README.md",
-      "revision": "sha256:978f6d020cf0400269da45c8ae2c36903709aae37b03b5f8f40403d3a36958d3",
+      "revision": "sha256:5a830709aacede41288150221abd981fce5f24cc5a791010c5e046815da63553",
       "format": "markdown",
-      "size": 15396
+      "size": 18475
     },
     {
       "path": "SECURITY.md",
@@ -39,9 +39,9 @@
     },
     {
       "path": "scripts/action.mjs",
-      "revision": "sha256:4c3bc4f5129ef00e0625c4d71f125c2307c8068ef30b300c2c8d77d4c2077a9a",
+      "revision": "sha256:4dce2127cfba3eea1319952d991be32fa4f93d334860046962b0748dd919c3b4",
       "format": "javascript",
-      "size": 8016
+      "size": 9523
     },
     {
       "path": "skills/kankei-bootstrap/SKILL.md",
@@ -51,9 +51,9 @@
     },
     {
       "path": "skills/kankei/SKILL.md",
-      "revision": "sha256:4bbb88cf8808f1ecd922f33b7e04223c911af7d4c478b4c4e047cff93cef0f8b",
+      "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
       "format": "markdown",
-      "size": 5451
+      "size": 6031
     },
     {
       "path": "src/code.ts",
@@ -99,9 +99,9 @@
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:d44c8c9a46719c05e6f74b6675ef9851d96517e21ec0d3f0582e24614a6292d7",
+      "revision": "sha256:e7971dbe70019a370d82f20be29ccf90cb25fcd828648dc10aa0c3499a1ff766",
       "format": "typescript",
-      "size": 29963
+      "size": 46398
     },
     {
       "path": "src/relocate.ts",
@@ -123,9 +123,9 @@
     },
     {
       "path": "test/kankei.test.cjs",
-      "revision": "sha256:a8262f3dc11da92ddeb79e322a91206f4820258b6d61e626b00caf1cb9e44c68",
+      "revision": "sha256:e12a33dd8d38132ecb540ec088900b2c49a7c1591306c07df41cab7f0895997d",
       "format": "javascript",
-      "size": 114517
+      "size": 114669
     }
   ],
   "anchors": [
@@ -137,14 +137,14 @@
       "label": "AI コーディングエージェント連携",
       "binding": {
         "kind": "text",
-        "revision": "sha256:855c453446effe867bf07eaf350645f619dee4f55ae99baeaf71cdcacf02cba3",
+        "revision": "sha256:b7cd5067a185cd43fc8e8d5f31338579abb2b21b0b17daa897c9a35337b60a73",
         "start": 8321,
         "end": 8366,
         "exact": "AI コーディングエージェント連携",
         "prefix": "txt` の確認リストが双方向に繋がっている様子を確認できます。\n\n---\n\n## ",
         "suffix": "\n\n次の 1 コマンドで、環境内にあるコーディングエージェントへ MCP サ"
       },
-      "fingerprint": "sha256:7b3d41a67cd950c2b861139de5b113201b37a1f73ee4cd46379fffbe4adf6255"
+      "fingerprint": "sha256:ebd771f3ef5d2011d5ca0da181f5f77a00cd69163bcf01d7191627eb97c3c6ea"
     },
     {
       "id": "a_b34e841e-f8ec-4a9f-bed3-92bb81943672",
@@ -154,14 +154,14 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:855c453446effe867bf07eaf350645f619dee4f55ae99baeaf71cdcacf02cba3",
-        "start": 12410,
-        "end": 12423,
+        "revision": "sha256:b7cd5067a185cd43fc8e8d5f31338579abb2b21b0b17daa897c9a35337b60a73",
+        "start": 15228,
+        "end": 15241,
         "exact": "GitHub Action",
-        "prefix": "| `sync_links` | 自動追従した永続リンクを `.kankei/links.json` へ反映 |\n\n---\n\n## ",
+        "prefix": "量のドリフトも `batch_resolve_reviews` で AI が一気に解消できます。\n\n---\n\n## ",
         "suffix": "\n\n`.github/workflows/kankei.yml` を追加すると、Pull Request ごとに `.kankei/links.json"
       },
-      "fingerprint": "sha256:278ec67ee08e2342592429f3d4b55a25e5517c10684940b62b0409eab97fa8f5"
+      "fingerprint": "sha256:86c193e0718d447b87e889b7848884ee4b0c004a73902758c0d2ebec518d0071"
     },
     {
       "id": "a_884b5f08-f368-4f15-a31a-6f993cd31e25",
@@ -171,14 +171,14 @@
       "label": "リポジトリに作成されるファイル",
       "binding": {
         "kind": "text",
-        "revision": "sha256:855c453446effe867bf07eaf350645f619dee4f55ae99baeaf71cdcacf02cba3",
-        "start": 14203,
-        "end": 14248,
+        "revision": "sha256:b7cd5067a185cd43fc8e8d5f31338579abb2b21b0b17daa897c9a35337b60a73",
+        "start": 17721,
+        "end": 17766,
         "exact": "リポジトリに作成されるファイル",
         "prefix": "よる移動候補提案（`kankei suggest`）— [docs/adapters.md](docs/adapters.md)\n\n---\n\n## ",
-        "suffix": "\n\nKankei は「Git 管理する永続リンク正本」と「ローカル専用キャッシュ"
+        "suffix": "\n\nKankei は「Git 管理する永続リンク・カバレッジ注釈」と「ローカル専"
       },
-      "fingerprint": "sha256:07ce9e8bc278b60b39b9ca00aad0592add1fbdc523b831f33457f25b24f4ab6d"
+      "fingerprint": "sha256:0a44b2edf44250a06a19af3dcc99b992f43f2baed2888d516351674260702b39"
     },
     {
       "id": "a_81196151-a5b8-4ad5-9a2e-c9059af03a44",
@@ -188,14 +188,14 @@
       "label": "AI Coding Agents",
       "binding": {
         "kind": "text",
-        "revision": "sha256:978f6d020cf0400269da45c8ae2c36903709aae37b03b5f8f40403d3a36958d3",
+        "revision": "sha256:5a830709aacede41288150221abd981fce5f24cc5a791010c5e046815da63553",
         "start": 6566,
         "end": 6582,
         "exact": "AI Coding Agents",
         "prefix": "nt` ← `guide.md` ← `checkout.png` region + `checklist.txt` verification checklist.\n\n---\n\n## ",
         "suffix": "\n\nWire Kankei's MCP server, bundled agent workflow skills, and automatic drift-check hooks into "
       },
-      "fingerprint": "sha256:6b1dbfac958a1961b8e8fd65f849ff55cc483b780094de46ca7cad3986dff23e"
+      "fingerprint": "sha256:7642750009f0e91b4ee661127f72f9f4ce70143a4f0a047ffcc9f844fd87297c"
     },
     {
       "id": "a_1ec28a21-019a-48a1-bf39-4d6c68e78d19",
@@ -205,14 +205,14 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:978f6d020cf0400269da45c8ae2c36903709aae37b03b5f8f40403d3a36958d3",
-        "start": 9971,
-        "end": 9984,
+        "revision": "sha256:5a830709aacede41288150221abd981fce5f24cc5a791010c5e046815da63553",
+        "start": 12274,
+        "end": 12287,
         "exact": "GitHub Action",
-        "prefix": "ed) |\n| `sync_links` | Flush cleanly relocated durable links to `.kankei/links.json` |\n\n---\n\n## ",
+        "prefix": "de or docs change later, the agent resolves drift in bulk via `batch_resolve_reviews`.\n\n---\n\n## ",
         "suffix": "\n\nAdd `.github/workflows/kankei.yml` to check links on every pull request. Kankei reconciles `.k"
       },
-      "fingerprint": "sha256:daaccfaa6ed2bec77188165c4a7970cae4da535531f4b0fc7ef04bb4d967e714"
+      "fingerprint": "sha256:2f65eb465d1b5ede9e7351b5b909cf94695d0934506769b6f6eb2417a634ba2f"
     },
     {
       "id": "a_71639d46-2f96-4686-b590-bc7bccd05e8f",
@@ -222,14 +222,14 @@
       "label": "What Kankei Stores in Your Repository",
       "binding": {
         "kind": "text",
-        "revision": "sha256:978f6d020cf0400269da45c8ae2c36903709aae37b03b5f8f40403d3a36958d3",
-        "start": 11590,
-        "end": 11627,
+        "revision": "sha256:5a830709aacede41288150221abd981fce5f24cc5a791010c5e046815da63553",
+        "start": 14455,
+        "end": 14492,
         "exact": "What Kankei Stores in Your Repository",
         "prefix": "relocation suggestions (`kankei suggest`) — see [docs/adapters.md](docs/adapters.md)\n\n---\n\n## ",
-        "suffix": "\n\nKankei separates durable links (committed to Git) from local index caches (automatically ignor"
+        "suffix": "\n\nKankei separates durable links and coverage annotations (committed to Git) from local index ca"
       },
-      "fingerprint": "sha256:b4f11ca922f1eefc4c3f42b6fb2ad072bfc98fc5d49d969ecdf7a78df7e80b0d"
+      "fingerprint": "sha256:7d0b765a317ff8b264344d1c83c47d86fa2b3ce11469e70d48315f5f076f3224"
     },
     {
       "id": "a_e57c64e6-2456-4b52-a3ef-0e83539b2e68",
@@ -340,7 +340,7 @@
       "label": "upsertPrComment",
       "binding": {
         "kind": "text",
-        "revision": "sha256:4c3bc4f5129ef00e0625c4d71f125c2307c8068ef30b300c2c8d77d4c2077a9a",
+        "revision": "sha256:4dce2127cfba3eea1319952d991be32fa4f93d334860046962b0748dd919c3b4",
         "start": 4344,
         "end": 4359,
         "exact": "upsertPrComment",
@@ -391,14 +391,14 @@
       "label": "2. After Editing (Detect & Resolve Drift)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:4bbb88cf8808f1ecd922f33b7e04223c911af7d4c478b4c4e047cff93cef0f8b",
+        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
         "start": 1225,
         "end": 1266,
         "exact": "2. After Editing (Detect & Resolve Drift)",
         "prefix": "ection: \"in\"`).\n2. Read the linked specs, tests, and docs before making behavioral changes.\n\n## ",
         "suffix": "\n\n1. Call MCP `check_drift` (or run `kankei check --strict`).\n2. If any anchors or relations are"
       },
-      "fingerprint": "sha256:e893b445e35531b5bb4d40f90b482b01707df1061cdc6d4e772ce0eb08752b8f"
+      "fingerprint": "sha256:4bb69d85bc05c86bad8f8d05e1ef6c174d795a4a0202306c7a48b8961725dbce"
     },
     {
       "id": "a_e052db87-e692-405e-9344-536753e0079f",
@@ -544,14 +544,14 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:d44c8c9a46719c05e6f74b6675ef9851d96517e21ec0d3f0582e24614a6292d7",
-        "start": 11023,
-        "end": 11034,
+        "revision": "sha256:e7971dbe70019a370d82f20be29ccf90cb25fcd828648dc10aa0c3499a1ff766",
+        "start": 17781,
+        "end": 17792,
         "exact": "callMcpTool",
         "prefix": "tializedWorkspace(ws)) fail('notInitialized', NOT_INITIALIZED_MESSAGE)\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
       },
-      "fingerprint": "sha256:55b21ce71f629ef1a744b75b2f18e661ae80c2a48fe641f0537ab919a3a5d4d8"
+      "fingerprint": "sha256:241f2dd82b15105055d89dc0bfbf49042eb37327c14b38cf108a6578f390d3f8"
     },
     {
       "id": "a_8f3f1d3d-33dd-478f-91ef-8dbfd3a8a8bd",
@@ -561,9 +561,9 @@
       "label": "handleMcpMessage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:d44c8c9a46719c05e6f74b6675ef9851d96517e21ec0d3f0582e24614a6292d7",
-        "start": 23991,
-        "end": 24007,
+        "revision": "sha256:e7971dbe70019a370d82f20be29ccf90cb25fcd828648dc10aa0c3499a1ff766",
+        "start": 40426,
+        "end": 40442,
         "exact": "handleMcpMessage",
         "prefix": "03,\n        message: e.message ?? 'Internal error',\n      },\n    }\n  }\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, line: string) {\n  let msg: any\n  try {\n    msg = JSON.parse(line)\n  } catch {\n  "
@@ -628,7 +628,7 @@
       "label": "test/kankei.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:a8262f3dc11da92ddeb79e322a91206f4820258b6d61e626b00caf1cb9e44c68"
+        "revision": "sha256:e12a33dd8d38132ecb540ec088900b2c49a7c1591306c07df41cab7f0895997d"
       },
       "status": "resolved"
     }
