@@ -1,5 +1,7 @@
 # Kankei
 
+![doc link coverage](badges/doc-coverage.svg)
+
 **Keep code, specs, tests, and screenshots from drifting — without modifying source files or calling an LLM in CI.**
 
 When code changes, the docs, tests, and screenshots that describe it quietly go out of date. **Kankei** (from Japanese *関係*, "relationship") links exact spans across your repository — functions, spec sentences, Markdown headings, tests, and screenshot regions — and automatically detects when a linked item changes, without putting magic comments or tags into your source files.
@@ -164,7 +166,7 @@ kankei doctor
 kankei uninstall
 ```
 
-Kankei ships two agent skills — [skills/kankei/SKILL.md](skills/kankei/SKILL.md) (daily drift workflow) and [skills/kankei-bootstrap/SKILL.md](skills/kankei-bootstrap/SKILL.md) (interactive starter-link onboarding) — along with native multi-agent plugin manifests under `plugin/`.
+Kankei ships three agent skills — [skills/kankei/SKILL.md](skills/kankei/SKILL.md) (daily drift workflow), [skills/kankei-bootstrap/SKILL.md](skills/kankei-bootstrap/SKILL.md) (interactive starter-link onboarding), and [skills/kankei-dense/SKILL.md](skills/kankei-dense/SKILL.md) (segment-level dense coverage) — along with native multi-agent plugin manifests under `plugin/`.
 
 ### Manual MCP Configuration
 

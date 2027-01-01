@@ -1,5 +1,7 @@
 # Kankei — 日本語ガイド
 
+![doc link coverage](badges/doc-coverage.svg)
+
 **元のファイルに手を加えず、コード・仕様書・テスト・画像の対応関係とドリフト（乖離）を Git と CI で守るツール。**
 
 コードを変更したとき、それを説明している仕様書やテスト、UI のスクリーンショットはいつの間にか古くなりがちです。**Kankei**（日本語の「関係」に由来）は、関数定義・仕様書の 1 文・Markdown の見出し・テスト・画像上の矩形領域など、リポジトリ内の正確な範囲どうしを外部ファイル（`.kankei/links.json`）で結びつけ、片方が変更されたときに乖離を自動検知します。
@@ -164,7 +166,7 @@ kankei doctor
 kankei uninstall
 ```
 
-エージェント向けの運用スキルとして [skills/kankei/SKILL.md](skills/kankei/SKILL.md)（日々のドリフト運用）と [skills/kankei-bootstrap/SKILL.md](skills/kankei-bootstrap/SKILL.md)（初期リンクの対話的導入）を同梱しており、`plugin/` 配下にマルチエージェント向けプラグイン定義も用意しています。
+エージェント向けの運用スキルとして [skills/kankei/SKILL.md](skills/kankei/SKILL.md)（日々のドリフト運用）、[skills/kankei-bootstrap/SKILL.md](skills/kankei-bootstrap/SKILL.md)（初期リンクの対話的導入）、[skills/kankei-dense/SKILL.md](skills/kankei-dense/SKILL.md)（セグメント単位の dense カバレッジ運用）の 3 つを同梱しており、`plugin/` 配下にマルチエージェント向けプラグイン定義も用意しています。
 
 ### 手動で MCP サーバーを設定する場合
 

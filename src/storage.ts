@@ -537,6 +537,7 @@ export class Workspace {
       dirs,
       allDirs,
       stamps,
+      assets,
       includeAsset: (p: string) => (assets.delete(p) ? include(p) : undefined),
     }
   }

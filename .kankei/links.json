@@ -3,15 +3,15 @@
   "resources": [
     {
       "path": "README.ja.md",
-      "revision": "sha256:b7cd5067a185cd43fc8e8d5f31338579abb2b21b0b17daa897c9a35337b60a73",
+      "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
       "format": "markdown",
-      "size": 22416
+      "size": 22592
     },
     {
       "path": "README.md",
-      "revision": "sha256:5a830709aacede41288150221abd981fce5f24cc5a791010c5e046815da63553",
+      "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
       "format": "markdown",
-      "size": 18475
+      "size": 18618
     },
     {
       "path": "SECURITY.md",
@@ -117,9 +117,9 @@
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:e3c60050aacae98221b10305b3c3a1ec1d2486c2b9c621a9f21e4626ae437464",
+      "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
       "format": "typescript",
-      "size": 19063
+      "size": 19077
     },
     {
       "path": "test/kankei.test.cjs",
@@ -137,14 +137,14 @@
       "label": "AI コーディングエージェント連携",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b7cd5067a185cd43fc8e8d5f31338579abb2b21b0b17daa897c9a35337b60a73",
-        "start": 8321,
-        "end": 8366,
+        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "start": 8368,
+        "end": 8413,
         "exact": "AI コーディングエージェント連携",
         "prefix": "txt` の確認リストが双方向に繋がっている様子を確認できます。\n\n---\n\n## ",
         "suffix": "\n\n次の 1 コマンドで、環境内にあるコーディングエージェントへ MCP サ"
       },
-      "fingerprint": "sha256:ebd771f3ef5d2011d5ca0da181f5f77a00cd69163bcf01d7191627eb97c3c6ea"
+      "fingerprint": "sha256:057fbeda5997e86b5d6cda6704c6271f17127ab38ed2b54f5104b4c91d6357c7"
     },
     {
       "id": "a_b34e841e-f8ec-4a9f-bed3-92bb81943672",
@@ -154,9 +154,9 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b7cd5067a185cd43fc8e8d5f31338579abb2b21b0b17daa897c9a35337b60a73",
-        "start": 15228,
-        "end": 15241,
+        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "start": 15404,
+        "end": 15417,
         "exact": "GitHub Action",
         "prefix": "量のドリフトも `batch_resolve_reviews` で AI が一気に解消できます。\n\n---\n\n## ",
         "suffix": "\n\n`.github/workflows/kankei.yml` を追加すると、Pull Request ごとに `.kankei/links.json"
@@ -171,9 +171,9 @@
       "label": "リポジトリに作成されるファイル",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b7cd5067a185cd43fc8e8d5f31338579abb2b21b0b17daa897c9a35337b60a73",
-        "start": 17721,
-        "end": 17766,
+        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "start": 17897,
+        "end": 17942,
         "exact": "リポジトリに作成されるファイル",
         "prefix": "よる移動候補提案（`kankei suggest`）— [docs/adapters.md](docs/adapters.md)\n\n---\n\n## ",
         "suffix": "\n\nKankei は「Git 管理する永続リンク・カバレッジ注釈」と「ローカル専"
@@ -188,14 +188,14 @@
       "label": "AI Coding Agents",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5a830709aacede41288150221abd981fce5f24cc5a791010c5e046815da63553",
-        "start": 6566,
-        "end": 6582,
+        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "start": 6613,
+        "end": 6629,
         "exact": "AI Coding Agents",
         "prefix": "nt` ← `guide.md` ← `checkout.png` region + `checklist.txt` verification checklist.\n\n---\n\n## ",
         "suffix": "\n\nWire Kankei's MCP server, bundled agent workflow skills, and automatic drift-check hooks into "
       },
-      "fingerprint": "sha256:7642750009f0e91b4ee661127f72f9f4ce70143a4f0a047ffcc9f844fd87297c"
+      "fingerprint": "sha256:df753790af6c979e744ea906b1f04d3503c0d29183e09f2d21803467effc8a8a"
     },
     {
       "id": "a_1ec28a21-019a-48a1-bf39-4d6c68e78d19",
@@ -205,9 +205,9 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5a830709aacede41288150221abd981fce5f24cc5a791010c5e046815da63553",
-        "start": 12274,
-        "end": 12287,
+        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "start": 12417,
+        "end": 12430,
         "exact": "GitHub Action",
         "prefix": "de or docs change later, the agent resolves drift in bulk via `batch_resolve_reviews`.\n\n---\n\n## ",
         "suffix": "\n\nAdd `.github/workflows/kankei.yml` to check links on every pull request. Kankei reconciles `.k"
@@ -222,9 +222,9 @@
       "label": "What Kankei Stores in Your Repository",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5a830709aacede41288150221abd981fce5f24cc5a791010c5e046815da63553",
-        "start": 14455,
-        "end": 14492,
+        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "start": 14598,
+        "end": 14635,
         "exact": "What Kankei Stores in Your Repository",
         "prefix": "relocation suggestions (`kankei suggest`) — see [docs/adapters.md](docs/adapters.md)\n\n---\n\n## ",
         "suffix": "\n\nKankei separates durable links and coverage annotations (committed to Git) from local index ca"
@@ -612,14 +612,14 @@
       "label": "Workspace",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e3c60050aacae98221b10305b3c3a1ec1d2486c2b9c621a9f21e4626ae437464",
+        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
         "start": 5809,
         "end": 5818,
         "exact": "Workspace",
         "prefix": "ON.parse(readFile(file, MAX_GRAPH).toString('utf8'))\n  checkGraph(g)\n  return g\n}\n\nexport class ",
         "suffix": " {\n  readonly root: string\n  readonly dir: string\n  readonly cacheDir: string\n  readonly file: s"
       },
-      "fingerprint": "sha256:f6e66519a2717aada00f3582e8e7f101bce390967431f0ab6146550bfcf1d2a8"
+      "fingerprint": "sha256:7738f9a89c5459448dbda32a8509d1de0f644342c869973c19c2773045591360"
     },
     {
       "id": "a_749ba951-cb47-47e0-a5b8-fd8e9204f33f",

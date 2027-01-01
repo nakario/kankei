@@ -450,3 +450,24 @@ test('GitHub Action script supports coverage reporting, badge output, step outpu
     fs.rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('coverage respects .kankeiignore and .gitignore for HTML files', () => {
+  const root = makeTempDir('kankei-cov-ignore-')
+  try {
+    writeFiles(root, {
+      '.kankeiignore': 'site/\n',
+      'docs/spec.md': 'Default port is 8080.\n',
+      'site/index.html': '<!doctype html><html><body><p>Ignored static site sentence.</p></body></html>\n',
+      'pages/app.html': '<!doctype html><html><body><p>Tracked HTML sentence.</p></body></html>\n',
+    })
+    runCli(root, ['init', '--dense'])
+    const report = JSON.parse(runCli(root, ['coverage', '--format', 'json']))
+    const paths = report.files.map((f) => f.path)
+    assert.ok(paths.includes('docs/spec.md'))
+    assert.ok(paths.includes('pages/app.html'))
+    assert.ok(!paths.includes('site/index.html'), 'Ignored HTML file should not appear in coverage: ' + paths.join(', '))
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+

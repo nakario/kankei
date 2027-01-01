@@ -263,9 +263,14 @@ const jaGuideHtml = renderMarkdown(jaGuideRaw)
   .replace(/href="SECURITY\.md(#[^"]*)?"/g, 'href="../security.html$1"')
   .replace(/href="schema\/kankei\.schema\.json"/g, 'href="../kankei.schema.json"')
   .replace(
-    /href="(skills\/kankei-bootstrap\/SKILL\.md|extension\/README\.md|tools\/kankei_sqlite\.py|KANKEI\.md|CONTRIBUTING\.md|CHANGELOG\.md|LICENSE\.txt)(#[^"]*)?"/g,
+    /href="(skills\/kankei-bootstrap\/SKILL\.md|skills\/kankei-dense\/SKILL\.md|extension\/README\.md|tools\/kankei_sqlite\.py|KANKEI\.md|CONTRIBUTING\.md|CHANGELOG\.md|LICENSE\.txt)(#[^"]*)?"/g,
     'href="https://github.com/nakario/kankei/blob/main/$1$2"',
   )
+  .replace(/src="badges\/doc-coverage\.svg"/g, 'src="../badges/doc-coverage.svg"')
+if (fs.existsSync('badges/doc-coverage.svg')) {
+  fs.mkdirSync(out + '/badges', { recursive: true })
+  fs.copyFileSync('badges/doc-coverage.svg', out + '/badges/doc-coverage.svg')
+}
 const jaNav =
   '<a href="guide.html" aria-current="page">日本語ガイド</a>' +
   pages.map(([p, n]) => `<a href="../${p}.html" lang="en">${n}</a>`).join('')
