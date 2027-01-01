@@ -243,5 +243,7 @@ test('install CTAs use npm instead of bundle ZIP or CLI tgz downloads', async ()
     await new Promise((r) => setTimeout(r, 0))
     assert.match(copied, /^npm install -g kankei\nkankei init/)
     assert($('#copyBtn').hasAttribute('data-copied'))
+    assert($('#dense'), `${page} missing Dense Mode band`)
+    assert($('.covBadge'), `${page} missing doc link coverage badge`)
   }
 })

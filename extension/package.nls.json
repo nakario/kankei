@@ -17,5 +17,7 @@
   "allLinks": "Show All Workspace Links",
   "codeLens": "Show clickable Kankei link CodeLens above linked ranges.",
   "decorations": "Highlight linked Kankei ranges in open text editors.",
+  "coverage": "Show Document Link Coverage",
+  "coverageDecorations": "Highlight uncovered and needs-human document segments and show status bar coverage ('auto' enables when .kankei/coverage.json exists).",
   "includeCodeLinks": "Include code-to-code links from tree-sitter (syntax) or LSP capture in views, CodeLens, decorations, and navigation."
 }

@@ -1425,6 +1425,65 @@ h2 {
   margin-top: 16px;
   font-size: 0.94rem;
 }
+.covBadge {
+  height: 20px;
+  width: auto;
+  vertical-align: middle;
+  border-radius: 3px;
+}
+.denseBand {
+  margin-top: 48px;
+  padding: 28px 32px;
+  border-radius: 16px;
+  border: 1px solid #d5e4e2;
+  background: white;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  box-shadow: 0 8px 24px #102a3c0a;
+}
+.denseBandHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.denseBand h3 {
+  font-size: 1.32rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.denseBand p {
+  color: var(--muted);
+  margin: 0;
+}
+.denseChips {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+.denseChips li {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--back);
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.denseChips strong {
+  color: var(--accent);
+}
+@media (max-width: 840px) {
+  .denseBand {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+}
 .illustration {
   gap: 10px;
   color: var(--accent);

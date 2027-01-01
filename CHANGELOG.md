@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.6.0 · Dense Mode Document Coverage, Local Web Explorer, SDD Presets & SCIP Capture
+
+- **Dense Mode & Segment-Level Document Link Coverage**:
+  - Added segment-level document link coverage (`kankei init --dense`, `kankei coverage`, `kankei exempt`, `kankei escalate`, `kankei coverage-clear`) measuring sentences, list items, table rows, and HTML/TSX/JSX web page text blocks in `.kankei/coverage.json`, with SVG and Shields.io endpoint JSON badge generation (`--badge`, `--badge-json`) and threshold gating (`--min-coverage`).
+  - Added 5 new MCP tools (16 total) for dense coverage inspection, batch link creation, and coverage annotation management, plus the bundled `skills/kankei-dense/SKILL.md` workflow skill.
+  - Extended the composite GitHub Action (`action.yml`) with `coverage`, `min-coverage`, `coverage-granularity`, `coverage-badge`, and `coverage-badge-json` inputs and `coverage-percent`, `uncovered-segments`, and `needs-human-segments` outputs.
+  - Enabled Dense Mode on Kankei itself, reaching 100% doc link coverage with a live README coverage badge.
+- **Local Web Link & Coverage Explorer (`kankei view`)**:
+  - Added a built-in localhost web explorer (`kankei view`) with full link browsing, owner/relation/status filtering (excluding noisy LSP/tree-sitter code-to-code links by default), image region boxes, inline drift approval (`accept`/`confirm`/`retire`), browser History API deep-linking & keyboard shortcuts (`⌘[`/`⌘]`, `Alt+←`/`Alt+→`).
+  - Added a **Coverage** tab, topbar coverage pill, visual document segment overlays (`uncovered`, `needs-human`, `exempt`), stale-annotation pruning, and inline `exempt` / `needs-human` annotation editing in the web viewer inspector.
+- **VS Code Extension UX & Coverage Integration**:
+  - Added clickable CodeLens above linked spans, editor range decorations, and a hierarchical Explorer tree (`Pending Review`, `At Cursor`, `Current File`, `Workspace Links`) excluding LSP/syntax code-to-code links by default (`kankei.includeCodeLinks`).
+  - Added Dense Mode coverage integration: status bar workspace/file coverage indicator, editor decorations for uncovered and `needs-human` document segments (`kankei.coverageDecorations`), **Document Coverage** Explorer section, and `Kankei: Show Document Link Coverage` QuickPick navigation.
+- **SDD, SCIP, Web Page & Structural Anchors**:
+  - Added Spec-Driven Development (SDD) requirement-ID locators (`path::req=FR-001` / `path::FR-001`) and Spec Kit / Kiro / OpenSpec presets in `kankei doctor`, `kankei discover --preset`, and MCP `discover_links`.
+  - Added SCIP index capture (`kankei capture --scip`) and unified external semantic capture ownership under `owner: "capture"`.
+  - Added HTML/TSX/JSX web page section anchors & discover hints, structured manifest section anchors (`package.json`, `Cargo.toml`, `pyproject.toml`, etc.), file-existence (`path`) & directory entry-list anchors, file-catalog discovery, and dot-prefixed file/directory scanning via `.gitignore`/`.kankeiignore`.
+- **MCP, Installer & Documentation Site**:
+  - Added MCP workspace root auto-resolution and `roots/list` support, defaulted `kankei install` to local scope (keeping global MCP/skill dormant outside Kankei repos), fixed Antigravity local plugin MCP server key, and treated link `note` as a durable contract preserved on `confirm`.
+  - Added Japanese landing page and guide on the static site, redesigned the interactive demo around Drift & Fix (with screenshot drag-and-drop and explicit confirm button), Safe Refactor, and Retire Link scenarios, updated install CTAs to `npm install -g kankei`, and showcased Dense Mode & v0.6.0 highlights.
+
 ## 0.5.0 · Precision-First Discovery, Sibling Ripple Visibility & 30-OSS Hardening
 
 - Added precision-first automatic link discovery (`kankei discover` CLI & MCP `discover_links`, 11 MCP tools total): combines Layer 1 shared contract tokens (env vars, namespaced identifiers, CLI flags, build constraints), Layer 2 format-aware cross-references (Sphinx/RST roles & double-backticks, Javadoc, AsciiDoc `{Symbol}`, qualified backticks, fenced code blocks, 1-hop helpers), and Layer 3 Git co-change history. Defaults to a concise high-signal starter set (`--limit 8`) with progressive expansion (`starter` → `expand`), priority-based ranking for translations/templates/versioned docs, monorepo package affinity, readable `path::Symbol@L<line>` locators, and detected AI coding agent review guidance.

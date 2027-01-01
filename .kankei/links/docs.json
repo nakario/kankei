@@ -15,9 +15,9 @@
     },
     {
       "path": "CHANGELOG.md",
-      "revision": "sha256:4dccf1694e9c32b075479cdbbc014d14dca18588a679ad91fb259ce4d20db2fa",
+      "revision": "sha256:6395bc1dbaca7fd9952172326b041534ac052894a767e458e6e01d4bc741c938",
       "format": "markdown",
-      "size": 5889
+      "size": 9552
     },
     {
       "path": "CONTRIBUTING.md",
@@ -27,9 +27,9 @@
     },
     {
       "path": "KANKEI.md",
-      "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
+      "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
       "format": "markdown",
-      "size": 1090
+      "size": 1154
     },
     {
       "path": "LICENSE.txt",
@@ -39,7 +39,7 @@
     },
     {
       "path": "README.md",
-      "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+      "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
       "format": "markdown",
       "size": 18618
     },
@@ -51,7 +51,7 @@
     },
     {
       "path": "action.yml",
-      "revision": "sha256:6a20145c6dfd3c1e09f48ba9ee961a45056a955110e29792fc7fd7c25bd5b9cc",
+      "revision": "sha256:5b1800a558670c5d23929739cddd1a38986b0e18a69d1da9becdd4a23e9406ca",
       "format": "asset",
       "size": 3556
     },
@@ -75,9 +75,9 @@
     },
     {
       "path": "docs/plan.md",
-      "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
+      "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
       "format": "markdown",
-      "size": 5608
+      "size": 6723
     },
     {
       "path": "docs/protocol.md",
@@ -99,33 +99,33 @@
     },
     {
       "path": "extension/README.md",
-      "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0",
+      "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
       "format": "markdown",
-      "size": 2241
+      "size": 2736
     },
     {
       "path": "extension/main.ts",
-      "revision": "sha256:c46eb569d163816dd759ae88daaea1e7caf00a491bbb0cacd189026b970de1e7",
+      "revision": "sha256:73c660a1fc165e640fe5f20de0ce0359fd74fd85884d3da64ebe36a568ecf981",
       "format": "typescript",
-      "size": 36037
+      "size": 46084
     },
     {
       "path": "extension/package.json",
-      "revision": "sha256:1b532bcb848fc64ebca1560b2e73a1d17bbad0510eeb9dd9333f21026d795054",
+      "revision": "sha256:9bbc1e2b72a3a1862146d19ff3297819064819afe605931a2ae095d8f81d1295",
       "format": "asset",
-      "size": 4982
+      "size": 5595
     },
     {
       "path": "extension/package.nls.ja.json",
-      "revision": "sha256:3392c59209a5661a6defe6d10bf4585199c5b7b65efb8e09558de59d93f832f0",
+      "revision": "sha256:aa73f43c5c9cf022b8f57a33820566eeb8ef33a846366037af93c4d169a8ea83",
       "format": "asset",
-      "size": 1270
+      "size": 1573
     },
     {
       "path": "extension/session.ts",
-      "revision": "sha256:336bdec655087490ca95f7a3a8038887e2b01486d8661054608eb99ed76c9169",
+      "revision": "sha256:823bf2e21b3908425ece391c4fe345dd70a80263a1d4ede62d68f780328ad6ea",
       "format": "typescript",
-      "size": 9953
+      "size": 12304
     },
     {
       "path": "extension/worker.ts",
@@ -135,7 +135,7 @@
     },
     {
       "path": "package.json",
-      "revision": "sha256:46c0bbcdee7ad43f7d7bb75bf639c5868ffbd03e9a3814aa224467b0890d3ddf",
+      "revision": "sha256:df39d90fb2375f8fc84edb2e1ca51697ab97bf1177d7bd65c8859cd470e26047",
       "format": "asset",
       "size": 2350
     },
@@ -165,9 +165,9 @@
     },
     {
       "path": "scripts/release.py",
-      "revision": "sha256:fdb1aff6684ae79a8cef1fa7030f786f145f4866a437f821da20499f4ac400f1",
+      "revision": "sha256:229d61208455386435a875acf03cb36c0c134ff131a46d1e4fc8012340bcb121",
       "format": "python",
-      "size": 4572
+      "size": 4604
     },
     {
       "path": "scripts/test-vscode.mjs",
@@ -255,7 +255,7 @@
     },
     {
       "path": "src/model.ts",
-      "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+      "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
       "format": "typescript",
       "size": 6674
     },
@@ -315,7 +315,7 @@
     },
     {
       "path": "test/interop.test.cjs",
-      "revision": "sha256:6ac768e2e47489ff8cc13b469edc8ebffe84114b7c4cb9e8996c39a97a2afdd2",
+      "revision": "sha256:d8fdbb22cbb9c4b51321ff0fb13d6eb8eaeb1d8796aa34d0f09f87c078941a08",
       "format": "javascript",
       "size": 6083
     },
@@ -333,9 +333,9 @@
     },
     {
       "path": "test/site.cjs",
-      "revision": "sha256:c6b8cb1164bee40482170fd924c5e7fd33ff221c863a821689c74c0103309ea2",
+      "revision": "sha256:e37d152210b9f29612955942a2f0d456827dd20043e4c2e6aaed0b96f1ddb10d",
       "format": "javascript",
-      "size": 10724
+      "size": 10853
     },
     {
       "path": "test/sqlite_test.py",
@@ -381,7 +381,7 @@
       "label": "CHANGELOG.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:4dccf1694e9c32b075479cdbbc014d14dca18588a679ad91fb259ce4d20db2fa"
+        "revision": "sha256:6395bc1dbaca7fd9952172326b041534ac052894a767e458e6e01d4bc741c938"
       }
     },
     {
@@ -659,7 +659,7 @@
       "label": "[README — Overview & Quick Start](README.md) ([日本語ガイド](README.ja.md))",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
         "start": 127,
         "end": 210,
         "exact": "[README — Overview & Quick Start](README.md) ([日本語ガイド](README.ja.md))",
@@ -675,7 +675,7 @@
       "label": "[Comparison, SDD Recipe & Stack Fit](docs/comparison.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
         "start": 213,
         "end": 269,
         "exact": "[Comparison, SDD Recipe & Stack Fit](docs/comparison.md)",
@@ -691,7 +691,7 @@
       "label": "[Vision, Design Principles & Roadmap](docs/plan.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
         "start": 272,
         "end": 323,
         "exact": "[Vision, Design Principles & Roadmap](docs/plan.md)",
@@ -707,12 +707,12 @@
       "label": "[AI Agent Daily Workflow Skill (MCP)](skills/kankei/SKILL.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
         "start": 356,
         "end": 417,
         "exact": "[AI Agent Daily Workflow Skill (MCP)](skills/kankei/SKILL.md)",
         "prefix": "rison.md)\n- [Vision, Design Principles & Roadmap](docs/plan.md)\n\n## Workflows & Integrations\n\n- ",
-        "suffix": "\n- [AI Agent Bootstrap Skill (Starter Links)](skills/kankei-bootstrap/SKILL.md)\n- [VS Code Exten"
+        "suffix": "\n- [AI Agent Bootstrap Skill (Starter Links)](skills/kankei-bootstrap/SKILL.md)\n- [AI Agent Dens"
       }
     },
     {
@@ -723,12 +723,12 @@
       "label": "[AI Agent Bootstrap Skill (Starter Links)](skills/kankei-bootstrap/SKILL.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
         "start": 420,
         "end": 496,
         "exact": "[AI Agent Bootstrap Skill (Starter Links)](skills/kankei-bootstrap/SKILL.md)",
         "prefix": "\n## Workflows & Integrations\n\n- [AI Agent Daily Workflow Skill (MCP)](skills/kankei/SKILL.md)\n- ",
-        "suffix": "\n- [VS Code Extension Guide](extension/README.md)\n- [Supported Languages & Adapters](docs/adapte"
+        "suffix": "\n- [AI Agent Dense Coverage Skill](skills/kankei-dense/SKILL.md)\n- [VS Code Extension Guide](ext"
       }
     },
     {
@@ -739,11 +739,11 @@
       "label": "[VS Code Extension Guide](extension/README.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
-        "start": 499,
-        "end": 545,
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "start": 563,
+        "end": 609,
         "exact": "[VS Code Extension Guide](extension/README.md)",
-        "prefix": "nkei/SKILL.md)\n- [AI Agent Bootstrap Skill (Starter Links)](skills/kankei-bootstrap/SKILL.md)\n- ",
+        "prefix": "ls/kankei-bootstrap/SKILL.md)\n- [AI Agent Dense Coverage Skill](skills/kankei-dense/SKILL.md)\n- ",
         "suffix": "\n- [Supported Languages & Adapters](docs/adapters.md)\n- [LSP Integration](docs/lsp.md)\n- [JSON-R"
       }
     },
@@ -755,11 +755,11 @@
       "label": "[Supported Languages & Adapters](docs/adapters.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
-        "start": 548,
-        "end": 598,
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "start": 612,
+        "end": 662,
         "exact": "[Supported Languages & Adapters](docs/adapters.md)",
-        "prefix": "er Links)](skills/kankei-bootstrap/SKILL.md)\n- [VS Code Extension Guide](extension/README.md)\n- ",
+        "prefix": "overage Skill](skills/kankei-dense/SKILL.md)\n- [VS Code Extension Guide](extension/README.md)\n- ",
         "suffix": "\n- [LSP Integration](docs/lsp.md)\n- [JSON-RPC 2.0 & Locators](docs/protocol.md)\n\n## Specificatio"
       }
     },
@@ -771,9 +771,9 @@
       "label": "[LSP Integration](docs/lsp.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
-        "start": 601,
-        "end": 631,
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "start": 665,
+        "end": 695,
         "exact": "[LSP Integration](docs/lsp.md)",
         "prefix": "de Extension Guide](extension/README.md)\n- [Supported Languages & Adapters](docs/adapters.md)\n- ",
         "suffix": "\n- [JSON-RPC 2.0 & Locators](docs/protocol.md)\n\n## Specification & Verification\n\n- [Exchange For"
@@ -787,9 +787,9 @@
       "label": "[JSON-RPC 2.0 & Locators](docs/protocol.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
-        "start": 634,
-        "end": 677,
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "start": 698,
+        "end": 741,
         "exact": "[JSON-RPC 2.0 & Locators](docs/protocol.md)",
         "prefix": "DME.md)\n- [Supported Languages & Adapters](docs/adapters.md)\n- [LSP Integration](docs/lsp.md)\n- ",
         "suffix": "\n\n## Specification & Verification\n\n- [Exchange Format Specification](docs/spec.md) & [JSON Schem"
@@ -803,9 +803,9 @@
       "label": "[Exchange Format Specification](docs/spec.md) & [JSON Schema](schema/kankei.schema.json)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
-        "start": 714,
-        "end": 802,
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "start": 778,
+        "end": 866,
         "exact": "[Exchange Format Specification](docs/spec.md) & [JSON Schema](schema/kankei.schema.json)",
         "prefix": "(docs/lsp.md)\n- [JSON-RPC 2.0 & Locators](docs/protocol.md)\n\n## Specification & Verification\n\n- ",
         "suffix": "\n- [Testing & Verification](docs/verification.md)\n\n## Project & Policies\n\n- [Security & Data Han"
@@ -819,9 +819,9 @@
       "label": "[Testing & Verification](docs/verification.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
-        "start": 805,
-        "end": 851,
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "start": 869,
+        "end": 915,
         "exact": "[Testing & Verification](docs/verification.md)",
         "prefix": "n\n\n- [Exchange Format Specification](docs/spec.md) & [JSON Schema](schema/kankei.schema.json)\n- ",
         "suffix": "\n\n## Project & Policies\n\n- [Security & Data Handling](SECURITY.md)\n- [Contributing](CONTRIBUTING"
@@ -835,9 +835,9 @@
       "label": "[Security & Data Handling](SECURITY.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
-        "start": 878,
-        "end": 917,
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "start": 942,
+        "end": 981,
         "exact": "[Security & Data Handling](SECURITY.md)",
         "prefix": "/kankei.schema.json)\n- [Testing & Verification](docs/verification.md)\n\n## Project & Policies\n\n- ",
         "suffix": "\n- [Contributing](CONTRIBUTING.md)\n- [Changelog](CHANGELOG.md)\n\n## Archive\n\n- [Historical v0.1 D"
@@ -851,9 +851,9 @@
       "label": "[Contributing](CONTRIBUTING.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
-        "start": 920,
-        "end": 951,
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "start": 984,
+        "end": 1015,
         "exact": "[Contributing](CONTRIBUTING.md)",
         "prefix": "tion](docs/verification.md)\n\n## Project & Policies\n\n- [Security & Data Handling](SECURITY.md)\n- ",
         "suffix": "\n- [Changelog](CHANGELOG.md)\n\n## Archive\n\n- [Historical v0.1 Design Notes](docs/history/IFLP-v0."
@@ -867,9 +867,9 @@
       "label": "[Changelog](CHANGELOG.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
-        "start": 954,
-        "end": 979,
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "start": 1018,
+        "end": 1043,
         "exact": "[Changelog](CHANGELOG.md)",
         "prefix": "oject & Policies\n\n- [Security & Data Handling](SECURITY.md)\n- [Contributing](CONTRIBUTING.md)\n- ",
         "suffix": "\n\n## Archive\n\n- [Historical v0.1 Design Notes](docs/history/IFLP-v0.1.md) & [v0.1 Test Vectors]("
@@ -883,9 +883,9 @@
       "label": "[Historical v0.1 Design Notes](docs/history/IFLP-v0.1.md) & [v0.1 Test Vectors](scenario.json)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
-        "start": 995,
-        "end": 1089,
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "start": 1059,
+        "end": 1153,
         "exact": "[Historical v0.1 Design Notes](docs/history/IFLP-v0.1.md) & [v0.1 Test Vectors](scenario.json)",
         "prefix": "ling](SECURITY.md)\n- [Contributing](CONTRIBUTING.md)\n- [Changelog](CHANGELOG.md)\n\n## Archive\n\n- ",
         "suffix": "\n"
@@ -910,7 +910,7 @@
       "label": "README.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130"
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21"
       }
     },
     {
@@ -1139,7 +1139,7 @@
       "label": "action.yml",
       "binding": {
         "kind": "file",
-        "revision": "sha256:6a20145c6dfd3c1e09f48ba9ee961a45056a955110e29792fc7fd7c25bd5b9cc"
+        "revision": "sha256:5b1800a558670c5d23929739cddd1a38986b0e18a69d1da9becdd4a23e9406ca"
       },
       "status": "resolved"
     },
@@ -2400,7 +2400,7 @@
       "label": "docs/plan.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a"
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b"
       }
     },
     {
@@ -2410,7 +2410,7 @@
       "label": "Kankei is a Git-native tool suite (CLI, MCP server, GitHub Action, and VS Code extension) built on an open standoff link",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
         "start": 179,
         "end": 306,
         "exact": "Kankei is a Git-native tool suite (CLI, MCP server, GitHub Action, and VS Code extension) built on an open standoff link graph.",
@@ -2426,7 +2426,7 @@
       "label": "Links live outside source files in `.kankei/links.json` so authors, reviewers, editors, CI pipelines, and AI coding agen",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
         "start": 307,
         "end": 473,
         "exact": "Links live outside source files in `.kankei/links.json` so authors, reviewers, editors, CI pipelines, and AI coding agents can all operate on the same verified graph.",
@@ -2442,7 +2442,7 @@
       "label": "| AI coding agent resolving drift | How do I update docs & record rationale for human PR review? | MCP `check_drift` → e",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
         "start": 1044,
         "end": 1218,
         "exact": "| AI coding agent resolving drift | How do I update docs & record rationale for human PR review? | MCP `check_drift` → edit docs → `accept_anchor` + `decide_link(note)` |",
@@ -2458,7 +2458,7 @@
       "label": "Store durable links externally in `.kankei/links.json` (or sharded `.kankei/links/*.json`) and keep generated symbol cac",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
         "start": 1522,
         "end": 1687,
         "exact": "Store durable links externally in `.kankei/links.json` (or sharded `.kankei/links/*.json`) and keep generated symbol caches in gitignored `.kankei/cache/index.json`.",
@@ -2475,7 +2475,7 @@
       "label": "**Deterministic, zero-API-key drift detection**: Use raw file SHA-256 revisions, UTF-8 byte spans, surrounding context, ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
         "start": 1691,
         "end": 1909,
         "exact": "**Deterministic, zero-API-key drift detection**: Use raw file SHA-256 revisions, UTF-8 byte spans, surrounding context, and Tree-sitter AST fingerprints so CI checks are fast, reproducible, and free of LLM token costs.",
@@ -2490,7 +2490,7 @@
       "label": "**Separate location from meaning**: Pure function renames and unchanged file moves auto-relocate without CI noise.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
         "start": 1913,
         "end": 2027,
         "exact": "**Separate location from meaning**: Pure function renames and unchanged file moves auto-relocate without CI noise.",
@@ -2506,7 +2506,7 @@
       "label": "Behavior changes (AST fingerprint changes) and wording changes require explicit location relocation and separate semanti",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
         "start": 2028,
         "end": 2163,
         "exact": "Behavior changes (AST fingerprint changes) and wording changes require explicit location relocation and separate semantic confirmation.",
@@ -2523,7 +2523,7 @@
       "label": "**MCP-native & PR-diff auditable**: Coding agents have full MCP tooling to query impact, author links, and resolve drift",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
         "start": 2167,
         "end": 2414,
         "exact": "**MCP-native & PR-diff auditable**: Coding agents have full MCP tooling to query impact, author links, and resolve drift with a human-readable `note` and `reviewedBy`; humans review code, docs, and `.kankei/links.json` together in the Git PR diff.",
@@ -2539,75 +2539,75 @@
       "label": "**Open & portable**: Backed by the [open exchange format specification](spec.md), JSON Schema, and an independent Python",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
         "start": 2418,
         "end": 2580,
         "exact": "**Open & portable**: Backed by the [open exchange format specification](spec.md), JSON Schema, and an independent Python SQLite reader (`tools/kankei_sqlite.py`).",
         "prefix": "reviewedBy`; humans review code, docs, and `.kankei/links.json` together in the Git PR diff.\n5. ",
-        "suffix": "\n\n## Current Status (v0.5.0)\n\n- **Shipped**:\n  - Exchange format (`\"kankei\": \"0.3\"`) schema with"
+        "suffix": "\n\n## Current Status (v0.6.0)\n\n- **Shipped**:\n  - Exchange format (`\"kankei\": \"0.3\"`) schema with"
       }
     },
     {
       "id": "a_a87af5f1-3813-4989-a552-9efcc1a4b9fe",
       "path": "docs/plan.md",
-      "kind": "paragraph",
+      "kind": "selection",
       "status": "resolved",
-      "label": "Exchange format (`\"kankei\": \"0.3\"`) schema with `owner: \"agent\"`, `note`, and `reviewedBy`",
+      "label": "- Exchange format (`\"kankei\": \"0.3\"`) schema with `owner: \"agent\"` and unified `owner: \"capture\"` (LSP & SCIP), `note`, ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
-        "start": 2629,
-        "end": 2719,
-        "exact": "Exchange format (`\"kankei\": \"0.3\"`) schema with `owner: \"agent\"`, `note`, and `reviewedBy`",
-        "prefix": "ython SQLite reader (`tools/kankei_sqlite.py`).\n\n## Current Status (v0.5.0)\n\n- **Shipped**:\n  - ",
-        "suffix": "\n  - Two-layer Git linkbase (`.kankei/links.json` + `.kankei/links/*.json` + `.kankei/.gitignore"
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+        "start": 2625,
+        "end": 2763,
+        "exact": "  - Exchange format (`\"kankei\": \"0.3\"`) schema with `owner: \"agent\"` and unified `owner: \"capture\"` (LSP & SCIP), `note`, and `reviewedBy`",
+        "prefix": "nt Python SQLite reader (`tools/kankei_sqlite.py`).\n\n## Current Status (v0.6.0)\n\n- **Shipped**:\n",
+        "suffix": "\n  - Two-layer Git linkbase (`.kankei/links.json` + `.kankei/links/*.json` + `.kankei/coverage.j"
       }
     },
     {
       "id": "a_1b6320b3-6f6c-4990-9308-1f8a3e789433",
       "path": "docs/plan.md",
-      "kind": "paragraph",
+      "kind": "selection",
       "status": "resolved",
-      "label": "Two-layer Git linkbase (`.kankei/links.json` + `.kankei/links/*.json` + `.kankei/.gitignore`) with transparent auto-sync",
+      "label": "- Two-layer Git linkbase (`.kankei/links.json` + `.kankei/links/*.json` + `.kankei/coverage.json` + `.kankei/.gitignore`",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
-        "start": 2724,
-        "end": 2896,
-        "exact": "Two-layer Git linkbase (`.kankei/links.json` + `.kankei/links/*.json` + `.kankei/.gitignore`) with transparent auto-sync, stale-cache sync safety, and fresh-clone CI checks",
-        "prefix": " Exchange format (`\"kankei\": \"0.3\"`) schema with `owner: \"agent\"`, `note`, and `reviewedBy`\n  - ",
-        "suffix": "\n  - Zero-dependency MCP stdio server (`kankei mcp`, 16 tools including `discover_links` and den"
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+        "start": 2764,
+        "end": 2994,
+        "exact": "  - Two-layer Git linkbase (`.kankei/links.json` + `.kankei/links/*.json` + `.kankei/coverage.json` + `.kankei/.gitignore`) with transparent auto-sync, stale-cache sync safety, dot-prefixed file scanning, and fresh-clone CI checks",
+        "prefix": "ema with `owner: \"agent\"` and unified `owner: \"capture\"` (LSP & SCIP), `note`, and `reviewedBy`\n",
+        "suffix": "\n  - Dense Mode segment-level document link coverage (`kankei init --dense`, `kankei coverage`, "
       }
     },
     {
       "id": "a_03e38718-b83d-4743-992e-3a006c464b72",
       "path": "docs/plan.md",
-      "kind": "paragraph",
+      "kind": "selection",
       "status": "resolved",
-      "label": "Composite GitHub Action (`action.yml`) with single-comment PR upsert, linked-files fast path by default, and Warn/Fail m",
+      "label": "- Composite GitHub Action (`action.yml`) with single-comment PR upsert, linked-files fast path by default, Warn/Fail mod",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
-        "start": 3587,
-        "end": 3710,
-        "exact": "Composite GitHub Action (`action.yml`) with single-comment PR upsert, linked-files fast path by default, and Warn/Fail mode",
-        "prefix": " (`kankei doctor`), and automatic end-of-turn / post-tool drift-check hooks (`kankei hook`)\n  - ",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+        "start": 4313,
+        "end": 4500,
+        "exact": "  - Composite GitHub Action (`action.yml`) with single-comment PR upsert, linked-files fast path by default, Warn/Fail mode, and optional document link coverage reports & threshold gating",
+        "prefix": "tics (`kankei doctor`), and automatic end-of-turn / post-tool drift-check hooks (`kankei hook`)\n",
         "suffix": "\n  - Tree-sitter adapters for Python, JS/TS/TSX (classes, interfaces, types, methods, ambient `."
       }
     },
     {
       "id": "a_cdf7a0e1-d33a-4fb6-965e-58e46367b9fe",
       "path": "docs/plan.md",
-      "kind": "paragraph",
+      "kind": "selection",
       "status": "resolved",
-      "label": "Tree-sitter adapters for Python, JS/TS/TSX (classes, interfaces, types, methods, ambient `.d.ts` declarations, default i",
+      "label": "- Tree-sitter adapters for Python, JS/TS/TSX (classes, interfaces, types, methods, ambient `.d.ts` declarations, default",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
-        "start": 3715,
-        "end": 4170,
-        "exact": "Tree-sitter adapters for Python, JS/TS/TSX (classes, interfaces, types, methods, ambient `.d.ts` declarations, default imports, barrel re-exports, CommonJS), Go (functions & receiver methods), Rust (functions, `impl` methods, and same-file `impl` structural fingerprints), Java, Markdown (YAML/TOML frontmatter & custom heading IDs), reStructuredText, AsciiDoc, plain text, image regions (PNG, JPEG, WebP), HTTP routes, and automatic test `verifies` links",
-        "prefix": ".yml`) with single-comment PR upsert, linked-files fast path by default, and Warn/Fail mode\n  - ",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+        "start": 4501,
+        "end": 5140,
+        "exact": "  - Tree-sitter adapters for Python, JS/TS/TSX (classes, interfaces, types, methods, ambient `.d.ts` declarations, default imports, barrel re-exports, CommonJS), Go (functions & receiver methods), Rust (functions, `impl` methods, and same-file `impl` structural fingerprints), Java, Markdown (YAML/TOML frontmatter & custom heading IDs), reStructuredText, AsciiDoc, HTML/TSX/JSX web page section anchors, structured manifest sections (`package.json`, `Cargo.toml`, `pyproject.toml`, etc.), file-existence (`path`) & directory entry-list anchors, plain text, image regions (PNG, JPEG, WebP), HTTP routes, and automatic test `verifies` links",
+        "prefix": "path by default, Warn/Fail mode, and optional document link coverage reports & threshold gating\n",
         "suffix": "\n  - Nested `.gitignore` / `.kankeiignore` evaluation, incremental `.kankei/cache/parse-cache.js"
       }
     },
@@ -2619,9 +2619,9 @@
       "label": "Nested `.gitignore` / `.kankeiignore` evaluation, incremental `.kankei/cache/parse-cache.json`, linked-files fast path (",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
-        "start": 4175,
-        "end": 4428,
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+        "start": 5145,
+        "end": 5398,
         "exact": "Nested `.gitignore` / `.kankeiignore` evaluation, incremental `.kankei/cache/parse-cache.json`, linked-files fast path (`kankei check --fast`, `kankei hook`, MCP `check_drift({ fast: true })`), and configurable workspace `limits` in `kankei.config.json`",
         "prefix": "ain text, image regions (PNG, JPEG, WebP), HTTP routes, and automatic test `verifies` links\n  - ",
         "suffix": "\n  - Human-friendly locators (`path::symbol`, `path::L10-L20`, `path::#heading`, `path::req=FR-0"
@@ -2635,9 +2635,9 @@
       "label": "Human-friendly locators (`path::symbol`, `path::L10-L20`, `path::#heading`, `path::req=FR-001` / `path::FR-001`, `path::",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
-        "start": 4433,
-        "end": 4591,
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+        "start": 5403,
+        "end": 5561,
         "exact": "Human-friendly locators (`path::symbol`, `path::L10-L20`, `path::#heading`, `path::req=FR-001` / `path::FR-001`, `path::bytes=s,e`, `image.png::xywh=x,y,w,h`)",
         "prefix": "`check_drift({ fast: true })`), and configurable workspace `limits` in `kankei.config.json`\n  - ",
         "suffix": "\n  - Spec-Driven Development (SDD) integration: requirement-ID (`FR-###` / `REQ-###`) locator re"
@@ -2651,28 +2651,28 @@
       "label": "Spec-Driven Development (SDD) integration: requirement-ID (`FR-###` / `REQ-###`) locator resolution, automatic Spec Kit ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
-        "start": 4596,
-        "end": 4933,
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+        "start": 5566,
+        "end": 5903,
         "exact": "Spec-Driven Development (SDD) integration: requirement-ID (`FR-###` / `REQ-###`) locator resolution, automatic Spec Kit / Kiro / OpenSpec detection in `kankei doctor` & `kankei discover --preset sdd|spec-kit|kiro|openspec` (plus MCP `discover_links`), and `kankei-bootstrap` SDD presets — with zero inline tag pollution in source files",
         "prefix": "eading`, `path::req=FR-001` / `path::FR-001`, `path::bytes=s,e`, `image.png::xywh=x,y,w,h`)\n  - ",
-        "suffix": "\n  - VS Code extension auto-sync with link metadata (`owner`, `note`, `reviewedBy`), agent-link "
+        "suffix": "\n  - VS Code extension auto-sync with CodeLens, decorations, hierarchical Explorer tree, documen"
       }
     },
     {
       "id": "a_d704ffe8-395b-46a9-ae9b-fc1e6ecaa23e",
       "path": "docs/plan.md",
-      "kind": "paragraph",
+      "kind": "selection",
       "status": "resolved",
-      "label": "VS Code extension auto-sync with link metadata (`owner`, `note`, `reviewedBy`), agent-link review/unlink, interactive no",
+      "label": "- VS Code extension auto-sync with CodeLens, decorations, hierarchical Explorer tree, document link coverage status bar ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
-        "start": 4938,
-        "end": 5206,
-        "exact": "VS Code extension auto-sync with link metadata (`owner`, `note`, `reviewedBy`), agent-link review/unlink, interactive note prompts, read-only LSP bridge, LSP & SCIP index capture (`kankei capture --scip`), JSON-RPC server, SQLite projector, and interactive static site",
-        "prefix": "ks`), and `kankei-bootstrap` SDD presets — with zero inline tag pollution in source files\n  - ",
-        "suffix": "\n\n## Next Milestones\n\n1. **Public registry & ecosystem launch**: Publish `kankei` to npm, publis"
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+        "start": 5904,
+        "end": 6368,
+        "exact": "  - VS Code extension auto-sync with CodeLens, decorations, hierarchical Explorer tree, document link coverage status bar / uncovered & `needs-human` decorations / `Kankei: Show Document Link Coverage` command, link metadata (`owner`, `note`, `reviewedBy`), agent-link review/unlink, interactive note prompts, read-only LSP bridge, LSP & SCIP index capture (`kankei capture --scip`), JSON-RPC server, SQLite projector, and bilingual (EN/JA) interactive static site",
+        "prefix": "_links`), and `kankei-bootstrap` SDD presets — with zero inline tag pollution in source files\n",
+        "suffix": "\n\n## Next Milestones\n\n1. **Public registry & ecosystem launch**: Publish the VS Code extension t"
       }
     },
     {
@@ -4668,7 +4668,7 @@
       "label": "extension/README.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0"
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427"
       }
     },
     {
@@ -4679,7 +4679,7 @@
       "label": "Navigate and maintain external links across code, Markdown specs, tests, plain text, and image regions (PNG, JPEG, WebP)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
         "start": 49,
         "end": 201,
         "exact": "Navigate and maintain external links across code, Markdown specs, tests, plain text, and image regions (PNG, JPEG, WebP) without modifying source files.",
@@ -4694,7 +4694,7 @@
       "label": "Links are persisted in `.kankei/links.json` (committed in Git) while the local Tree-sitter symbol index stays in `.kanke",
       "binding": {
         "kind": "text",
-        "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
         "start": 203,
         "end": 381,
         "exact": "Links are persisted in `.kankei/links.json` (committed in Git) while the local Tree-sitter symbol index stays in `.kankei/cache/index.json` (gitignored via `.kankei/.gitignore`).",
@@ -4711,7 +4711,7 @@
       "label": "Open a trusted local workspace folder and run **Kankei: Create Shop Example** from the Command Palette.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
         "start": 532,
         "end": 635,
         "exact": "Open a trusted local workspace folder and run **Kankei: Create Shop Example** from the Command Palette.",
@@ -4727,7 +4727,7 @@
       "label": "Put the cursor on `amount` in `pricing.py` and expand **Kankei** in Explorer to see incoming links from `server.py`, `gu",
       "binding": {
         "kind": "text",
-        "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
         "start": 639,
         "end": 788,
         "exact": "Put the cursor on `amount` in `pricing.py` and expand **Kankei** in Explorer to see incoming links from `server.py`, `guide.md`, and `checklist.txt`.",
@@ -4743,7 +4743,7 @@
       "label": "Open `guide.md`, select `\"The total includes shipping.\"`, and follow the incoming link to `checkout.png` to view the hig",
       "binding": {
         "kind": "text",
-        "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
         "start": 792,
         "end": 934,
         "exact": "Open `guide.md`, select `\"The total includes shipping.\"`, and follow the incoming link to `checkout.png` to view the highlighted total region.",
@@ -4758,7 +4758,7 @@
       "label": "Run **Kankei: Review Changes** to confirm the relocated span first, then separately confirm or retire the relation.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
         "start": 980,
         "end": 1095,
         "exact": "Run **Kankei: Review Changes** to confirm the relocated span first, then separately confirm or retire the relation.",
@@ -4775,7 +4775,7 @@
       "label": "Select text, right-click **Set Link Source**, then select the destination and click **Link Here** to pick a relation (`e",
       "binding": {
         "kind": "text",
-        "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
         "start": 1207,
         "end": 1383,
         "exact": "Select text, right-click **Set Link Source**, then select the destination and click **Link Here** to pick a relation (`explains`, `specifies`, `verifies`, `illustrates`, etc.).",
@@ -4791,7 +4791,7 @@
       "label": "Every link creation, deletion, or review decision automatically updates `.kankei/links.json` for clean Git PR diffs.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
         "start": 1386,
         "end": 1502,
         "exact": "Every link creation, deletion, or review decision automatically updates `.kankei/links.json` for clean Git PR diffs.",
@@ -4807,45 +4807,29 @@
       "label": "Use **Capture Definition / Usages from Language Provider** to import references from any installed VS Code language serv",
       "binding": {
         "kind": "text",
-        "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
         "start": 1505,
         "end": 1628,
         "exact": "Use **Capture Definition / Usages from Language Provider** to import references from any installed VS Code language server.",
         "prefix": "letion, or review decision automatically updates `.kankei/links.json` for clean Git PR diffs.\n- ",
-        "suffix": "\n- Configure `kankei.navigation` (Go to Definition / References integration), `kankei.autoIndex`"
+        "suffix": "\n- Run **Kankei: Show Document Link Coverage** to inspect segment-level coverage; in dense mode "
       }
     },
     {
       "id": "a_e1ea3fe9-b1ad-40cb-9755-6c1dbf326d41",
       "path": "extension/README.md",
-      "kind": "paragraph",
+      "kind": "selection",
       "status": "resolved",
-      "label": "Configure `kankei.navigation` (Go to Definition / References integration), `kankei.autoIndex`, and `kankei.notifyOnRevie",
+      "label": "- Configure `kankei.navigation` (Go to Definition / References integration), `kankei.codeLens`, `kankei.decorations`, `k",
       "binding": {
         "kind": "text",
-        "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0",
-        "start": 1631,
-        "end": 1774,
-        "exact": "Configure `kankei.navigation` (Go to Definition / References integration), `kankei.autoIndex`, and `kankei.notifyOnReview` in VS Code Settings.",
-        "prefix": "ges from Language Provider** to import references from any installed VS Code language server.\n- ",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
+        "start": 1912,
+        "end": 2128,
+        "exact": "- Configure `kankei.navigation` (Go to Definition / References integration), `kankei.codeLens`, `kankei.decorations`, `kankei.coverageDecorations`, `kankei.autoIndex`, and `kankei.notifyOnReview` in VS Code Settings.",
+        "prefix": "adds a **Document Coverage** tree section, and shows workspace/file coverage in the status bar.\n",
         "suffix": "\n\n## 日本語クイックスタート\n\n信頼済みワークスペースで **Kankei: ショッ"
       }
-    },
-    {
-      "id": "a_eed1f982-0760-40fa-9204-0af29440d3da",
-      "path": "extension/README.md",
-      "kind": "selection",
-      "label": "信頼済みワークスペースで **Kankei: ショップのサンプルを作成** を実行し、`pricing.py` の `amount` から Explorer の **Kankei** ビューを開くと、呼び出し元・ガイド・確認メモ・画像領域（",
-      "binding": {
-        "kind": "text",
-        "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0",
-        "start": 1814,
-        "end": 2109,
-        "exact": "信頼済みワークスペースで **Kankei: ショップのサンプルを作成** を実行し、`pricing.py` の `amount` から Explorer の **Kankei** ビューを開くと、呼び出し元・ガイド・確認メモ・画像領域（PNG / JPEG / WebP）を双方向にたどれます。",
-        "prefix": "Index`, and `kankei.notifyOnReview` in VS Code Settings.\n\n## 日本語クイックスタート\n\n",
-        "suffix": "手動リンクやレビュー結果は Git 管理用の `.kankei/links.json` と自動的に同"
-      },
-      "status": "resolved"
     },
     {
       "id": "a_5e82a181-2e7b-43e6-9cce-9e3555624913",
@@ -4861,6 +4845,73 @@
         "prefix": "ガイド・確認メモ・画像領域（PNG / JPEG / WebP）を双方向にたどれます。",
         "suffix": "\n\n## License\n\nMIT\n"
       },
+      "status": "review",
+      "issue": "Original text no longer found",
+      "candidates": [
+        {
+          "binding": {
+            "kind": "text",
+            "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
+            "start": 2168,
+            "end": 2718,
+            "exact": "信頼済みワークスペースで **Kankei: ショップのサンプルを作成** を実行し、`pricing.py` の `amount` から Explorer の **Kankei** ビューを開くと、呼び出し元・ガイド・確認メモ・画像領域（PNG / JPEG / WebP）を双方向にたどれます。手動リンクやレビュー結果は Git 管理用の `.kankei/links.json` と自動的に同期され、Dense Mode（`.kankei/coverage.json`）では未リンク段落の装飾とステータスバーのカバレッジ表示も有効になります。",
+            "prefix": "Index`, and `kankei.notifyOnReview` in VS Code Settings.\n\n## 日本語クイックスタート\n\n",
+            "suffix": "\n\n## License\n\nMIT\n"
+          },
+          "reason": "nearby context or similar text"
+        },
+        {
+          "binding": {
+            "kind": "text",
+            "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
+            "start": 203,
+            "end": 494,
+            "exact": "Links are persisted in `.kankei/links.json` (committed in Git) while the local Tree-sitter symbol index stays in `.kankei/cache/index.json` (gitignored via `.kankei/.gitignore`). Edits made in VS Code, CLI (`kankei`), or by AI coding agents via MCP (`kankei mcp`) automatically stay in sync.",
+            "prefix": " specs, tests, plain text, and image regions (PNG, JPEG, WebP) without modifying source files.\n\n",
+            "suffix": "\n\n## Try the Bundled Shop Example\n\n1. Open a trusted local workspace folder and run **Kankei: Cr"
+          },
+          "reason": "nearby context or similar text"
+        },
+        {
+          "binding": {
+            "kind": "text",
+            "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
+            "start": 1912,
+            "end": 2128,
+            "exact": "- Configure `kankei.navigation` (Go to Definition / References integration), `kankei.codeLens`, `kankei.decorations`, `kankei.coverageDecorations`, `kankei.autoIndex`, and `kankei.notifyOnReview` in VS Code Settings.",
+            "prefix": "adds a **Document Coverage** tree section, and shows workspace/file coverage in the status bar.\n",
+            "suffix": "\n\n## 日本語クイックスタート\n\n信頼済みワークスペースで **Kankei: ショッ"
+          },
+          "reason": "nearby context or similar text"
+        },
+        {
+          "binding": {
+            "kind": "text",
+            "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
+            "start": 935,
+            "end": 1095,
+            "exact": "4. Edit the sentence in `guide.md` and save. Run **Kankei: Review Changes** to confirm the relocated span first, then separately confirm or retire the relation.",
+            "prefix": "ipping.\"`, and follow the incoming link to `checkout.png` to view the highlighted total region.\n",
+            "suffix": "\n\n## Use in Your Own Repository\n\n- Run `kankei init` (or **Kankei: Index Workspace**) in a trust"
+          },
+          "reason": "nearby context or similar text"
+        }
+      ]
+    },
+    {
+      "id": "a_eed1f982-0760-40fa-9204-0af29440d3da",
+      "path": "extension/README.md",
+      "kind": "selection",
+      "label": "信頼済みワークスペースで **Kankei: ショップのサンプルを作成** を実行し、`pricing.py` の `amount` から Explorer の **Kankei** ビューを開くと、呼び出し元・ガイド・確認メモ・画像領域（",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
+        "start": 2168,
+        "end": 2463,
+        "exact": "信頼済みワークスペースで **Kankei: ショップのサンプルを作成** を実行し、`pricing.py` の `amount` から Explorer の **Kankei** ビューを開くと、呼び出し元・ガイド・確認メモ・画像領域（PNG / JPEG / WebP）を双方向にたどれます。",
+        "prefix": "Index`, and `kankei.notifyOnReview` in VS Code Settings.\n\n## 日本語クイックスタート\n\n",
+        "suffix": "手動リンクやレビュー結果は Git 管理用の `.kankei/links.json` と自動的に同"
+      },
       "status": "resolved"
     },
     {
@@ -4871,11 +4922,11 @@
       "label": "MIT",
       "binding": {
         "kind": "text",
-        "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0",
-        "start": 2237,
-        "end": 2240,
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
+        "start": 2732,
+        "end": 2735,
         "exact": "MIT",
-        "prefix": "果は Git 管理用の `.kankei/links.json` と自動的に同期されます。\n\n## License\n\n",
+        "prefix": "装飾とステータスバーのカバレッジ表示も有効になります。\n\n## License\n\n",
         "suffix": "\n"
       }
     },
@@ -4887,9 +4938,9 @@
       "label": "neighbors",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c46eb569d163816dd759ae88daaea1e7caf00a491bbb0cacd189026b970de1e7",
-        "start": 2296,
-        "end": 2305,
+        "revision": "sha256:73c660a1fc165e640fe5f20de0ce0359fd74fd85884d3da64ebe36a568ecf981",
+        "start": 2315,
+        "end": 2324,
         "exact": "neighbors",
         "prefix": "Path = new v.ThemeIcon(icon)\n  x.description = detail\n  return { item: x, children }\n}\nfunction ",
         "suffix": "(s: Session, anchors: Anchor[], includeReview = false, uri?: v.Uri) {\n  const g = s.requireGraph"
@@ -4904,14 +4955,14 @@
       "label": "activate",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c46eb569d163816dd759ae88daaea1e7caf00a491bbb0cacd189026b970de1e7",
-        "start": 4909,
-        "end": 4917,
+        "revision": "sha256:73c660a1fc165e640fe5f20de0ce0359fd74fd85884d3da64ebe36a568ecf981",
+        "start": 4928,
+        "end": 4936,
         "exact": "activate",
         "prefix": "s })\n  }\n  return out.sort((x, y) => x.range.start.compareTo(y.range.start))\n}\n\nexport function ",
         "suffix": "(context: v.ExtensionContext) {\n  if (!v.workspace.isTrusted) return\n  const sessions = new Map<"
       },
-      "fingerprint": "sha256:8a3a389b87545ea8b2f73469bdc6831afc2ef75699247039212c5bdcc93eb29b"
+      "fingerprint": "sha256:37f8c2647770625e21d80c63a5ad58d7b6be075c1a0d2c5722e46cbb1501debe"
     },
     {
       "id": "a_1e409f10-e715-41da-8814-f4d0c1bf4a80",
@@ -4920,10 +4971,10 @@
       "label": "\"contributes\": { \"commands\": [ { \"command\": \"kankei.index\", \"title\": \"%index%\", \"category\": \"Kankei\", \"icon\": \"$(refresh",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1b532bcb848fc64ebca1560b2e73a1d17bbad0510eeb9dd9333f21026d795054",
-        "start": 856,
-        "end": 4979,
-        "exact": "\"contributes\": {\n    \"commands\": [\n      {\n        \"command\": \"kankei.index\",\n        \"title\": \"%index%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(refresh)\"\n      },\n      {\n        \"command\": \"kankei.find\",\n        \"title\": \"%find%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(search)\"\n      },\n      {\n        \"command\": \"kankei.links\",\n        \"title\": \"%links%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(link)\"\n      },\n      {\n        \"command\": \"kankei.source\",\n        \"title\": \"%source%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(link)\"\n      },\n      {\n        \"command\": \"kankei.target\",\n        \"title\": \"%target%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(insert)\"\n      },\n      {\n        \"command\": \"kankei.unlink\",\n        \"title\": \"%unlink%\",\n        \"category\": \"Kankei\"\n      },\n      {\n        \"command\": \"kankei.review\",\n        \"title\": \"%review%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(checklist)\"\n      },\n      {\n        \"command\": \"kankei.capture\",\n        \"title\": \"%capture%\",\n        \"category\": \"Kankei\"\n      },\n      {\n        \"command\": \"kankei.import\",\n        \"title\": \"%import%\",\n        \"category\": \"Kankei\"\n      },\n      {\n        \"command\": \"kankei.export\",\n        \"title\": \"%export%\",\n        \"category\": \"Kankei\"\n      },\n      {\n        \"command\": \"kankei.demo\",\n        \"title\": \"%demo%\",\n        \"category\": \"Kankei\"\n      },\n      {\n        \"command\": \"kankei.usages\",\n        \"title\": \"%usages%\",\n        \"category\": \"Kankei\"\n      },\n      {\n        \"command\": \"kankei.allLinks\",\n        \"title\": \"%allLinks%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(list-flat)\"\n      }\n    ],\n    \"views\": {\n      \"explorer\": [\n        {\n          \"id\": \"kankei.linksView\",\n          \"name\": \"Kankei\",\n          \"visibility\": \"collapsed\"\n        }\n      ]\n    },\n    \"menus\": {\n      \"editor/context\": [\n        {\n          \"command\": \"kankei.links\",\n          \"when\": \"resourceScheme == file\",\n          \"group\": \"kankei@0\"\n        },\n        {\n          \"command\": \"kankei.source\",\n          \"when\": \"resourceScheme == file\",\n          \"group\": \"kankei@1\"\n        },\n        {\n          \"command\": \"kankei.target\",\n          \"when\": \"resourceScheme == file\",\n          \"group\": \"kankei@2\"\n        },\n        {\n          \"command\": \"kankei.capture\",\n          \"when\": \"resourceScheme == file\",\n          \"group\": \"kankei@3\"\n        }\n      ],\n      \"view/title\": [\n        {\n          \"command\": \"kankei.review\",\n          \"when\": \"view == kankei.linksView\",\n          \"group\": \"navigation@0\"\n        },\n        {\n          \"command\": \"kankei.allLinks\",\n          \"when\": \"view == kankei.linksView\",\n          \"group\": \"navigation@1\"\n        },\n        {\n          \"command\": \"kankei.find\",\n          \"when\": \"view == kankei.linksView\",\n          \"group\": \"navigation@2\"\n        },\n        {\n          \"command\": \"kankei.index\",\n          \"when\": \"view == kankei.linksView\",\n          \"group\": \"navigation@3\"\n        }\n      ]\n    },\n    \"configuration\": {\n      \"title\": \"Kankei\",\n      \"properties\": {\n        \"kankei.autoIndex\": {\n          \"type\": \"boolean\",\n          \"default\": true,\n          \"scope\": \"resource\",\n          \"description\": \"%auto%\"\n        },\n        \"kankei.navigation\": {\n          \"type\": \"boolean\",\n          \"default\": true,\n          \"scope\": \"resource\",\n          \"description\": \"%nav%\"\n        },\n        \"kankei.codeLens\": {\n          \"type\": \"boolean\",\n          \"default\": true,\n          \"scope\": \"resource\",\n          \"description\": \"%codeLens%\"\n        },\n        \"kankei.decorations\": {\n          \"type\": \"boolean\",\n          \"default\": true,\n          \"scope\": \"resource\",\n          \"description\": \"%decorations%\"\n        },\n        \"kankei.notifyOnReview\": {\n          \"type\": \"boolean\",\n          \"default\": true,\n          \"scope\": \"resource\",\n          \"description\": \"%notify%\"\n        },\n        \"kankei.includeCodeLinks\": {\n          \"type\": \"boolean\",\n          \"default\": false,\n          \"scope\": \"resource\",\n          \"description\": \"%includeCodeLinks%\"\n        }\n      }\n    }\n  }",
+        "revision": "sha256:9bbc1e2b72a3a1862146d19ff3297819064819afe605931a2ae095d8f81d1295",
+        "start": 903,
+        "end": 5592,
+        "exact": "\"contributes\": {\n    \"commands\": [\n      {\n        \"command\": \"kankei.index\",\n        \"title\": \"%index%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(refresh)\"\n      },\n      {\n        \"command\": \"kankei.find\",\n        \"title\": \"%find%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(search)\"\n      },\n      {\n        \"command\": \"kankei.links\",\n        \"title\": \"%links%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(link)\"\n      },\n      {\n        \"command\": \"kankei.source\",\n        \"title\": \"%source%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(link)\"\n      },\n      {\n        \"command\": \"kankei.target\",\n        \"title\": \"%target%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(insert)\"\n      },\n      {\n        \"command\": \"kankei.unlink\",\n        \"title\": \"%unlink%\",\n        \"category\": \"Kankei\"\n      },\n      {\n        \"command\": \"kankei.review\",\n        \"title\": \"%review%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(checklist)\"\n      },\n      {\n        \"command\": \"kankei.coverage\",\n        \"title\": \"%coverage%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(shield)\"\n      },\n      {\n        \"command\": \"kankei.capture\",\n        \"title\": \"%capture%\",\n        \"category\": \"Kankei\"\n      },\n      {\n        \"command\": \"kankei.import\",\n        \"title\": \"%import%\",\n        \"category\": \"Kankei\"\n      },\n      {\n        \"command\": \"kankei.export\",\n        \"title\": \"%export%\",\n        \"category\": \"Kankei\"\n      },\n      {\n        \"command\": \"kankei.demo\",\n        \"title\": \"%demo%\",\n        \"category\": \"Kankei\"\n      },\n      {\n        \"command\": \"kankei.usages\",\n        \"title\": \"%usages%\",\n        \"category\": \"Kankei\"\n      },\n      {\n        \"command\": \"kankei.allLinks\",\n        \"title\": \"%allLinks%\",\n        \"category\": \"Kankei\",\n        \"icon\": \"$(list-flat)\"\n      }\n    ],\n    \"views\": {\n      \"explorer\": [\n        {\n          \"id\": \"kankei.linksView\",\n          \"name\": \"Kankei\",\n          \"visibility\": \"collapsed\"\n        }\n      ]\n    },\n    \"menus\": {\n      \"editor/context\": [\n        {\n          \"command\": \"kankei.links\",\n          \"when\": \"resourceScheme == file\",\n          \"group\": \"kankei@0\"\n        },\n        {\n          \"command\": \"kankei.source\",\n          \"when\": \"resourceScheme == file\",\n          \"group\": \"kankei@1\"\n        },\n        {\n          \"command\": \"kankei.target\",\n          \"when\": \"resourceScheme == file\",\n          \"group\": \"kankei@2\"\n        },\n        {\n          \"command\": \"kankei.capture\",\n          \"when\": \"resourceScheme == file\",\n          \"group\": \"kankei@3\"\n        }\n      ],\n      \"view/title\": [\n        {\n          \"command\": \"kankei.review\",\n          \"when\": \"view == kankei.linksView\",\n          \"group\": \"navigation@0\"\n        },\n        {\n          \"command\": \"kankei.coverage\",\n          \"when\": \"view == kankei.linksView\",\n          \"group\": \"navigation@1\"\n        },\n        {\n          \"command\": \"kankei.allLinks\",\n          \"when\": \"view == kankei.linksView\",\n          \"group\": \"navigation@2\"\n        },\n        {\n          \"command\": \"kankei.find\",\n          \"when\": \"view == kankei.linksView\",\n          \"group\": \"navigation@3\"\n        },\n        {\n          \"command\": \"kankei.index\",\n          \"when\": \"view == kankei.linksView\",\n          \"group\": \"navigation@4\"\n        }\n      ]\n    },\n    \"configuration\": {\n      \"title\": \"Kankei\",\n      \"properties\": {\n        \"kankei.autoIndex\": {\n          \"type\": \"boolean\",\n          \"default\": true,\n          \"scope\": \"resource\",\n          \"description\": \"%auto%\"\n        },\n        \"kankei.navigation\": {\n          \"type\": \"boolean\",\n          \"default\": true,\n          \"scope\": \"resource\",\n          \"description\": \"%nav%\"\n        },\n        \"kankei.codeLens\": {\n          \"type\": \"boolean\",\n          \"default\": true,\n          \"scope\": \"resource\",\n          \"description\": \"%codeLens%\"\n        },\n        \"kankei.decorations\": {\n          \"type\": \"boolean\",\n          \"default\": true,\n          \"scope\": \"resource\",\n          \"description\": \"%decorations%\"\n        },\n        \"kankei.coverageDecorations\": {\n          \"type\": \"string\",\n          \"enum\": [\n            \"auto\",\n            \"always\",\n            \"off\"\n          ],\n          \"default\": \"auto\",\n          \"scope\": \"resource\",\n          \"description\": \"%coverageDecorations%\"\n        },\n        \"kankei.notifyOnReview\": {\n          \"type\": \"boolean\",\n          \"default\": true,\n          \"scope\": \"resource\",\n          \"description\": \"%notify%\"\n        },\n        \"kankei.includeCodeLinks\": {\n          \"type\": \"boolean\",\n          \"default\": false,\n          \"scope\": \"resource\",\n          \"description\": \"%includeCodeLinks%\"\n        }\n      }\n    }\n  }",
         "prefix": "     \"supported\": false\n    },\n    \"virtualWorkspaces\": {\n      \"supported\": false\n    }\n  },\n  ",
         "suffix": "\n}\n"
       },
@@ -4936,7 +4987,7 @@
       "label": "extension/package.nls.ja.json",
       "binding": {
         "kind": "file",
-        "revision": "sha256:3392c59209a5661a6defe6d10bf4585199c5b7b65efb8e09558de59d93f832f0"
+        "revision": "sha256:aa73f43c5c9cf022b8f57a33820566eeb8ef33a846366037af93c4d169a8ea83"
       },
       "status": "resolved"
     },
@@ -4948,9 +4999,9 @@
       "label": "edit",
       "binding": {
         "kind": "text",
-        "revision": "sha256:336bdec655087490ca95f7a3a8038887e2b01486d8661054608eb99ed76c9169",
-        "start": 5302,
-        "end": 5306,
+        "revision": "sha256:823bf2e21b3908425ece391c4fe345dd70a80263a1d4ede62d68f780328ad6ea",
+        "start": 7653,
+        "end": 7657,
         "exact": "edit",
         "prefix": "     this.reload()\n      return s\n    } finally {\n      this.busy = undefined\n    }\n  }\n  async ",
         "suffix": "<T>(change: (g: Graph) => T) {\n    while (this.busy) await this.busy\n    const value = await thi"
@@ -4975,7 +5026,7 @@
       "label": "package.json",
       "binding": {
         "kind": "file",
-        "revision": "sha256:46c0bbcdee7ad43f7d7bb75bf639c5868ffbd03e9a3814aa224467b0890d3ddf"
+        "revision": "sha256:df39d90fb2375f8fc84edb2e1ca51697ab97bf1177d7bd65c8859cd470e26047"
       },
       "status": "resolved"
     },
@@ -4986,7 +5037,7 @@
       "label": "\"engines\": { \"node\": \">=20.19\" }",
       "binding": {
         "kind": "text",
-        "revision": "sha256:46c0bbcdee7ad43f7d7bb75bf639c5868ffbd03e9a3814aa224467b0890d3ddf",
+        "revision": "sha256:df39d90fb2375f8fc84edb2e1ca51697ab97bf1177d7bd65c8859cd470e26047",
         "start": 830,
         "end": 868,
         "exact": "\"engines\": {\n    \"node\": \">=20.19\"\n  }",
@@ -5002,10 +5053,10 @@
       "label": "\"scripts\": { \"build\": \"node scripts/build.mjs\", \"check\": \"tsc --noEmit\", \"test\": \"npm run check && npm run build && node",
       "binding": {
         "kind": "text",
-        "revision": "sha256:46c0bbcdee7ad43f7d7bb75bf639c5868ffbd03e9a3814aa224467b0890d3ddf",
+        "revision": "sha256:df39d90fb2375f8fc84edb2e1ca51697ab97bf1177d7bd65c8859cd470e26047",
         "start": 1090,
         "end": 1866,
-        "exact": "\"scripts\": {\n    \"build\": \"node scripts/build.mjs\",\n    \"check\": \"tsc --noEmit\",\n    \"test\": \"npm run check && npm run build && node --test test/*.test.cjs\",\n    \"demo\": \"node dist/cli.cjs index --root examples/shop\",\n    \"test:vscode\": \"node scripts/test-vscode.mjs\",\n    \"vsix\": \"node -e \\\"require(\\\\\\\"fs\\\\\\\").mkdirSync(\\\\\\\"artifacts\\\\\\\",{recursive:true})\\\" && cd extension && vsce package --no-dependencies --allow-missing-repository --out ../artifacts/kankei-0.5.0.vsix\",\n    \"test:python\": \"python3 -m unittest discover -s test -p \\\"*_test.py\\\"\",\n    \"release\": \"npm test && npm run test:python && npm run vsix && python3 scripts/release.py\",\n    \"site\": \"node scripts/site.mjs\",\n    \"test:site\": \"npm run site && node test/site.cjs\",\n    \"prepublishOnly\": \"npm test\"\n  }",
+        "exact": "\"scripts\": {\n    \"build\": \"node scripts/build.mjs\",\n    \"check\": \"tsc --noEmit\",\n    \"test\": \"npm run check && npm run build && node --test test/*.test.cjs\",\n    \"demo\": \"node dist/cli.cjs index --root examples/shop\",\n    \"test:vscode\": \"node scripts/test-vscode.mjs\",\n    \"vsix\": \"node -e \\\"require(\\\\\\\"fs\\\\\\\").mkdirSync(\\\\\\\"artifacts\\\\\\\",{recursive:true})\\\" && cd extension && vsce package --no-dependencies --allow-missing-repository --out ../artifacts/kankei-0.6.0.vsix\",\n    \"test:python\": \"python3 -m unittest discover -s test -p \\\"*_test.py\\\"\",\n    \"release\": \"npm test && npm run test:python && npm run vsix && python3 scripts/release.py\",\n    \"site\": \"node scripts/site.mjs\",\n    \"test:site\": \"npm run site && node test/site.cjs\",\n    \"prepublishOnly\": \"npm test\"\n  }",
         "prefix": " \"scripts/action.mjs\",\n    \"LICENSE.txt\",\n    \"THIRD-PARTY-NOTICES.txt\",\n    \"README.md\"\n  ],\n  ",
         "suffix": ",\n  \"devDependencies\": {\n    \"@types/markdown-it\": \"14.2.0\",\n    \"@types/node\": \"22.20.8\",\n    \""
       },
@@ -5074,7 +5125,7 @@
       "label": "scripts/release.py",
       "binding": {
         "kind": "file",
-        "revision": "sha256:fdb1aff6684ae79a8cef1fa7030f786f145f4866a437f821da20499f4ac400f1"
+        "revision": "sha256:229d61208455386435a875acf03cb36c0c134ff131a46d1e4fc8012340bcb121"
       },
       "status": "resolved"
     },
@@ -5832,7 +5883,7 @@
       "label": "src/model.ts",
       "binding": {
         "kind": "file",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0"
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602"
       },
       "status": "resolved"
     },
@@ -5844,12 +5895,12 @@
       "label": "VERSION",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 67,
         "end": 74,
         "exact": "VERSION",
         "prefix": "import { createHash, randomUUID } from 'node:crypto'\n\nexport const ",
-        "suffix": " = '0.3'\nexport const TOOL_VERSION = '0.5.0'\nexport type SupportedVersion = typeof VERSION\nexpor"
+        "suffix": " = '0.3'\nexport const TOOL_VERSION = '0.6.0'\nexport type SupportedVersion = typeof VERSION\nexpor"
       },
       "fingerprint": "sha256:7e0633995c1c29e5adf0cfa9ba3ab2458572534c3584940c791a1f09b5e6455e"
     },
@@ -5861,11 +5912,11 @@
       "label": "SupportedVersion",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 131,
         "end": 147,
         "exact": "SupportedVersion",
-        "prefix": "rom 'node:crypto'\n\nexport const VERSION = '0.3'\nexport const TOOL_VERSION = '0.5.0'\nexport type ",
+        "prefix": "rom 'node:crypto'\n\nexport const VERSION = '0.3'\nexport const TOOL_VERSION = '0.6.0'\nexport type ",
         "suffix": " = typeof VERSION\nexport type AnchorKind =\n  | 'definition'\n  | 'use'\n  | 'heading'\n  | 'paragra"
       },
       "fingerprint": "sha256:e47253677bdc55880c877a81001132c51ab4f8209b75135625455c9e1b1d108c"
@@ -5878,7 +5929,7 @@
       "label": "Selector",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 518,
         "end": 526,
         "exact": "Selector",
@@ -5895,7 +5946,7 @@
       "label": "TextBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 635,
         "end": 646,
         "exact": "TextBinding",
@@ -5912,7 +5963,7 @@
       "label": "FileBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 737,
         "end": 748,
         "exact": "FileBinding",
@@ -5929,7 +5980,7 @@
       "label": "RectBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 798,
         "end": 809,
         "exact": "RectBinding",
@@ -5946,7 +5997,7 @@
       "label": "PathBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 852,
         "end": 863,
         "exact": "PathBinding",
@@ -5963,7 +6014,7 @@
       "label": "DirectoryBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 895,
         "end": 911,
         "exact": "DirectoryBinding",
@@ -5980,7 +6031,7 @@
       "label": "extensionBindingKind",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 1189,
         "end": 1209,
         "exact": "extensionBindingKind",
@@ -5997,7 +6048,7 @@
       "label": "ExtensionBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 1300,
         "end": 1316,
         "exact": "ExtensionBinding",
@@ -6014,7 +6065,7 @@
       "label": "Binding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 1404,
         "end": 1411,
         "exact": "Binding",
@@ -6031,7 +6082,7 @@
       "label": "isExistenceBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 1458,
         "end": 1476,
         "exact": "isExistenceBinding",
@@ -6048,7 +6099,7 @@
       "label": "isCoreBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 1646,
         "end": 1659,
         "exact": "isCoreBinding",
@@ -6065,7 +6116,7 @@
       "label": "Candidate",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 1835,
         "end": 1844,
         "exact": "Candidate",
@@ -6082,7 +6133,7 @@
       "label": "Anchor",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 1911,
         "end": 1917,
         "exact": "Anchor",
@@ -6099,7 +6150,7 @@
       "label": "Link",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 2337,
         "end": 2341,
         "exact": "Link",
@@ -6116,7 +6167,7 @@
       "label": "Resource",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 2540,
         "end": 2548,
         "exact": "Resource",
@@ -6133,7 +6184,7 @@
       "label": "Diagnostic",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 2628,
         "end": 2638,
         "exact": "Diagnostic",
@@ -6150,7 +6201,7 @@
       "label": "hash",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 3586,
         "end": 3590,
         "exact": "hash",
@@ -6167,7 +6218,7 @@
       "label": "DIRECTORY_REVISION",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 3695,
         "end": 3713,
         "exact": "DIRECTORY_REVISION",
@@ -6184,7 +6235,7 @@
       "label": "pair",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 5002,
         "end": 5006,
         "exact": "pair",
@@ -6201,7 +6252,7 @@
       "label": "durable",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e41ff3bbe2dfac5f5626d488aa7f5f926d4864606dd61d05ac4395e68e3e5bb0",
+        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
         "start": 5135,
         "end": 5142,
         "exact": "durable",
@@ -6800,7 +6851,7 @@
       "label": "test/interop.test.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:6ac768e2e47489ff8cc13b469edc8ebffe84114b7c4cb9e8996c39a97a2afdd2"
+        "revision": "sha256:d8fdbb22cbb9c4b51321ff0fb13d6eb8eaeb1d8796aa34d0f09f87c078941a08"
       },
       "status": "resolved"
     },
@@ -6833,7 +6884,7 @@
       "label": "test/site.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:c6b8cb1164bee40482170fd924c5e7fd33ff221c863a821689c74c0103309ea2"
+        "revision": "sha256:e37d152210b9f29612955942a2f0d456827dd20043e4c2e6aaed0b96f1ddb10d"
       },
       "status": "resolved"
     },
@@ -9569,7 +9620,7 @@
       "target": "a_69be057c-69d3-4513-be42-79f0fb798c0e",
       "owner": "agent",
       "rel": "explains",
-      "status": "active",
+      "status": "retired",
       "note": "Japanese summary of automatic .kankei/links.json synchronization",
       "reviewedBy": "agent"
     },

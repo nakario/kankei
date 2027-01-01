@@ -17,11 +17,12 @@ Links are persisted in `.kankei/links.json` (committed in Git) while the local T
 - Select text, right-click **Set Link Source**, then select the destination and click **Link Here** to pick a relation (`explains`, `specifies`, `verifies`, `illustrates`, etc.).
 - Every link creation, deletion, or review decision automatically updates `.kankei/links.json` for clean Git PR diffs.
 - Use **Capture Definition / Usages from Language Provider** to import references from any installed VS Code language server.
-- Configure `kankei.navigation` (Go to Definition / References integration), `kankei.autoIndex`, and `kankei.notifyOnReview` in VS Code Settings.
+- Run **Kankei: Show Document Link Coverage** to inspect segment-level coverage; in dense mode (`.kankei/coverage.json`), Kankei highlights uncovered and `needs-human` document segments, adds a **Document Coverage** tree section, and shows workspace/file coverage in the status bar.
+- Configure `kankei.navigation` (Go to Definition / References integration), `kankei.codeLens`, `kankei.decorations`, `kankei.coverageDecorations`, `kankei.autoIndex`, and `kankei.notifyOnReview` in VS Code Settings.
 
 ## 日本語クイックスタート
 
-信頼済みワークスペースで **Kankei: ショップのサンプルを作成** を実行し、`pricing.py` の `amount` から Explorer の **Kankei** ビューを開くと、呼び出し元・ガイド・確認メモ・画像領域（PNG / JPEG / WebP）を双方向にたどれます。手動リンクやレビュー結果は Git 管理用の `.kankei/links.json` と自動的に同期されます。
+信頼済みワークスペースで **Kankei: ショップのサンプルを作成** を実行し、`pricing.py` の `amount` から Explorer の **Kankei** ビューを開くと、呼び出し元・ガイド・確認メモ・画像領域（PNG / JPEG / WebP）を双方向にたどれます。手動リンクやレビュー結果は Git 管理用の `.kankei/links.json` と自動的に同期され、Dense Mode（`.kankei/coverage.json`）では未リンク段落の装飾とステータスバーのカバレッジ表示も有効になります。
 
 ## License
 

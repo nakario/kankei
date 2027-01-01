@@ -20,6 +20,7 @@ import {
   suggest,
   Workspace,
   indexWorkspace,
+  computeCoverage,
 } from '../src/index'
 import { Session, tr, error, message } from './session'
 
@@ -615,6 +616,66 @@ export function activate(context: v.ExtensionContext) {
   }
   command('capture', () => capture(false))
   command('usages', () => capture(true))
+  command('openSegment', (relPath: string, startByte: number, endByte: number) =>
+    active()!.openSpan(relPath, startByte, endByte),
+  )
+  command('coverage', async () => {
+    const s = active()!
+    const g = s.requireGraph()
+    const report = computeCoverage(s.ws, g, { includeSegments: false })
+    s.coverage = report
+    refresh.fire()
+    if (!report.files.length) {
+      message(tr('カバレッジ対象のドキュメントはありません。', 'No coverage documents found.'))
+      return report
+    }
+    const sorted = [...report.files].sort(
+      (a, b) =>
+        b.uncovered + b.needsHuman - (a.uncovered + a.needsHuman) ||
+        a.coveragePercent - b.coveragePercent ||
+        a.path.localeCompare(b.path),
+    )
+    const pickedFile = await v.window.showQuickPick(
+      sorted.map((f) => ({
+        label: `${f.coveragePercent}% · ${f.path}`,
+        description: `${f.covered}/${f.linkable}` + (f.uncovered ? ` · ${tr('未リンク', 'uncovered')} ${f.uncovered}` : '') + (f.needsHuman ? ` · ${tr('確認待ち', 'needs-human')} ${f.needsHuman}` : ''),
+        detail: f.exempt ? tr(`対象外 ${f.exempt} 件`, `${f.exempt} exempt`) : undefined,
+        file: f,
+      })),
+      {
+        matchOnDescription: true,
+        placeHolder: tr(
+          `ドキュメントリンクカバレッジ: 全体 ${report.summary.coveragePercent}% (${report.summary.covered}/${report.summary.linkable})`,
+          `Document link coverage: ${report.summary.coveragePercent}% overall (${report.summary.covered}/${report.summary.linkable})`,
+        ),
+      },
+    )
+    if (!pickedFile) return report
+    const detailed = computeCoverage(s.ws, g, { path: pickedFile.file.path, includeSegments: true }).files[0]
+    const gaps = (detailed?.segments ?? []).filter((seg) => seg.status === 'uncovered' || seg.status === 'needs-human')
+    if (!gaps.length) {
+      const uri = v.Uri.joinPath(s.folder.uri, ...pickedFile.file.path.split('/'))
+      await v.commands.executeCommand('vscode.open', uri)
+      return report
+    }
+    const pickedSeg = await v.window.showQuickPick(
+      gaps.map((seg) => ({
+        label: `L${seg.startLine} · ${seg.text}`,
+        description: seg.status === 'needs-human' ? tr('人間確認待ち', 'needs-human') : tr('未リンク', 'uncovered'),
+        detail: seg.reason ?? (seg.blockOnlyLinkIds?.length ? tr('ブロックリンクのみ存在', 'Only covered by multi-segment block link') : undefined),
+        seg,
+      })),
+      {
+        matchOnDescription: true,
+        matchOnDetail: true,
+        placeHolder: `${pickedFile.file.path} — ${pickedFile.file.coveragePercent}%`,
+      },
+    )
+    if (pickedSeg) {
+      await s.openSpan(pickedFile.file.path, pickedSeg.seg.startByte, pickedSeg.seg.endByte)
+    }
+    return report
+  })
 
   const provide = (doc: v.TextDocument, p: v.Position, dir: 'in' | 'out') => {
     const s = active(doc.uri, false)
@@ -650,7 +711,58 @@ export function activate(context: v.ExtensionContext) {
     overviewRulerColor: '#f59e0b',
     overviewRulerLane: v.OverviewRulerLane.Right,
   })
+  const uncoveredDecoration = v.window.createTextEditorDecorationType({
+    backgroundColor: 'rgba(239, 68, 68, 0.11)',
+    borderWidth: '0 0 2px 0',
+    borderStyle: 'dashed',
+    borderColor: 'rgba(239, 68, 68, 0.78)',
+    overviewRulerColor: '#ef4444',
+    overviewRulerLane: v.OverviewRulerLane.Right,
+  })
+  const needsHumanDecoration = v.window.createTextEditorDecorationType({
+    backgroundColor: 'rgba(245, 158, 11, 0.13)',
+    borderWidth: '0 0 2px 0',
+    borderStyle: 'dotted',
+    borderColor: 'rgba(245, 158, 11, 0.85)',
+    overviewRulerColor: '#f59e0b',
+    overviewRulerLane: v.OverviewRulerLane.Right,
+  })
+  const coverageStatusBar = v.window.createStatusBarItem(v.StatusBarAlignment.Right, 100)
+  coverageStatusBar.command = 'kankei.coverage'
   const codeLensRefresh = new v.EventEmitter<void>()
+
+  function coverageDecorationsEnabled(s: Session, uri: v.Uri) {
+    const mode = v.workspace
+      .getConfiguration('kankei', uri)
+      .get<'auto' | 'always' | 'off'>('coverageDecorations', 'auto')
+    if (mode === 'off') return false
+    if (mode === 'always') return true
+    return s.hasCoverageStore()
+  }
+
+  function updateStatusBar() {
+    const s = active(undefined, false)
+    const cov = s?.coverage
+    if (!s?.graph || !cov || !cov.summary.files) {
+      coverageStatusBar.hide()
+      return
+    }
+    const pct = cov.summary.coveragePercent
+    const ed = v.window.activeTextEditor
+    const rel = ed && active(ed.document.uri, false) === s ? s.relative(ed.document.uri) : undefined
+    const fileSum = rel ? cov.files.find((f) => f.path === rel) : undefined
+    const icon = pct >= 90 ? '$(shield)' : '$(warning)'
+    coverageStatusBar.text = fileSum
+      ? `${icon} Kankei: ${fileSum.coveragePercent}% (${tr('全体', 'all')} ${pct}%)`
+      : `${icon} Kankei: ${pct}%`
+    coverageStatusBar.tooltip = tr(
+      `ドキュメントリンクカバレッジ: ${pct}% (${cov.summary.covered}/${cov.summary.linkable}、未リンク ${cov.summary.uncovered}、人間確認待ち ${cov.summary.needsHuman}) — クリックして詳細を表示`,
+      `Document link coverage: ${pct}% (${cov.summary.covered}/${cov.summary.linkable}, ${cov.summary.uncovered} uncovered, ${cov.summary.needsHuman} needs-human) — click to inspect`,
+    )
+    coverageStatusBar.backgroundColor =
+      pct < 90 ? new v.ThemeColor('statusBarItem.warningBackground') : undefined
+    coverageStatusBar.show()
+  }
 
   function updateDecorationsFor(ed: v.TextEditor) {
     const s = active(ed.document.uri, false)
@@ -661,6 +773,8 @@ export function activate(context: v.ExtensionContext) {
     ) {
       ed.setDecorations(activeDecoration, [])
       ed.setDecorations(reviewDecoration, [])
+      ed.setDecorations(uncoveredDecoration, [])
+      ed.setDecorations(needsHumanDecoration, [])
       return
     }
     const activeRanges: v.DecorationOptions[] = []
@@ -685,14 +799,63 @@ export function activate(context: v.ExtensionContext) {
     }
     ed.setDecorations(activeDecoration, activeRanges)
     ed.setDecorations(reviewDecoration, reviewRanges)
+
+    const uncoveredRanges: v.DecorationOptions[] = []
+    const needsHumanRanges: v.DecorationOptions[] = []
+    if (coverageDecorationsEnabled(s, ed.document.uri)) {
+      const fileCov = s.fileCoverage(ed.document)
+      if (fileCov?.segments?.length) {
+        let doc
+        try {
+          doc = s.read(ed.document)
+        } catch {
+          doc = undefined
+        }
+        if (doc) {
+          const pos = (byte: number) => {
+            const { line, character } = doc.position(byte)
+            return new v.Position(line, Math.max(0, character))
+          }
+          for (const seg of fileCov.segments) {
+            if (seg.status !== 'uncovered' && seg.status !== 'needs-human') continue
+            if (seg.startByte < 0 || seg.endByte > doc.data.length || seg.endByte <= seg.startByte) continue
+            const md = new v.MarkdownString()
+            const tag = seg.status === 'needs-human' ? tr('人間確認待ち', 'Needs human hint') : tr('未リンク', 'Uncovered segment')
+            md.appendMarkdown(`**Kankei Coverage** · \`${tag}\` (${seg.kind})\n\n`)
+            if (seg.reason) md.appendMarkdown(`${seg.reason}\n\n`)
+            if (seg.hint) md.appendMarkdown(`*Hint:* ${seg.hint}\n\n`)
+            if (seg.blockOnlyLinkIds?.length) {
+              md.appendMarkdown(
+                tr(
+                  '_複数セグメントにまたがるブロックリンクのみ存在します。_\n',
+                  '_Only covered by a multi-segment block link._\n',
+                ),
+              )
+            }
+            const opt: v.DecorationOptions = {
+              range: new v.Range(pos(seg.startByte), pos(seg.endByte)),
+              hoverMessage: md,
+            }
+            if (seg.status === 'needs-human') needsHumanRanges.push(opt)
+            else uncoveredRanges.push(opt)
+          }
+        }
+      }
+    }
+    ed.setDecorations(uncoveredDecoration, uncoveredRanges)
+    ed.setDecorations(needsHumanDecoration, needsHumanRanges)
   }
   function updateAllDecorations() {
     for (const ed of v.window.visibleTextEditors) updateDecorationsFor(ed)
+    updateStatusBar()
   }
 
   context.subscriptions.push(
     activeDecoration,
     reviewDecoration,
+    uncoveredDecoration,
+    needsHumanDecoration,
+    coverageStatusBar,
     codeLensRefresh,
     refresh.event(() => {
       codeLensRefresh.fire()
@@ -705,6 +868,7 @@ export function activate(context: v.ExtensionContext) {
     }),
     v.workspace.onDidChangeConfiguration((e) => {
       if (e.affectsConfiguration('kankei')) {
+        for (const s of sessions.values()) s.refreshCoverage()
         refresh.fire()
       }
     }),
@@ -931,6 +1095,62 @@ export function activate(context: v.ExtensionContext) {
                 : [row(tr('リンクはまだありません', 'No links yet'), 'info')],
           ),
         )
+
+        if (s.coverage && s.coverage.summary.files > 0) {
+          const cov = s.coverage
+          const covFiles = [...cov.files].sort(
+            (a, b) =>
+              b.uncovered + b.needsHuman - (a.uncovered + a.needsHuman) ||
+              a.coveragePercent - b.coveragePercent ||
+              a.path.localeCompare(b.path),
+          )
+          const gapsCount = cov.summary.uncovered + cov.summary.needsHuman
+          roots.push(
+            groupNode(
+              tr(
+                `ドキュメントカバレッジ (${cov.summary.coveragePercent}%)`,
+                `Document Coverage (${cov.summary.coveragePercent}%)`,
+              ),
+              gapsCount ? 'warning' : 'shield',
+              gapsCount > 0,
+              () =>
+                covFiles.map((f) => {
+                  const hasGaps = f.uncovered + f.needsHuman > 0
+                  const detail = `${f.coveragePercent}% · ${f.covered}/${f.linkable}`
+                  if (!hasGaps) {
+                    const uri = v.Uri.joinPath(s.folder.uri, ...f.path.split('/'))
+                    return row(f.path, 'pass', { command: 'vscode.open', title: 'Open', arguments: [uri] }, detail)
+                  }
+                  return groupNode(
+                    f.path,
+                    'warning',
+                    false,
+                    () => {
+                      const detailed = computeCoverage(s.ws, g, { path: f.path, includeSegments: true }).files[0]
+                      const gaps = (detailed?.segments ?? []).filter(
+                        (seg) => seg.status === 'uncovered' || seg.status === 'needs-human',
+                      )
+                      return gaps.map((seg) =>
+                        row(
+                          `L${seg.startLine} · ${seg.text}`,
+                          seg.status === 'needs-human' ? 'question' : 'circle-outline',
+                          cmd('openSegment', 'Open Segment', f.path, seg.startByte, seg.endByte),
+                          seg.status === 'needs-human'
+                            ? tr('人間確認待ち', 'needs-human') + (seg.reason ? ' — ' + seg.reason : '')
+                            : tr('未リンク', 'uncovered'),
+                          seg.reason ?? seg.exact,
+                        ),
+                      )
+                    },
+                    detail,
+                  )
+                }),
+              gapsCount
+                ? tr(`未カバー ${gapsCount} 件`, `${gapsCount} gaps`)
+                : `${cov.summary.covered}/${cov.summary.linkable}`,
+            ),
+          )
+        }
 
         for (const d of g.diagnostics.slice(0, 4))
           roots.push(row(d.path, 'warning', cmd('index', indexLabel), d.message))

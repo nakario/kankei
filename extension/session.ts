@@ -15,6 +15,11 @@ import {
   inspectImage,
   listLinkbaseFiles,
   writeLinkbase,
+  CoverageReport,
+  FileCoverageSummary,
+  computeCoverage,
+  coverageFilePath,
+  isCoverageDocument,
 } from '../src/index'
 
 export const jp = vscode.env.language.startsWith('ja')
@@ -37,11 +42,13 @@ function runWorker(root: string) {
 export class Session implements vscode.Disposable {
   readonly ws: Workspace
   graph?: Graph
+  coverage?: CoverageReport
   private timer?: NodeJS.Timeout
   private busy?: Promise<ReturnType<typeof stats>>
   private readonly watch: vscode.FileSystemWatcher
   private readonly indexWatch: vscode.FileSystemWatcher
   private readonly linkbaseWatch: vscode.FileSystemWatcher
+  private readonly coverageWatch: vscode.FileSystemWatcher
   constructor(
     readonly folder: vscode.WorkspaceFolder,
     private refresh: () => void,
@@ -117,6 +124,17 @@ export class Session implements vscode.Disposable {
     this.linkbaseWatch.onDidChange(onLinkbaseChange)
     this.linkbaseWatch.onDidDelete(onLinkbaseChange)
 
+    this.coverageWatch = vscode.workspace.createFileSystemWatcher(
+      new vscode.RelativePattern(folder, '.kankei/coverage.json'),
+    )
+    const onCoverageChange = () => {
+      this.refreshCoverage()
+      this.refresh()
+    }
+    this.coverageWatch.onDidCreate(onCoverageChange)
+    this.coverageWatch.onDidChange(onCoverageChange)
+    this.coverageWatch.onDidDelete(onCoverageChange)
+
     // On a fresh clone with committed .kankei/links.json and no local index yet, hydrate automatically.
     if (!this.graph && listLinkbaseFiles(this.ws).length) {
       this.index().catch(error)
@@ -127,15 +145,61 @@ export class Session implements vscode.Disposable {
     this.watch.dispose()
     this.indexWatch.dispose()
     this.linkbaseWatch.dispose()
+    this.coverageWatch.dispose()
+  }
+  hasCoverageStore() {
+    return fs.existsSync(coverageFilePath(this.ws))
+  }
+  refreshCoverage(force = false): CoverageReport | undefined {
+    if (!this.graph) {
+      this.coverage = undefined
+      return undefined
+    }
+    const mode = vscode.workspace
+      .getConfiguration('kankei', this.folder.uri)
+      .get<'auto' | 'always' | 'off'>('coverageDecorations', 'auto')
+    if (!force && (mode === 'off' || (mode === 'auto' && !this.hasCoverageStore()))) {
+      this.coverage = undefined
+      return undefined
+    }
+    try {
+      this.coverage = computeCoverage(this.ws, this.graph, { includeSegments: false })
+    } catch {
+      this.coverage = undefined
+    }
+    return this.coverage
+  }
+  fileCoverage(text: vscode.TextDocument): FileCoverageSummary | undefined {
+    if (!this.graph || text.isDirty || text.uri.scheme !== 'file') return undefined
+    const rel = this.relative(text.uri)
+    if (!isCoverageDocument(rel, false)) return undefined
+    try {
+      return computeCoverage(this.ws, this.graph, { path: rel, includeSegments: true }).files[0]
+    } catch {
+      return undefined
+    }
+  }
+  async openSpan(relPath: string, startByte: number, endByte: number) {
+    const uri = vscode.Uri.joinPath(this.folder.uri, ...relPath.split('/'))
+    const doc = this.ws.read(relPath)
+    const pos = (byte: number) => {
+      const { line, character } = doc.position(byte)
+      return new vscode.Position(line, Math.max(0, character))
+    }
+    const range = new vscode.Range(pos(startByte), pos(endByte))
+    const text = await vscode.workspace.openTextDocument(uri)
+    return vscode.window.showTextDocument(text, { selection: range, preview: true })
   }
   reload() {
     this.graph = undefined
+    this.coverage = undefined
     if (fs.existsSync(this.ws.file))
       try {
         this.graph = this.ws.load()
       } catch (e) {
         error(e)
       }
+    this.refreshCoverage()
     this.refresh()
   }
   requireGraph() {
