@@ -5,6 +5,7 @@ import { randomBytes } from 'node:crypto'
 import {
   Anchor,
   Graph,
+  TextBinding,
   fail,
   pendingAnchors,
   stats,
@@ -14,6 +15,13 @@ import { Workspace, assertPath, excluded } from './storage'
 import { accept, decide, review } from './actions'
 import { ensureSyncedIndex, indexWorkspace } from './relocate'
 import { writeLinkbase } from './linkbase'
+import {
+  CoverageGranularity,
+  CoverageUnitStatus,
+  clearCoverageAnnotations,
+  computeCoverage,
+  upsertCoverageAnnotations,
+} from './coverage'
 
 export type WebServerOptions = {
   host?: string
@@ -43,6 +51,7 @@ function buildPayload(ws: Workspace, g: Graph) {
   const usedPaths = new Set(anchors.map((a) => a.path))
   const resources = g.resources.filter((r) => usedPaths.has(r.path))
   const s = stats(g)
+  const coverage = computeCoverage(ws, g, { includeSegments: false })
   return {
     workspaceName: path.basename(ws.root),
     stats: s,
@@ -51,6 +60,7 @@ function buildPayload(ws: Workspace, g: Graph) {
     links: g.links,
     review: rev,
     diagnostics: g.diagnostics,
+    coverage,
   }
 }
 
@@ -286,6 +296,20 @@ html, body {
   font-weight: 600;
   cursor: pointer;
 }
+.pill.cov {
+  cursor: pointer;
+  font-weight: 600;
+}
+.pill.cov.ok {
+  border-color: color-mix(in srgb, var(--ok) 45%, transparent);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+  color: var(--ok);
+}
+.pill.cov.warn {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
 
 .nav-controls {
   display: flex;
@@ -315,6 +339,11 @@ html, body {
 .btn.primary:hover:not(:disabled) { filter: brightness(1.08); }
 .btn.danger { color: var(--danger); border-color: var(--danger); }
 .btn.danger:hover:not(:disabled) { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+.btn.active-toggle {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
 
 .panes {
   display: grid;
@@ -348,23 +377,36 @@ html, body {
 
 .tabs {
   display: flex;
+  overflow-x: auto;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
+  scrollbar-width: none;
 }
+.tabs::-webkit-scrollbar { display: none; }
 .tab {
-  flex: 1;
-  padding: 9px 8px;
+  position: relative;
+  flex: 1 0 auto;
+  padding: 9px 7px;
   border: none;
-  border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
 }
 .tab[aria-selected="true"] {
   color: var(--accent);
-  border-bottom-color: var(--accent);
+}
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid var(--accent);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 .filters {
@@ -387,7 +429,7 @@ html, body {
   color: var(--text);
   font-size: 12px;
 }
-.input:focus, .select:focus, .btn:focus-visible, .item-btn:focus-visible, .anchor-span:focus-visible {
+.input:focus, .select:focus, .btn:focus-visible, .item-btn:focus-visible, .anchor-span:focus-visible, .seg-span:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
@@ -474,7 +516,61 @@ html, body {
 .badge.rel { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); background: var(--accent-bg); }
 .badge.review { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
 .badge.retired { opacity: 0.6; text-decoration: line-through; }
-.badge.ok { color: var(--ok); }
+.badge.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.badge.uncovered { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 50%, transparent); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+.badge.needs-human { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
+.badge.exempt { color: var(--muted); border-color: var(--border); background: var(--surface-2); }
+
+.cov-summary {
+  margin: 4px 4px 8px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cov-summary-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cov-pct {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.cov-pct.ok { color: var(--ok); }
+.cov-pct.warn { color: var(--warn); }
+.cov-pct.danger { color: var(--danger); }
+.cov-progress {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+  appearance: none;
+  border: none;
+  background: var(--border);
+}
+.cov-progress::-webkit-progress-bar { background: var(--border); border-radius: 999px; }
+.cov-progress::-webkit-progress-value { background: var(--ok); border-radius: 999px; }
+.cov-progress.warn::-webkit-progress-value { background: var(--warn); }
+.cov-progress.danger::-webkit-progress-value { background: var(--danger); }
+.cov-progress::-moz-progress-bar { background: var(--ok); border-radius: 999px; }
+.cov-progress.warn::-moz-progress-bar { background: var(--warn); }
+.cov-progress.danger::-moz-progress-bar { background: var(--danger); }
+.cov-mini-bar {
+  width: 100%;
+  height: 4px;
+  margin-top: 2px;
+}
+.cov-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
 
 .viewer-header {
   display: flex;
@@ -492,6 +588,12 @@ html, body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.viewer-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 .viewer-meta {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -546,6 +648,31 @@ html, body {
 .anchor-span.review {
   background: var(--warn-bg);
   border-bottom-color: var(--warn);
+}
+.seg-span {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  border: none;
+  border-radius: 3px;
+  padding: 0 2px;
+  margin: 0;
+  cursor: pointer;
+}
+.seg-span.uncovered {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  border-bottom: 2px dashed var(--danger);
+}
+.seg-span.needs-human {
+  background: var(--warn-bg);
+  border-bottom: 2px dotted var(--warn);
+}
+.seg-span.exempt {
+  background: color-mix(in srgb, var(--muted) 12%, transparent);
+  border-bottom: 1px dashed var(--muted);
+}
+.seg-span.current {
+  outline: 2px solid var(--accent);
 }
 
 .image-stage {
@@ -735,6 +862,35 @@ const T = {
     fileCount: (n) => n + ' ファイル',
     linkCount: (n) => n + ' リンク',
     historyLabel: '履歴:',
+    coverage: 'カバレッジ',
+    covPill: (pct) => 'カバレッジ ' + pct + '%',
+    covOverlay: 'カバレッジ表示',
+    covAll: 'すべてのファイル',
+    covUncovered: '未リンクあり',
+    covNeedsHuman: '人間確認待ち',
+    covExempt: '対象外あり',
+    covCovered: '100% カバー済み',
+    covNoDocs: 'カバレッジ対象のドキュメントはありません。',
+    covLinkable: (c, l) => c + ' / ' + l + ' セグメント',
+    covUncoveredTag: '未リンク',
+    covNeedsHumanTag: '人間確認待ち',
+    covExemptTag: '対象外',
+    covCoveredTag: 'カバー済み',
+    covStale: (n) => '古い注釈 ' + n + ' 件',
+    covPrune: '古い注釈を削除',
+    covPruned: '古い注釈を削除しました',
+    covSegmentsTitle: 'ファイル内セグメント',
+    covAllCoveredMsg: 'このファイルのリンク対象セグメントはすべてカバーされています。',
+    covBlockOnly: '複数セグメントにまたがるブロックリンクのみ存在します',
+    covReasonPlaceholder: '理由を入力（例: 見出し導入文、仕様の参照先を確認したい）',
+    covHintPlaceholder: '人間向けの補足ヒント（任意）',
+    covMarkExempt: '対象外 (Exempt)',
+    covMarkNeedsHuman: '確認依頼 (Needs Human)',
+    covClearAnnotation: '注釈を解除',
+    covSaved: 'カバレッジ注釈を保存しました',
+    covCleared: 'カバレッジ注釈を解除しました',
+    covReasonRequired: '理由を入力してください',
+    covViewFile: 'カバレッジ詳細',
   },
   en: {
     links: 'Links',
@@ -775,6 +931,35 @@ const T = {
     fileCount: (n) => n + ' files',
     linkCount: (n) => n + ' links',
     historyLabel: 'History:',
+    coverage: 'Coverage',
+    covPill: (pct) => 'Coverage ' + pct + '%',
+    covOverlay: 'Coverage overlay',
+    covAll: 'All documents',
+    covUncovered: 'Has uncovered',
+    covNeedsHuman: 'Needs human',
+    covExempt: 'Has exempt',
+    covCovered: '100% covered',
+    covNoDocs: 'No coverage documents found.',
+    covLinkable: (c, l) => c + ' / ' + l + ' segments',
+    covUncoveredTag: 'uncovered',
+    covNeedsHumanTag: 'needs-human',
+    covExemptTag: 'exempt',
+    covCoveredTag: 'covered',
+    covStale: (n) => n + ' stale annotations',
+    covPrune: 'Prune stale',
+    covPruned: 'Pruned stale coverage annotations',
+    covSegmentsTitle: 'Document segments',
+    covAllCoveredMsg: 'All linkable segments in this document are covered.',
+    covBlockOnly: 'Only covered by a multi-segment block link',
+    covReasonPlaceholder: 'Reason (e.g. decorative intro, or question for human)',
+    covHintPlaceholder: 'Optional hint for human reviewer',
+    covMarkExempt: 'Mark Exempt',
+    covMarkNeedsHuman: 'Mark Needs Human',
+    covClearAnnotation: 'Clear Annotation',
+    covSaved: 'Coverage annotation saved',
+    covCleared: 'Coverage annotation cleared',
+    covReasonRequired: 'Please enter a reason',
+    covViewFile: 'Coverage details',
   },
 }
 const tr = (k, ...args) => {
@@ -789,11 +974,15 @@ const state = {
   rel: '',
   owner: 'focus',
   status: 'non-retired',
+  covFilter: 'all',
+  covOverlay: false,
   selectedAnchorId: null,
+  selectedSegmentId: null,
   selectedFile: null,
   history: [],
   historyIdx: -1,
   fileCache: new Map(), // key: path + '@' + revision -> { kind, bytes?, text?, width?, height?, url? }
+  fileCovCache: new Map(), // key: path -> FileCoverageSummary with segments
   busy: false,
 }
 
@@ -915,6 +1104,24 @@ async function loadRawFile(filePath) {
   return entry
 }
 
+async function loadFileCoverage(filePath, force = false) {
+  if (!force && state.fileCovCache.has(filePath)) return state.fileCovCache.get(filePath)
+  const report = await apiGet('/api/coverage?path=' + encodeURIComponent(filePath))
+  const fileEntry = (report.files ?? []).find((f) => f.path === filePath) ?? null
+  state.fileCovCache.set(filePath, fileEntry)
+  return fileEntry
+}
+
+function covSummaryFor(filePath) {
+  return (state.data?.coverage?.files ?? []).find((f) => f.path === filePath) ?? null
+}
+
+function covTone(pct) {
+  if (pct >= 90) return 'ok'
+  if (pct >= 50) return 'warn'
+  return 'danger'
+}
+
 const isMac = /mac|iphone|ipad|ipod/i.test(
   (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '',
 )
@@ -948,6 +1155,7 @@ function updateDocumentTitle(entry) {
 function applyNavigation(entry, historyMode = 'push') {
   state.selectedAnchorId = entry.anchorId
   state.selectedFile = entry.file
+  state.selectedSegmentId = entry.segmentId ?? null
   if (historyMode === 'replace') {
     state.history = [entry]
     state.historyIdx = 0
@@ -992,6 +1200,11 @@ function navigateToFile(filePath, historyMode = 'push') {
   }
 }
 
+function navigateToCoverageFile(filePath, segmentId = null) {
+  state.covOverlay = true
+  applyNavigation({ anchorId: null, file: filePath, segmentId }, 'push')
+}
+
 function filteredLinks() {
   const d = state.data
   if (!d) return []
@@ -1022,6 +1235,18 @@ function renderTopbar() {
       el('span', 'pill', tr('fileCount', visibleFiles)),
       el('span', 'pill', tr('linkCount', visibleActiveLinks)),
     )
+    const covSum = d.coverage?.summary
+    if (covSum && covSum.files > 0) {
+      const cp = el('button', 'pill cov ' + (covSum.coveragePercent >= 90 ? 'ok' : 'warn'), tr('covPill', covSum.coveragePercent))
+      cp.type = 'button'
+      cp.id = 'btnCovPill'
+      cp.addEventListener('click', () => {
+        state.tab = 'coverage'
+        renderLeft()
+        renderTopbar()
+      })
+      statsBox.append(cp)
+    }
     const pending = d.review.anchors.length + d.review.links.length
     if (pending > 0) {
       const p = el('button', 'pill warn', tr('pendingCount', pending))
@@ -1085,13 +1310,20 @@ function renderLeft() {
   const activeScoped = scopedActiveLinks()
   const visibleResources = scopedResources()
   const pendingCount = d.review.anchors.length + d.review.links.length
+  const covSum = d.coverage?.summary
   $('#tabLinks').textContent = tr('links') + ' (' + activeScoped.length + ')'
   $('#tabFiles').textContent = tr('files') + ' (' + visibleResources.length + ')'
   $('#tabReview').textContent = tr('review') + (pendingCount ? ' (' + pendingCount + ')' : '')
+  $('#tabCoverage').textContent = tr('coverage') + (covSum && covSum.files > 0 ? ' (' + covSum.coveragePercent + '%)' : '')
   $('#tabLinks').setAttribute('aria-selected', String(state.tab === 'links'))
   $('#tabFiles').setAttribute('aria-selected', String(state.tab === 'files'))
   $('#tabReview').setAttribute('aria-selected', String(state.tab === 'review'))
+  $('#tabCoverage').setAttribute('aria-selected', String(state.tab === 'coverage'))
   $('#searchInput').placeholder = tr('searchPlaceholder')
+
+  const isCovTab = state.tab === 'coverage'
+  $('#linkFilterRow').style.display = isCovTab ? 'none' : 'flex'
+  $('#covFilterRow').style.display = isCovTab ? 'flex' : 'none'
 
   // Populate relation filter options from links in the active owner scope
   const relSel = $('#relFilter')
@@ -1111,6 +1343,14 @@ function renderLeft() {
   const statusSel = $('#statusFilter')
   statusSel.options[0].text = lang === 'ja' ? '有効・要確認' : 'Active + Review'
   statusSel.options[1].text = tr('allStatuses')
+
+  const covSel = $('#covFilter')
+  covSel.options[0].text = tr('covAll')
+  covSel.options[1].text = tr('covUncovered')
+  covSel.options[2].text = tr('covNeedsHuman')
+  covSel.options[3].text = tr('covExempt')
+  covSel.options[4].text = tr('covCovered')
+  covSel.value = state.covFilter
 
   const list = $('#leftList')
   list.replaceChildren()
@@ -1171,10 +1411,94 @@ function renderLeft() {
       top.append(el('span', 'item-title', r.path))
       const pCount = pendingByFile.get(r.path) || 0
       if (pCount) top.append(el('span', 'badge review', String(pCount)))
+      const covF = covSummaryFor(r.path)
+      if (covF) top.append(el('span', 'badge ' + (covF.coveragePercent >= 90 ? 'ok' : covF.uncovered ? 'uncovered' : 'needs-human'), covF.coveragePercent + '%'))
       top.append(el('span', 'badge', String(counts.get(r.path) || 0)))
       item.append(top)
       item.append(el('div', 'item-sub', r.format + ' · ' + r.size + ' B'))
       item.addEventListener('click', () => navigateToFile(r.path))
+      list.append(item)
+    }
+  } else if (state.tab === 'coverage') {
+    const cov = d.coverage
+    if (!cov || !cov.files.length) {
+      list.append(el('div', 'empty', tr('covNoDocs')))
+      return
+    }
+    const s = cov.summary
+    const tone = covTone(s.coveragePercent)
+    const sumCard = el('div', 'cov-summary')
+    const sumHead = el('div', 'cov-summary-head')
+    sumHead.append(
+      el('span', 'cov-pct ' + tone, s.coveragePercent + '%'),
+      el('span', 'badge', cov.mode + ' · ' + cov.granularity),
+    )
+    const bar = document.createElement('progress')
+    bar.className = 'cov-progress ' + tone
+    bar.max = 100
+    bar.value = s.coveragePercent
+    bar.setAttribute('aria-label', tr('covPill', s.coveragePercent))
+    const chips = el('div', 'cov-chips')
+    chips.append(el('span', 'badge ok', tr('covLinkable', s.covered, s.linkable)))
+    if (s.uncovered) chips.append(el('span', 'badge uncovered', tr('covUncoveredTag') + ': ' + s.uncovered))
+    if (s.needsHuman) chips.append(el('span', 'badge needs-human', tr('covNeedsHumanTag') + ': ' + s.needsHuman))
+    if (s.exempt) chips.append(el('span', 'badge exempt', tr('covExemptTag') + ': ' + s.exempt))
+    sumCard.append(sumHead, bar, chips)
+    if (s.staleAnnotations > 0) {
+      const staleRow = el('div', 'item-top')
+      staleRow.append(el('span', 'badge review', tr('covStale', s.staleAnnotations)))
+      const pruneBtn = el('button', 'btn', tr('covPrune'))
+      pruneBtn.type = 'button'
+      pruneBtn.disabled = state.busy
+      pruneBtn.addEventListener('click', () => handleCovPrune())
+      staleRow.append(pruneBtn)
+      sumCard.append(staleRow)
+    }
+    list.append(sumCard)
+
+    const q = state.query.trim().toLowerCase()
+    const files = cov.files
+      .filter((f) => {
+        if (q && !f.path.toLowerCase().includes(q)) return false
+        if (state.covFilter === 'uncovered') return f.uncovered > 0
+        if (state.covFilter === 'needs-human') return f.needsHuman > 0
+        if (state.covFilter === 'exempt') return f.exempt > 0
+        if (state.covFilter === 'covered') return f.uncovered === 0 && f.needsHuman === 0
+        return true
+      })
+      .sort(
+        (a, b) =>
+          b.uncovered + b.needsHuman - (a.uncovered + a.needsHuman) ||
+          a.coveragePercent - b.coveragePercent ||
+          a.path.localeCompare(b.path),
+      )
+
+    if (!files.length) {
+      list.append(el('div', 'empty', tr('covNoDocs')))
+      return
+    }
+    for (const f of files) {
+      const fTone = covTone(f.coveragePercent)
+      const item = el('button', 'item-btn' + (state.selectedFile === f.path ? ' selected' : ''))
+      item.type = 'button'
+      const top = el('div', 'item-top')
+      top.append(
+        el('span', 'item-title', f.path),
+        el('span', 'badge ' + (fTone === 'ok' ? 'ok' : fTone === 'warn' ? 'needs-human' : 'uncovered'), f.coveragePercent + '%'),
+      )
+      item.append(top)
+      const subParts = [tr('covLinkable', f.covered, f.linkable)]
+      if (f.uncovered) subParts.push(tr('covUncoveredTag') + ' ' + f.uncovered)
+      if (f.needsHuman) subParts.push(tr('covNeedsHumanTag') + ' ' + f.needsHuman)
+      if (f.exempt) subParts.push(tr('covExemptTag') + ' ' + f.exempt)
+      item.append(el('div', 'item-sub', subParts.join(' · ')))
+      const fBar = document.createElement('progress')
+      fBar.className = 'cov-progress cov-mini-bar ' + fTone
+      fBar.max = 100
+      fBar.value = f.coveragePercent
+      fBar.setAttribute('aria-hidden', 'true')
+      item.append(fBar)
+      item.addEventListener('click', () => navigateToCoverageFile(f.path))
       list.append(item)
     }
   } else {
@@ -1219,17 +1543,50 @@ const decoder = new TextDecoder('utf-8')
 async function renderCenter() {
   const headPath = $('#viewerPath')
   const headMeta = $('#viewerMeta')
+  const covBtn = $('#btnCovOverlay')
   const body = $('#viewerBody')
   const d = state.data
   if (!d || !state.selectedFile) {
     headPath.textContent = ''
     headMeta.textContent = ''
+    covBtn.hidden = true
     body.replaceChildren(el('div', 'empty', tr('selectPrompt')))
     return
   }
   const filePath = state.selectedFile
+  const covSummary = covSummaryFor(filePath)
   const activeAnchor = state.selectedAnchorId ? anchorMap().get(state.selectedAnchorId) : null
   headPath.textContent = filePath
+  if (covSummary) {
+    covBtn.hidden = false
+    covBtn.textContent = tr('covOverlay') + ' (' + covSummary.coveragePercent + '%)'
+    covBtn.setAttribute('aria-pressed', String(state.covOverlay))
+    covBtn.classList.toggle('active-toggle', state.covOverlay)
+  } else {
+    covBtn.hidden = true
+  }
+
+  let raw
+  let fileCov = null
+  try {
+    const needCov = Boolean(covSummary && (state.covOverlay || !state.selectedAnchorId || state.selectedSegmentId))
+    const [rawRes, covRes] = await Promise.all([
+      loadRawFile(filePath),
+      needCov ? loadFileCoverage(filePath) : Promise.resolve(null),
+    ])
+    raw = rawRes
+    fileCov = covRes
+  } catch (e) {
+    body.replaceChildren(el('div', 'empty', String(e.message || e)))
+    return
+  }
+  // Guard against stale async completion
+  if (state.selectedFile !== filePath) return
+
+  const activeSeg =
+    state.selectedSegmentId && fileCov?.segments
+      ? fileCov.segments.find((s) => s.id === state.selectedSegmentId) ?? null
+      : null
   if (activeAnchor) {
     const b = bindingOf(activeAnchor)
     headMeta.textContent =
@@ -1238,19 +1595,13 @@ async function renderCenter() {
         : b.kind === 'rect'
           ? 'xywh=' + [b.x, b.y, b.width, b.height].join(',')
           : b.kind
+  } else if (activeSeg) {
+    headMeta.textContent = 'L' + activeSeg.startLine + ' · ' + activeSeg.status
+  } else if (covSummary) {
+    headMeta.textContent = tr('covLinkable', covSummary.covered, covSummary.linkable)
   } else {
     headMeta.textContent = ''
   }
-
-  let raw
-  try {
-    raw = await loadRawFile(filePath)
-  } catch (e) {
-    body.replaceChildren(el('div', 'empty', String(e.message || e)))
-    return
-  }
-  // Guard against stale async completion
-  if (state.selectedFile !== filePath) return
 
   body.replaceChildren()
   const visibleIds = visibleAnchorIds()
@@ -1287,8 +1638,14 @@ async function renderCenter() {
   const bytes = raw.bytes
   const textAnchors = fileAnchors
     .filter((a) => bindingOf(a).kind === 'text')
-    .map((a) => ({ a, b: bindingOf(a) }))
-    .sort((x, y) => x.b.start - y.b.start || x.b.end - y.b.end)
+    .map((a) => ({ kind: 'anchor', a, start: bindingOf(a).start, end: bindingOf(a).end }))
+  const covSegments =
+    state.covOverlay && fileCov?.segments
+      ? fileCov.segments
+          .filter((seg) => seg.status !== 'covered')
+          .map((seg) => ({ kind: 'segment', seg, start: seg.startByte, end: seg.endByte }))
+      : []
+  const allHighlights = [...textAnchors, ...covSegments].sort((x, y) => x.start - y.start || x.end - y.end)
 
   if (activeAnchor && ['file', 'path', 'directory'].includes(bindingOf(activeAnchor).kind)) {
     const k = bindingOf(activeAnchor).kind
@@ -1310,43 +1667,69 @@ async function renderCenter() {
     row.append(el('span', 'ln', String(lineNum)))
     const cell = el('span', 'line-text')
 
-    // Collect anchors overlapping [lineStart, lineEnd)
-    const overlapping = textAnchors.filter((x) => x.b.end > lineStart && x.b.start < lineEnd)
+    // Collect highlights overlapping [lineStart, lineEnd)
+    const overlapping = allHighlights.filter((x) => x.end > lineStart && x.start < lineEnd)
     if (!overlapping.length) {
       cell.textContent = decoder.decode(bytes.subarray(lineStart, lineEnd))
     } else {
-      // Non-overlapping greedy render preferring the selected anchor first
-      const prioritized = [...overlapping].sort((x, y) => {
-        if (x.a.id === state.selectedAnchorId) return -1
-        if (y.a.id === state.selectedAnchorId) return 1
-        return x.b.start - y.b.start
-      })
+      // Non-overlapping greedy render preferring the selected anchor or segment first
+      const itemPriority = (x) => {
+        if (x.kind === 'anchor' && x.a.id === state.selectedAnchorId) return 0
+        if (x.kind === 'segment' && x.seg.id === state.selectedSegmentId) return 0
+        if (x.kind === 'segment') return 1
+        return 2
+      }
+      const prioritized = [...overlapping].sort((x, y) => itemPriority(x) - itemPriority(y) || x.start - y.start)
       const chosen = []
       for (const item of prioritized) {
-        const s = Math.max(lineStart, item.b.start)
-        const e = Math.min(lineEnd, item.b.end)
+        const s = Math.max(lineStart, item.start)
+        const e = Math.min(lineEnd, item.end)
         if (s >= e) continue
         if (chosen.some((c) => s < c.e && e > c.s)) continue
-        chosen.push({ s, e, a: item.a })
+        chosen.push({ s, e, item })
       }
       chosen.sort((x, y) => x.s - y.s)
       let cursor = lineStart
-      for (const seg of chosen) {
-        if (seg.s > cursor) cell.append(decoder.decode(bytes.subarray(cursor, seg.s)))
-        const btn = el(
-          'button',
-          'anchor-span' + (seg.a.id === state.selectedAnchorId ? ' current' : '') + (seg.a.status !== 'resolved' ? ' review' : ''),
-          decoder.decode(bytes.subarray(seg.s, seg.e)),
-        )
-        btn.type = 'button'
-        btn.title = seg.a.label
-        btn.addEventListener('click', () => navigateToAnchor(seg.a.id, true))
-        if (seg.a.id === state.selectedAnchorId) {
-          row.classList.add('active-line')
-          if (!activeEl) activeEl = row
+      for (const span of chosen) {
+        if (span.s > cursor) cell.append(decoder.decode(bytes.subarray(cursor, span.s)))
+        if (span.item.kind === 'anchor') {
+          const a = span.item.a
+          const btn = el(
+            'button',
+            'anchor-span' + (a.id === state.selectedAnchorId ? ' current' : '') + (a.status !== 'resolved' ? ' review' : ''),
+            decoder.decode(bytes.subarray(span.s, span.e)),
+          )
+          btn.type = 'button'
+          btn.title = a.label
+          btn.addEventListener('click', () => navigateToAnchor(a.id, true))
+          if (a.id === state.selectedAnchorId) {
+            row.classList.add('active-line')
+            if (!activeEl) activeEl = row
+          }
+          cell.append(btn)
+        } else {
+          const seg = span.item.seg
+          const isCur = seg.id === state.selectedSegmentId
+          const btn = el(
+            'button',
+            'seg-span ' + seg.status + (isCur ? ' current' : ''),
+            decoder.decode(bytes.subarray(span.s, span.e)),
+          )
+          btn.type = 'button'
+          btn.title = '[' + seg.status + '] ' + (seg.reason || seg.text)
+          btn.addEventListener('click', () => {
+            state.selectedAnchorId = null
+            state.selectedSegmentId = seg.id
+            renderCenter()
+            renderInspector()
+          })
+          if (isCur) {
+            row.classList.add('active-line')
+            if (!activeEl) activeEl = row
+          }
+          cell.append(btn)
         }
-        cell.append(btn)
-        cursor = seg.e
+        cursor = span.e
       }
       if (cursor < lineEnd) cell.append(decoder.decode(bytes.subarray(cursor, lineEnd)))
     }
@@ -1361,6 +1744,7 @@ async function renderCenter() {
   if (activeEl) {
     activeEl.scrollIntoView({ block: 'center', behavior: 'auto' })
   }
+  if (fileCov) renderInspector()
 }
 
 async function handleAccept(anchorId, reviewToken, choiceIdx) {
@@ -1368,6 +1752,7 @@ async function handleAccept(anchorId, reviewToken, choiceIdx) {
   renderTopbar()
   try {
     state.data = await apiPost('/api/accept', { id: anchorId, token: reviewToken, choice: choiceIdx })
+    state.fileCovCache.clear()
     showToast(tr('accepted'))
     renderAll()
   } catch (e) {
@@ -1389,6 +1774,7 @@ async function handleDecide(linkId, reviewToken, decision, note) {
       note: note || undefined,
       reviewedBy: 'human',
     })
+    state.fileCovCache.clear()
     showToast(decision === 'confirm' ? tr('confirmed') : tr('retired'))
     renderAll()
   } catch (e) {
@@ -1399,11 +1785,203 @@ async function handleDecide(linkId, reviewToken, decision, note) {
   }
 }
 
+async function handleCovMark(filePath, seg, status, reason, hint) {
+  const cleanReason = (reason || '').trim()
+  if (!cleanReason) {
+    showToast(tr('covReasonRequired'))
+    return
+  }
+  state.busy = true
+  renderTopbar()
+  try {
+    const res = await apiPost('/api/coverage/mark', {
+      path: filePath,
+      startByte: seg.startByte,
+      endByte: seg.endByte,
+      status,
+      reason: cleanReason,
+      hint: (hint || '').trim() || undefined,
+      owner: 'human',
+    })
+    state.data = res.graph
+    state.fileCovCache.clear()
+    if (res.fileCoverage) state.fileCovCache.set(filePath, res.fileCoverage)
+    showToast(tr('covSaved'))
+    renderAll()
+  } catch (e) {
+    showToast(String(e.message || e))
+  } finally {
+    state.busy = false
+    renderTopbar()
+  }
+}
+
+async function handleCovClear(filePath, annotationId) {
+  state.busy = true
+  renderTopbar()
+  try {
+    const res = await apiPost('/api/coverage/clear', { ids: [annotationId], path: filePath })
+    state.data = res.graph
+    state.fileCovCache.clear()
+    if (res.fileCoverage) state.fileCovCache.set(filePath, res.fileCoverage)
+    showToast(tr('covCleared'))
+    renderAll()
+  } catch (e) {
+    showToast(String(e.message || e))
+  } finally {
+    state.busy = false
+    renderTopbar()
+  }
+}
+
+async function handleCovPrune() {
+  state.busy = true
+  renderTopbar()
+  try {
+    const res = await apiPost('/api/coverage/clear', { pruneStale: true, path: state.selectedFile || undefined })
+    state.data = res.graph
+    state.fileCovCache.clear()
+    if (state.selectedFile && res.fileCoverage) state.fileCovCache.set(state.selectedFile, res.fileCoverage)
+    showToast(tr('covPruned'))
+    renderAll()
+  } catch (e) {
+    showToast(String(e.message || e))
+  } finally {
+    state.busy = false
+    renderTopbar()
+  }
+}
+
+function renderCoverageInspector(box, filePath) {
+  const fileCov = state.fileCovCache.get(filePath)
+  const summary = fileCov || covSummaryFor(filePath)
+  if (!summary) {
+    box.append(el('div', 'empty', tr('selectPrompt')))
+    return
+  }
+
+  const tone = covTone(summary.coveragePercent)
+  const head = el('div', 'card')
+  const top = el('div', 'item-top')
+  top.append(
+    el('span', 'badge ' + (tone === 'ok' ? 'ok' : tone === 'warn' ? 'needs-human' : 'uncovered'), summary.coveragePercent + '%'),
+    el('span', 'item-title', filePath),
+  )
+  head.append(top)
+  const bar = document.createElement('progress')
+  bar.className = 'cov-progress ' + tone
+  bar.max = 100
+  bar.value = summary.coveragePercent
+  bar.setAttribute('aria-label', tr('covPill', summary.coveragePercent))
+  const chips = el('div', 'cov-chips')
+  chips.append(el('span', 'badge ok', tr('covLinkable', summary.covered, summary.linkable)))
+  if (summary.uncovered) chips.append(el('span', 'badge uncovered', tr('covUncoveredTag') + ': ' + summary.uncovered))
+  if (summary.needsHuman) chips.append(el('span', 'badge needs-human', tr('covNeedsHumanTag') + ': ' + summary.needsHuman))
+  if (summary.exempt) chips.append(el('span', 'badge exempt', tr('covExemptTag') + ': ' + summary.exempt))
+  head.append(bar, chips)
+  box.append(head)
+
+  const segments = fileCov?.segments ?? []
+  const selectedSeg = state.selectedSegmentId ? segments.find((s) => s.id === state.selectedSegmentId) : null
+  if (selectedSeg) {
+    const segCard = el('div', 'card' + (selectedSeg.status === 'needs-human' ? ' warn' : ''))
+    const segTop = el('div', 'item-top')
+    segTop.append(
+      el('span', 'badge ' + (selectedSeg.status === 'covered' ? 'ok' : selectedSeg.status), selectedSeg.status),
+      el('span', 'item-title', 'L' + selectedSeg.startLine + ' · ' + selectedSeg.kind),
+    )
+    segCard.append(segTop, el('div', 'snippet', selectedSeg.exact))
+    if (selectedSeg.blockOnlyLinkIds?.length) {
+      segCard.append(el('div', 'item-sub', tr('covBlockOnly')))
+    }
+    if (selectedSeg.reason) {
+      segCard.append(el('div', 'item-note', selectedSeg.reason))
+    }
+    if (selectedSeg.hint) {
+      segCard.append(el('div', 'item-sub', 'hint: ' + selectedSeg.hint))
+    }
+    if (selectedSeg.status !== 'covered') {
+      const reasonInput = el('input', 'input')
+      reasonInput.type = 'text'
+      reasonInput.value = selectedSeg.reason || ''
+      reasonInput.placeholder = tr('covReasonPlaceholder')
+      reasonInput.setAttribute('aria-label', tr('covReasonPlaceholder'))
+
+      const hintInput = el('input', 'input')
+      hintInput.type = 'text'
+      hintInput.value = selectedSeg.hint || ''
+      hintInput.placeholder = tr('covHintPlaceholder')
+      hintInput.setAttribute('aria-label', tr('covHintPlaceholder'))
+
+      const exemptBtn = el('button', 'btn', tr('covMarkExempt'))
+      exemptBtn.type = 'button'
+      exemptBtn.disabled = state.busy
+      exemptBtn.addEventListener('click', () => handleCovMark(filePath, selectedSeg, 'exempt', reasonInput.value, hintInput.value))
+
+      const nhBtn = el('button', 'btn primary', tr('covMarkNeedsHuman'))
+      nhBtn.type = 'button'
+      nhBtn.disabled = state.busy
+      nhBtn.addEventListener('click', () => handleCovMark(filePath, selectedSeg, 'needs-human', reasonInput.value, hintInput.value))
+
+      segCard.append(reasonInput, hintInput)
+      const actions = el('div', 'link-actions')
+      actions.append(nhBtn, exemptBtn)
+      if (selectedSeg.annotationId) {
+        const clearBtn = el('button', 'btn danger', tr('covClearAnnotation'))
+        clearBtn.type = 'button'
+        clearBtn.disabled = state.busy
+        clearBtn.addEventListener('click', () => handleCovClear(filePath, selectedSeg.annotationId))
+        actions.append(clearBtn)
+      }
+      segCard.append(actions)
+    }
+    box.append(segCard)
+  }
+
+  const nonCovered = segments.filter((s) => s.status !== 'covered')
+  const sec = el('section')
+  sec.append(el('h3', 'section-title', tr('covSegmentsTitle') + ' (' + nonCovered.length + '/' + segments.length + ')'))
+  if (!segments.length) {
+    sec.append(el('div', 'item-sub', '…'))
+  } else if (!nonCovered.length) {
+    sec.append(el('div', 'item-sub', tr('covAllCoveredMsg')))
+  } else {
+    for (const seg of nonCovered) {
+      const card = el('button', 'item-btn' + (seg.id === state.selectedSegmentId ? ' selected' : ''))
+      card.type = 'button'
+      const row = el('div', 'item-top')
+      row.append(
+        el('span', 'badge ' + seg.status, seg.status),
+        el('span', 'item-title', 'L' + seg.startLine + ' · ' + seg.text),
+      )
+      card.append(row)
+      if (seg.reason) card.append(el('div', 'item-sub', seg.reason))
+      card.addEventListener('click', () => {
+        state.covOverlay = true
+        state.selectedAnchorId = null
+        state.selectedSegmentId = seg.id
+        renderCenter()
+        renderInspector()
+      })
+      sec.append(card)
+    }
+  }
+  box.append(sec)
+}
+
 function renderInspector() {
   const box = $('#inspector')
   box.replaceChildren()
   const d = state.data
-  if (!d || !state.selectedAnchorId) {
+  if (!d) {
+    box.append(el('div', 'empty', tr('selectPrompt')))
+    return
+  }
+  if (!state.selectedAnchorId) {
+    if (state.selectedFile && covSummaryFor(state.selectedFile)) {
+      renderCoverageInspector(box, state.selectedFile)
+      return
+    }
     box.append(el('div', 'empty', tr('selectPrompt')))
     return
   }
@@ -1425,6 +2003,13 @@ function renderInspector() {
     head.append(el('div', 'snippet', b.exact))
   } else if (b.kind === 'rect') {
     head.append(el('div', 'snippet', 'xywh=' + [b.x, b.y, b.width, b.height].join(', ')))
+  }
+  const anchorCov = covSummaryFor(a.path)
+  if (anchorCov) {
+    const covAction = el('button', 'btn', tr('covViewFile') + ' (' + anchorCov.coveragePercent + '%)')
+    covAction.type = 'button'
+    covAction.addEventListener('click', () => navigateToCoverageFile(a.path))
+    head.append(covAction)
   }
   box.append(head)
 
@@ -1558,9 +2143,41 @@ function renderAll() {
 }
 
 async function init() {
-  $('#tabLinks').addEventListener('click', () => { state.tab = 'links'; renderLeft() })
-  $('#tabFiles').addEventListener('click', () => { state.tab = 'files'; renderLeft() })
-  $('#tabReview').addEventListener('click', () => { state.tab = 'review'; renderLeft() })
+  const tabDefs = [
+    ['#tabLinks', 'links'],
+    ['#tabFiles', 'files'],
+    ['#tabReview', 'review'],
+    ['#tabCoverage', 'coverage'],
+  ]
+  const selectTab = (name) => {
+    state.tab = name
+    renderLeft()
+  }
+  for (const [sel, name] of tabDefs) {
+    $(sel).addEventListener('click', () => selectTab(name))
+  }
+  const tablist = $('.tabs')
+  if (tablist) {
+    tablist.addEventListener('keydown', (e) => {
+      const tabs = tabDefs.map(([sel]) => $(sel))
+      const curIdx = tabs.indexOf(document.activeElement)
+      if (curIdx < 0) return
+      let nextIdx = -1
+      if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % tabs.length
+      else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + tabs.length) % tabs.length
+      else if (e.key === 'Home') nextIdx = 0
+      else if (e.key === 'End') nextIdx = tabs.length - 1
+      if (nextIdx >= 0) {
+        e.preventDefault()
+        tabs[nextIdx].focus()
+        selectTab(tabDefs[nextIdx][1])
+      }
+    })
+  }
+  $('#btnCovOverlay').addEventListener('click', () => {
+    state.covOverlay = !state.covOverlay
+    renderCenter()
+  })
   $('#searchInput').addEventListener('input', (e) => { state.query = e.target.value; renderLeft() })
   $('#searchInput').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
@@ -1573,6 +2190,7 @@ async function init() {
   $('#relFilter').addEventListener('change', (e) => { state.rel = e.target.value; renderLeft() })
   $('#ownerFilter').addEventListener('change', (e) => { state.owner = e.target.value; renderAll() })
   $('#statusFilter').addEventListener('change', (e) => { state.status = e.target.value; renderAll() })
+  $('#covFilter').addEventListener('change', (e) => { state.covFilter = e.target.value; renderLeft() })
 
   const goBack = () => {
     if (state.historyIdx > 0) window.history.back()
@@ -1651,6 +2269,7 @@ async function init() {
     try {
       state.data = await apiPost('/api/index', {})
       state.fileCache.clear()
+      state.fileCovCache.clear()
       showToast(tr('reindexed'))
       renderAll()
     } catch (e) {
@@ -1716,15 +2335,16 @@ function renderIndexHtml(token: string) {
     </header>
     <div class="panes">
       <aside class="pane left-pane" aria-label="Links and Files">
-        <div class="tabs" role="tablist">
+        <div class="tabs" role="tablist" aria-label="Explorer views">
           <button type="button" class="tab" id="tabLinks" role="tab" aria-selected="true">Links</button>
           <button type="button" class="tab" id="tabFiles" role="tab" aria-selected="false">Files</button>
           <button type="button" class="tab" id="tabReview" role="tab" aria-selected="false">Review</button>
+          <button type="button" class="tab" id="tabCoverage" role="tab" aria-selected="false">Coverage</button>
         </div>
         <div class="filters">
           <label for="searchInput" class="visually-hidden">Search</label>
           <input id="searchInput" class="input" type="search" autocomplete="off">
-          <div class="filter-row">
+          <div class="filter-row" id="linkFilterRow">
             <select id="relFilter" class="select" aria-label="Relation filter"><option value="">All relations</option></select>
             <select id="ownerFilter" class="select" aria-label="Owner filter">
               <option value="focus" selected>Docs &amp; curated (no LSP/syntax)</option>
@@ -1737,6 +2357,15 @@ function renderIndexHtml(token: string) {
               <option value="all">All statuses</option>
             </select>
           </div>
+          <div class="filter-row" id="covFilterRow" style="display:none">
+            <select id="covFilter" class="select" aria-label="Coverage filter">
+              <option value="all" selected>All documents</option>
+              <option value="uncovered">Has uncovered</option>
+              <option value="needs-human">Needs human</option>
+              <option value="exempt">Has exempt</option>
+              <option value="covered">100% covered</option>
+            </select>
+          </div>
         </div>
         <div class="scroll"><div class="list" id="leftList"></div></div>
       </aside>
@@ -1744,7 +2373,10 @@ function renderIndexHtml(token: string) {
         <div class="breadcrumbs" id="breadcrumbs" style="display:none"></div>
         <div class="viewer-header">
           <span class="viewer-path" id="viewerPath"></span>
-          <span class="viewer-meta" id="viewerMeta"></span>
+          <div class="viewer-tools">
+            <button type="button" class="btn" id="btnCovOverlay" aria-pressed="false" hidden>Coverage overlay</button>
+            <span class="viewer-meta" id="viewerMeta"></span>
+          </div>
         </div>
         <div class="scroll" id="viewerBody"></div>
       </main>
@@ -1795,6 +2427,28 @@ export async function startWebServer(ws: Workspace, options: WebServerOptions = 
       if (method === 'GET' && pathname === '/api/graph') {
         const g = await loadGraph(ws)
         return sendJson(res, 200, buildPayload(ws, g))
+      }
+      if (method === 'GET' && pathname === '/api/coverage') {
+        const g = await loadGraph(ws)
+        const rel = parsed.searchParams.get('path') ?? undefined
+        if (rel) assertPath(rel)
+        const granParam = parsed.searchParams.get('granularity')
+        const granularity: CoverageGranularity = granParam === 'block' ? 'block' : 'segment'
+        const statusParam = parsed.searchParams.get('status')
+        const status: CoverageUnitStatus | 'all' =
+          statusParam === 'covered' ||
+          statusParam === 'uncovered' ||
+          statusParam === 'needs-human' ||
+          statusParam === 'exempt'
+            ? statusParam
+            : 'all'
+        const report = computeCoverage(ws, g, {
+          path: rel,
+          granularity,
+          status,
+          includeSegments: Boolean(rel) || parsed.searchParams.get('segments') === 'true',
+        })
+        return sendJson(res, 200, report)
       }
       if (method === 'GET' && pathname.startsWith('/raw/')) {
         const rel = decodeRawPath(pathname)
@@ -1848,6 +2502,42 @@ export async function startWebServer(ws: Workspace, options: WebServerOptions = 
         requireToken(req)
         const g = await indexWorkspace(ws)
         return sendJson(res, 200, buildPayload(ws, g))
+      }
+      if (method === 'POST' && pathname === '/api/coverage/mark') {
+        requireToken(req)
+        const body = await readJsonBody(req)
+        const rel = typeof body.path === 'string' ? body.path : fail('badParams', 'Expected path')
+        assertPath(rel)
+        const startByte = typeof body.startByte === 'number' ? body.startByte : fail('badParams', 'Expected startByte')
+        const endByte = typeof body.endByte === 'number' ? body.endByte : fail('badParams', 'Expected endByte')
+        const status =
+          body.status === 'exempt' || body.status === 'needs-human'
+            ? body.status
+            : fail('badChoice', 'Expected exempt or needs-human')
+        const reason = typeof body.reason === 'string' ? body.reason : fail('badParams', 'Expected reason')
+        const hint = typeof body.hint === 'string' ? body.hint : undefined
+        const owner = body.owner === 'agent' ? 'agent' : 'human'
+        const doc = ws.read(rel)
+        if (!Number.isInteger(startByte) || !Number.isInteger(endByte) || startByte < 0 || endByte <= startByte || endByte > doc.data.length) {
+          fail('badParams', 'Invalid UTF-8 byte span')
+        }
+        const binding = doc.bind({ kind: 'text', start: startByte, end: endByte }) as TextBinding
+        upsertCoverageAnnotations(ws, [{ path: rel, binding, status, reason, hint, owner }])
+        const g = await loadGraph(ws)
+        const fileCoverage = computeCoverage(ws, g, { path: rel, includeSegments: true }).files[0] ?? null
+        return sendJson(res, 200, { graph: buildPayload(ws, g), fileCoverage })
+      }
+      if (method === 'POST' && pathname === '/api/coverage/clear') {
+        requireToken(req)
+        const body = await readJsonBody(req)
+        const ids = Array.isArray(body.ids) ? body.ids.filter((x): x is string => typeof x === 'string') : undefined
+        const pruneStale = Boolean(body.pruneStale)
+        const rel = typeof body.path === 'string' && body.path ? body.path : undefined
+        if (rel) assertPath(rel)
+        const g = await loadGraph(ws)
+        clearCoverageAnnotations(ws, g, { ids, pruneStale })
+        const fileCoverage = rel ? computeCoverage(ws, g, { path: rel, includeSegments: true }).files[0] ?? null : null
+        return sendJson(res, 200, { graph: buildPayload(ws, g), fileCoverage })
       }
       if (method === 'POST' && pathname === '/api/accept') {
         requireToken(req)

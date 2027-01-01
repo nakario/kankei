@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 
 export const VERSION = '0.3'
-export const TOOL_VERSION = '0.5.0'
+export const TOOL_VERSION = '0.6.0'
 export type SupportedVersion = typeof VERSION
 export type AnchorKind =
   | 'definition'

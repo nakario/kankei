@@ -38,9 +38,9 @@
 <section class="mast">
 <div class="shell hero">
 <div class="heroText">
-<div class="eyebrow"><span class="release">v0.5.0</span> KANKEI (関係) · スタンドオフ・リンクグラフ</div>
+<div class="eyebrow"><span class="release">v0.6.0</span> KANKEI (関係) · スタンドオフ・リンクグラフ <img class="covBadge" src="../badges/doc-coverage.svg" alt="doc link coverage: 100%"></div>
 <h1>コードと仕様書の<br><span>乖離</span>を防ぐ。</h1>
-<p><strong>Kankei</strong>（関係）は、コード・Markdown 仕様書・テスト・画像領域（PNG / JPEG / WebP）の正確な範囲どうしを <code>.kankei/links.json</code> で結びつけます。元ファイルへの埋め込み不要、CI での LLM API キー不要、AI コーディングエージェント向けの MCP ネイティブ対応。</p>
+<p><strong>Kankei</strong>（関係）は、コード・Markdown / HTML / JSX 仕様書・テスト・画像領域（PNG / JPEG / WebP）の正確な範囲どうしを <code>.kankei/links.json</code> で結びつけます。元ファイルへの埋め込み不要、CI での LLM API キー不要、AI コーディングエージェント向けの MCP ネイティブ対応。</p>
 <div class="actions">
 <a class="btn accent" href="#demo"><svg><use href="#play"/></svg>デモを試す</a>
 <a class="btn outline" href="#start"><svg><use href="#book"/></svg>5分で始める</a>
@@ -126,6 +126,17 @@
 <div><div class="illustration"><span class="mini">CI</span><span class="inlineCode">AST + SHA-256</span><span class="mini">PR</span></div><h3>LLM キー不要の決定論的 CI</h3><p>Tree-sitter の構文フィンガープリントと UTF-8 バイト範囲で、処理変更や文章修正をトークン課金ゼロで正確に検知。GitHub Action が PR ごとに 1 件の簡潔なレポートを自動更新し、警告／失敗モードを選べます。</p><a href="../adapters.html">対応言語・アダプタを見る（英語）</a></div>
 <div><div class="illustration"><span class="mini ok">MCP Agent</span><span class="mini pending">PR Diff Review</span></div><h3>AI エージェント向け MCP ネイティブ</h3><p>コーディングエージェントが <code>kankei mcp</code> 経由で影響調査・契約メモ（<code>note</code>）付きリンク作成・ドリフト解消を実施。人間は Git の PR diff でコード・仕様書・リンク契約をまとめてレビューできます。</p><a href="../skill.html">エージェント用スキルを見る（英語）</a></div>
 </div>
+<div class="denseBand" id="dense">
+<div>
+<div class="denseBandHead"><span class="mini ok">Dense Mode</span><img class="covBadge" src="../badges/doc-coverage.svg" alt="doc link coverage: 100%"><h3>文・箇条書き単位のドキュメントリンクカバレッジ</h3></div>
+<p><code>kankei init --dense</code> と <code>kankei coverage --badge</code> で、リポジトリ内のすべての文・箇条書き・表の行・HTML/JSX 文言のリンク網羅率を計測。SVG / Shields.io バッジ出力に対応し、未リンクや <code>needs-human</code> 箇所を <code>kankei view</code> や VS Code 上で視覚的に確認できます。</p>
+</div>
+<ul class="denseChips">
+<li><strong>ローカル Web ビューア（<code>kankei view</code>）</strong> — リンク探索・画像矩形確認・ドリフト承認に加え、カバレッジタブと未リンク箇所のハイライト・注釈編集に対応。</li>
+<li><strong>SDD ＆ Web ページアンカー</strong> — <code>FR-###</code> / <code>REQ-###</code> 要求 ID、Spec Kit / Kiro / OpenSpec プリセット、HTML / TSX / JSX セクション抽出に対応。</li>
+<li><strong>SCIP ＆ LSP キャプチャ</strong> — Tree-sitter やエディタ LSP に加え、<code>kankei capture --scip</code> でコンパイラ精度の参照グラフを取り込み可能。</li>
+</ul>
+</div>
 </div>
 </section>
 
@@ -149,10 +160,10 @@
 <tbody>
 <tr class="isKankei">
 <th scope="row">Kankei</th>
-<td>コード・仕様・テスト・HTTP・画像矩形 (PNG/JPEG/WebP)</td>
+<td>コード・仕様・HTML/JSX 文言・テスト・HTTP・画像矩形 (PNG/JPEG/WebP)</td>
 <td>なし (<code>.kankei/links.json</code>)</td>
 <td>はい (<code>--fast</code> &lt; 5 ms)</td>
-<td>完全非侵襲、位置と意味の承認分離、5 エージェント MCP + Stop フック</td>
+<td>完全非侵襲、Dense Mode カバレッジ &amp; バッジ、SDD プリセット、SCIP 連携、16 MCP ツール + 5 エージェントフック</td>
 </tr>
 <tr>
 <th scope="row">決定論的ドリフト CLI<br><small>fiberplane/drift, artgraph, ContextGit</small></th>
@@ -194,7 +205,7 @@
 <div><div class="overline">GET STARTED</div><h2>5分で Kankei を試す</h2>
 <p>MIT ライセンス。Node.js 20.19 以降があればローカルでも CI でも外部サービス不要で動作します。</p>
 <div class="npmInstall"><span class="prompt" aria-hidden="true">$</span><code id="npmInstallCmd">npm install -g kankei</code><span class="copyWrap"><button type="button" id="copyNpmBtn" class="copyBtn" command="--copy" commandfor="npmInstallCmd" aria-label="npm インストールコマンドをコピー"><svg class="iconCopy" aria-hidden="true"><use href="#copy"/></svg><svg class="iconCheck" aria-hidden="true"><use href="#check"/></svg></button><span class="copyTip" role="status"></span></span></div>
-<p class="small">インストール不要の <code>npx kankei</code> でも実行可能。CLI・MCP サーバー・LSP ブリッジを収録。<a href="https://www.npmjs.com/package/kankei" target="_blank" rel="noopener noreferrer">npm で見る</a></p></div>
+<p class="small">インストール不要の <code>npx kankei</code> でも実行可能。CLI・ローカル Web ビューア・MCP サーバー・LSP ブリッジを収録。<a href="https://www.npmjs.com/package/kankei" target="_blank" rel="noopener noreferrer">npm で見る</a></p></div>
 <div class="instructions">
 <div class="toolTabs" role="group" aria-label="導入方法">
 <button data-tool="cli" aria-pressed="true">CLI &amp; CI</button>
@@ -204,36 +215,38 @@
 <button data-tool="data" aria-pressed="false">スキーマ &amp; データ</button>
 </div>
 <div id="cli" class="tool">
-<p>npm で導入し、<code>.kankei/links.json</code> を初期化して仕様書やテストとコードを結びつけ、決定論的にドリフトを検査します。</p>
+<p>npm で導入し、<code>.kankei/links.json</code> の初期化・ドキュメントリンクカバレッジ計測・<code>kankei view</code> での可視化・決定論的ドリフト検査を実行します。</p>
 <div class="terminal"><pre id="commands">npm install -g kankei
-kankei init
+kankei init --dense
 kankei link 'docs/billing.md::Total includes shipping.' explains 'src/pricing.py::amount' --note 'Keep billing guide aligned'
-kankei links 'src/pricing.py::amount' --in
+kankei coverage --badge badges/doc-coverage.svg
+kankei view
 kankei check --strict --format markdown</pre><span class="copyWrap"><button type="button" id="copyBtn" class="copyBtn" command="--copy" commandfor="commands" aria-label="コマンドをコピー"><svg class="iconCopy" aria-hidden="true"><use href="#copy"/></svg><svg class="iconCheck" aria-hidden="true"><use href="#check"/></svg></button><span class="copyTip" role="status"></span></span></div>
 <a href="https://www.npmjs.com/package/kankei" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#terminal"/></svg>npm で kankei を見る</a>
-<small id="copyStatus"><code>kankei</code> CLI、MCP サーバー、LSP ブリッジを導入します（<code>npx kankei</code> でも実行可能）。</small>
+<small id="copyStatus"><code>kankei</code> CLI・<code>kankei view</code> Web ビューア・MCP サーバー・LSP ブリッジを導入します（<code>npx kankei</code> でも実行可能）。</small>
 </div>
 <div id="mcp" class="tool" hidden>
-<p>1 コマンドで Claude Code・Codex・Cursor・Gemini CLI・Antigravity へ MCP サーバー・スキル・自動 Stop フックを一括設定できます：</p>
+<p>1 コマンドで Claude Code・Codex・Cursor・Gemini CLI・Antigravity へ MCP サーバー・スキル（通常 / Bootstrap / Dense）・自動 Stop フックを一括設定できます：</p>
 <div class="terminal"><pre>npx kankei install
 # 任意: Git pre-commit フック追加やプロジェクトローカル設定
 npx kankei install --scope local --git-hook --yes</pre></div>
 <a href="../skill.html"><svg><use href="#book"/></svg>同梱の SKILL.md を読む（英語）</a>
-<small>11 個の MCP ツールを提供し、<code>.kankei/links.json</code> が無いリポジトリでは無音終了します。</small>
+<small>16 個の MCP ツール（Dense カバレッジ・一括リンク含む）を提供し、<code>.kankei/links.json</code> が無いリポジトリでは無音終了します。</small>
 </div>
 <div id="action" class="tool" hidden>
-<p>Pull Request ごとに 1 件の簡潔なドリフトレポートを自動投稿・更新します（LLM API キー不要）：</p>
+<p>Pull Request ごとに 1 件の簡潔なドリフト＆カバレッジレポートを自動投稿・更新します（LLM API キー不要）：</p>
 <div class="terminal"><pre>- uses: actions/checkout@v4
-- uses: nakario/kankei@v0.5.0
+- uses: nakario/kankei@v0.6.0
   with:
     fail-on-drift: 'false' # マージを止める場合は 'true'
-    comment: 'true'</pre></div>
-<small>ドリフトが無い PR には不要なコメントを出さず、修正後は自動で All Links Verified に更新されます。</small>
+    comment: 'true'
+    coverage: 'true'</pre></div>
+<small>ドリフトが無い PR には不要なコメントを出さず、修正後は自動で All Links Verified に更新されます。<code>min-coverage</code> でカバレッジ下限ゲートも設定可能。</small>
 </div>
 <div id="vscode" class="tool" hidden>
-<ol><li>VSIX をダウンロードし、VS Code の拡張機能ビューから <strong>VSIX からのインストール...</strong> を選びます。</li><li>信頼済みのローカルワークスペースを開き、<strong>Kankei: Create Shop Example</strong>（または <strong>Index Workspace</strong>）を実行します。</li><li><code>pricing.py</code> の <code>amount</code> にカーソルを置き、エクスプローラーの <strong>Kankei</strong> ビューを開きます。</li></ol>
-<a href="../kankei-0.5.0.vsix" download><svg><use href="#download"/></svg>VSIX をダウンロード (v0.5.0)</a>
-<small>MIT ライセンス。<code>.kankei/links.json</code> と自動同期します。VS Code 1.99 以降が必要です。</small>
+<ol><li>VSIX をダウンロードし、VS Code の拡張機能ビューから <strong>VSIX からのインストール...</strong> を選びます。</li><li>信頼済みのローカルワークスペースを開き、<strong>Kankei: Create Shop Example</strong>（または <strong>Index Workspace</strong>）を実行します。</li><li>CodeLens・Explorer・<strong>Kankei: ドキュメントリンクカバレッジを表示</strong> でリンクや未カバー段落をたどれます。</li></ol>
+<a href="../kankei-0.6.0.vsix" download><svg><use href="#download"/></svg>VSIX をダウンロード (v0.6.0)</a>
+<small>MIT ライセンス。<code>.kankei/links.json</code> と <code>.kankei/coverage.json</code> に自動同期します。VS Code 1.99 以降が必要です。</small>
 </div>
 <div id="data" class="tool" hidden>
 <p>オープンな Kankei 交換フォーマットのサンプルリンク集と JSON Schema：</p>

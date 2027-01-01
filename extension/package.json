@@ -2,7 +2,7 @@
   "name": "kankei",
   "displayName": "Kankei — Inter-File Links",
   "description": "Keep code, specs, tests, and image regions linked and drift-free through an external Kankei link graph.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "publisher": "kankei-lab",
   "license": "MIT",
   "icon": "icon.png",
@@ -23,6 +23,7 @@
   ],
   "activationEvents": [
     "workspaceContains:.kankei/links.json",
+    "workspaceContains:.kankei/coverage.json",
     "workspaceContains:.kankei/cache/index.json"
   ],
   "main": "./dist/main.cjs",
@@ -79,6 +80,12 @@
         "title": "%review%",
         "category": "Kankei",
         "icon": "$(checklist)"
+      },
+      {
+        "command": "kankei.coverage",
+        "title": "%coverage%",
+        "category": "Kankei",
+        "icon": "$(shield)"
       },
       {
         "command": "kankei.capture",
@@ -151,19 +158,24 @@
           "group": "navigation@0"
         },
         {
-          "command": "kankei.allLinks",
+          "command": "kankei.coverage",
           "when": "view == kankei.linksView",
           "group": "navigation@1"
         },
         {
-          "command": "kankei.find",
+          "command": "kankei.allLinks",
           "when": "view == kankei.linksView",
           "group": "navigation@2"
         },
         {
-          "command": "kankei.index",
+          "command": "kankei.find",
           "when": "view == kankei.linksView",
           "group": "navigation@3"
+        },
+        {
+          "command": "kankei.index",
+          "when": "view == kankei.linksView",
+          "group": "navigation@4"
         }
       ]
     },
@@ -193,6 +205,17 @@
           "default": true,
           "scope": "resource",
           "description": "%decorations%"
+        },
+        "kankei.coverageDecorations": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "always",
+            "off"
+          ],
+          "default": "auto",
+          "scope": "resource",
+          "description": "%coverageDecorations%"
         },
         "kankei.notifyOnReview": {
           "type": "boolean",

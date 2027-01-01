@@ -17,5 +17,7 @@
   "allLinks": "リポジトリ全体のリンクを一覧表示",
   "codeLens": "リンクされた箇所にクリックで移動できる CodeLens を表示します。",
   "decorations": "エディター上でリンクされた範囲をハイライト装飾します。",
+  "coverage": "ドキュメントリンクカバレッジを表示",
+  "coverageDecorations": "未リンクおよび人間確認待ちのドキュメント段落を装飾し、ステータスバーにカバレッジ率を表示します（auto は .kankei/coverage.json がある場合に有効）。",
   "includeCodeLinks": "tree-sitter (syntax) や LSP から取り込んだコード間リンクも一覧・CodeLens・装飾・ナビゲーションに含めます。"
 }

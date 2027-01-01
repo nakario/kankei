@@ -12,6 +12,7 @@ Use this index to find the right guide depending on what you are trying to do.
 
 - [AI Agent Daily Workflow Skill (MCP)](skills/kankei/SKILL.md)
 - [AI Agent Bootstrap Skill (Starter Links)](skills/kankei-bootstrap/SKILL.md)
+- [AI Agent Dense Coverage Skill](skills/kankei-dense/SKILL.md)
 - [VS Code Extension Guide](extension/README.md)
 - [Supported Languages & Adapters](docs/adapters.md)
 - [LSP Integration](docs/lsp.md)

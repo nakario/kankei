@@ -2,14 +2,20 @@
   "kankei": "0.3",
   "resources": [
     {
+      "path": "KANKEI.md",
+      "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+      "format": "markdown",
+      "size": 1154
+    },
+    {
       "path": "README.ja.md",
-      "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+      "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
       "format": "markdown",
       "size": 22592
     },
     {
       "path": "README.md",
-      "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+      "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
       "format": "markdown",
       "size": 18618
     },
@@ -26,6 +32,12 @@
       "size": 7842
     },
     {
+      "path": "docs/plan.md",
+      "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+      "format": "markdown",
+      "size": 6723
+    },
+    {
       "path": "docs/protocol.md",
       "revision": "sha256:587e37f178072280944ae5b155ab2c3928ef14e65019a3649423993a7f75ffba",
       "format": "markdown",
@@ -36,6 +48,24 @@
       "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
       "format": "markdown",
       "size": 14003
+    },
+    {
+      "path": "extension/README.md",
+      "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
+      "format": "markdown",
+      "size": 2736
+    },
+    {
+      "path": "extension/main.ts",
+      "revision": "sha256:73c660a1fc165e640fe5f20de0ce0359fd74fd85884d3da64ebe36a568ecf981",
+      "format": "typescript",
+      "size": 46084
+    },
+    {
+      "path": "extension/session.ts",
+      "revision": "sha256:823bf2e21b3908425ece391c4fe345dd70a80263a1d4ede62d68f780328ad6ea",
+      "format": "typescript",
+      "size": 12304
     },
     {
       "path": "scripts/action.mjs",
@@ -50,6 +80,12 @@
       "size": 6736
     },
     {
+      "path": "skills/kankei-dense/SKILL.md",
+      "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+      "format": "markdown",
+      "size": 5755
+    },
+    {
       "path": "skills/kankei/SKILL.md",
       "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
       "format": "markdown",
@@ -60,6 +96,12 @@
       "revision": "sha256:8aa4c2dad64109db157da79f9639a95457ef7328a5b51c80975dd35eb8a134fb",
       "format": "typescript",
       "size": 23109
+    },
+    {
+      "path": "src/coverage.ts",
+      "revision": "sha256:29444b277deadf216b359e15f68d1453c5cb79d214c57b4483b6257fdc6d1d58",
+      "format": "typescript",
+      "size": 39623
     },
     {
       "path": "src/discover.ts",
@@ -122,6 +164,12 @@
       "size": 19077
     },
     {
+      "path": "src/web.ts",
+      "revision": "sha256:45f8d7608cb1545ea97bafee195dd94dfb5b9bc40f7f9df009c2ef9f0457c90f",
+      "format": "typescript",
+      "size": 90121
+    },
+    {
       "path": "test/kankei.test.cjs",
       "revision": "sha256:e12a33dd8d38132ecb540ec088900b2c49a7c1591306c07df41cab7f0895997d",
       "format": "javascript",
@@ -130,6 +178,22 @@
   ],
   "anchors": [
     {
+      "id": "a_dafa3e54-69e6-4054-af28-50cedefe98d7",
+      "path": "KANKEI.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "[AI Agent Dense Coverage Skill](skills/kankei-dense/SKILL.md)",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "start": 499,
+        "end": 560,
+        "exact": "[AI Agent Dense Coverage Skill](skills/kankei-dense/SKILL.md)",
+        "prefix": "nkei/SKILL.md)\n- [AI Agent Bootstrap Skill (Starter Links)](skills/kankei-bootstrap/SKILL.md)\n- ",
+        "suffix": "\n- [VS Code Extension Guide](extension/README.md)\n- [Supported Languages & Adapters](docs/adapte"
+      }
+    },
+    {
       "id": "a_5497cd2e-b02e-4a46-a857-336f090fdccf",
       "path": "README.ja.md",
       "kind": "heading",
@@ -137,7 +201,7 @@
       "label": "AI コーディングエージェント連携",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 8368,
         "end": 8413,
         "exact": "AI コーディングエージェント連携",
@@ -154,14 +218,14 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 15404,
         "end": 15417,
         "exact": "GitHub Action",
         "prefix": "量のドリフトも `batch_resolve_reviews` で AI が一気に解消できます。\n\n---\n\n## ",
         "suffix": "\n\n`.github/workflows/kankei.yml` を追加すると、Pull Request ごとに `.kankei/links.json"
       },
-      "fingerprint": "sha256:86c193e0718d447b87e889b7848884ee4b0c004a73902758c0d2ebec518d0071"
+      "fingerprint": "sha256:47b80d9dea26f98aa5045b4158e1c29f309c2c32573906e2f258c6f63cd312aa"
     },
     {
       "id": "a_884b5f08-f368-4f15-a31a-6f993cd31e25",
@@ -171,7 +235,7 @@
       "label": "リポジトリに作成されるファイル",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 17897,
         "end": 17942,
         "exact": "リポジトリに作成されるファイル",
@@ -188,7 +252,7 @@
       "label": "AI Coding Agents",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 6613,
         "end": 6629,
         "exact": "AI Coding Agents",
@@ -205,14 +269,14 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 12417,
         "end": 12430,
         "exact": "GitHub Action",
         "prefix": "de or docs change later, the agent resolves drift in bulk via `batch_resolve_reviews`.\n\n---\n\n## ",
         "suffix": "\n\nAdd `.github/workflows/kankei.yml` to check links on every pull request. Kankei reconciles `.k"
       },
-      "fingerprint": "sha256:2f65eb465d1b5ede9e7351b5b909cf94695d0934506769b6f6eb2417a634ba2f"
+      "fingerprint": "sha256:f83f08b2258b21c96d4c4355d5f5f3177ca9ade5f90dc3b063055dea3d06e494"
     },
     {
       "id": "a_71639d46-2f96-4686-b590-bc7bccd05e8f",
@@ -222,7 +286,7 @@
       "label": "What Kankei Stores in Your Repository",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 14598,
         "end": 14635,
         "exact": "What Kankei Stores in Your Repository",
@@ -263,6 +327,38 @@
         "suffix": "\n\n| Format | Extracted Automatically | Limitations |\n| --- | --- | --- |\n| Python (`.py`, `.pyi`"
       },
       "fingerprint": "sha256:26152c0acc877b367f5d4c85d2c17959eebcf417171e6f8589b65419114bfdcc"
+    },
+    {
+      "id": "a_1488e1d5-9afa-4b92-affc-f2a403715ce7",
+      "path": "docs/plan.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Dense Mode segment-level document link coverage (`kankei init --dense`, `kankei coverage`, `kankei exempt`, `kankei esca",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+        "start": 2999,
+        "end": 3289,
+        "exact": "Dense Mode segment-level document link coverage (`kankei init --dense`, `kankei coverage`, `kankei exempt`, `kankei escalate`, `kankei coverage-clear`), SVG / Shields.io badge generation, GitHub Action `coverage` / `min-coverage` / badge outputs, and reusable `skills/kankei-dense/SKILL.md`",
+        "prefix": "t auto-sync, stale-cache sync safety, dot-prefixed file scanning, and fresh-clone CI checks\n  - ",
+        "suffix": "\n  - Local web link & coverage explorer (`kankei view`) with Browser History API navigation, key"
+      }
+    },
+    {
+      "id": "a_dbf8ab22-0873-4104-8880-90614e7c73fd",
+      "path": "docs/plan.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Local web link & coverage explorer (`kankei view`) with Browser History API navigation, keyboard shortcuts, inline drift",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+        "start": 3294,
+        "end": 3541,
+        "exact": "Local web link & coverage explorer (`kankei view`) with Browser History API navigation, keyboard shortcuts, inline drift review, Coverage tab, visual segment overlays (`uncovered` / `needs-human` / `exempt`), and inline coverage annotation editing",
+        "prefix": "on `coverage` / `min-coverage` / badge outputs, and reusable `skills/kankei-dense/SKILL.md`\n  - ",
+        "suffix": "\n  - Zero-dependency MCP stdio server (`kankei mcp`, 16 tools including `discover_links`, worksp"
+      }
     },
     {
       "id": "a_c4400dd3-41e7-4328-9340-4e8cab4d3b2d",
@@ -333,6 +429,72 @@
       "fingerprint": "sha256:5e575c07cfd0cd401bc978efdaa8733032f907a8b919f48644a0991e154aa256"
     },
     {
+      "id": "a_69db9ac7-6337-472f-bf47-fcde4fe0ba88",
+      "path": "extension/README.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Run **Kankei: Show Document Link Coverage** to inspect segment-level coverage; in dense mode (`.kankei/coverage.json`), ",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
+        "start": 1631,
+        "end": 1911,
+        "exact": "Run **Kankei: Show Document Link Coverage** to inspect segment-level coverage; in dense mode (`.kankei/coverage.json`), Kankei highlights uncovered and `needs-human` document segments, adds a **Document Coverage** tree section, and shows workspace/file coverage in the status bar.",
+        "prefix": "ges from Language Provider** to import references from any installed VS Code language server.\n- ",
+        "suffix": "\n- Configure `kankei.navigation` (Go to Definition / References integration), `kankei.codeLens`,"
+      }
+    },
+    {
+      "id": "a_5c133d2b-c00a-41e7-84ba-cd8c3238b03b",
+      "path": "extension/README.md",
+      "kind": "selection",
+      "label": "手動リンクやレビュー結果は Git 管理用の `.kankei/links.json` と自動的に同期され、Dense Mode（`.kankei/coverage.json`）では未リンク段落の装飾とステータスバーのカバレッジ表示も有効に",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
+        "start": 2463,
+        "end": 2718,
+        "exact": "手動リンクやレビュー結果は Git 管理用の `.kankei/links.json` と自動的に同期され、Dense Mode（`.kankei/coverage.json`）では未リンク段落の装飾とステータスバーのカバレッジ表示も有効になります。",
+        "prefix": "ガイド・確認メモ・画像領域（PNG / JPEG / WebP）を双方向にたどれます。",
+        "suffix": "\n\n## License\n\nMIT\n"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_8e1a8c65-49d1-4622-aabc-b74d625f6faf",
+      "path": "extension/main.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "activate",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:73c660a1fc165e640fe5f20de0ce0359fd74fd85884d3da64ebe36a568ecf981",
+        "start": 4928,
+        "end": 4936,
+        "exact": "activate",
+        "prefix": "s })\n  }\n  return out.sort((x, y) => x.range.start.compareTo(y.range.start))\n}\n\nexport function ",
+        "suffix": "(context: v.ExtensionContext) {\n  if (!v.workspace.isTrusted) return\n  const sessions = new Map<"
+      },
+      "fingerprint": "sha256:37f8c2647770625e21d80c63a5ad58d7b6be075c1a0d2c5722e46cbb1501debe"
+    },
+    {
+      "id": "a_69be057c-69d3-4513-be42-79f0fb798c0e",
+      "path": "extension/session.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "edit",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:823bf2e21b3908425ece391c4fe345dd70a80263a1d4ede62d68f780328ad6ea",
+        "start": 7653,
+        "end": 7657,
+        "exact": "edit",
+        "prefix": "     this.reload()\n      return s\n    } finally {\n      this.busy = undefined\n    }\n  }\n  async ",
+        "suffix": "<T>(change: (g: Graph) => T) {\n    while (this.busy) await this.busy\n    const value = await thi"
+      },
+      "fingerprint": "sha256:76f1e16a0230f9f7224ba3c7e64c85068ef52c96f43c5c32116705cfe133f333"
+    },
+    {
       "id": "a_a5c26d3c-ddd2-4c3d-8679-09de79ae6e1f",
       "path": "scripts/action.mjs",
       "kind": "definition",
@@ -384,6 +546,17 @@
       "fingerprint": "sha256:f2bb0179f2debe134506900f87dcf13460122312df04949bc2ec92233665359d"
     },
     {
+      "id": "a_a7ca8307-9f9a-42fd-bbfa-6beb7d906023",
+      "path": "skills/kankei-dense/SKILL.md",
+      "kind": "file",
+      "status": "resolved",
+      "label": "skills/kankei-dense/SKILL.md",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c"
+      }
+    },
+    {
       "id": "a_f048e00c-a463-4f6d-8fb2-dd18d6cbfbfb",
       "path": "skills/kankei/SKILL.md",
       "kind": "heading",
@@ -416,6 +589,23 @@
         "suffix": "(f: Facts) {\n  const { text, info } = f.doc,\n    lang = info.format\n  if (!text) return\n  const "
       },
       "fingerprint": "sha256:7292c5c18390135aa61be35769279172c36d09b948a113da6b9160e1f76c9ab4"
+    },
+    {
+      "id": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "path": "src/coverage.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "computeCoverage",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:29444b277deadf216b359e15f68d1453c5cb79d214c57b4483b6257fdc6d1d58",
+        "start": 23314,
+        "end": 23329,
+        "exact": "computeCoverage",
+        "prefix": "geDocument(p, false)) found.add(p)\n  }\n  return [...found].sort(compareText)\n}\n\nexport function ",
+        "suffix": "(\n  ws: Workspace,\n  g: Graph,\n  options?: ComputeCoverageOptions,\n): CoverageReport {\n  const s"
+      },
+      "fingerprint": "sha256:ac8863901957a60348d9c7a5c04df226108bd1962eff29b084d132575c1c39f2"
     },
     {
       "id": "a_d7cdc13d-8c86-4a47-ace1-3f5af85e529e",
@@ -622,6 +812,23 @@
       "fingerprint": "sha256:7738f9a89c5459448dbda32a8509d1de0f644342c869973c19c2773045591360"
     },
     {
+      "id": "a_977e9554-d0ce-4d75-9afb-162234e0c6cf",
+      "path": "src/web.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "startWebServer",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:45f8d7608cb1545ea97bafee195dd94dfb5b9bc40f7f9df009c2ef9f0457c90f",
+        "start": 80003,
+        "end": 80017,
+        "exact": "startWebServer",
+        "prefix": "ve=\"polite\"></div>\n  <script src=\"/app.js\"></script>\n</body>\n</html>\n`\n}\n\nexport async function ",
+        "suffix": "(ws: Workspace, options: WebServerOptions = {}): Promise<RunningWebServer> {\n  const host = opti"
+      },
+      "fingerprint": "sha256:f6e451ad3591ee3493f3e1b453348899b51bb8971fd0c27b1be474869b34edf5"
+    },
+    {
       "id": "a_749ba951-cb47-47e0-a5b8-fd8e9204f33f",
       "path": "test/kankei.test.cjs",
       "kind": "file",
@@ -634,6 +841,16 @@
     }
   ],
   "links": [
+    {
+      "id": "l_b38dba18-121a-4df8-b570-0db863e8a78d",
+      "source": "a_dafa3e54-69e6-4054-af28-50cedefe98d7",
+      "target": "a_a7ca8307-9f9a-42fd-bbfa-6beb7d906023",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Documentation index entry linking to the dense coverage skill",
+      "reviewedBy": "agent"
+    },
     {
       "id": "l_9e61abf6-b1b5-4b97-81df-0426f61aeace",
       "source": "a_b34e841e-f8ec-4a9f-bed3-92bb81943672",
@@ -735,6 +952,26 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_c1d48ad9-9576-4df5-8fdd-a578caf659d5",
+      "source": "a_1488e1d5-9afa-4b92-affc-f2a403715ce7",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Dense Mode segment-level document link coverage and badge generation",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_9191fa49-dba5-4daa-a1aa-3fbe6cf10d59",
+      "source": "a_dbf8ab22-0873-4104-8880-90614e7c73fd",
+      "target": "a_977e9554-d0ce-4d75-9afb-162234e0c6cf",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Local web link and coverage explorer served by kankei view",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_49ad6577-5675-4237-821f-94fccc042852",
       "source": "a_c4400dd3-41e7-4328-9340-4e8cab4d3b2d",
       "target": "a_f7199e9c-9f5e-4b07-b510-1f389831b265",
@@ -782,6 +1019,26 @@
       "rel": "specifies",
       "status": "active",
       "note": "Workspace adds readDirectoryEntries() for entry-list directory anchors while preserving .kankei/cache/ layout",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_18bc1fa7-8695-416c-8ca7-188b287654ad",
+      "source": "a_69db9ac7-6337-472f-bf47-fcde4fe0ba88",
+      "target": "a_8e1a8c65-49d1-4622-aabc-b74d625f6faf",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "VS Code extension document link coverage command, decorations, tree section, and status bar",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_92a4fef5-9682-4959-a915-f904c6a7354f",
+      "source": "a_5c133d2b-c00a-41e7-84ba-cd8c3238b03b",
+      "target": "a_69be057c-69d3-4513-be42-79f0fb798c0e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese summary of automatic .kankei/links.json sync and Dense Mode coverage UI",
       "reviewedBy": "agent"
     },
     {

@@ -3,9 +3,9 @@
   "resources": [
     {
       "path": "CHANGELOG.md",
-      "revision": "sha256:4dccf1694e9c32b075479cdbbc014d14dca18588a679ad91fb259ce4d20db2fa",
+      "revision": "sha256:6395bc1dbaca7fd9952172326b041534ac052894a767e458e6e01d4bc741c938",
       "format": "markdown",
-      "size": 5889
+      "size": 9552
     },
     {
       "path": "CONTRIBUTING.md",
@@ -15,9 +15,9 @@
     },
     {
       "path": "KANKEI.md",
-      "revision": "sha256:8790d2f6247418c9d7b0bb6c52f51c8bc6040efd078b34d291da617fab6d5774",
+      "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
       "format": "markdown",
-      "size": 1090
+      "size": 1154
     },
     {
       "path": "LICENSE.txt",
@@ -27,13 +27,13 @@
     },
     {
       "path": "README.ja.md",
-      "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+      "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
       "format": "markdown",
       "size": 22592
     },
     {
       "path": "README.md",
-      "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+      "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
       "format": "markdown",
       "size": 18618
     },
@@ -45,7 +45,7 @@
     },
     {
       "path": "action.yml",
-      "revision": "sha256:6a20145c6dfd3c1e09f48ba9ee961a45056a955110e29792fc7fd7c25bd5b9cc",
+      "revision": "sha256:5b1800a558670c5d23929739cddd1a38986b0e18a69d1da9becdd4a23e9406ca",
       "format": "asset",
       "size": 3556
     },
@@ -69,9 +69,9 @@
     },
     {
       "path": "docs/plan.md",
-      "revision": "sha256:0ca12a612640ecfb4fea014fd451343a93389174087465050ae61322ea9a286a",
+      "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
       "format": "markdown",
-      "size": 5608
+      "size": 6723
     },
     {
       "path": "docs/protocol.md",
@@ -93,13 +93,13 @@
     },
     {
       "path": "extension/README.md",
-      "revision": "sha256:aeaaa150619d73cd06a363726c8f7096cf31cb3e160a82de2b61f0e6923cb5c0",
+      "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
       "format": "markdown",
-      "size": 2241
+      "size": 2736
     },
     {
       "path": "package.json",
-      "revision": "sha256:46c0bbcdee7ad43f7d7bb75bf639c5868ffbd03e9a3814aa224467b0890d3ddf",
+      "revision": "sha256:df39d90fb2375f8fc84edb2e1ca51697ab97bf1177d7bd65c8859cd470e26047",
       "format": "asset",
       "size": 2350
     },
@@ -276,7 +276,7 @@
       "label": "**Kankei**（日本語の「関係」に由来）は、関数定義・仕様書の 1 文・Markdown の見出し・テスト・画像上の矩形領域など、リポジトリ内の正確な範囲どうしを外部ファイル（`.kankei/links.json`）で結びつけ、片方",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 410,
         "end": 746,
         "exact": "**Kankei**（日本語の「関係」に由来）は、関数定義・仕様書の 1 文・Markdown の見出し・テスト・画像上の矩形領域など、リポジトリ内の正確な範囲どうしを外部ファイル（`.kankei/links.json`）で結びつけ、片方が変更されたときに乖離を自動検知します。",
@@ -292,7 +292,7 @@
       "label": "CLI・GitHub Action・VS Code 拡張・AI コーディングエージェント（MCP）のすべてが同じ `.kankei/links.json` を共有します。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 868,
         "end": 1019,
         "exact": "CLI・GitHub Action・VS Code 拡張・AI コーディングエージェント（MCP）のすべてが同じ `.kankei/links.json` を共有します。",
@@ -309,7 +309,7 @@
       "label": "**純粋な関数リネームや無変更のファイル移動**（`amount` → `order_amount` など本体不変）: 自動で追従し、**誤検知を出しません**。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 1898,
         "end": 2071,
         "exact": "**純粋な関数リネームや無変更のファイル移動**（`amount` → `order_amount` など本体不変）: 自動で追従し、**誤検知を出しません**。",
@@ -325,7 +325,7 @@
       "label": "**処理内容の変更や仕様文の書き換え**（関数本体の変更や文章の修正）: 影響を受けるリンクを検知し、確認が必要な箇所を正確に提示します。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 2074,
         "end": 2269,
         "exact": "**処理内容の変更や仕様文の書き換え**（関数本体の変更や文章の修正）: 影響を受けるリンクを検知し、確認が必要な箇所を正確に提示します。",
@@ -341,7 +341,7 @@
       "label": "**「位置の再確定」と「意味の承認」を分離**: 編集された箇所の新しい位置を確定する手順と、「この対応関係は今も正しいか」を承認する手順を分けているため、文章を書き換えただけで意味まで自動的に承認されることはありません。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 2272,
         "end": 2593,
         "exact": "**「位置の再確定」と「意味の承認」を分離**: 編集された箇所の新しい位置を確定する手順と、「この対応関係は今も正しいか」を承認する手順を分けているため、文章を書き換えただけで意味まで自動的に承認されることはありません。",
@@ -356,7 +356,7 @@
       "label": "リンクは `.kankei/links.json` に集約され、コード側から関連ドキュメントを逆引きできます。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 2764,
         "end": 2885,
         "exact": "リンクは `.kankei/links.json` に集約され、コード側から関連ドキュメントを逆引きできます。",
@@ -372,7 +372,7 @@
       "label": "**CI に LLM API キー不要・高速で決定論的**: ファイルの SHA-256 ハッシュ、UTF-8 バイト範囲、前後文脈、Tree-sitter の構文フィンガープリントでドリフトを検知します。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 2888,
         "end": 3107,
         "exact": "**CI に LLM API キー不要・高速で決定論的**: ファイルの SHA-256 ハッシュ、UTF-8 バイト範囲、前後文脈、Tree-sitter の構文フィンガープリントでドリフトを検知します。",
@@ -389,7 +389,7 @@
       "label": "**コード・文書・画像を横断してリンク可能**: Python、TypeScript / JavaScript、Go、Rust、Java、Markdown、reStructuredText、AsciiDoc、プレーンテキスト、および画像領域",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 3192,
         "end": 3448,
         "exact": "**コード・文書・画像を横断してリンク可能**: Python、TypeScript / JavaScript、Go、Rust、Java、Markdown、reStructuredText、AsciiDoc、プレーンテキスト、および画像領域（PNG / JPEG / WebP）に対応しています。",
@@ -405,7 +405,7 @@
       "label": "**人間と AI コーディングエージェントの協働設計**: Claude Code・Codex CLI・Cursor・Gemini CLI・Antigravity などのエージェントが MCP と自動フック経由で影響調査・文書更新・ドリフト",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 3451,
         "end": 3828,
         "exact": "**人間と AI コーディングエージェントの協働設計**: Claude Code・Codex CLI・Cursor・Gemini CLI・Antigravity などのエージェントが MCP と自動フック経由で影響調査・文書更新・ドリフト解消まで行い、人間は Git の PR diff でコード・文書・リンクの理由（`note`）をまとめてレビューできます。",
@@ -421,7 +421,7 @@
       "label": "**オープンでベンダー非依存な形式**: JSON Schema で検証されるプレーンな JSON を採用しており、クラウド DB や特定エディタへのロックインがありません。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 3831,
         "end": 4036,
         "exact": "**オープンでベンダー非依存な形式**: JSON Schema で検証されるプレーンな JSON を採用しており、クラウド DB や特定エディタへのロックインがありません。",
@@ -436,7 +436,7 @@
       "label": "**Node.js 20.19 以降**が必要です。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 4072,
         "end": 4114,
         "exact": "**Node.js 20.19 以降**が必要です。",
@@ -452,7 +452,7 @@
       "label": "公開後は `npx kankei` で実行でき、ソースから試す場合は先に `npm ci && npm run build` を実行して `kankei` の代わりに `node dist/cli.cjs` を使ってください。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 4114,
         "end": 4309,
         "exact": "公開後は `npx kankei` で実行でき、ソースから試す場合は先に `npm ci && npm run build` を実行して `kankei` の代わりに `node dist/cli.cjs` を使ってください。",
@@ -469,7 +469,7 @@
       "label": "Git 管理する `.kankei/links.json` と `.kankei/.gitignore` が作成されます（`.kankei/.gitignore` がローカルキャッシュを自動で除外するため、リポジトリルートの `.gitig",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 4376,
         "end": 4618,
         "exact": "Git 管理する `.kankei/links.json` と `.kankei/.gitignore` が作成されます（`.kankei/.gitignore` がローカルキャッシュを自動で除外するため、リポジトリルートの `.gitignore` は変更されません）。",
@@ -485,7 +485,7 @@
       "label": "既存リポジトリで「どこからリンクを張ればよいか」を見つけたい場合は、まず候補を提案させられます。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 4656,
         "end": 4800,
         "exact": "既存リポジトリで「どこからリンクを張ればよいか」を見つけたい場合は、まず候補を提案させられます。",
@@ -501,7 +501,7 @@
       "label": "範囲指定（ロケータ）には、シンボル名（`file::symbol`）、一意な引用文（`file::文章`）、Markdown 見出し（`file::#heading-slug`）、要件 ID（`file::req=FR-001` / `fi",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 5533,
         "end": 5882,
         "exact": "範囲指定（ロケータ）には、シンボル名（`file::symbol`）、一意な引用文（`file::文章`）、Markdown 見出し（`file::#heading-slug`）、要件 ID（`file::req=FR-001` / `file::FR-001`）、行範囲（`file::L10-L20`）、ファイル全体（`file`）、画像の矩形（`image.png::xywh=x,y,w,h`）が使えます。",
@@ -517,7 +517,7 @@
       "label": "関数を修正する前に、その関数に依存している仕様書やテストを逆引きできます。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 5938,
         "end": 6049,
         "exact": "関数を修正する前に、その関数に依存している仕様書やテストを逆引きできます。",
@@ -533,7 +533,7 @@
       "label": "編集後や CI で、リンク先に乖離が起きていないか検査します。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 6105,
         "end": 6190,
         "exact": "編集後や CI で、リンク先に乖離が起きていないか検査します。",
@@ -549,7 +549,7 @@
       "label": "**新しい位置を確定する（`accept`）**: 編集された文章やシンボルが現在のファイルのどこにあるかを確認・確定します。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 6653,
         "end": 6814,
         "exact": "**新しい位置を確定する（`accept`）**: 編集された文章やシンボルが現在のファイルのどこにあるかを確認・確定します。",
@@ -565,7 +565,7 @@
       "label": "**関係の継続または終了を判断する（`confirm` / `retire`）**: コードと仕様書の内容が今も一致しているか確認して承認します（通常の `confirm` では `--note` を省略して既存の契約メモを維持し、契約自体",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 6818,
         "end": 7148,
         "exact": "**関係の継続または終了を判断する（`confirm` / `retire`）**: コードと仕様書の内容が今も一致しているか確認して承認します（通常の `confirm` では `--note` を省略して既存の契約メモを維持し、契約自体が変わった場合や `retire` 時のみ更新します）。",
@@ -581,7 +581,7 @@
       "label": "リンク作成やレビュー操作の結果は、`.kankei/links.json` とローカルキャッシュの両方へ自動で反映されます。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 7504,
         "end": 7648,
         "exact": "リンク作成やレビュー操作の結果は、`.kankei/links.json` とローカルキャッシュの両方へ自動で反映されます。",
@@ -597,7 +597,7 @@
       "label": "TypeScript の `fetch(\"/total\")` → Python の `get_total` → `pricing.py::amount` ← `guide.md` ← `checkout.png` の画像領域 + `chec",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 8124,
         "end": 8358,
         "exact": "TypeScript の `fetch(\"/total\")` → Python の `get_total` → `pricing.py::amount` ← `guide.md` ← `checkout.png` の画像領域 + `checklist.txt` の確認リストが双方向に繋がっている様子を確認できます。",
@@ -613,7 +613,7 @@
       "label": "次の 1 コマンドで、環境内にあるコーディングエージェントへ MCP サーバー・エージェント用スキル・自動ドリフト検査フックを一括設定できます。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 8415,
         "end": 8615,
         "exact": "次の 1 コマンドで、環境内にあるコーディングエージェントへ MCP サーバー・エージェント用スキル・自動ドリフト検査フックを一括設定できます。",
@@ -629,7 +629,7 @@
       "label": "対応対象: **Claude Code**（`claude`）、**Codex CLI**（`codex`）、**Cursor**（`cursor`）、**Gemini CLI**（`gemini`）、**Antigravity**（`an",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 8643,
         "end": 8900,
         "exact": "対応対象: **Claude Code**（`claude`）、**Codex CLI**（`codex`）、**Cursor**（`cursor`）、**Gemini CLI**（`gemini`）、**Antigravity**（`antigravity`）、および任意の **Git `pre-commit` フック**（`--git-hook` / `--target git`）。",
@@ -644,7 +644,7 @@
       "label": "**ターン終了時の自動ドリフト検査（デフォルト `--hook stop`）**: エージェントのターン終了時に `kankei hook` が自動実行されます。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 8904,
         "end": 9077,
         "exact": "**ターン終了時の自動ドリフト検査（デフォルト `--hook stop`）**: エージェントのターン終了時に `kankei hook` が自動実行されます。",
@@ -660,7 +660,7 @@
       "label": "`.kankei/links.json` が無いリポジトリでは即座に無音終了するため他プロジェクトに影響しません。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 9077,
         "end": 9206,
         "exact": "`.kankei/links.json` が無いリポジトリでは即座に無音終了するため他プロジェクトに影響しません。",
@@ -676,7 +676,7 @@
       "label": "未解消のドリフトが残っている場合のみ、無限ループ防止ガード付きで 1 回だけエージェントへ差し戻し、ドキュメント更新やドリフト解消を促します。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 9206,
         "end": 9413,
         "exact": "未解消のドリフトが残っている場合のみ、無限ループ防止ガード付きで 1 回だけエージェントへ差し戻し、ドキュメント更新やドリフト解消を促します。",
@@ -692,7 +692,7 @@
       "label": "**デフォルトはプロジェクトローカル設定（`--scope local`）**: リポジトリ内に共有可能な設定（`.mcp.json`、`.codex/config.toml`、`.cursor/mcp.json`、`.gemini/set",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 9416,
         "end": 9742,
         "exact": "**デフォルトはプロジェクトローカル設定（`--scope local`）**: リポジトリ内に共有可能な設定（`.mcp.json`、`.codex/config.toml`、`.cursor/mcp.json`、`.gemini/settings.json`、`.agents/plugins/kankei/`）を書き出すため、Kankei 未導入の他プロジェクトに影響しません。",
@@ -708,7 +708,7 @@
       "label": "マシン全体で一括利用したい場合は `--scope global` を指定できます（グローバル導入時も、`.kankei/links.json` が無いリポジトリではフック・スキル・MCP すべてが休眠し、副作用を起こしません）。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 9742,
         "end": 10001,
         "exact": "マシン全体で一括利用したい場合は `--scope global` を指定できます（グローバル導入時も、`.kankei/links.json` が無いリポジトリではフック・スキル・MCP すべてが休眠し、副作用を起こしません）。",
@@ -725,7 +725,7 @@
       "label": "エージェント向けの運用スキルとして [skills/kankei/SKILL.md](skills/kankei/SKILL.md)（日々のドリフト運用）、[skills/kankei-bootstrap/SKILL.md](skills/",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 10764,
         "end": 11261,
         "exact": "エージェント向けの運用スキルとして [skills/kankei/SKILL.md](skills/kankei/SKILL.md)（日々のドリフト運用）、[skills/kankei-bootstrap/SKILL.md](skills/kankei-bootstrap/SKILL.md)（初期リンクの対話的導入）、[skills/kankei-dense/SKILL.md](skills/kankei-dense/SKILL.md)（セグメント単位の dense カバレッジ運用）の 3 つを同梱しており、`plugin/` 配下にマルチエージェント向けプラグイン定義も用意しています。",
@@ -740,7 +740,7 @@
       "label": "| `index_workspace` | ファイルを再索引し、`.kankei/links.json` と照合 |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 11616,
         "end": 11700,
         "exact": "| `index_workspace` | ファイルを再索引し、`.kankei/links.json` と照合 |",
@@ -756,7 +756,7 @@
       "label": "| `check_drift` | ドリフトしたアンカーやリンクを検知（JSON / Markdown） |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 11701,
         "end": 11793,
         "exact": "| `check_drift` | ドリフトしたアンカーやリンクを検知（JSON / Markdown） |",
@@ -772,7 +772,7 @@
       "label": "| `discover_links` | 初期スターターまたは段階拡張用の doc↔code 候補を提案 |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 11794,
         "end": 11892,
         "exact": "| `discover_links` | 初期スターターまたは段階拡張用の doc↔code 候補を提案 |",
@@ -788,7 +788,7 @@
       "label": "| `find_anchors` | 定義・見出し・段落・バイト範囲を検索 |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 11893,
         "end": 11968,
         "exact": "| `find_anchors` | 定義・見出し・段落・バイト範囲を検索 |",
@@ -804,7 +804,7 @@
       "label": "| `list_links` | 双方向の影響調査（`in` / `out` / `both`） |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 11969,
         "end": 12039,
         "exact": "| `list_links` | 双方向の影響調査（`in` / `out` / `both`） |",
@@ -820,7 +820,7 @@
       "label": "| `create_link` | 永続リンクを作成（`owner: \"agent\"`、`note`、任意の `shard`） |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 12040,
         "end": 12135,
         "exact": "| `create_link` | 永続リンクを作成（`owner: \"agent\"`、`note`、任意の `shard`） |",
@@ -836,7 +836,7 @@
       "label": "| `remove_link` | 永続リンクを削除 |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 12136,
         "end": 12180,
         "exact": "| `remove_link` | 永続リンクを削除 |",
@@ -852,7 +852,7 @@
       "label": "| `list_reviews` | 要確認アンカー・移動候補・リンク・最新トークンを一覧取得 |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 12181,
         "end": 12286,
         "exact": "| `list_reviews` | 要確認アンカー・移動候補・リンク・最新トークンを一覧取得 |",
@@ -868,7 +868,7 @@
       "label": "| `accept_anchor` | 移動候補の承認または新しい範囲への再紐付け |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 12287,
         "end": 12372,
         "exact": "| `accept_anchor` | 移動候補の承認または新しい範囲への再紐付け |",
@@ -884,7 +884,7 @@
       "label": "| `decide_link` | リンクを `confirm` または `retire`（`note` 省略時は既存の契約メモを維持） |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 12373,
         "end": 12489,
         "exact": "| `decide_link` | リンクを `confirm` または `retire`（`note` 省略時は既存の契約メモを維持） |",
@@ -900,7 +900,7 @@
       "label": "| `sync_links` | 自動追従した永続リンクを `.kankei/links.json` へ反映 |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 12490,
         "end": 12576,
         "exact": "| `sync_links` | 自動追従した永続リンクを `.kankei/links.json` へ反映 |",
@@ -916,7 +916,7 @@
       "label": "| `inspect_coverage` | Markdown / RST / AsciiDoc / テキスト / HTML / JSX / TSX のセグメント単位（またはブロック単位）カバレッジを計測 |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 12577,
         "end": 12743,
         "exact": "| `inspect_coverage` | Markdown / RST / AsciiDoc / テキスト / HTML / JSX / TSX のセグメント単位（またはブロック単位）カバレッジを計測 |",
@@ -932,7 +932,7 @@
       "label": "| `mark_coverage` | セグメントを `exempt`（対象外）または `needs-human`（人間へヒント依頼）として `.kankei/coverage.json` に永続化 |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 12744,
         "end": 12907,
         "exact": "| `mark_coverage` | セグメントを `exempt`（対象外）または `needs-human`（人間へヒント依頼）として `.kankei/coverage.json` に永続化 |",
@@ -948,7 +948,7 @@
       "label": "| `clear_coverage` | カバレッジ注釈を ID 指定で削除、または編集で古くなった注釈を一括削除 |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 12908,
         "end": 13031,
         "exact": "| `clear_coverage` | カバレッジ注釈を ID 指定で削除、または編集で古くなった注釈を一括削除 |",
@@ -964,7 +964,7 @@
       "label": "| `batch_create_links` | 複数の永続リンクを1回の呼び出しでまとめて作成（dense モード向け） |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 13032,
         "end": 13153,
         "exact": "| `batch_create_links` | 複数の永続リンクを1回の呼び出しでまとめて作成（dense モード向け） |",
@@ -980,7 +980,7 @@
       "label": "| `batch_resolve_reviews` | 複数のドリフトアンカーとリンクを1回の呼び出しで一括解決（トークン自動更新） |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 13154,
         "end": 13296,
         "exact": "| `batch_resolve_reviews` | 複数のドリフトアンカーとリンクを1回の呼び出しで一括解決（トークン自動更新） |",
@@ -996,7 +996,7 @@
       "label": "AI コーディングエージェントにリンク作成・追従を任せられる環境では、見出しやブロック単位より細かい **dense モード** を使えます。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 13386,
         "end": 13569,
         "exact": "AI コーディングエージェントにリンク作成・追従を任せられる環境では、見出しやブロック単位より細かい **dense モード** を使えます。",
@@ -1012,7 +1012,7 @@
       "label": "Kankei はドキュメントや UI コピー（Markdown / RST / AsciiDoc / テキスト / HTML / JSX / TSX）を **セグメント**（文・箇条書き項目・テーブル行・可視 UI テキスト）に分解し、どこ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 13569,
         "end": 13846,
         "exact": "Kankei はドキュメントや UI コピー（Markdown / RST / AsciiDoc / テキスト / HTML / JSX / TSX）を **セグメント**（文・箇条書き項目・テーブル行・可視 UI テキスト）に分解し、どこにリンク漏れがあるかを計測します。",
@@ -1028,7 +1028,7 @@
       "label": "同梱の `kankei-dense` スキルを使うと、AI エージェントが `inspect_coverage` で未カバーのセグメントを順に潰し、`batch_create_links` で一括リンク、つなぎ文は `exempt`、どうし",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 14781,
         "end": 15144,
         "exact": "同梱の `kankei-dense` スキルを使うと、AI エージェントが `inspect_coverage` で未カバーのセグメントを順に潰し、`batch_create_links` で一括リンク、つなぎ文は `exempt`、どうしてもコードベースから解決できない箇所だけ `needs-human` として人間にヒントを依頼する運用が回せます。",
@@ -1044,7 +1044,7 @@
       "label": "`exempt` / `needs-human` にしたセグメントでも、あとで文面が書き換われば自動で `uncovered` に復帰します。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 15144,
         "end": 15281,
         "exact": "`exempt` / `needs-human` にしたセグメントでも、あとで文面が書き換われば自動で `uncovered` に復帰します。",
@@ -1060,7 +1060,7 @@
       "label": "また、修正に伴う大量のドリフトも `batch_resolve_reviews` で AI が一気に解消できます。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 15281,
         "end": 15394,
         "exact": "また、修正に伴う大量のドリフトも `batch_resolve_reviews` で AI が一気に解消できます。",
@@ -1076,7 +1076,7 @@
       "label": "`.github/workflows/kankei.yml` を追加すると、Pull Request ごとに `.kankei/links.json` を照合し、影響を受ける仕様書・テスト・ドキュメントを 1 件の PR コメントとして自動",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 15419,
         "end": 15660,
         "exact": "`.github/workflows/kankei.yml` を追加すると、Pull Request ごとに `.kankei/links.json` を照合し、影響を受ける仕様書・テスト・ドキュメントを 1 件の PR コメントとして自動投稿・更新します。",
@@ -1092,7 +1092,7 @@
       "label": "必要に応じてカバレッジレポート・バッジ出力や最小カバレッジによるマージゲートも有効にできます。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 15660,
         "end": 15801,
         "exact": "必要に応じてカバレッジレポート・バッジ出力や最小カバレッジによるマージゲートも有効にできます。",
@@ -1108,7 +1108,7 @@
       "label": "ドリフトが無い PR には不要なコメントを出しません。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 16524,
         "end": 16597,
         "exact": "ドリフトが無い PR には不要なコメントを出しません。",
@@ -1124,7 +1124,7 @@
       "label": "以前ドリフト警告が出ていた PR で問題が解消された場合は、同じコメントが **All Links Verified** へ自動更新されます。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 16597,
         "end": 16754,
         "exact": "以前ドリフト警告が出ていた PR で問題が解消された場合は、同じコメントが **All Links Verified** へ自動更新されます。",
@@ -1140,7 +1140,7 @@
       "label": "`coverage: 'true'`（または `min-coverage` / バッジ出力）を指定すると、カバレッジ表も追記され、`coverage-percent` / `uncovered-segments` / `needs-huma",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 16754,
         "end": 16968,
         "exact": "`coverage: 'true'`（または `min-coverage` / バッジ出力）を指定すると、カバレッジ表も追記され、`coverage-percent` / `uncovered-segments` / `needs-human-segments` が出力されます。",
@@ -1157,7 +1157,7 @@
       "label": "**VS Code 拡張**（[extension/README.md](extension/README.md)）: Explorer のバックリンク一覧、定義へ移動 / 参照検索との統合、画像矩形（PNG / JPEG / WebP）の",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 17017,
         "end": 17313,
         "exact": "**VS Code 拡張**（[extension/README.md](extension/README.md)）: Explorer のバックリンク一覧、定義へ移動 / 参照検索との統合、画像矩形（PNG / JPEG / WebP）のオーバーレイ表示、レビュー UI を提供し、`.kankei/links.json` と自動同期します。",
@@ -1173,7 +1173,7 @@
       "label": "読み取り専用 LSP サーバー（`kankei lsp`）と外部 LSP / SCIP からの参照取り込み（`kankei capture`, `kankei capture --scip`）— [docs/lsp.md](docs/lsp",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 17365,
         "end": 17543,
         "exact": "読み取り専用 LSP サーバー（`kankei lsp`）と外部 LSP / SCIP からの参照取り込み（`kankei capture`, `kankei capture --scip`）— [docs/lsp.md](docs/lsp.md)",
@@ -1189,7 +1189,7 @@
       "label": "ローカル JSON-RPC 2.0 サーバー（`kankei serve`）— [docs/protocol.md](docs/protocol.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 17548,
         "end": 17646,
         "exact": "ローカル JSON-RPC 2.0 サーバー（`kankei serve`）— [docs/protocol.md](docs/protocol.md)",
@@ -1205,7 +1205,7 @@
       "label": "Python 標準ライブラリのみの SQLite 出力ツール — [tools/kankei_sqlite.py](tools/kankei_sqlite.py)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 17651,
         "end": 17764,
         "exact": "Python 標準ライブラリのみの SQLite 出力ツール — [tools/kankei_sqlite.py](tools/kankei_sqlite.py)",
@@ -1221,7 +1221,7 @@
       "label": "任意のローカル Ollama による移動候補提案（`kankei suggest`）— [docs/adapters.md](docs/adapters.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 17769,
         "end": 17887,
         "exact": "任意のローカル Ollama による移動候補提案（`kankei suggest`）— [docs/adapters.md](docs/adapters.md)",
@@ -1237,7 +1237,7 @@
       "label": "Kankei は「Git 管理する永続リンク・カバレッジ注釈」と「ローカル専用キャッシュ」を明確に分けて管理します。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 17944,
         "end": 18096,
         "exact": "Kankei は「Git 管理する永続リンク・カバレッジ注釈」と「ローカル専用キャッシュ」を明確に分けて管理します。",
@@ -1252,7 +1252,7 @@
       "label": "| リンク正本 | `.kankei/links.json`（必要に応じて `.kankei/links/*.json` と `.kankei/.gitignore`） | **コミットする** | 永続リンク（`human` / `age",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 18163,
         "end": 18428,
         "exact": "| リンク正本 | `.kankei/links.json`（必要に応じて `.kankei/links/*.json` と `.kankei/.gitignore`） | **コミットする** | 永続リンク（`human` / `agent` / `lsp`）、アンカー情報、契約メモ（`note`）、整形済みソート JSON |",
@@ -1268,7 +1268,7 @@
       "label": "| カバレッジ注釈（任意） | `.kankei/coverage.json` | **コミットする** | dense モード設定と `exempt` / `needs-human` セグメント注釈（テキストバインディング付き、編集時に自",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 18429,
         "end": 18663,
         "exact": "| カバレッジ注釈（任意） | `.kankei/coverage.json` | **コミットする** | dense モード設定と `exempt` / `needs-human` セグメント注釈（テキストバインディング付き、編集時に自動失効） |",
@@ -1284,7 +1284,7 @@
       "label": "| ローカルキャッシュ | `.kankei/cache/`（`index.json`、`parse-cache.json`、ロックファイル） | **自動除外**（`.kankei/.gitignore`） | Tree-sitter で",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 18664,
         "end": 18953,
         "exact": "| ローカルキャッシュ | `.kankei/cache/`（`index.json`、`parse-cache.json`、ロックファイル） | **自動除外**（`.kankei/.gitignore`） | Tree-sitter で自動抽出したシンボル・呼び出し・Markdown リンク・HTTP ルート・差分解析キャッシュ |",
@@ -1300,7 +1300,7 @@
       "label": "大規模なモノレポでは、CLI や MCP の `create_link` に `--shard <name>` を指定することでドメインごとに `.kankei/links/<name>.json` へ分割でき、チーム間のマージ競合を防げま",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 18955,
         "end": 19179,
         "exact": "大規模なモノレポでは、CLI や MCP の `create_link` に `--shard <name>` を指定することでドメインごとに `.kankei/links/<name>.json` へ分割でき、チーム間のマージ競合を防げます。",
@@ -1316,7 +1316,7 @@
       "label": "Kankei は `.kankei/links.json` と `.kankei/links/*.json` をすべて自動で読み込みます。",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 19179,
         "end": 19280,
         "exact": "Kankei は `.kankei/links.json` と `.kankei/links/*.json` をすべて自動で読み込みます。",
@@ -1332,7 +1332,7 @@
       "label": "| **Kankei** | コード ↔ 仕様 ↔ テスト ↔ HTTP ↔ **画像矩形 (PNG/JPEG/WebP)** | **なし**（`.kankei/links.json`） | **はい**（`--fast` 5ms 未満）",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 19694,
         "end": 19960,
         "exact": "| **Kankei** | コード ↔ 仕様 ↔ テスト ↔ HTTP ↔ **画像矩形 (PNG/JPEG/WebP)** | **なし**（`.kankei/links.json`） | **はい**（`--fast` 5ms 未満） | 完全非侵襲、位置と意味の承認分離、5 エージェント MCP + Hook 統合 |",
@@ -1349,7 +1349,7 @@
       "label": "詳細な比較表・**Spec Kit / Kiro / OpenSpec 向け 3 分連携レシピ**・Tree-sitter と将来の SCIP 取り込み方針は [docs/comparison.md](docs/comparison.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 21267,
         "end": 21472,
         "exact": "詳細な比較表・**Spec Kit / Kiro / OpenSpec 向け 3 分連携レシピ**・Tree-sitter と将来の SCIP 取り込み方針は [docs/comparison.md](docs/comparison.md) を参照してください。",
@@ -1365,7 +1365,7 @@
       "label": "[English README](README.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 21545,
         "end": 21572,
         "exact": "[English README](README.md)",
@@ -1381,7 +1381,7 @@
       "label": "[他ツールとの比較・SDD 連携レシピ](docs/comparison.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 21575,
         "end": 21643,
         "exact": "[他ツールとの比較・SDD 連携レシピ](docs/comparison.md)",
@@ -1397,7 +1397,7 @@
       "label": "[AI エージェント運用スキル（日常運用）](skills/kankei/SKILL.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 21646,
         "end": 21726,
         "exact": "[AI エージェント運用スキル（日常運用）](skills/kankei/SKILL.md)",
@@ -1413,7 +1413,7 @@
       "label": "[AI エージェント導入スキル（初期リンク構築）](skills/kankei-bootstrap/SKILL.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 21729,
         "end": 21828,
         "exact": "[AI エージェント導入スキル（初期リンク構築）](skills/kankei-bootstrap/SKILL.md)",
@@ -1429,7 +1429,7 @@
       "label": "[ビジョン・設計方針・ロードマップ](docs/plan.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 21831,
         "end": 21895,
         "exact": "[ビジョン・設計方針・ロードマップ](docs/plan.md)",
@@ -1445,7 +1445,7 @@
       "label": "[VS Code 拡張ガイド](extension/README.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 21931,
         "end": 21977,
         "exact": "[VS Code 拡張ガイド](extension/README.md)",
@@ -1461,7 +1461,7 @@
       "label": "[対応言語・アダプタ仕様](docs/adapters.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 21980,
         "end": 22033,
         "exact": "[対応言語・アダプタ仕様](docs/adapters.md)",
@@ -1477,7 +1477,7 @@
       "label": "[LSP 連携](docs/lsp.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 22036,
         "end": 22061,
         "exact": "[LSP 連携](docs/lsp.md)",
@@ -1493,7 +1493,7 @@
       "label": "[JSON-RPC 2.0・ロケータ仕様](docs/protocol.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 22064,
         "end": 22117,
         "exact": "[JSON-RPC 2.0・ロケータ仕様](docs/protocol.md)",
@@ -1509,7 +1509,7 @@
       "label": "[交換フォーマット仕様書](docs/spec.md) / [JSON Schema](schema/kankei.schema.json)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 22153,
         "end": 22245,
         "exact": "[交換フォーマット仕様書](docs/spec.md) / [JSON Schema](schema/kankei.schema.json)",
@@ -1525,7 +1525,7 @@
       "label": "[テスト・検証ガイド](docs/verification.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 22248,
         "end": 22299,
         "exact": "[テスト・検証ガイド](docs/verification.md)",
@@ -1541,7 +1541,7 @@
       "label": "[ドキュメント索引（KANKEI.md）](KANKEI.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 22302,
         "end": 22354,
         "exact": "[ドキュメント索引（KANKEI.md）](KANKEI.md)",
@@ -1557,7 +1557,7 @@
       "label": "[セキュリティとデータ取り扱い](SECURITY.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 22387,
         "end": 22444,
         "exact": "[セキュリティとデータ取り扱い](SECURITY.md)",
@@ -1573,7 +1573,7 @@
       "label": "[コントリビューションガイド](CONTRIBUTING.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 22447,
         "end": 22505,
         "exact": "[コントリビューションガイド](CONTRIBUTING.md)",
@@ -1589,7 +1589,7 @@
       "label": "[変更履歴（Changelog）](CHANGELOG.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 22508,
         "end": 22551,
         "exact": "[変更履歴（Changelog）](CHANGELOG.md)",
@@ -1605,7 +1605,7 @@
       "label": "[MIT](LICENSE.txt)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:482b7df8aaa667eb1e32741c50281e2f21ceba237bd09085a53d309f4c58aa39",
+        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
         "start": 22573,
         "end": 22591,
         "exact": "[MIT](LICENSE.txt)",
@@ -1630,7 +1630,7 @@
       "label": "**Kankei** (from Japanese *関係*, \"relationship\") links exact spans across your repository — functions, spec sentences, Ma",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 270,
         "end": 563,
         "exact": "**Kankei** (from Japanese *関係*, \"relationship\") links exact spans across your repository — functions, spec sentences, Markdown headings, tests, and screenshot regions — and automatically detects when a linked item changes, without putting magic comments or tags into your source files.",
@@ -1647,7 +1647,7 @@
       "label": "Links live in a clean, PR-reviewable `.kankei/links.json` file that works across the CLI, GitHub Actions, VS Code, and A",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 565,
         "end": 711,
         "exact": "Links live in a clean, PR-reviewable `.kankei/links.json` file that works across the CLI, GitHub Actions, VS Code, and AI coding agents (via MCP).",
@@ -1663,7 +1663,7 @@
       "label": "**Pure rename or unchanged file move** (`amount` → `order_amount`, body unchanged): Kankei follows the move automaticall",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 1425,
         "end": 1576,
         "exact": "**Pure rename or unchanged file move** (`amount` → `order_amount`, body unchanged): Kankei follows the move automatically with **zero false alarms**.",
@@ -1679,7 +1679,7 @@
       "label": "**Behavior edit or spec wording change** (editing `amount`'s body or rewriting the billing sentence): Kankei flags the a",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 1579,
         "end": 1767,
         "exact": "**Behavior edit or spec wording change** (editing `amount`'s body or rewriting the billing sentence): Kankei flags the affected links and shows the exact spans that may now be out of sync.",
@@ -1695,7 +1695,7 @@
       "label": "**Separate location vs. meaning review**: Confirming where an edited span moved and confirming whether the relationship ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 1770,
         "end": 1992,
         "exact": "**Separate location vs. meaning review**: Confirming where an edited span moved and confirming whether the relationship still holds are two distinct steps — rewording a paragraph never silently auto-approves its meaning.",
@@ -1710,7 +1710,7 @@
       "label": "Links live outside source files in `.kankei/links.json` and support bidirectional lookup.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 2141,
         "end": 2230,
         "exact": "Links live outside source files in `.kankei/links.json` and support bidirectional lookup.",
@@ -1727,7 +1727,7 @@
       "label": "**Fast & deterministic in CI (no LLM API keys)**: Detects drift using SHA-256 file hashes, exact UTF-8 byte spans, surro",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 2233,
         "end": 2467,
         "exact": "**Fast & deterministic in CI (no LLM API keys)**: Detects drift using SHA-256 file hashes, exact UTF-8 byte spans, surrounding context, and Tree-sitter syntax fingerprints — reproducible, sub-second, and zero token cost on every PR.",
@@ -1743,7 +1743,7 @@
       "label": "**Works across code, prose, and images**: Supports Python, TypeScript/JavaScript, Go, Rust, Java, Markdown, reStructured",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 2470,
         "end": 2654,
         "exact": "**Works across code, prose, and images**: Supports Python, TypeScript/JavaScript, Go, Rust, Java, Markdown, reStructuredText, AsciiDoc, plain text, and image regions (PNG, JPEG, WebP).",
@@ -1759,7 +1759,7 @@
       "label": "**Built for both humans and AI coding agents**: Coding agents (Claude Code, Codex CLI, Cursor, Gemini CLI, Antigravity) ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 2657,
         "end": 2939,
         "exact": "**Built for both humans and AI coding agents**: Coding agents (Claude Code, Codex CLI, Cursor, Gemini CLI, Antigravity) can check impact, update docs, and resolve drift through MCP and automatic hooks, while humans review code, docs, and link rationales together in the Git PR diff.",
@@ -1775,7 +1775,7 @@
       "label": "**Open, vendor-neutral format**: Stored as plain, schema-validated JSON with standalone CLI, LSP, JSON-RPC, and SQLite t",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 2942,
         "end": 3109,
         "exact": "**Open, vendor-neutral format**: Stored as plain, schema-validated JSON with standalone CLI, LSP, JSON-RPC, and SQLite tooling — no cloud database or vendor lock-in.",
@@ -1790,7 +1790,7 @@
       "label": "Requires **Node.js 20.19+**.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 3132,
         "end": 3160,
         "exact": "Requires **Node.js 20.19+**.",
@@ -1806,7 +1806,7 @@
       "label": "Use `npx kankei` once published, or build from a source checkout with `npm ci && npm run build` (and substitute `node di",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 3161,
         "end": 3307,
         "exact": "Use `npx kankei` once published, or build from a source checkout with `npm ci && npm run build` (and substitute `node dist/cli.cjs` for `kankei`).",
@@ -1823,7 +1823,7 @@
       "label": "This creates `.kankei/links.json` (commit this to Git) and `.kankei/.gitignore` (commit this too — it keeps local cache ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 3367,
         "end": 3546,
         "exact": "This creates `.kankei/links.json` (commit this to Git) and `.kankei/.gitignore` (commit this too — it keeps local cache files untracked without touching your root `.gitignore`).",
@@ -1839,7 +1839,7 @@
       "label": "You can let Kankei propose a small starter set of high-signal doc-to-code links in an existing repository:",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 3580,
         "end": 3686,
         "exact": "You can let Kankei propose a small starter set of high-signal doc-to-code links in an existing repository:",
@@ -1855,7 +1855,7 @@
       "label": "Or link exact spans directly using `kankei link <from> <relation> <to>`:",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 3715,
         "end": 3787,
         "exact": "Or link exact spans directly using `kankei link <from> <relation> <to>`:",
@@ -1871,7 +1871,7 @@
       "label": "Locators work with symbols (`file::symbol`), unique text quotes (`file::exact text`), Markdown headings (`file::#heading",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 4331,
         "end": 4618,
         "exact": "Locators work with symbols (`file::symbol`), unique text quotes (`file::exact text`), Markdown headings (`file::#heading-slug`), requirement IDs (`file::req=FR-001` or `file::FR-001`), line ranges (`file::L10-L20`), whole files (`file`), or image pixel boxes (`image.png::xywh=x,y,w,h`).",
@@ -1887,7 +1887,7 @@
       "label": "Before editing a function, see every spec, test, or caller that depends on it:",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 4658,
         "end": 4736,
         "exact": "Before editing a function, see every spec, test, or caller that depends on it:",
@@ -1903,7 +1903,7 @@
       "label": "After making edits (locally or in CI), check whether any linked span drifted:",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 4792,
         "end": 4869,
         "exact": "After making edits (locally or in CI), check whether any linked span drifted:",
@@ -1919,7 +1919,7 @@
       "label": "**Confirm the new location** (`accept`) — verify where the edited text or symbol now lives.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 5255,
         "end": 5348,
         "exact": "**Confirm the new location** (`accept`) — verify where the edited text or symbol now lives.",
@@ -1935,7 +1935,7 @@
       "label": "**Confirm or retire the relation** (`confirm` / `retire`) — verify that the linked code, spec, or test still agrees (omi",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 5352,
         "end": 5612,
         "exact": "**Confirm or retire the relation** (`confirm` / `retire`) — verify that the linked code, spec, or test still agrees (omit `--note` on normal confirms to preserve the existing contract note; pass `--note` only if the contract itself changed or when retiring).",
@@ -1951,7 +1951,7 @@
       "label": "Every link or review command automatically updates both `.kankei/links.json` and the local cache.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 5910,
         "end": 6007,
         "exact": "Every link or review command automatically updates both `.kankei/links.json` and the local cache.",
@@ -1967,7 +1967,7 @@
       "label": "This connects TypeScript `fetch(\"/total\")` → Python `get_total` → `pricing.py::amount` ← `guide.md` ← `checkout.png` reg",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 6430,
         "end": 6603,
         "exact": "This connects TypeScript `fetch(\"/total\")` → Python `get_total` → `pricing.py::amount` ← `guide.md` ← `checkout.png` region + `checklist.txt` verification checklist.",
@@ -1983,7 +1983,7 @@
       "label": "Wire Kankei's MCP server, bundled agent workflow skills, and automatic drift-check hooks into all detected coding agents",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 6631,
         "end": 6767,
         "exact": "Wire Kankei's MCP server, bundled agent workflow skills, and automatic drift-check hooks into all detected coding agents in one command:",
@@ -1999,7 +1999,7 @@
       "label": "Supported targets: **Claude Code** (`claude`), **Codex CLI** (`codex`), **Cursor** (`cursor`), **Gemini CLI** (`gemini`)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 6795,
         "end": 7025,
         "exact": "Supported targets: **Claude Code** (`claude`), **Codex CLI** (`codex`), **Cursor** (`cursor`), **Gemini CLI** (`gemini`), **Antigravity** (`antigravity`), plus an optional **Git `pre-commit` hook** (`--git-hook` / `--target git`).",
@@ -2014,7 +2014,7 @@
       "label": "In repositories without `.kankei/links.json`, it exits silently with zero overhead.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 7142,
         "end": 7225,
         "exact": "In repositories without `.kankei/links.json`, it exits silently with zero overhead.",
@@ -2030,7 +2030,7 @@
       "label": "If unreviewed drift remains in a Kankei-enabled repo, it feeds a concise summary back to the agent once (with built-in i",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 7226,
         "end": 7431,
         "exact": "If unreviewed drift remains in a Kankei-enabled repo, it feeds a concise summary back to the agent once (with built-in infinite-loop guards) so the agent updates docs and resolves drift before handing off.",
@@ -2046,7 +2046,7 @@
       "label": "**Project-local by default (`--scope local`)**: Writes shareable project-level configs (`.mcp.json`, `.codex/config.toml",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 7434,
         "end": 7684,
         "exact": "**Project-local by default (`--scope local`)**: Writes shareable project-level configs (`.mcp.json`, `.codex/config.toml`, `.cursor/mcp.json`, `.gemini/settings.json`, `.agents/plugins/kankei/`) so Kankei never interferes with unrelated repositories.",
@@ -2062,7 +2062,7 @@
       "label": "Pass `--scope global` to install once across your machine (all global hooks, skills, and MCP tools stay dormant in repos",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 7685,
         "end": 7843,
         "exact": "Pass `--scope global` to install once across your machine (all global hooks, skills, and MCP tools stay dormant in repositories without `.kankei/links.json`).",
@@ -2079,7 +2079,7 @@
       "label": "Kankei ships three agent skills — [skills/kankei/SKILL.md](skills/kankei/SKILL.md) (daily drift workflow), [skills/kanke",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 8491,
         "end": 8871,
         "exact": "Kankei ships three agent skills — [skills/kankei/SKILL.md](skills/kankei/SKILL.md) (daily drift workflow), [skills/kankei-bootstrap/SKILL.md](skills/kankei-bootstrap/SKILL.md) (interactive starter-link onboarding), and [skills/kankei-dense/SKILL.md](skills/kankei-dense/SKILL.md) (segment-level dense coverage) — along with native multi-agent plugin manifests under `plugin/`.",
@@ -2094,7 +2094,7 @@
       "label": "| `index_workspace` | Re-index files and reconcile `.kankei/links.json` |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 9201,
         "end": 9274,
         "exact": "| `index_workspace` | Re-index files and reconcile `.kankei/links.json` |",
@@ -2110,7 +2110,7 @@
       "label": "| `check_drift` | Detect drifted anchors and relations (JSON or Markdown report) |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 9275,
         "end": 9357,
         "exact": "| `check_drift` | Detect drifted anchors and relations (JSON or Markdown report) |",
@@ -2126,7 +2126,7 @@
       "label": "| `discover_links` | Propose a small starter set or next expansion batch of high-signal doc↔code candidates |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 9358,
         "end": 9469,
         "exact": "| `discover_links` | Propose a small starter set or next expansion batch of high-signal doc↔code candidates |",
@@ -2142,7 +2142,7 @@
       "label": "| `find_anchors` | Search definitions, headings, paragraphs, or byte spans |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 9470,
         "end": 9546,
         "exact": "| `find_anchors` | Search definitions, headings, paragraphs, or byte spans |",
@@ -2158,7 +2158,7 @@
       "label": "| `list_links` | Bidirectional impact analysis (`in` / `out` / `both`) |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 9547,
         "end": 9619,
         "exact": "| `list_links` | Bidirectional impact analysis (`in` / `out` / `both`) |",
@@ -2174,7 +2174,7 @@
       "label": "| `create_link` | Author a durable link (`owner: \"agent\"`, `note`, optional `shard`) |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 9620,
         "end": 9706,
         "exact": "| `create_link` | Author a durable link (`owner: \"agent\"`, `note`, optional `shard`) |",
@@ -2190,7 +2190,7 @@
       "label": "| `remove_link` | Delete a durable link |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 9707,
         "end": 9748,
         "exact": "| `remove_link` | Delete a durable link |",
@@ -2206,7 +2206,7 @@
       "label": "| `list_reviews` | List pending anchors, relocation candidates, relations, and fresh tokens |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 9749,
         "end": 9842,
         "exact": "| `list_reviews` | List pending anchors, relocation candidates, relations, and fresh tokens |",
@@ -2222,7 +2222,7 @@
       "label": "| `accept_anchor` | Accept a relocation candidate or rebind to a new span |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 9843,
         "end": 9918,
         "exact": "| `accept_anchor` | Accept a relocation candidate or rebind to a new span |",
@@ -2238,7 +2238,7 @@
       "label": "| `decide_link` | `confirm` or `retire` a relation (preserves existing contract `note` unless updated) |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 9919,
         "end": 10023,
         "exact": "| `decide_link` | `confirm` or `retire` a relation (preserves existing contract `note` unless updated) |",
@@ -2254,7 +2254,7 @@
       "label": "| `sync_links` | Flush cleanly relocated durable links to `.kankei/links.json` |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 10024,
         "end": 10104,
         "exact": "| `sync_links` | Flush cleanly relocated durable links to `.kankei/links.json` |",
@@ -2270,7 +2270,7 @@
       "label": "| `inspect_coverage` | Measure segment-level (or block-level) doc coverage across Markdown/RST/AsciiDoc/text/HTML/JSX/TS",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 10105,
         "end": 10228,
         "exact": "| `inspect_coverage` | Measure segment-level (or block-level) doc coverage across Markdown/RST/AsciiDoc/text/HTML/JSX/TSX |",
@@ -2286,7 +2286,7 @@
       "label": "| `mark_coverage` | Persistently mark segments as `exempt` (non-claim) or `needs-human` (ask human for a hint) in `.kank",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 10229,
         "end": 10368,
         "exact": "| `mark_coverage` | Persistently mark segments as `exempt` (non-claim) or `needs-human` (ask human for a hint) in `.kankei/coverage.json` |",
@@ -2302,7 +2302,7 @@
       "label": "| `clear_coverage` | Remove coverage annotations by ID or prune stale ones after edits |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 10369,
         "end": 10457,
         "exact": "| `clear_coverage` | Remove coverage annotations by ID or prune stale ones after edits |",
@@ -2318,7 +2318,7 @@
       "label": "| `batch_create_links` | Create multiple durable links in one call (ideal for dense segment-level linking) |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 10458,
         "end": 10566,
         "exact": "| `batch_create_links` | Create multiple durable links in one call (ideal for dense segment-level linking) |",
@@ -2334,7 +2334,7 @@
       "label": "| `batch_resolve_reviews` | Resolve multiple drifted anchors and pending relations in one call (auto-refreshes tokens) |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 10567,
         "end": 10687,
         "exact": "| `batch_resolve_reviews` | Resolve multiple drifted anchors and pending relations in one call (auto-refreshes tokens) |",
@@ -2351,7 +2351,7 @@
       "label": "When you have an AI coding agent available to maintain links, you can go beyond coarse block/heading links and run **den",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 10743,
         "end": 11095,
         "exact": "When you have an AI coding agent available to maintain links, you can go beyond coarse block/heading links and run **dense mode**: Kankei splits documentation and UI copy (Markdown, RST, AsciiDoc, plain text, HTML, JSX, TSX) into **segments** (sentences, list items, table rows, and visible UI text) and tracks whether each linkable segment is covered.",
@@ -2366,7 +2366,7 @@
       "label": "With the bundled `kankei-dense` skill, your AI agent iterates through `inspect_coverage`, links every factual segment in",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 11887,
         "end": 12174,
         "exact": "With the bundled `kankei-dense` skill, your AI agent iterates through `inspect_coverage`, links every factual segment in batches via `batch_create_links`, marks glue text as `exempt`, and escalates anything it cannot resolve as `needs-human` so you only provide hints for the hard cases.",
@@ -2382,7 +2382,7 @@
       "label": "Whenever an `exempt` or `needs-human` segment is later edited, Kankei automatically detects the text change and returns ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 12175,
         "end": 12313,
         "exact": "Whenever an `exempt` or `needs-human` segment is later edited, Kankei automatically detects the text change and returns it to `uncovered`.",
@@ -2398,7 +2398,7 @@
       "label": "When code or docs change later, the agent resolves drift in bulk via `batch_resolve_reviews`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 12314,
         "end": 12407,
         "exact": "When code or docs change later, the agent resolves drift in bulk via `batch_resolve_reviews`.",
@@ -2414,7 +2414,7 @@
       "label": "Add `.github/workflows/kankei.yml` to check links on every pull request.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 12432,
         "end": 12504,
         "exact": "Add `.github/workflows/kankei.yml` to check links on every pull request.",
@@ -2430,7 +2430,7 @@
       "label": "Kankei reconciles `.kankei/links.json` against the PR files, posts (or updates) a single PR comment listing affected spe",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 12505,
         "end": 12749,
         "exact": "Kankei reconciles `.kankei/links.json` against the PR files, posts (or updates) a single PR comment listing affected specs, tests, and docs, and optionally blocks merges when unreviewed drift remains or segment coverage drops below a threshold:",
@@ -2446,7 +2446,7 @@
       "label": "Clean PRs receive no comment spam.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 13428,
         "end": 13462,
         "exact": "Clean PRs receive no comment spam.",
@@ -2462,7 +2462,7 @@
       "label": "If a previous drift comment exists and the drift is fixed, the same comment is updated to **All Links Verified**.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 13463,
         "end": 13576,
         "exact": "If a previous drift comment exists and the drift is fixed, the same comment is updated to **All Links Verified**.",
@@ -2478,7 +2478,7 @@
       "label": "When `coverage: 'true'` (or `min-coverage` / badge inputs) is set, Kankei also appends the coverage table and exports `c",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 13577,
         "end": 13777,
         "exact": "When `coverage: 'true'` (or `min-coverage` / badge inputs) is set, Kankei also appends the coverage table and exports `coverage-percent`, `uncovered-segments`, and `needs-human-segments` step outputs.",
@@ -2495,7 +2495,7 @@
       "label": "**VS Code Extension** ([extension/README.md](extension/README.md)): Explorer backlinks view, Go to Definition / Referenc",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 13829,
         "end": 14082,
         "exact": "**VS Code Extension** ([extension/README.md](extension/README.md)): Explorer backlinks view, Go to Definition / References integration, interactive image region overlay (PNG, JPEG, WebP), and review UI — automatically synced with `.kankei/links.json`.",
@@ -2511,7 +2511,7 @@
       "label": "Independent Python stdlib SQLite projector — see [tools/kankei_sqlite.py](tools/kankei_sqlite.py)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 14376,
         "end": 14475,
         "exact": "Independent Python stdlib SQLite projector — see [tools/kankei_sqlite.py](tools/kankei_sqlite.py)",
@@ -2527,7 +2527,7 @@
       "label": "Kankei separates durable links and coverage annotations (committed to Git) from local index caches (automatically ignore",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 14637,
         "end": 14760,
         "exact": "Kankei separates durable links and coverage annotations (committed to Git) from local index caches (automatically ignored):",
@@ -2542,7 +2542,7 @@
       "label": "| Canonical linkbase | `.kankei/links.json` (plus optional `.kankei/links/*.json` and `.kankei/.gitignore`) | **Committe",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 14822,
         "end": 15041,
         "exact": "| Canonical linkbase | `.kankei/links.json` (plus optional `.kankei/links/*.json` and `.kankei/.gitignore`) | **Committed** | Durable links (`human`, `agent`, `lsp`), pinned anchors, contract notes, sorted pretty JSON |",
@@ -2558,7 +2558,7 @@
       "label": "| Coverage annotations (optional) | `.kankei/coverage.json` | **Committed** | Dense mode setting plus `exempt` / `needs-",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 15042,
         "end": 15230,
         "exact": "| Coverage annotations (optional) | `.kankei/coverage.json` | **Committed** | Dense mode setting plus `exempt` / `needs-human` segment annotations with text bindings (auto-stale on edit) |",
@@ -2574,7 +2574,7 @@
       "label": "| Local cache | `.kankei/cache/` (`index.json`, `parse-cache.json`, lockfile) | **Gitignored** (via `.kankei/.gitignore`",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 15231,
         "end": 15452,
         "exact": "| Local cache | `.kankei/cache/` (`index.json`, `parse-cache.json`, lockfile) | **Gitignored** (via `.kankei/.gitignore`) | Auto-extracted Tree-sitter symbols, calls, Markdown links, HTTP routes, incremental parse cache |",
@@ -2590,7 +2590,7 @@
       "label": "For large monorepos, pass `--shard <name>` (via CLI or MCP `create_link`) to store domain links in `.kankei/links/<name>",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 15454,
         "end": 15618,
         "exact": "For large monorepos, pass `--shard <name>` (via CLI or MCP `create_link`) to store domain links in `.kankei/links/<name>.json` and avoid cross-team merge conflicts.",
@@ -2606,7 +2606,7 @@
       "label": "Kankei automatically loads and reconciles `.kankei/links.json` alongside all `.kankei/links/*.json` files.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 15619,
         "end": 15725,
         "exact": "Kankei automatically loads and reconciles `.kankei/links.json` alongside all `.kankei/links/*.json` files.",
@@ -2622,7 +2622,7 @@
       "label": "| **Kankei** | Code ↔ Specs ↔ Tests ↔ HTTP ↔ **image regions (PNG/JPEG/WebP)** | **No** (`.kankei/links.json`) | **Yes**",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 16160,
         "end": 16395,
         "exact": "| **Kankei** | Code ↔ Specs ↔ Tests ↔ HTTP ↔ **image regions (PNG/JPEG/WebP)** | **No** (`.kankei/links.json`) | **Yes** (`--fast` < 5 ms on 5k files) | Standoff spans, separated location/meaning approval, 5-agent MCP + hooks |",
@@ -2639,7 +2639,7 @@
       "label": "See **[docs/comparison.md](docs/comparison.md)** for the full comparison matrix, a **3-minute SDD integration recipe** (",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 17504,
         "end": 17726,
         "exact": "See **[docs/comparison.md](docs/comparison.md)** for the full comparison matrix, a **3-minute SDD integration recipe** (Spec Kit / Kiro / OpenSpec), and the roadmap for optional **SCIP** index import alongside Tree-sitter.",
@@ -2655,7 +2655,7 @@
       "label": "[Japanese Guide (日本語ガイド)](README.ja.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 17776,
         "end": 17827,
         "exact": "[Japanese Guide (日本語ガイド)](README.ja.md)",
@@ -2671,7 +2671,7 @@
       "label": "[Comparison, SDD Recipe & Stack Fit](docs/comparison.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 17830,
         "end": 17886,
         "exact": "[Comparison, SDD Recipe & Stack Fit](docs/comparison.md)",
@@ -2687,7 +2687,7 @@
       "label": "[AI Agent Daily Workflow Skill](skills/kankei/SKILL.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 17889,
         "end": 17944,
         "exact": "[AI Agent Daily Workflow Skill](skills/kankei/SKILL.md)",
@@ -2703,7 +2703,7 @@
       "label": "[AI Agent Bootstrap Skill](skills/kankei-bootstrap/SKILL.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 17947,
         "end": 18007,
         "exact": "[AI Agent Bootstrap Skill](skills/kankei-bootstrap/SKILL.md)",
@@ -2719,7 +2719,7 @@
       "label": "[Vision, Design Principles & Roadmap](docs/plan.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 18010,
         "end": 18061,
         "exact": "[Vision, Design Principles & Roadmap](docs/plan.md)",
@@ -2735,7 +2735,7 @@
       "label": "[VS Code Extension Guide](extension/README.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 18082,
         "end": 18128,
         "exact": "[VS Code Extension Guide](extension/README.md)",
@@ -2751,7 +2751,7 @@
       "label": "[Supported Languages & Adapters](docs/adapters.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 18131,
         "end": 18181,
         "exact": "[Supported Languages & Adapters](docs/adapters.md)",
@@ -2767,7 +2767,7 @@
       "label": "[LSP Integration](docs/lsp.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 18184,
         "end": 18214,
         "exact": "[LSP Integration](docs/lsp.md)",
@@ -2783,7 +2783,7 @@
       "label": "[JSON-RPC & Locators](docs/protocol.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 18217,
         "end": 18256,
         "exact": "[JSON-RPC & Locators](docs/protocol.md)",
@@ -2799,7 +2799,7 @@
       "label": "[Exchange Format Specification](docs/spec.md) & [JSON Schema](schema/kankei.schema.json)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 18291,
         "end": 18379,
         "exact": "[Exchange Format Specification](docs/spec.md) & [JSON Schema](schema/kankei.schema.json)",
@@ -2815,7 +2815,7 @@
       "label": "[Testing & Verification](docs/verification.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 18382,
         "end": 18428,
         "exact": "[Testing & Verification](docs/verification.md)",
@@ -2831,7 +2831,7 @@
       "label": "[Full Documentation Index](KANKEI.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 18431,
         "end": 18468,
         "exact": "[Full Documentation Index](KANKEI.md)",
@@ -2847,7 +2847,7 @@
       "label": "[Security & Data Handling](SECURITY.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 18484,
         "end": 18523,
         "exact": "[Security & Data Handling](SECURITY.md)",
@@ -2863,7 +2863,7 @@
       "label": "[Contributing](CONTRIBUTING.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 18526,
         "end": 18557,
         "exact": "[Contributing](CONTRIBUTING.md)",
@@ -2879,7 +2879,7 @@
       "label": "[Changelog](CHANGELOG.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 18560,
         "end": 18585,
         "exact": "[Changelog](CHANGELOG.md)",
@@ -2895,7 +2895,7 @@
       "label": "[MIT](LICENSE.txt)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f586e9da99fa12732f35a7375708f4ada790df413fbbf3c74f1d38dddd923130",
+        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
         "start": 18599,
         "end": 18617,
         "exact": "[MIT](LICENSE.txt)",
@@ -2920,7 +2920,7 @@
       "label": "action.yml",
       "binding": {
         "kind": "file",
-        "revision": "sha256:6a20145c6dfd3c1e09f48ba9ee961a45056a955110e29792fc7fd7c25bd5b9cc"
+        "revision": "sha256:5b1800a558670c5d23929739cddd1a38986b0e18a69d1da9becdd4a23e9406ca"
       },
       "status": "resolved"
     },
@@ -2931,10 +2931,10 @@
       "label": "inputs: root: description: Workspace root directory to check required: false default: '.' fail-on-drift: description: Fa",
       "binding": {
         "kind": "text",
-        "revision": "sha256:6a20145c6dfd3c1e09f48ba9ee961a45056a955110e29792fc7fd7c25bd5b9cc",
+        "revision": "sha256:5b1800a558670c5d23929739cddd1a38986b0e18a69d1da9becdd4a23e9406ca",
         "start": 166,
         "end": 1810,
-        "exact": "inputs:\n  root:\n    description: Workspace root directory to check\n    required: false\n    default: '.'\n  fail-on-drift:\n    description: Fail the workflow (exit code 2) when link or specification drift is detected\n    required: false\n    default: 'false'\n  comment:\n    description: Post or update a PR comment summarizing affected specs, docs, and tests\n    required: false\n    default: 'true'\n  github-token:\n    description: GitHub token used to post or update PR comments and fetch release assets\n    required: false\n    default: ${{ github.token }}\n  fast:\n    description: Inspect only linked files first (falls back to full scan on file moves)\n    required: false\n    default: 'true'\n  version:\n    description: Optional Kankei release tag (e.g. v0.5.0) when running from a tagged release without bundled dist/\n    required: false\n    default: ''\n  coverage:\n    description: Compute segment-level document link coverage and append it to the job summary and PR comment\n    required: false\n    default: 'false'\n  min-coverage:\n    description: Optional minimum coverage percentage (0-100); fail with exit code 2 if below threshold (implies coverage=true)\n    required: false\n    default: ''\n  coverage-granularity:\n    description: Coverage granularity ('segment' or 'block')\n    required: false\n    default: 'segment'\n  coverage-badge:\n    description: Optional output file path for a generated SVG coverage badge (implies coverage=true)\n    required: false\n    default: ''\n  coverage-badge-json:\n    description: Optional output file path for a Shields.io endpoint JSON badge (implies coverage=true)\n    required: false\n    default: ''",
+        "exact": "inputs:\n  root:\n    description: Workspace root directory to check\n    required: false\n    default: '.'\n  fail-on-drift:\n    description: Fail the workflow (exit code 2) when link or specification drift is detected\n    required: false\n    default: 'false'\n  comment:\n    description: Post or update a PR comment summarizing affected specs, docs, and tests\n    required: false\n    default: 'true'\n  github-token:\n    description: GitHub token used to post or update PR comments and fetch release assets\n    required: false\n    default: ${{ github.token }}\n  fast:\n    description: Inspect only linked files first (falls back to full scan on file moves)\n    required: false\n    default: 'true'\n  version:\n    description: Optional Kankei release tag (e.g. v0.6.0) when running from a tagged release without bundled dist/\n    required: false\n    default: ''\n  coverage:\n    description: Compute segment-level document link coverage and append it to the job summary and PR comment\n    required: false\n    default: 'false'\n  min-coverage:\n    description: Optional minimum coverage percentage (0-100); fail with exit code 2 if below threshold (implies coverage=true)\n    required: false\n    default: ''\n  coverage-granularity:\n    description: Coverage granularity ('segment' or 'block')\n    required: false\n    default: 'segment'\n  coverage-badge:\n    description: Optional output file path for a generated SVG coverage badge (implies coverage=true)\n    required: false\n    default: ''\n  coverage-badge-json:\n    description: Optional output file path for a Shields.io endpoint JSON badge (implies coverage=true)\n    required: false\n    default: ''",
         "prefix": "eenshot drift using Kankei without LLM API keys in CI.\nbranding:\n  icon: link-2\n  color: green\n\n",
         "suffix": "\n\noutputs:\n  drifted:\n    description: \"'true' if any pending anchors or pending relations were "
       },
@@ -2947,7 +2947,7 @@
       "label": "outputs: drifted: description: \"'true' if any pending anchors or pending relations were found\" value: ${{ steps.check.ou",
       "binding": {
         "kind": "text",
-        "revision": "sha256:6a20145c6dfd3c1e09f48ba9ee961a45056a955110e29792fc7fd7c25bd5b9cc",
+        "revision": "sha256:5b1800a558670c5d23929739cddd1a38986b0e18a69d1da9becdd4a23e9406ca",
         "start": 1812,
         "end": 2837,
         "exact": "outputs:\n  drifted:\n    description: \"'true' if any pending anchors or pending relations were found\"\n    value: ${{ steps.check.outputs.drifted }}\n  pending-anchors:\n    description: Number of anchors requiring location review\n    value: ${{ steps.check.outputs.pending-anchors }}\n  pending-links:\n    description: Number of durable relations requiring semantic review\n    value: ${{ steps.check.outputs.pending-links }}\n  diagnostics:\n    description: Number of workspace diagnostics\n    value: ${{ steps.check.outputs.diagnostics }}\n  coverage-percent:\n    description: Document link coverage percentage (when coverage is enabled)\n    value: ${{ steps.check.outputs.coverage-percent }}\n  uncovered-segments:\n    description: Number of uncovered document segments (when coverage is enabled)\n    value: ${{ steps.check.outputs.uncovered-segments }}\n  needs-human-segments:\n    description: Number of document segments awaiting a human hint (when coverage is enabled)\n    value: ${{ steps.check.outputs.needs-human-segments }}",
@@ -3043,7 +3043,7 @@
       "label": "\"engines\": { \"node\": \">=20.19\" }",
       "binding": {
         "kind": "text",
-        "revision": "sha256:46c0bbcdee7ad43f7d7bb75bf639c5868ffbd03e9a3814aa224467b0890d3ddf",
+        "revision": "sha256:df39d90fb2375f8fc84edb2e1ca51697ab97bf1177d7bd65c8859cd470e26047",
         "start": 830,
         "end": 868,
         "exact": "\"engines\": {\n    \"node\": \">=20.19\"\n  }",
@@ -3059,10 +3059,10 @@
       "label": "\"scripts\": { \"build\": \"node scripts/build.mjs\", \"check\": \"tsc --noEmit\", \"test\": \"npm run check && npm run build && node",
       "binding": {
         "kind": "text",
-        "revision": "sha256:46c0bbcdee7ad43f7d7bb75bf639c5868ffbd03e9a3814aa224467b0890d3ddf",
+        "revision": "sha256:df39d90fb2375f8fc84edb2e1ca51697ab97bf1177d7bd65c8859cd470e26047",
         "start": 1090,
         "end": 1866,
-        "exact": "\"scripts\": {\n    \"build\": \"node scripts/build.mjs\",\n    \"check\": \"tsc --noEmit\",\n    \"test\": \"npm run check && npm run build && node --test test/*.test.cjs\",\n    \"demo\": \"node dist/cli.cjs index --root examples/shop\",\n    \"test:vscode\": \"node scripts/test-vscode.mjs\",\n    \"vsix\": \"node -e \\\"require(\\\\\\\"fs\\\\\\\").mkdirSync(\\\\\\\"artifacts\\\\\\\",{recursive:true})\\\" && cd extension && vsce package --no-dependencies --allow-missing-repository --out ../artifacts/kankei-0.5.0.vsix\",\n    \"test:python\": \"python3 -m unittest discover -s test -p \\\"*_test.py\\\"\",\n    \"release\": \"npm test && npm run test:python && npm run vsix && python3 scripts/release.py\",\n    \"site\": \"node scripts/site.mjs\",\n    \"test:site\": \"npm run site && node test/site.cjs\",\n    \"prepublishOnly\": \"npm test\"\n  }",
+        "exact": "\"scripts\": {\n    \"build\": \"node scripts/build.mjs\",\n    \"check\": \"tsc --noEmit\",\n    \"test\": \"npm run check && npm run build && node --test test/*.test.cjs\",\n    \"demo\": \"node dist/cli.cjs index --root examples/shop\",\n    \"test:vscode\": \"node scripts/test-vscode.mjs\",\n    \"vsix\": \"node -e \\\"require(\\\\\\\"fs\\\\\\\").mkdirSync(\\\\\\\"artifacts\\\\\\\",{recursive:true})\\\" && cd extension && vsce package --no-dependencies --allow-missing-repository --out ../artifacts/kankei-0.6.0.vsix\",\n    \"test:python\": \"python3 -m unittest discover -s test -p \\\"*_test.py\\\"\",\n    \"release\": \"npm test && npm run test:python && npm run vsix && python3 scripts/release.py\",\n    \"site\": \"node scripts/site.mjs\",\n    \"test:site\": \"npm run site && node test/site.cjs\",\n    \"prepublishOnly\": \"npm test\"\n  }",
         "prefix": " \"scripts/action.mjs\",\n    \"LICENSE.txt\",\n    \"THIRD-PARTY-NOTICES.txt\",\n    \"README.md\"\n  ],\n  ",
         "suffix": ",\n  \"devDependencies\": {\n    \"@types/markdown-it\": \"14.2.0\",\n    \"@types/node\": \"22.20.8\",\n    \""
       },

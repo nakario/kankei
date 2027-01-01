@@ -49,7 +49,7 @@ with tarfile.open(npm, "w:gz", format=tarfile.PAX_FORMAT) as tar:
     for file in sorted((root / "dist").rglob("*")):
         if file.is_file():
             add(file.relative_to(root).as_posix(), file.read_bytes())
-    for filename in ["README.md", "README.ja.md", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt", "schema/kankei.schema.json", "action.yml", "scripts/action.mjs", "skills/kankei/SKILL.md", "skills/kankei-bootstrap/SKILL.md"]:
+    for filename in ["README.md", "README.ja.md", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt", "schema/kankei.schema.json", "action.yml", "scripts/action.mjs", "skills/kankei/SKILL.md", "skills/kankei-bootstrap/SKILL.md", "skills/kankei-dense/SKILL.md"]:
         add(filename, (root / filename).read_bytes())
 
 paths = [root / s for s in [

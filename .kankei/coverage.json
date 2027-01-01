@@ -3012,23 +3012,6 @@
       "updatedAt": "2027-01-01T08:07:39.976Z"
     },
     {
-      "id": "c_9dec3261-02ae-4ee7-add0-68221015a3b0",
-      "path": "docs/plan.md",
-      "status": "exempt",
-      "reason": "Future roadmap milestone for public npm/Marketplace publishing",
-      "owner": "agent",
-      "binding": {
-        "kind": "text",
-        "revision": "sha256:54aaac5b3e8d735fef970c1f9b0e2f7e62bcfd002d384110ee6d7ce602f99594",
-        "start": 5163,
-        "end": 5356,
-        "exact": "**Public registry & ecosystem launch**: Publish `kankei` to npm, publish the VS Code extension to VS Code Marketplace / Open VSX, and enable GitHub Pages for the interactive documentation site.",
-        "prefix": "-scip`), JSON-RPC server, SQLite projector, and interactive static site\n\n## Next Milestones\n\n1. ",
-        "suffix": "\n2. **Future format review (v0.4+)**: Cross-repository / external URL namespaces, PDF page regio"
-      },
-      "updatedAt": "2027-01-01T08:07:39.976Z"
-    },
-    {
       "id": "c_aba2a99e-c1ee-480d-b238-bef1fe341a2e",
       "path": "docs/plan.md",
       "status": "exempt",
@@ -3044,6 +3027,23 @@
         "suffix": "\n"
       },
       "updatedAt": "2027-01-01T08:07:39.976Z"
+    },
+    {
+      "id": "c_0f11e0c9-47aa-47fe-9326-53a80ed50e1f",
+      "path": "docs/plan.md",
+      "status": "exempt",
+      "reason": "Future roadmap milestone not yet implemented",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+        "start": 6393,
+        "end": 6539,
+        "exact": "**Public registry & ecosystem launch**: Publish the VS Code extension to VS Code Marketplace / Open VSX alongside npm (`kankei`) and GitHub Pages.",
+        "prefix": "server, SQLite projector, and bilingual (EN/JA) interactive static site\n\n## Next Milestones\n\n1. ",
+        "suffix": "\n2. **Future format review (v0.4+)**: Cross-repository / external URL namespaces, PDF page regio"
+      },
+      "updatedAt": "2027-01-01T10:48:36.220Z"
     },
     {
       "id": "c_7cb31afa-7982-4942-8270-4b8a738259f1",

@@ -339,3 +339,115 @@ test('web viewer syncs navigation with browser History API, deep links, and keyb
   }
 })
 
+test('web viewer serves coverage API, Coverage tab, segment overlays, and inline annotation mark/clear', async () => {
+  const { JSDOM } = require('jsdom')
+  const dir = setupShop()
+  let running
+  try {
+    const ws = new api.Workspace(dir)
+    await api.indexWorkspace(ws)
+    await ws.update((g) => api.merge(ws, g, api.readGraph(path.join(dir, 'shop.kankei'))))
+    api.writeLinkbase(ws, ws.load())
+
+    running = await api.startWebServer(ws, { port: 0 })
+
+    // 1. /api/graph includes coverage summary; /api/coverage?path=... includes segments
+    const graphRes = await fetch(running.url + '/api/graph')
+    assert.equal(graphRes.status, 200)
+    const graph = await graphRes.json()
+    assert(graph.coverage)
+    assert(graph.coverage.summary.files >= 1)
+
+    const covRes = await fetch(running.url + '/api/coverage?path=guide.md')
+    assert.equal(covRes.status, 200)
+    const cov = await covRes.json()
+    assert.equal(cov.files.length, 1)
+    assert.equal(cov.files[0].path, 'guide.md')
+    assert(Array.isArray(cov.files[0].segments))
+    const uncoveredSeg = cov.files[0].segments.find((s) => s.status === 'uncovered')
+    assert(uncoveredSeg, 'Expected at least one uncovered segment in guide.md')
+
+    // 2. CSRF protection on /api/coverage/mark & /api/coverage/clear
+    const unauthMark = await fetch(running.url + '/api/coverage/mark', { method: 'POST', body: '{}' })
+    assert.equal(unauthMark.status, 403)
+    const unauthClear = await fetch(running.url + '/api/coverage/clear', { method: 'POST', body: '{}' })
+    assert.equal(unauthClear.status, 403)
+
+    // 3. Mark segment as needs-human via API, then clear it
+    const markRes = await fetch(running.url + '/api/coverage/mark', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Kankei-Token': running.token },
+      body: JSON.stringify({
+        path: 'guide.md',
+        startByte: uncoveredSeg.startByte,
+        endByte: uncoveredSeg.endByte,
+        status: 'needs-human',
+        reason: 'Confirm which module implements this sentence',
+        hint: 'Check pricing.py',
+      }),
+    })
+    assert.equal(markRes.status, 200)
+    const marked = await markRes.json()
+    const markedSeg = marked.fileCoverage.segments.find((s) => s.id === uncoveredSeg.id)
+    assert.equal(markedSeg.status, 'needs-human')
+    assert(markedSeg.annotationId)
+
+    // 4. Mount JSDOM UI, switch to Coverage tab, open guide.md, verify segment overlay & inspector
+    const html = await (await fetch(running.url + '/')).text()
+    const appJs = await (await fetch(running.url + '/app.js')).text()
+    const dom = new JSDOM(html.replace('<script src="/app.js"></script>', ''), {
+      url: running.url + '/',
+      runScripts: 'dangerously',
+    })
+    const pendingFetches = []
+    dom.window.fetch = (input, init) => {
+      const p = fetch(new URL(String(input), running.url), init)
+      pendingFetches.push(p)
+      return p
+    }
+    dom.window.TextDecoder = TextDecoder
+    dom.window.HTMLElement.prototype.scrollIntoView = () => {}
+    dom.window.eval(appJs)
+    for (let i = 0; i < 40; i++) {
+      if (dom.window.document.querySelector('#btnCovPill')) break
+      await new Promise((r) => setTimeout(r, 25))
+    }
+
+    const doc = dom.window.document
+    assert(doc.querySelector('#btnCovPill'), 'Expected topbar coverage pill')
+    doc.querySelector('#tabCoverage').click()
+    assert.equal(doc.querySelector('#tabCoverage').getAttribute('aria-selected'), 'true')
+    assert(doc.querySelector('.cov-summary'), 'Expected coverage summary card')
+    const guideBtn = [...doc.querySelectorAll('#leftList .item-btn')].find((b) =>
+      b.textContent.includes('guide.md'),
+    )
+    assert(guideBtn, 'Expected guide.md in Coverage tab')
+    guideBtn.click()
+    for (let i = 0; i < 40; i++) {
+      if (doc.querySelector('.seg-span.needs-human')) break
+      await new Promise((r) => setTimeout(r, 25))
+    }
+    assert(doc.querySelector('.seg-span.needs-human'), 'Expected needs-human segment highlight in center viewer')
+    assert.equal(doc.querySelector('#btnCovOverlay').getAttribute('aria-pressed'), 'true')
+    assert(doc.querySelector('#inspector').textContent.includes('guide.md'))
+
+    // Clear annotation via API and confirm status reverts to uncovered
+    const clearRes = await fetch(running.url + '/api/coverage/clear', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Kankei-Token': running.token },
+      body: JSON.stringify({ ids: [markedSeg.annotationId], path: 'guide.md' }),
+    })
+    assert.equal(clearRes.status, 200)
+    const cleared = await clearRes.json()
+    assert.equal(cleared.fileCoverage.segments.find((s) => s.id === uncoveredSeg.id).status, 'uncovered')
+
+    await Promise.allSettled(pendingFetches)
+    await new Promise((r) => setTimeout(r, 50))
+    dom.window.close()
+  } finally {
+    if (running) await running.close()
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+
