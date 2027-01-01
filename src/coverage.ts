@@ -694,35 +694,14 @@ function listCandidateDocuments(ws: Workspace, g: Graph): string[] {
     }
   }
   // Also include .html/.htm files (which formatOf treats as 'asset' until linked)
+  // while respecting .gitignore, .kankeiignore, and built-in exclusions via ws.scan().
   const scan = ws.scan(new Set(), [])
   for (const p of scan.docs.keys()) {
     if (isCoverageDocument(p, false)) found.add(p)
   }
-  // Walk for unlinked .html/.htm files that scan() skipped as assets
-  const skip = new Set(['.git', '.kankei', 'node_modules', 'dist', 'build', 'target', 'vendor', 'coverage', '.next', '.nuxt', '.venv', 'venv'])
-  const walkHtml = (relDir: string, depth: number) => {
-    if (depth > 16) return
-    const abs = relDir ? path.join(ws.root, relDir) : ws.root
-    let entries: fs.Dirent[]
-    try {
-      entries = fs.readdirSync(abs, { withFileTypes: true })
-    } catch {
-      return
-    }
-    for (const ent of entries) {
-      if (ent.isSymbolicLink() || skip.has(ent.name)) continue
-      const rel = relDir ? `${relDir}/${ent.name}` : ent.name
-      if (ent.isDirectory()) {
-        walkHtml(rel, depth + 1)
-      } else if (ent.isFile() && isHtmlFile(rel) && isCoverageDocument(rel, false)) {
-        try {
-          assertPath(rel)
-          found.add(rel)
-        } catch {}
-      }
-    }
+  for (const p of scan.assets) {
+    if (isHtmlFile(p) && isCoverageDocument(p, false)) found.add(p)
   }
-  walkHtml('', 0)
   return [...found].sort(compareText)
 }
 
