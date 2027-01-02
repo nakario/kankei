@@ -243,9 +243,9 @@
     },
     {
       "path": "scripts/site.mjs",
-      "revision": "sha256:51094f296d2bfeb9372fac963950ac53d8d18f36d67079fc571e29bd6332f211",
+      "revision": "sha256:7922770295b17a3b7404b183aaee3feb9548bb5f521fd8c101ea48200c3d1f83",
       "format": "javascript",
-      "size": 11619
+      "size": 11670
     },
     {
       "path": "scripts/test-vscode.mjs",
@@ -477,9 +477,9 @@
     },
     {
       "path": "test/site.cjs",
-      "revision": "sha256:e37d152210b9f29612955942a2f0d456827dd20043e4c2e6aaed0b96f1ddb10d",
+      "revision": "sha256:e2e83c343e2a9ad78ca5ffb6e89ea296fc9bd41b734fb115a91d7e706e788025",
       "format": "javascript",
-      "size": 10853
+      "size": 10895
     },
     {
       "path": "test/sqlite_test.py",
@@ -6066,7 +6066,7 @@
       "label": "scripts/site.mjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:51094f296d2bfeb9372fac963950ac53d8d18f36d67079fc571e29bd6332f211"
+        "revision": "sha256:7922770295b17a3b7404b183aaee3feb9548bb5f521fd8c101ea48200c3d1f83"
       },
       "status": "resolved"
     },
@@ -8193,7 +8193,7 @@
       "label": "test/site.cjs",
       "binding": {
         "kind": "file",
-        "revision": "sha256:e37d152210b9f29612955942a2f0d456827dd20043e4c2e6aaed0b96f1ddb10d"
+        "revision": "sha256:e2e83c343e2a9ad78ca5ffb6e89ea296fc9bd41b734fb115a91d7e706e788025"
       },
       "status": "resolved"
     },

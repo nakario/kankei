@@ -19,7 +19,8 @@ function listHtml(dir = '') {
 }
 test('all local navigation, assets, fragments and downloads resolve', () => {
   const pages = listHtml()
-  assert.equal(pages.length, 12)
+  assert.equal(pages.length, 13)
+  assert(pages.includes('comments.html'))
   assert(pages.includes('index.html'))
   assert(pages.includes('ja/index.html'))
   assert(pages.includes('ja/guide.html'))
