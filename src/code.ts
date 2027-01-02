@@ -1,7 +1,14 @@
 import path from 'node:path'
 import type { Node as SyntaxNode, Parser as TreeParser } from '@vscode/tree-sitter-wasm'
+import { Document } from './document'
 import { Facts } from './facts'
 import { hash, fail } from './model'
+import {
+  ExtractedCommentBlock,
+  commentProfileFor,
+  extractCodeComments,
+  extractCommentRefs,
+} from './comments'
 
 // The runtime and language grammars ship with the CLI and extension.
 const TS: typeof import('@vscode/tree-sitter-wasm') = require('./wasm/tree-sitter.js')
@@ -492,13 +499,10 @@ function normalizeForGrammarGap(lang: string, text: string): string | undefined 
   return undefined
 }
 
-export async function parseCode(f: Facts) {
-  const { text, info } = f.doc,
-    lang = info.format
-  if (!text) return
+async function parseTreeWithGapNormalization(lang: string, text: string, filePath: string) {
   const parser = await parserFor(lang)
   let tree = parser.parse(text)
-  if (!tree) fail('parseError', 'Parser stopped for ' + f.path)
+  if (!tree) fail('parseError', 'Parser stopped for ' + filePath)
   if (tree.rootNode.hasError) {
     const normalized = normalizeForGrammarGap(lang, text)
     if (normalized) {
@@ -511,6 +515,26 @@ export async function parseCode(f: Facts) {
       }
     }
   }
+  return tree
+}
+
+export async function parseCodeComments(doc: Document): Promise<ExtractedCommentBlock[]> {
+  const { text, info } = doc
+  const lang = info.format
+  if (!text) return []
+  const tree = await parseTreeWithGapNormalization(lang, text, doc.path)
+  try {
+    return extractCodeComments(tree.rootNode, lang, text)
+  } finally {
+    tree.delete()
+  }
+}
+
+export async function parseCode(f: Facts, options?: { commentMentions?: boolean }) {
+  const { text, info } = f.doc,
+    lang = info.format
+  if (!text) return
+  const tree = await parseTreeWithGapNormalization(lang, text, f.path)
   try {
     const root = tree.rootNode
     const hasSyntaxError = root.hasError
@@ -634,6 +658,26 @@ export async function parseCode(f: Facts) {
           ? ''
           : scope
       f.uses.push({ a, scope: callScope })
+    }
+    if (options?.commentMentions) {
+      const profile = commentProfileFor(lang)
+      const comments = extractCodeComments(root, lang, text)
+      for (const block of comments) {
+        if (block.kind === 'doc' && profile.skipDocCommentsForMentions) continue
+        for (const ref of extractCommentRefs(block, lang)) {
+          if (f.atLimit()) break
+          const a = f.add('mention', f.doc.range(ref.start, ref.end), ref.rawText)
+          f.commentMentions.push({
+            a,
+            symbol: ref.symbol,
+            ...(ref.qualifier ? { qualifier: ref.qualifier } : {}),
+            ...(ref.filePath ? { filePath: ref.filePath } : {}),
+            refKind: ref.refKind,
+            ...(ref.needsUnimportedCheck ? { needsUnimportedCheck: true } : {}),
+            line: block.startLine,
+          })
+        }
+      }
     }
   } finally {
     tree.delete()

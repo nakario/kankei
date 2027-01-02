@@ -1,17 +1,37 @@
 import { Anchor, AnchorKind, Binding, Diagnostic, Link, fresh, shortLabel, fail } from './model'
 import { Document } from './document'
+import type { CommentRefKind } from './comments'
 
 export type Edge = { source: Anchor; target: Anchor; rel: string; owner: Link['owner']; evidence: string }
 export type SymbolFact = { a: Anchor; scope: string; exported?: boolean; defaultExport?: boolean }
 export type HttpFact = { a: Anchor; method: string; route: string }
 export type Imported = { name: string; local: string; module: string; isDefault?: boolean }
 export type Reexported = { name: string; exportedAs: string; module: string; star?: boolean }
+export type CommentMentionFact = {
+  a: Anchor
+  symbol: string
+  qualifier?: string
+  filePath?: string
+  refKind: CommentRefKind
+  needsUnimportedCheck?: boolean
+  line: number
+}
 
 export type SerializedAnchor = {
   kind: AnchorKind
   label: string
   binding: Binding
   fingerprint?: string
+}
+
+export type SerializedCommentMention = {
+  idx: number
+  symbol: string
+  qualifier?: string
+  filePath?: string
+  refKind: CommentRefKind
+  needsUnimportedCheck?: boolean
+  line: number
 }
 
 export type SerializedFacts = {
@@ -25,6 +45,7 @@ export type SerializedFacts = {
   headings: [string, number][]
   urls: { idx: number; url: string }[]
   mentions: number[]
+  commentMentions?: SerializedCommentMention[]
   fileIdx?: number
   diagnostics: string[]
   packageName?: string
@@ -41,6 +62,7 @@ export class Facts {
   headings = new Map<string, Anchor>()
   urls: { a: Anchor; url: string }[] = []
   mentions: Anchor[] = []
+  commentMentions: CommentMentionFact[] = []
   file?: Anchor
   diagnostics: Diagnostic[] = []
   packageName?: string
@@ -106,6 +128,19 @@ export function serializeFacts(f: Facts): SerializedFacts {
     headings: [...f.headings.entries()].map(([k, a]) => [k, index.get(a)!]),
     urls: f.urls.map((u) => ({ idx: index.get(u.a)!, url: u.url })),
     mentions: f.mentions.map((a) => index.get(a)!),
+    ...(f.commentMentions.length
+      ? {
+          commentMentions: f.commentMentions.map((cm) => ({
+            idx: index.get(cm.a)!,
+            symbol: cm.symbol,
+            ...(cm.qualifier ? { qualifier: cm.qualifier } : {}),
+            ...(cm.filePath ? { filePath: cm.filePath } : {}),
+            refKind: cm.refKind,
+            ...(cm.needsUnimportedCheck ? { needsUnimportedCheck: true } : {}),
+            line: cm.line,
+          })),
+        }
+      : {}),
     ...(f.file ? { fileIdx: index.get(f.file)! } : {}),
     diagnostics: f.diagnostics.map((d) => d.message),
     ...(f.packageName ? { packageName: f.packageName } : {}),
@@ -133,6 +168,17 @@ export function deserializeFacts(doc: Document, data: SerializedFacts, maxAnchor
   for (const [k, idx] of data.headings) f.headings.set(k, f.items[idx])
   for (const u of data.urls) f.urls.push({ a: f.items[u.idx], url: u.url })
   for (const idx of data.mentions) f.mentions.push(f.items[idx])
+  for (const cm of data.commentMentions ?? []) {
+    f.commentMentions.push({
+      a: f.items[cm.idx],
+      symbol: cm.symbol,
+      ...(cm.qualifier ? { qualifier: cm.qualifier } : {}),
+      ...(cm.filePath ? { filePath: cm.filePath } : {}),
+      refKind: cm.refKind,
+      ...(cm.needsUnimportedCheck ? { needsUnimportedCheck: true } : {}),
+      line: cm.line,
+    })
+  }
   if (data.fileIdx !== undefined) f.file = f.items[data.fileIdx]
   for (const msg of data.diagnostics) f.warn(msg)
   if (data.packageName) f.packageName = data.packageName

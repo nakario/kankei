@@ -410,8 +410,9 @@ export class Workspace {
       !obj ||
       Array.isArray(obj) ||
       typeof obj !== 'object' ||
-      Object.keys(obj).some((k) => !['mentions', 'services', 'limits'].includes(k)) ||
+      Object.keys(obj).some((k) => !['mentions', 'commentMentions', 'services', 'limits'].includes(k)) ||
       ('mentions' in obj && typeof obj.mentions !== 'boolean') ||
+      ('commentMentions' in obj && typeof obj.commentMentions !== 'boolean') ||
       ('services' in obj && !Array.isArray(obj.services)) ||
       ('limits' in obj && (!obj.limits || Array.isArray(obj.limits) || typeof obj.limits !== 'object'))
     )

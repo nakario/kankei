@@ -60,4 +60,4 @@ vim.lsp.start({
 })
 ```
 
-Kankei's read-only LSP server runs cleanly alongside native language servers. Image pixel regions (PNG, JPEG, WebP) cannot be represented as LSP text locations; use the VS Code extension, CLI, MCP, or JSON-RPC for image regions.
+Kankei's read-only LSP server runs cleanly alongside native language servers. Enabling `"commentMentions": true` in `kankei.config.json` lets `kankei lsp` provide Go to Definition and Find References for backticked identifiers, Sphinx roles, and unimported JSDoc links inside code comments where native LSPs do not resolve them (see [docs/comments.md](comments.md)). Image pixel regions (PNG, JPEG, WebP) cannot be represented as LSP text locations; use the VS Code extension, CLI, MCP, or JSON-RPC for image regions.

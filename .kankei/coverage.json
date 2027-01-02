@@ -853,6 +853,261 @@
       "updatedAt": "2027-01-01T08:07:39.976Z"
     },
     {
+      "id": "c_faf79ba4-6cdc-46bb-bbc9-4c9c298d194d",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "Conceptual framing explaining how rich doc comments and plain comments differ across LSPs",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 41,
+        "end": 279,
+        "exact": "Code comments fall into two distinct worlds: **official rich documentation comments** (which some language servers already resolve) and **plain inline/block comments or unstructured docstrings** (which language servers almost never link).",
+        "prefix": "# Code Comment Linking & LSP Complement\n\n",
+        "suffix": "\n\nKankei complements native LSPs rather than duplicating them, using a two-layer strategy:\n\n1. *"
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
+      "id": "c_c7a8ed76-b25f-4054-bad1-89f9867236cd",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "Introductory lead-in sentence for the two-layer architecture summary",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 281,
+        "end": 369,
+        "exact": "Kankei complements native LSPs rather than duplicating them, using a two-layer strategy:",
+        "prefix": "inline/block comments or unstructured docstrings** (which language servers almost never link).\n\n",
+        "suffix": "\n\n1. **Mechanical cache-layer navigation (`\"commentMentions\": true`)**: Deterministically links "
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
+      "id": "c_f11d5737-e082-4b85-8515-8c66ae079336",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "Background summary of native Tier 1 LSP capabilities",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 1287,
+        "end": 1406,
+        "exact": "For doc comments in these languages, native LSPs already provide Go to Definition, Rename, and broken-link diagnostics.",
+        "prefix": "Rich Doc Formats & LSP Coverage)\n\n### Tier 1 — Official Rich Doc Syntax + Mature LSP Support\n\n",
+        "suffix": " Kankei **defers Tier 1 doc comments to the native LSP** during `\"commentMentions\": true`, while"
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
+      "id": "c_38982468-4255-4912-891d-46f744bc0a1b",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "External ecosystem reference row for C# (outside bundled Tree-sitter adapters)",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 2515,
+        "end": 2663,
+        "exact": "| **C#** | `///` XML Doc `<see cref=\"...\"/>` | Roslyn / C# Dev Kit (definition, references, rename, CS1574) | Normal `//` comments, semantic drift |",
+        "prefix": " `jdtls` / IntelliJ + DocLint | Normal `//` / `/* */` comments, non-code refs, semantic drift |\n",
+        "suffix": "\n| **Dart** | `///` dartdoc `[Symbol]`, `@docImport` | Dart Analysis Server + `comment_reference"
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
+      "id": "c_e44f0cd4-63b9-4b02-9866-726a2ee209a7",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "External ecosystem reference row for Dart (outside bundled Tree-sitter adapters)",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 2664,
+        "end": 2807,
+        "exact": "| **Dart** | `///` dartdoc `[Symbol]`, `@docImport` | Dart Analysis Server + `comment_references` lint | Normal `//` comments, semantic drift |",
+        "prefix": " / C# Dev Kit (definition, references, rename, CS1574) | Normal `//` comments, semantic drift |\n",
+        "suffix": "\n| **Swift** | `///` DocC `` ``Symbol`` `` | `sourcekit-lsp` (DocC symbol link definition & diag"
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
+      "id": "c_3c8b885f-a620-4c97-92c6-b62bbfc5e997",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "External ecosystem reference row for Swift (outside bundled Tree-sitter adapters)",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 2808,
+        "end": 2952,
+        "exact": "| **Swift** | `///` DocC `` ``Symbol`` `` | `sourcekit-lsp` (DocC symbol link definition & diagnostics) | Normal `//` comments, semantic drift |",
+        "prefix": "rt` | Dart Analysis Server + `comment_references` lint | Normal `//` comments, semantic drift |\n",
+        "suffix": "\n\n### Tier 2 — De Facto Doc Syntax with Structural LSP Gaps\n\n| Language | Doc Syntax | Native "
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
+      "id": "c_0ccadb59-2c66-4324-9c79-3b94c0c77348",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "External ecosystem reference row for Kotlin (outside bundled Tree-sitter adapters)",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 3568,
+        "end": 3711,
+        "exact": "| **Kotlin** | `/** */` KDoc `[Symbol]` | Strong in IntelliJ; uneven across standalone LSP clients | Normal comments & LSP-editor consistency |",
+        "prefix": "ed** `{@link}` / `@see` targets (skipping local/imported `{@link}` already handled by TS LSP) |\n",
+        "suffix": "\n| **PHP** | `/** */` PHPDoc (`@see`, `{@link}`) | Type tags are strong; `@see` FQSEN navigation"
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
+      "id": "c_ce5173a4-aa0b-4f54-a184-45fad7156852",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "External ecosystem reference row for PHP (outside bundled Tree-sitter adapters)",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 3712,
+        "end": 3880,
+        "exact": "| **PHP** | `/** */` PHPDoc (`@see`, `{@link}`) | Type tags are strong; `@see` FQSEN navigation/rename varies across servers | Normal comments & cross-file references |",
+        "prefix": " in IntelliJ; uneven across standalone LSP clients | Normal comments & LSP-editor consistency |\n",
+        "suffix": "\n| **Lua** | `---` LuaCATS (`---@see`, Markdown links) | Supported by LuaLS; plain `--` comments"
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
+      "id": "c_12b0bb7f-44af-41e2-8c9c-f800fb6b9823",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "External ecosystem reference row for Lua (outside bundled Tree-sitter adapters)",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 3881,
+        "end": 4009,
+        "exact": "| **Lua** | `---` LuaCATS (`---@see`, Markdown links) | Supported by LuaLS; plain `--` comments ignored | Normal `--` comments |",
+        "prefix": "@see` FQSEN navigation/rename varies across servers | Normal comments & cross-file references |\n",
+        "suffix": "\n\n### Tier 3 — No Official Cross-Reference Spec or Minimal LSP Comment Linking\n\n| Language | C"
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
+      "id": "c_48e7a386-cf14-4ca9-801b-9ff25b9022ee",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "External ecosystem reference row for C/C++ (outside bundled Tree-sitter adapters)",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 4701,
+        "end": 4929,
+        "exact": "| **C / C++** | Doxygen (`@ref`, `\\see`) + `//`, `/* */` | `clangd` has heuristic Go to Definition on some comment words, but no Find References, Rename, or broken-link checks | Cross-file navigation & contract drift detection |",
+        "prefix": "exc:`, `:obj:`, `:mod:`), qualified names, and file paths in both docstrings and `#` comments |\n",
+        "suffix": "\n| **Ruby** | YARD / RDoc (`#` comments) | `ruby-lsp` does not resolve YARD cross-references | C"
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
+      "id": "c_560c3a1e-f034-4740-af18-6e6aef3c91e9",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "External ecosystem reference row for Ruby (outside bundled Tree-sitter adapters)",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 4930,
+        "end": 5071,
+        "exact": "| **Ruby** | YARD / RDoc (`#` comments) | `ruby-lsp` does not resolve YARD cross-references | Comment references & contract drift detection |",
+        "prefix": " References, Rename, or broken-link checks | Cross-file navigation & contract drift detection |\n",
+        "suffix": "\n| **Elixir / Zig / Shell / SQL / Configs** | ExDoc / `///` / plain `#` or `--` comments | Minim"
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
+      "id": "c_78107a21-46c8-47ec-8755-003fd1c687b6",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "External ecosystem reference row for non-adapter languages",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 5072,
+        "end": 5257,
+        "exact": "| **Elixir / Zig / Shell / SQL / Configs** | ExDoc / `///` / plain `#` or `--` comments | Minimal or no LSP comment-link support | Explicit links and backticked file/symbol references |",
+        "prefix": "y-lsp` does not resolve YARD cross-references | Comment references & contract drift detection |\n",
+        "suffix": "\n\n---\n\n## Why Mechanical + AI Hybrid (and Not Plain Prose Coverage)\n\nPlain natural-language comm"
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
+      "id": "c_c9ad3ff5-13eb-44c0-b9ab-8d49157b7880",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "Design rationale for not linking routine nearby-code comments",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 5326,
+        "end": 5435,
+        "exact": "Plain natural-language comments usually explain the lines immediately next to them and **do not need links**.",
+        "prefix": "ed file/symbol references |\n\n---\n\n## Why Mechanical + AI Hybrid (and Not Plain Prose Coverage)\n\n",
+        "suffix": " For that reason, code comments are intentionally excluded from Dense Mode coverage denominators"
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
+      "id": "c_1e68ff6f-e569-45d6-b61d-ae505bddb42a",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "Sub-list label introducing noise-filtering bullets",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 6412,
+        "end": 6432,
+        "exact": "**Noise filtering**:",
+        "prefix": "S/JS JSDoc `{@link}`/`@see` when the symbol is already declared or imported in the same file.\n- ",
+        "suffix": "\n  - Masks fenced code blocks (` ```...``` `) inside docstrings and block comments.\n  - Excludes"
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
+      "id": "c_ccb5c5ad-f386-4dfc-9f0c-06cff378f73a",
+      "path": "docs/comments.md",
+      "status": "exempt",
+      "reason": "Design rationale explaining why comment mentions stay in cache layer rather than auto-persisting",
+      "owner": "agent",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b3e147baaeec8307f71bb162cef0c43f8b7eb796a15141e967ffda8bc9f4d5c9",
+        "start": 7309,
+        "end": 7480,
+        "exact": "Automatically persisting every comment mention into `.kankei/links.json` causes review fatigue because casual examples (e.g., `// e.g. \\`parseCode\\``) should not block CI.",
+        "prefix": "rift Protection for Implicit Contracts (Mechanical Candidates → AI Review → Durable Links)\n\n",
+        "suffix": "\n\nInstead, `kankei discover` and MCP `discover_links` run a precision-ranked scan and return `co"
+      },
+      "updatedAt": "2027-01-02T09:48:50.849Z"
+    },
+    {
       "id": "c_c58f3079-cd07-49bc-8294-64cd9bd4cb5c",
       "path": "docs/comparison.md",
       "status": "exempt",

@@ -3,45 +3,57 @@
   "resources": [
     {
       "path": "plugin/skills/kankei-bootstrap/SKILL.md",
-      "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+      "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
       "format": "markdown",
-      "size": 6736
+      "size": 7536
     },
     {
       "path": "plugin/skills/kankei-dense/SKILL.md",
-      "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+      "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
       "format": "markdown",
-      "size": 7327
+      "size": 7545
     },
     {
       "path": "plugin/skills/kankei/SKILL.md",
-      "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+      "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
       "format": "markdown",
-      "size": 6031
+      "size": 6463
     },
     {
       "path": "skills/kankei-bootstrap/SKILL.md",
-      "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+      "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
       "format": "markdown",
-      "size": 6736
+      "size": 7536
     },
     {
       "path": "skills/kankei-dense/SKILL.md",
-      "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+      "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
       "format": "markdown",
-      "size": 7327
+      "size": 7545
     },
     {
       "path": "skills/kankei/SKILL.md",
-      "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+      "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
       "format": "markdown",
-      "size": 6031
+      "size": 6463
     },
     {
       "path": "src/actions.ts",
       "revision": "sha256:e39463eb5a967b5aa4e70fdf24dccdf8e739509e525f5335895b8f5085c304d2",
       "format": "typescript",
       "size": 26599
+    },
+    {
+      "path": "src/adapters.ts",
+      "revision": "sha256:0a80818feb877cb0fa8b766128ecac2f623e177e0cc81bc6ba2c3d3119ef2ef2",
+      "format": "typescript",
+      "size": 13152
+    },
+    {
+      "path": "src/comments.ts",
+      "revision": "sha256:75b07a5f33e55f163ff6596b901befea365c6d35264cec6d02636ca087f2c74f",
+      "format": "typescript",
+      "size": 26606
     },
     {
       "path": "src/coverage.ts",
@@ -51,9 +63,9 @@
     },
     {
       "path": "src/discover.ts",
-      "revision": "sha256:f43f24625ccc5911cb89bd80151b6c3052162f83ed820f8c21fcbf7b37e70470",
+      "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
       "format": "typescript",
-      "size": 70118
+      "size": 85771
     },
     {
       "path": "src/doctor.ts",
@@ -75,9 +87,9 @@
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
+      "revision": "sha256:68a7f0fcdcceffa787507687846fdbad35a4a13f9d1dcc5c18ff82ff144a8447",
       "format": "typescript",
-      "size": 46843
+      "size": 46923
     },
     {
       "path": "src/relocate.ts",
@@ -93,9 +105,9 @@
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+      "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
       "format": "typescript",
-      "size": 20206
+      "size": 20305
     },
     {
       "path": "src/structured.ts",
@@ -119,7 +131,7 @@
       "label": "**0 links (`starter` mode)**: select a concise 5–8 link starter set across the repo's highest-impact contracts.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 1116,
         "end": 1229,
         "exact": "**0 links (`starter` mode)**: select a concise 5–8 link starter set across the repo's highest-impact contracts.",
@@ -135,7 +147,7 @@
       "label": "**Existing links (`expand` mode)**: propose the next 5–8 unlinked invariants (optionally scoped to a user-chosen subsyst",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 1235,
         "end": 1378,
         "exact": "**Existing links (`expand` mode)**: propose the next 5–8 unlinked invariants (optionally scoped to a user-chosen subsystem via `pathPrefix`).",
@@ -151,7 +163,7 @@
       "label": "Call MCP `discover_links` (default `limit: 8`) — or run `kankei discover --json` — to gather precision-ranked candidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 1470,
         "end": 1600,
         "exact": "Call MCP `discover_links` (default `limit: 8`) — or run `kankei discover --json` — to gather precision-ranked candidates from:",
@@ -167,7 +179,7 @@
       "label": "**Shared contract tokens**: env vars, namespaced event/config keys, CLI flags, build constraints.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 1606,
         "end": 1703,
         "exact": "**Shared contract tokens**: env vars, namespaced event/config keys, CLI flags, build constraints.",
@@ -183,7 +195,7 @@
       "label": "**Format-aware cross-references**: Sphinx/RST roles, Javadoc/Rustdoc/qualified backticks, and 1-hop internal implementat",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 1709,
         "end": 1834,
         "exact": "**Format-aware cross-references**: Sphinx/RST roles, Javadoc/Rustdoc/qualified backticks, and 1-hop internal implementations.",
@@ -199,7 +211,7 @@
       "label": "**Git co-change history**: doc+code pairs that historically changed together in small commits.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 1840,
         "end": 1934,
         "exact": "**Git co-change history**: doc+code pairs that historically changed together in small commits.",
@@ -215,7 +227,7 @@
       "label": "**Verify anchor granularity**: prefer focused `#heading` sections (monitored via section-body fingerprints), requirement",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 2168,
         "end": 2777,
         "exact": "**Verify anchor granularity**: prefer focused `#heading` sections (monitored via section-body fingerprints), requirement-ID locators (`path::req=FR-001` or `path::FR-001` for `FR-###` / `REQ-###` definitions), specific claim paragraphs (`path::L10-L15`), AST definitions (`path::symbol` or `path::symbol@L<line>` for non-unique symbols, including functions, classes, `var`/`const`/`struct`/`enum`), and **whole structured manifest sections** (`package.json::scripts`, `Cargo.toml::dependencies`, `action.yml::inputs`) rather than cherry-picking a single line like `\"format:check\"` out of a multi-command list.",
@@ -230,7 +242,7 @@
       "label": "**Choose the right directory/file anchor**: never use existence-only `dir/` for a doc table or catalog that enumerates f",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 2783,
         "end": 2957,
         "exact": "**Choose the right directory/file anchor**: never use existence-only `dir/` for a doc table or catalog that enumerates files (it ignores file additions, removals, and edits).",
@@ -246,7 +258,7 @@
       "label": "Use `dir::entries` (or `dir/*`) to detect added/removed files in a directory, and link individual files (`examples/foo.o",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 2958,
         "end": 3134,
         "exact": "Use `dir::entries` (or `dir/*`) to detect added/removed files in a directory, and link individual files (`examples/foo.ope`) when the doc specifies a file's behavior or output.",
@@ -262,7 +274,7 @@
       "label": "**Check rendered web pages & UI components (`report.webPages`)**: `discover_links` intentionally lists `.tsx`/`.jsx`/`.h",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 3212,
         "end": 3378,
         "exact": "**Check rendered web pages & UI components (`report.webPages`)**: `discover_links` intentionally lists `.tsx`/`.jsx`/`.html` files without guessing semantic UI links.",
@@ -278,11 +290,59 @@
       "label": "Inspect any high-value UI/page copy (whether product/checkout copy such as *\"Total includes shipping\"* or in-app documen",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 3379,
         "end": 3722,
         "exact": "Inspect any high-value UI/page copy (whether product/checkout copy such as *\"Total includes shipping\"* or in-app documentation pages), call `find_anchors(path: \"...\")` to get `#section-id` locators, and propose links from specific page sections (`file.tsx::#section-id`, `file.html::#section-id`, or line ranges) to the backing implementation.",
         "prefix": "over_links` intentionally lists `.tsx`/`.jsx`/`.html` files without guessing semantic UI links. ",
+        "suffix": "\n   - **Review code-comment references (`report.commentReferences`) selectively**: Plain natural"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_5c2697ba-acc9-49ff-916e-32ebc1a009c1",
+      "path": "plugin/skills/kankei-bootstrap/SKILL.md",
+      "kind": "selection",
+      "label": "**Review code-comment references (`report.commentReferences`) selectively**: Plain natural-language comments explaining ",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 3728,
+        "end": 3878,
+        "exact": "**Review code-comment references (`report.commentReferences`) selectively**: Plain natural-language comments explaining nearby code do not need links.",
+        "prefix": "sx::#section-id`, `file.html::#section-id`, or line ranges) to the backing implementation.\n   - ",
+        "suffix": " Focus only on cross-file or distant comments (especially in languages/contexts without native L"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_bec2c42e-e6c5-481d-9c76-fa9ec0431188",
+      "path": "plugin/skills/kankei-bootstrap/SKILL.md",
+      "kind": "selection",
+      "label": "Focus only on cross-file or distant comments (especially in languages/contexts without native LSP doc-link support such ",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 3879,
+        "end": 4242,
+        "exact": "Focus only on cross-file or distant comments (especially in languages/contexts without native LSP doc-link support such as Python docstrings, TS/JS backticks or unimported `{@link}`, and normal `//`/`#` comments across all languages) where the comment states an **invariant, assumption, or sync requirement** (e.g., *\"must match\"*, *\"assumes\"*, *\"keep in sync\"*).",
+        "prefix": "nces`) selectively**: Plain natural-language comments explaining nearby code do not need links. ",
+        "suffix": " Drop casual mentions/examples, disambiguate `candidateTargets` from surrounding code context wh"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_1cd9d39b-2327-48a6-be16-e32ca3e4d70b",
+      "path": "plugin/skills/kankei-bootstrap/SKILL.md",
+      "kind": "selection",
+      "label": "Drop casual mentions/examples, disambiguate `candidateTargets` from surrounding code context when multiple symbols match",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 4243,
+        "end": 4522,
+        "exact": "Drop casual mentions/examples, disambiguate `candidateTargets` from surrounding code context when multiple symbols match, and for pure editor navigation without CI drift gating recommend `\"commentMentions\": true` in `kankei.config.json` instead of polluting `.kankei/links.json`.",
+        "prefix": "riant, assumption, or sync requirement** (e.g., *\"must match\"*, *\"assumes\"*, *\"keep in sync\"*). ",
         "suffix": "\n   - **Supplement with 1–3 semantic invariants** that static heuristics missed — especially"
       },
       "status": "resolved"
@@ -294,9 +354,9 @@
       "label": "Use MCP `find_anchors` to confirm exact locators.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 3942,
-        "end": 3991,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 4742,
+        "end": 4791,
         "exact": "Use MCP `find_anchors` to confirm exact locators.",
         "prefix": "cs (*\"by default\"*, *\"does not support\"*, *\"minimum\"*, *\"always\"*, *\"in the following order\"*). ",
         "suffix": "\n   - **Rewrite each `note`** into a crisp, PR-reviewable contract statement (why drifting these"
@@ -311,9 +371,9 @@
       "label": "**Rewrite each `note`** into a crisp, PR-reviewable contract statement (why drifting these two spans would break users).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 3997,
-        "end": 4117,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 4797,
+        "end": 4917,
         "exact": "**Rewrite each `note`** into a crisp, PR-reviewable contract statement (why drifting these two spans would break users).",
         "prefix": "*\"always\"*, *\"in the following order\"*). Use MCP `find_anchors` to confirm exact locators.\n   - ",
         "suffix": "\n\n## 2b. Spec-Driven Development (SDD) Presets (Spec Kit / Kiro / OpenSpec)\n\nWhen `kankei doctor"
@@ -327,9 +387,9 @@
       "label": "When `kankei doctor` or `discover_links` detects an SDD layout (`workspace.sdd` / `sddPresets` is non-empty):",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 4194,
-        "end": 4303,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 4994,
+        "end": 5103,
         "exact": "When `kankei doctor` or `discover_links` detects an SDD layout (`workspace.sdd` / `sddPresets` is non-empty):",
         "prefix": "would break users).\n\n## 2b. Spec-Driven Development (SDD) Presets (Spec Kit / Kiro / OpenSpec)\n\n",
         "suffix": "\n\n| Preset | Tool | Detected Spec Layout |\n| --- | --- | --- |\n| `spec-kit` | GitHub Spec Kit | "
@@ -342,9 +402,9 @@
       "label": "| `spec-kit` | GitHub Spec Kit | `.specify/specs/<feature>/spec.md`, `.specify/memory/constitution.md`, `specs/<feature>",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 4366,
-        "end": 4497,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 5166,
+        "end": 5297,
         "exact": "| `spec-kit` | GitHub Spec Kit | `.specify/specs/<feature>/spec.md`, `.specify/memory/constitution.md`, `specs/<feature>/spec.md` |",
         "prefix": "dd` / `sddPresets` is non-empty):\n\n| Preset | Tool | Detected Spec Layout |\n| --- | --- | --- |\n",
         "suffix": "\n| `kiro` | AWS Kiro | `.kiro/specs/<feature>/requirements.md`, `.kiro/steering/*.md` |\n| `opens"
@@ -358,9 +418,9 @@
       "label": "| `kiro` | AWS Kiro | `.kiro/specs/<feature>/requirements.md`, `.kiro/steering/*.md` |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 4498,
-        "end": 4584,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 5298,
+        "end": 5384,
         "exact": "| `kiro` | AWS Kiro | `.kiro/specs/<feature>/requirements.md`, `.kiro/steering/*.md` |",
         "prefix": "pecify/specs/<feature>/spec.md`, `.specify/memory/constitution.md`, `specs/<feature>/spec.md` |\n",
         "suffix": "\n| `openspec` | OpenSpec | `openspec/specs/<feature>/spec.md` (primary), `openspec/changes/<chan"
@@ -374,9 +434,9 @@
       "label": "| `openspec` | OpenSpec | `openspec/specs/<feature>/spec.md` (primary), `openspec/changes/<change>/` (secondary) |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 4585,
-        "end": 4699,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 5385,
+        "end": 5499,
         "exact": "| `openspec` | OpenSpec | `openspec/specs/<feature>/spec.md` (primary), `openspec/changes/<change>/` (secondary) |",
         "prefix": "ec.md` |\n| `kiro` | AWS Kiro | `.kiro/specs/<feature>/requirements.md`, `.kiro/steering/*.md` |\n",
         "suffix": "\n| `sdd` | Any SDD layout | All detected SDD specs across the above tools |\n\n1. Scope discovery "
@@ -390,9 +450,9 @@
       "label": "| `sdd` | Any SDD layout | All detected SDD specs across the above tools |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 4700,
-        "end": 4774,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 5500,
+        "end": 5574,
         "exact": "| `sdd` | Any SDD layout | All detected SDD specs across the above tools |",
         "prefix": "Spec | `openspec/specs/<feature>/spec.md` (primary), `openspec/changes/<change>/` (secondary) |\n",
         "suffix": "\n\n1. Scope discovery with `discover_links({ preset: \"sdd\" })` (or `preset: \"spec-kit\" | \"kiro\" |"
@@ -407,9 +467,9 @@
       "label": "Scope discovery with `discover_links({ preset: \"sdd\" })` (or `preset: \"spec-kit\" | \"kiro\" | \"openspec\"`, CLI: `kankei di",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 4779,
-        "end": 4921,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 5579,
+        "end": 5721,
         "exact": "Scope discovery with `discover_links({ preset: \"sdd\" })` (or `preset: \"spec-kit\" | \"kiro\" | \"openspec\"`, CLI: `kankei discover --preset sdd`).",
         "prefix": "/` (secondary) |\n| `sdd` | Any SDD layout | All detected SDD specs across the above tools |\n\n1. ",
         "suffix": "\n2. Prefer requirement-ID locators (`specs/001-checkout/spec.md::req=FR-001` or `specs/001-check"
@@ -423,9 +483,9 @@
       "label": "Prefer requirement-ID locators (`specs/001-checkout/spec.md::req=FR-001` or `specs/001-checkout/spec.md::FR-001`) with `",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 4925,
-        "end": 5183,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 5725,
+        "end": 5983,
         "exact": "Prefer requirement-ID locators (`specs/001-checkout/spec.md::req=FR-001` or `specs/001-checkout/spec.md::FR-001`) with `specifies` toward implementing symbols and `verifies` from regression tests — keeping zero inline tags (`// @impl ...`) in source files.",
         "prefix": "d\" })` (or `preset: \"spec-kit\" | \"kiro\" | \"openspec\"`, CLI: `kankei discover --preset sdd`).\n2. ",
         "suffix": "\n3. For multi-feature SDD repos, group links by feature shard (`--shard <feature>` -> `.kankei/l"
@@ -439,9 +499,9 @@
       "label": "For multi-feature SDD repos, group links by feature shard (`--shard <feature>` -> `.kankei/links/<feature>.json`) using ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 5187,
-        "end": 5341,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 5987,
+        "end": 6141,
         "exact": "For multi-feature SDD repos, group links by feature shard (`--shard <feature>` -> `.kankei/links/<feature>.json`) using each candidate's `suggestedShard`.",
         "prefix": "rifies` from regression tests — keeping zero inline tags (`// @impl ...`) in source files.\n3. ",
         "suffix": "\n\n## 3. Present a Concise Review Table Before Writing\n\nPresent a short table (**5–8 links**, n"
@@ -455,9 +515,9 @@
       "label": "For monorepos or multi-feature SDD repos, suggest `--shard <domain-or-feature>` so links live in `.kankei/links/<domain-",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 5658,
-        "end": 5796,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 6458,
+        "end": 6596,
         "exact": "For monorepos or multi-feature SDD repos, suggest `--shard <domain-or-feature>` so links live in `.kankei/links/<domain-or-feature>.json`.",
         "prefix": "`from`) | Relation | Target (`to`) | Why / Contract (`note`) |\n| --- | --- | --- | --- | --- |\n\n",
         "suffix": "\n\n## 4. Apply Approved Links & Verify Zero Drift\n\n1. Call MCP `create_link` (or `kankei link ..."
@@ -471,9 +531,9 @@
       "label": "Remind the user to commit `.kankei/links.json` (and `.kankei/links/*.json` if sharded) plus `.kankei/.gitignore`, and op",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 6083,
-        "end": 6250,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 6883,
+        "end": 7050,
         "exact": "Remind the user to commit `.kankei/links.json` (and `.kankei/links/*.json` if sharded) plus `.kankei/.gitignore`, and optionally add the Kankei GitHub Action workflow.",
         "prefix": "ue`) or `kankei check --fast --strict` and verify 0 pending anchors and 0 pending relations.\n3. ",
         "suffix": "\n4. Note how to expand later: once these starter links prove useful on PRs, run `discover_links`"
@@ -486,9 +546,9 @@
       "label": "Note how to expand later: once these starter links prove useful on PRs, run `discover_links` (or `kankei discover --path",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 6254,
-        "end": 6605,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 7054,
+        "end": 7405,
         "exact": "Note how to expand later: once these starter links prove useful on PRs, run `discover_links` (or `kankei discover --path <dir>` / `--preset sdd`) again — already-linked pairs are automatically skipped so the next high-value batch (including co-linked translations such as `README.ja.md` and tests pointing at the same code symbols) surfaces cleanly.",
         "prefix": "if sharded) plus `.kankei/.gitignore`, and optionally add the Kankei GitHub Action workflow.\n4. ",
         "suffix": " Whenever one side drifts later, `review`, PR comments, and hooks automatically surface co-linke"
@@ -502,9 +562,9 @@
       "label": "Whenever one side drifts later, `review`, PR comments, and hooks automatically surface co-linked peers sharing the same ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 6606,
-        "end": 6735,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 7406,
+        "end": 7535,
         "exact": "Whenever one side drifts later, `review`, PR comments, and hooks automatically surface co-linked peers sharing the same endpoint.",
         "prefix": "nslations such as `README.ja.md` and tests pointing at the same code symbols) surfaces cleanly. ",
         "suffix": "\n"
@@ -519,7 +579,7 @@
       "label": "Use this skill when the user wants **high-density, segment-level traceability** (or when `.kankei/coverage.json` has `\"m",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
         "start": 442,
         "end": 635,
         "exact": "Use this skill when the user wants **high-density, segment-level traceability** (or when `.kankei/coverage.json` has `\"mode\": \"dense\"`) so subtle documentation or UI copy drift is never missed.",
@@ -535,7 +595,7 @@
       "label": "If Kankei is not initialized yet, run `kankei init --dense`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
         "start": 885,
         "end": 945,
         "exact": "If Kankei is not initialized yet, run `kankei init --dense`.",
@@ -551,7 +611,7 @@
       "label": "Call MCP `inspect_coverage` (defaults to `granularity: \"segment\"`, `status: \"uncovered\"`, `limit: 50`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
         "start": 949,
         "end": 1052,
         "exact": "Call MCP `inspect_coverage` (defaults to `granularity: \"segment\"`, `status: \"uncovered\"`, `limit: 50`).",
@@ -567,7 +627,7 @@
       "label": "Optionally scope to a file or directory with `path` (e.g. `docs/`, `README.md`, `site/index.html`, `src/pages/Checkout.t",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
         "start": 1058,
         "end": 1183,
         "exact": "Optionally scope to a file or directory with `path` (e.g. `docs/`, `README.md`, `site/index.html`, `src/pages/Checkout.tsx`).",
@@ -578,18 +638,34 @@
     {
       "id": "a_dc4a378f-41ae-4eac-96a4-eab0076d1885",
       "path": "plugin/skills/kankei-dense/SKILL.md",
-      "kind": "paragraph",
+      "kind": "selection",
       "status": "resolved",
       "label": "Segments cover individual sentences, list items, table rows, and visible HTML/JSX/TSX UI copy.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
         "start": 1189,
         "end": 1283,
         "exact": "Segments cover individual sentences, list items, table rows, and visible HTML/JSX/TSX UI copy.",
         "prefix": "tory with `path` (e.g. `docs/`, `README.md`, `site/index.html`, `src/pages/Checkout.tsx`).\n   - ",
-        "suffix": "\n   - Note that in `segment` granularity, **heading links (`#heading`), whole-file links, and mu"
+        "suffix": " Code comments are intentionally excluded from coverage denominators (most explain adjacent line"
       }
+    },
+    {
+      "id": "a_e505f5cc-e85e-4f50-9bdb-f6d002888058",
+      "path": "plugin/skills/kankei-dense/SKILL.md",
+      "kind": "selection",
+      "label": "Code comments are intentionally excluded from coverage denominators (most explain adjacent lines); evaluate cross-file o",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 1284,
+        "end": 1501,
+        "exact": "Code comments are intentionally excluded from coverage denominators (most explain adjacent lines); evaluate cross-file or invariant-bearing code comments selectively via `discover_links` (`commentReferences`) instead.",
+        "prefix": " Segments cover individual sentences, list items, table rows, and visible HTML/JSX/TSX UI copy. ",
+        "suffix": "\n   - Note that in `segment` granularity, **heading links (`#heading`), whole-file links, and mu"
+      },
+      "status": "resolved"
     },
     {
       "id": "a_94b4ddbf-77db-4539-b74e-8a7fc9ee3eaa",
@@ -599,11 +675,11 @@
       "label": "Note that in `segment` granularity, **heading links (`#heading`), whole-file links, and multi-segment block links do not",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 1289,
-        "end": 1568,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 1507,
+        "end": 1786,
         "exact": "Note that in `segment` granularity, **heading links (`#heading`), whole-file links, and multi-segment block links do not count as covering individual segments** (`blockOnlyLinkIds` flags segments that only have a coarse block link so you can split them into segment-level links).",
-        "prefix": "ents cover individual sentences, list items, table rows, and visible HTML/JSX/TSX UI copy.\n   - ",
+        "prefix": "iant-bearing code comments selectively via `discover_links` (`commentReferences`) instead.\n   - ",
         "suffix": "\n3. If `staleAnnotations` is non-empty, the underlying segment text changed or was removed. Re-e"
       }
     },
@@ -614,9 +690,9 @@
       "label": "If `staleAnnotations` is non-empty, the underlying segment text changed or was removed.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 1572,
-        "end": 1659,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 1790,
+        "end": 1877,
         "exact": "If `staleAnnotations` is non-empty, the underlying segment text changed or was removed.",
         "prefix": "segments that only have a coarse block link so you can split them into segment-level links).\n3. ",
         "suffix": " Re-evaluate the newly uncovered segment(s) and call `clear_coverage({ pruneStale: true })` once"
@@ -630,9 +706,9 @@
       "label": "Re-evaluate the newly uncovered segment(s) and call `clear_coverage({ pruneStale: true })` once handled.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 1660,
-        "end": 1764,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 1878,
+        "end": 1982,
         "exact": "Re-evaluate the newly uncovered segment(s) and call `clear_coverage({ pruneStale: true })` once handled.",
         "prefix": "ks).\n3. If `staleAnnotations` is non-empty, the underlying segment text changed or was removed. ",
         "suffix": "\n\n## 2. Classify and Resolve Each Uncovered Segment\n\nWork through uncovered segments file by fil"
@@ -647,9 +723,9 @@
       "label": "Use the segment's `locator` from `inspect_coverage` (`path::unique quote` or `path::bytes=start,end`) as `from`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 2066,
-        "end": 2178,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 2284,
+        "end": 2396,
         "exact": "Use the segment's `locator` from `inspect_coverage` (`path::unique quote` or `path::bytes=start,end`) as `from`.",
         "prefix": "the codebase for the implementing symbol, config section, manifest key, test, or constant.\n   - ",
         "suffix": "\n   - Call `batch_create_links` to persist links in batches with a concise contract `note` and `"
@@ -663,9 +739,9 @@
       "label": "Call `batch_create_links` to persist links in batches with a concise contract `note` and `owner: \"agent\"`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 2184,
-        "end": 2290,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 2402,
+        "end": 2508,
         "exact": "Call `batch_create_links` to persist links in batches with a concise contract `note` and `owner: \"agent\"`.",
         "prefix": "ator` from `inspect_coverage` (`path::unique quote` or `path::bytes=start,end`) as `from`.\n   - ",
         "suffix": "\n   - Prefer focused targets (`src/pricing.py::amount`, `package.json::scripts`, `dir::entries`,"
@@ -679,9 +755,9 @@
       "label": "Prefer focused targets (`src/pricing.py::amount`, `package.json::scripts`, `dir::entries`, `test/pricing.test.ts::L10-L2",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 2296,
-        "end": 2420,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 2514,
+        "end": 2638,
         "exact": "Prefer focused targets (`src/pricing.py::amount`, `package.json::scripts`, `dir::entries`, `test/pricing.test.ts::L10-L25`).",
         "prefix": "te_links` to persist links in batches with a concise contract `note` and `owner: \"agent\"`.\n   - ",
         "suffix": "\n2. **Non-claim glue text / narrative framing → Mark `exempt`**:\n   - Examples: greetings, sec"
@@ -695,9 +771,9 @@
       "label": "Call `mark_coverage` with `status: \"exempt\"` and a brief `reason`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 2648,
-        "end": 2714,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 2866,
+        "end": 2932,
         "exact": "Call `mark_coverage` with `status: \"exempt\"` and a brief `reason`.",
         "prefix": " we cover...\"*), stylistic filler, or pure rhetorical framing with no verifiable contract.\n   - ",
         "suffix": "\n   - Safe by design: if the segment is later edited into a real claim, `.kankei/coverage.json` "
@@ -711,9 +787,9 @@
       "label": "Safe by design: if the segment is later edited into a real claim, `.kankei/coverage.json` detects the text change and au",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 2720,
-        "end": 2878,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 2938,
+        "end": 3096,
         "exact": "Safe by design: if the segment is later edited into a real claim, `.kankei/coverage.json` detects the text change and automatically returns it to `uncovered`.",
         "prefix": "rifiable contract.\n   - Call `mark_coverage` with `status: \"exempt\"` and a brief `reason`.\n   - ",
         "suffix": "\n3. **Cannot be resolved by AI → Escalate as `needs-human`**:\n   - **Never guess or attach a w"
@@ -727,9 +803,9 @@
       "label": "If you cannot find the backing code, suspect the documented behavior is unimplemented/outdated, or it depends on externa",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 3028,
-        "end": 3303,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 3246,
+        "end": 3521,
         "exact": "If you cannot find the backing code, suspect the documented behavior is unimplemented/outdated, or it depends on external infrastructure/manual ops, call `mark_coverage` with `status: \"needs-human\"` and a specific `reason` explaining what you searched and what hint you need.",
         "prefix": "human`**:\n   - **Never guess or attach a weak/speculative link** just to inflate coverage.\n   - ",
         "suffix": "\n\n## 3. Escalate Unresolvable Items to the Human\n\nAfter completing a pass (or when only `needs-h"
@@ -743,9 +819,9 @@
       "label": "Updated coverage summary (`covered / linkable`, percentage, and any generated report/badge if requested).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 3432,
-        "end": 3537,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 3650,
+        "end": 3755,
         "exact": "Updated coverage summary (`covered / linkable`, percentage, and any generated report/badge if requested).",
         "prefix": "ms to the Human\n\nAfter completing a pass (or when only `needs-human` items remain), report:\n\n1. ",
         "suffix": "\n2. A concise table of **`needs-human` segments** asking the user for hints:\n\n| File & Line | Se"
@@ -759,9 +835,9 @@
       "label": "A concise table of **`needs-human` segments** asking the user for hints:",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 3541,
-        "end": 3613,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 3759,
+        "end": 3831,
         "exact": "A concise table of **`needs-human` segments** asking the user for hints:",
         "prefix": "age summary (`covered / linkable`, percentage, and any generated report/badge if requested).\n2. ",
         "suffix": "\n\n| File & Line | Segment | What AI Checked / Question for Human |\n| --- | --- | --- |\n\nAsk the "
@@ -775,9 +851,9 @@
       "label": "Create the corresponding links via `batch_create_links` (or re-mark as `exempt`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 3946,
-        "end": 4027,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 4164,
+        "end": 4245,
         "exact": "Create the corresponding links via `batch_create_links` (or re-mark as `exempt`).",
         "prefix": " code be updated)?\n- Or should it be marked **`exempt`**?\n\nWhen the user replies with hints:\n1. ",
         "suffix": "\n2. Remove resolved `needs-human` entries via `clear_coverage({ ids: [...] })` (or overwrite via"
@@ -791,9 +867,9 @@
       "label": "Remove resolved `needs-human` entries via `clear_coverage({ ids: [...] })` (or overwrite via `mark_coverage`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 4031,
-        "end": 4141,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 4249,
+        "end": 4359,
         "exact": "Remove resolved `needs-human` entries via `clear_coverage({ ids: [...] })` (or overwrite via `mark_coverage`).",
         "prefix": " hints:\n1. Create the corresponding links via `batch_create_links` (or re-mark as `exempt`).\n2. ",
         "suffix": "\n\n## 4. Maintaining Dense Links After Code or Doc Edits\n\nDense links produce more drift notifica"
@@ -807,9 +883,9 @@
       "label": "Run `check_drift` / `list_reviews`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 4327,
-        "end": 4362,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 4545,
+        "end": 4580,
         "exact": "Run `check_drift` / `list_reviews`.",
         "prefix": "tifications when code or docs change — handle them in bulk so the human does not have to:\n\n1. ",
         "suffix": "\n2. Update any outdated documentation, UI copy, or tests to match the intentional behavior chang"
@@ -823,9 +899,9 @@
       "label": "Call `batch_resolve_reviews` to accept relocated anchors and confirm/retire affected links in a single round trip (omit ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 4464,
-        "end": 4720,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 4682,
+        "end": 4938,
         "exact": "Call `batch_resolve_reviews` to accept relocated anchors and confirm/retire affected links in a single round trip (omit `token` to auto-refresh link tokens after anchor relocation; omit `note` on normal confirms to preserve the durable contract statement).",
         "prefix": "date any outdated documentation, UI copy, or tests to match the intentional behavior change.\n3. ",
         "suffix": "\n4. Re-run `inspect_coverage` on edited docs to link any newly added or rewritten segments and p"
@@ -839,9 +915,9 @@
       "label": "Re-run `inspect_coverage` on edited docs to link any newly added or rewritten segments and prune stale annotations (`cle",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 4724,
-        "end": 4880,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 4942,
+        "end": 5098,
         "exact": "Re-run `inspect_coverage` on edited docs to link any newly added or rewritten segments and prune stale annotations (`clear_coverage({ pruneStale: true })`).",
         "prefix": "chor relocation; omit `note` on normal confirms to preserve the durable contract statement).\n4. ",
         "suffix": "\n5. Re-run `check_drift` until `drifted: false`.\n\n## 5. Coverage Reports & Badges (CLI)\n\n```sh\nk"
@@ -855,9 +931,9 @@
       "label": "Re-run `check_drift` until `drifted: false`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 4884,
-        "end": 4928,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 5102,
+        "end": 5146,
         "exact": "Re-run `check_drift` until `drifted: false`.",
         "prefix": " or rewritten segments and prune stale annotations (`clear_coverage({ pruneStale: true })`).\n5. ",
         "suffix": "\n\n## 5. Coverage Reports & Badges (CLI)\n\n```sh\nkankei coverage                                  "
@@ -870,9 +946,9 @@
       "label": "Reaching 100% segment coverage does not guarantee every semantic claim is backed (for example, a single short inline com",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 6066,
-        "end": 6290,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 6284,
+        "end": 6508,
         "exact": "Reaching 100% segment coverage does not guarantee every semantic claim is backed (for example, a single short inline command link can mask a long multi-feature sentence, or a segment referencing two files may only link one).",
         "prefix": " Remove stale annotations after edits\n```\n\n## 6. Semantic Quality Audit (Beyond 100% Coverage)\n\n",
         "suffix": " After closing uncovered segments, run a quality audit via MCP `inspect_coverage({ audit: true, "
@@ -886,9 +962,9 @@
       "label": "After closing uncovered segments, run a quality audit via MCP `inspect_coverage({ audit: true, includeSegments: false })",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 6291,
-        "end": 6446,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 6509,
+        "end": 6664,
         "exact": "After closing uncovered segments, run a quality audit via MCP `inspect_coverage({ audit: true, includeSegments: false })` or CLI `kankei coverage --audit`:",
         "prefix": " can mask a long multi-feature sentence, or a segment referencing two files may only link one). ",
         "suffix": "\n\n- **`missing-explicit-ref`**: Segment explicitly names a local file or directory without a dur"
@@ -903,9 +979,9 @@
       "label": "**`missing-explicit-ref`**: Segment explicitly names a local file or directory without a durable link to it — add links ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 6450,
-        "end": 6601,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 6668,
+        "end": 6819,
         "exact": "**`missing-explicit-ref`**: Segment explicitly names a local file or directory without a durable link to it — add links to every referenced artifact.",
         "prefix": "inspect_coverage({ audit: true, includeSegments: false })` or CLI `kankei coverage --audit`:\n\n- ",
         "suffix": "\n- **`partial-span-only`**: Long segment is covered only via short sub-span link(s) (< 50% of se"
@@ -919,9 +995,9 @@
       "label": "**`partial-span-only`**: Long segment is covered only via short sub-span link(s) (< 50% of segment bytes) — add a segmen",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 6604,
-        "end": 6762,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 6822,
+        "end": 6980,
         "exact": "**`partial-span-only`**: Long segment is covered only via short sub-span link(s) (< 50% of segment bytes) — add a segment-level link backing the full claim.",
         "prefix": "al file or directory without a durable link to it — add links to every referenced artifact.\n- ",
         "suffix": "\n- **`multi-claim-single-target`**: Long multi-item segment links to only 1 target — verify ev"
@@ -935,9 +1011,9 @@
       "label": "**`multi-claim-single-target`**: Long multi-item segment links to only 1 target — verify every listed behavior is backed",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 6765,
-        "end": 6904,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 6983,
+        "end": 7122,
         "exact": "**`multi-claim-single-target`**: Long multi-item segment links to only 1 target — verify every listed behavior is backed by its own link.",
         "prefix": "ub-span link(s) (< 50% of segment bytes) — add a segment-level link backing the full claim.\n- ",
         "suffix": "\n- **`normative-exempt`**: `exempt` segment contains `MUST` / `MUST NOT` or concrete numeric lim"
@@ -951,9 +1027,9 @@
       "label": "**`normative-exempt`**: `exempt` segment contains `MUST` / `MUST NOT` or concrete numeric limits — link it to enforcing ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 6907,
-        "end": 7121,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 7125,
+        "end": 7339,
         "exact": "**`normative-exempt`**: `exempt` segment contains `MUST` / `MUST NOT` or concrete numeric limits — link it to enforcing code/tests or escalate as `needs-human` unless it is purely an external-consumer convention.",
         "prefix": "em segment links to only 1 target — verify every listed behavior is backed by its own link.\n- ",
         "suffix": "\n- **`unlinkedFiles`**: High-signal docs, tests, configs, or source files with zero durable link"
@@ -967,9 +1043,9 @@
       "label": "**`unlinkedFiles`**: High-signal docs, tests, configs, or source files with zero durable links (also surfaced for docs/t",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 7124,
-        "end": 7325,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 7342,
+        "end": 7543,
         "exact": "**`unlinkedFiles`**: High-signal docs, tests, configs, or source files with zero durable links (also surfaced for docs/tests/configs by `kankei doctor`) — link any undocumented or untested contracts.",
         "prefix": " code/tests or escalate as `needs-human` unless it is purely an external-consumer convention.\n- ",
         "suffix": "\n\n"
@@ -982,7 +1058,7 @@
       "label": "**Prerequisite:** Before invoking any Kankei MCP tool or CLI command, verify that `.kankei/links.json` or `.kankei/links",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 325,
         "end": 481,
         "exact": "**Prerequisite:** Before invoking any Kankei MCP tool or CLI command, verify that `.kankei/links.json` or `.kankei/links/` exists in the current repository.",
@@ -998,7 +1074,7 @@
       "label": "Kankei stores standoff links in `.kankei/links.json` (committed in Git) without modifying your source files.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 640,
         "end": 748,
         "exact": "Kankei stores standoff links in `.kankei/links.json` (committed in Git) without modifying your source files.",
@@ -1014,7 +1090,7 @@
       "label": "When code, docs, tests, or images change, Kankei deterministically detects drift using file hashes, UTF-8 byte spans, an",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 749,
         "end": 888,
         "exact": "When code, docs, tests, or images change, Kankei deterministically detects drift using file hashes, UTF-8 byte spans, and AST fingerprints.",
@@ -1031,7 +1107,7 @@
       "label": "Call MCP `find_anchors` (with `path` or `query`) or `list_links` (with `locator`, `direction: \"in\"`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1043,
         "end": 1144,
         "exact": "Call MCP `find_anchors` (with `path` or `query`) or `list_links` (with `locator`, `direction: \"in\"`).",
@@ -1047,7 +1123,7 @@
       "label": "Call MCP `check_drift` (or run `kankei check --strict`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1271,
         "end": 1327,
         "exact": "Call MCP `check_drift` (or run `kankei check --strict`).",
@@ -1063,7 +1139,7 @@
       "label": "Inspect each pending anchor and affected relation via `list_reviews`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1377,
         "end": 1446,
         "exact": "Inspect each pending anchor and affected relation via `list_reviews`.",
@@ -1079,7 +1155,7 @@
       "label": "If a span moved or was reworded, resolve the anchor position first via `accept_anchor` (`candidateIndex` or explicit `lo",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1555,
         "end": 1683,
         "exact": "If a span moved or was reworded, resolve the anchor position first via `accept_anchor` (`candidateIndex` or explicit `locator`).",
@@ -1094,7 +1170,7 @@
       "label": "Reload `list_reviews` to get the fresh link token, then call `decide_link` with `decision: \"confirm\"` (or `\"retire\"` if ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1689,
         "end": 1835,
         "exact": "Reload `list_reviews` to get the fresh link token, then call `decide_link` with `decision: \"confirm\"` (or `\"retire\"` if the relation is obsolete).",
@@ -1110,7 +1186,7 @@
       "label": "Omit `note` on normal confirms to keep the existing durable contract note; pass `note` only if the contract itself chang",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1836,
         "end": 1976,
         "exact": "Omit `note` on normal confirms to keep the existing durable contract note; pass `note` only if the contract itself changed or when retiring.",
@@ -1127,7 +1203,7 @@
       "label": "When many anchors/relations drift at once (especially in **dense mode**), use `batch_resolve_reviews` to resolve anchors",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1982,
         "end": 2145,
         "exact": "When many anchors/relations drift at once (especially in **dense mode**), use `batch_resolve_reviews` to resolve anchors and confirm/retire links in a single call.",
@@ -1143,7 +1219,7 @@
       "label": "If `.kankei/coverage.json` exists with `\"mode\": \"dense\"`, also run `inspect_coverage` on edited docs (Markdown, RST, Asc",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 2149,
         "end": 2504,
         "exact": "If `.kankei/coverage.json` exists with `\"mode\": \"dense\"`, also run `inspect_coverage` on edited docs (Markdown, RST, AsciiDoc, text, HTML, JSX, TSX) to link newly added or rewritten segments via `batch_create_links`, mark non-claim glue text as `exempt`, or escalate unresolvable claims as `needs-human` via `mark_coverage` (see the `kankei-dense` skill).",
@@ -1159,7 +1235,7 @@
       "label": "Re-run `check_drift` until `drifted: false`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 2508,
         "end": 2552,
         "exact": "Re-run `check_drift` until `drifted: false`.",
@@ -1174,7 +1250,7 @@
       "label": "**Durable notes:** When calling `create_link` (or `batch_create_links`), write a concise contract statement in `note` (w",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 2556,
         "end": 2731,
         "exact": "**Durable notes:** When calling `create_link` (or `batch_create_links`), write a concise contract statement in `note` (what invariant must stay aligned between the two spans).",
@@ -1190,7 +1266,7 @@
       "label": "On `decide_link` / `batch_resolve_reviews`, omit `note` unless the contract itself changed or you are retiring the link—",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 2732,
         "end": 2913,
         "exact": "On `decide_link` / `batch_resolve_reviews`, omit `note` unless the contract itself changed or you are retiring the link—avoid overwriting the contract with one-off PR change logs.",
@@ -1207,7 +1283,7 @@
       "label": "Run `kankei init` (or `index_workspace`) and `discover_links` (see the `kankei-bootstrap` skill for the full discovery w",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 3023,
         "end": 3152,
         "exact": "Run `kankei init` (or `index_workspace`) and `discover_links` (see the `kankei-bootstrap` skill for the full discovery workflow).",
@@ -1223,7 +1299,7 @@
       "label": "`explains`: doc/spec section -> code definition, manifest section, or example file",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 3385,
         "end": 3467,
         "exact": "`explains`: doc/spec section -> code definition, manifest section, or example file",
@@ -1239,7 +1315,7 @@
       "label": "`specifies`: requirement/ADR -> implementation or manifest section",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 3473,
         "end": 3539,
         "exact": "`specifies`: requirement/ADR -> implementation or manifest section",
@@ -1255,7 +1331,7 @@
       "label": "`verifies`: test/checklist -> code definition or requirement",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 3545,
         "end": 3605,
         "exact": "`verifies`: test/checklist -> code definition or requirement",
@@ -1271,7 +1347,7 @@
       "label": "`illustrates`: screenshot region (`image.png::xywh=x,y,w,h`) -> doc paragraph or UI code",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 3611,
         "end": 3699,
         "exact": "`illustrates`: screenshot region (`image.png::xywh=x,y,w,h`) -> doc paragraph or UI code",
@@ -1287,7 +1363,7 @@
       "label": "Code / docs: `path::symbol` (unique definition), `path::#heading-slug` (Markdown/RST/AsciiDoc heading), `path::req=FR-00",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 3737,
         "end": 3957,
         "exact": "Code / docs: `path::symbol` (unique definition), `path::#heading-slug` (Markdown/RST/AsciiDoc heading), `path::req=FR-001` or `path::FR-001` (requirement ID definition), `path::L10-L20` (line range), `path::unique quote`",
@@ -1303,7 +1379,7 @@
       "label": "Web pages & UI components (`.tsx` / `.jsx` / `.html` / `.htm`): `file.tsx::#section-id` (or `#section-id@L<line>` when d",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 3963,
         "end": 4329,
         "exact": "Web pages & UI components (`.tsx` / `.jsx` / `.html` / `.htm`): `file.tsx::#section-id` (or `#section-id@L<line>` when duplicated) for `<section id=\"...\">`, `data-section=\"...\"`, `case \"...\":`, `{ id: \"...\" }`, or HTML headings — treat rendered UI copy (e.g. checkout/shipping text, pricing banners, in-app docs) as first-class link sources alongside Markdown docs",
@@ -1319,7 +1395,7 @@
       "label": "Structured manifests (JSON / YAML / TOML): `package.json::scripts`, `Cargo.toml::dependencies`, `action.yml::inputs` (or",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 4335,
         "end": 4473,
         "exact": "Structured manifests (JSON / YAML / TOML): `package.json::scripts`, `Cargo.toml::dependencies`, `action.yml::inputs` (or `file::#section`)",
@@ -1335,7 +1411,7 @@
       "label": "Files & directories: `path` (whole-file content hash), `path::path` (file existence only), `dir/` (directory existence o",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 4479,
         "end": 4701,
         "exact": "Files & directories: `path` (whole-file content hash), `path::path` (file existence only), `dir/` (directory existence only), `dir::entries` or `dir/*` (directory entry list — drifts when files are added/removed/renamed)",
@@ -1351,7 +1427,7 @@
       "label": "Images: `image.png::xywh=x,y,w,h`",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 4707,
         "end": 4740,
         "exact": "Images: `image.png::xywh=x,y,w,h`",
@@ -1367,7 +1443,7 @@
       "label": "**Never cherry-pick a single line from a manifest or command list**: if a doc lists multiple scripts or config keys (e.g",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 4781,
         "end": 5101,
         "exact": "**Never cherry-pick a single line from a manifest or command list**: if a doc lists multiple scripts or config keys (e.g. `npm test`, `npm run lint`, `npm run format:check`, `npm run build`), link to the enclosing section (`package.json::scripts` or a line range), not a single unique-looking line like `\"format:check\"`.",
@@ -1382,7 +1458,7 @@
       "label": "**Never use `dir/` (existence-only) for file catalogs or example tables**: `dir/` ignores added, removed, and edited fil",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 5107,
         "end": 5230,
         "exact": "**Never use `dir/` (existence-only) for file catalogs or example tables**: `dir/` ignores added, removed, and edited files.",
@@ -1398,7 +1474,7 @@
       "label": "Use `dir::entries` (or `dir/*`) to guard directory membership, and link individual files (`examples/foo.ope`) whenever t",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 5231,
         "end": 5410,
         "exact": "Use `dir::entries` (or `dir/*`) to guard directory membership, and link individual files (`examples/foo.ope`) whenever the doc describes specific file behavior or expected output.",
@@ -1415,13 +1491,45 @@
       "label": "**Avoid linking an entire multi-section page component function**: when a `.tsx`/`.jsx`/`.html` file renders multiple se",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 5416,
         "end": 5697,
         "exact": "**Avoid linking an entire multi-section page component function**: when a `.tsx`/`.jsx`/`.html` file renders multiple sections or pages, use `find_anchors(path: \"...\")` to pick a specific `#section-id` (or `L10-L25` / quote) so edits to unrelated sections do not cause false drift.",
         "prefix": "(`examples/foo.ope`) whenever the doc describes specific file behavior or expected output.\n   - ",
-        "suffix": "\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\nkankei revi"
+        "suffix": "\n   - **Do not link routine nearby-code comments**: plain natural-language comments explaining a"
       }
+    },
+    {
+      "id": "a_cb140548-0ae4-41bf-8cd8-63023829f09f",
+      "path": "plugin/skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "**Do not link routine nearby-code comments**: plain natural-language comments explaining adjacent lines do not belong in",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
+        "start": 5703,
+        "end": 5845,
+        "exact": "**Do not link routine nearby-code comments**: plain natural-language comments explaining adjacent lines do not belong in `.kankei/links.json`.",
+        "prefix": "ection-id` (or `L10-L25` / quote) so edits to unrelated sections do not cause false drift.\n   - ",
+        "suffix": " Link code comments durably only when they reference another file or distant symbol with an assu"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_8f201cfd-dfef-469e-9b3f-1508aaced842",
+      "path": "plugin/skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "Link code comments durably only when they reference another file or distant symbol with an assumption/invariant that wou",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
+        "start": 5846,
+        "end": 6129,
+        "exact": "Link code comments durably only when they reference another file or distant symbol with an assumption/invariant that would silently rot if the target changes (and use `\"commentMentions\": true` in `kankei.config.json` for cache-layer LSP navigation on backticked comment identifiers).",
+        "prefix": "lain natural-language comments explaining adjacent lines do not belong in `.kankei/links.json`. ",
+        "suffix": "\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\nkankei revi"
+      },
+      "status": "resolved"
     },
     {
       "id": "a_2fe92d97-a56b-43e3-9c1d-bbef23455ad0",
@@ -1431,7 +1539,7 @@
       "label": "skills/kankei-bootstrap/SKILL.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd"
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43"
       }
     },
     {
@@ -1442,7 +1550,7 @@
       "label": "**0 links (`starter` mode)**: select a concise 5–8 link starter set across the repo's highest-impact contracts.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 1116,
         "end": 1229,
         "exact": "**0 links (`starter` mode)**: select a concise 5–8 link starter set across the repo's highest-impact contracts.",
@@ -1458,7 +1566,7 @@
       "label": "**Existing links (`expand` mode)**: propose the next 5–8 unlinked invariants (optionally scoped to a user-chosen subsyst",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 1235,
         "end": 1378,
         "exact": "**Existing links (`expand` mode)**: propose the next 5–8 unlinked invariants (optionally scoped to a user-chosen subsystem via `pathPrefix`).",
@@ -1474,7 +1582,7 @@
       "label": "Call MCP `discover_links` (default `limit: 8`) — or run `kankei discover --json` — to gather precision-ranked candidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 1470,
         "end": 1600,
         "exact": "Call MCP `discover_links` (default `limit: 8`) — or run `kankei discover --json` — to gather precision-ranked candidates from:",
@@ -1490,7 +1598,7 @@
       "label": "**Shared contract tokens**: env vars, namespaced event/config keys, CLI flags, build constraints.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 1606,
         "end": 1703,
         "exact": "**Shared contract tokens**: env vars, namespaced event/config keys, CLI flags, build constraints.",
@@ -1506,7 +1614,7 @@
       "label": "**Format-aware cross-references**: Sphinx/RST roles, Javadoc/Rustdoc/qualified backticks, and 1-hop internal implementat",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 1709,
         "end": 1834,
         "exact": "**Format-aware cross-references**: Sphinx/RST roles, Javadoc/Rustdoc/qualified backticks, and 1-hop internal implementations.",
@@ -1522,7 +1630,7 @@
       "label": "**Git co-change history**: doc+code pairs that historically changed together in small commits.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 1840,
         "end": 1934,
         "exact": "**Git co-change history**: doc+code pairs that historically changed together in small commits.",
@@ -1538,7 +1646,7 @@
       "label": "**Verify anchor granularity**: prefer focused `#heading` sections (monitored via section-body fingerprints), requirement",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 2168,
         "end": 2777,
         "exact": "**Verify anchor granularity**: prefer focused `#heading` sections (monitored via section-body fingerprints), requirement-ID locators (`path::req=FR-001` or `path::FR-001` for `FR-###` / `REQ-###` definitions), specific claim paragraphs (`path::L10-L15`), AST definitions (`path::symbol` or `path::symbol@L<line>` for non-unique symbols, including functions, classes, `var`/`const`/`struct`/`enum`), and **whole structured manifest sections** (`package.json::scripts`, `Cargo.toml::dependencies`, `action.yml::inputs`) rather than cherry-picking a single line like `\"format:check\"` out of a multi-command list.",
@@ -1553,7 +1661,7 @@
       "label": "**Choose the right directory/file anchor**: never use existence-only `dir/` for a doc table or catalog that enumerates f",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 2783,
         "end": 2957,
         "exact": "**Choose the right directory/file anchor**: never use existence-only `dir/` for a doc table or catalog that enumerates files (it ignores file additions, removals, and edits).",
@@ -1569,7 +1677,7 @@
       "label": "Use `dir::entries` (or `dir/*`) to detect added/removed files in a directory, and link individual files (`examples/foo.o",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 2958,
         "end": 3134,
         "exact": "Use `dir::entries` (or `dir/*`) to detect added/removed files in a directory, and link individual files (`examples/foo.ope`) when the doc specifies a file's behavior or output.",
@@ -1585,7 +1693,7 @@
       "label": "**Check rendered web pages & UI components (`report.webPages`)**: `discover_links` intentionally lists `.tsx`/`.jsx`/`.h",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 3212,
         "end": 3378,
         "exact": "**Check rendered web pages & UI components (`report.webPages`)**: `discover_links` intentionally lists `.tsx`/`.jsx`/`.html` files without guessing semantic UI links.",
@@ -1601,11 +1709,59 @@
       "label": "Inspect any high-value UI/page copy (whether product/checkout copy such as *\"Total includes shipping\"* or in-app documen",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 3379,
         "end": 3722,
         "exact": "Inspect any high-value UI/page copy (whether product/checkout copy such as *\"Total includes shipping\"* or in-app documentation pages), call `find_anchors(path: \"...\")` to get `#section-id` locators, and propose links from specific page sections (`file.tsx::#section-id`, `file.html::#section-id`, or line ranges) to the backing implementation.",
         "prefix": "over_links` intentionally lists `.tsx`/`.jsx`/`.html` files without guessing semantic UI links. ",
+        "suffix": "\n   - **Review code-comment references (`report.commentReferences`) selectively**: Plain natural"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_98608f67-c8e0-4fd1-9921-c721a96d67ad",
+      "path": "skills/kankei-bootstrap/SKILL.md",
+      "kind": "selection",
+      "label": "**Review code-comment references (`report.commentReferences`) selectively**: Plain natural-language comments explaining ",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 3728,
+        "end": 3878,
+        "exact": "**Review code-comment references (`report.commentReferences`) selectively**: Plain natural-language comments explaining nearby code do not need links.",
+        "prefix": "sx::#section-id`, `file.html::#section-id`, or line ranges) to the backing implementation.\n   - ",
+        "suffix": " Focus only on cross-file or distant comments (especially in languages/contexts without native L"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_fe1d197d-a324-4f84-b86d-38f98b7c5dc9",
+      "path": "skills/kankei-bootstrap/SKILL.md",
+      "kind": "selection",
+      "label": "Focus only on cross-file or distant comments (especially in languages/contexts without native LSP doc-link support such ",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 3879,
+        "end": 4242,
+        "exact": "Focus only on cross-file or distant comments (especially in languages/contexts without native LSP doc-link support such as Python docstrings, TS/JS backticks or unimported `{@link}`, and normal `//`/`#` comments across all languages) where the comment states an **invariant, assumption, or sync requirement** (e.g., *\"must match\"*, *\"assumes\"*, *\"keep in sync\"*).",
+        "prefix": "nces`) selectively**: Plain natural-language comments explaining nearby code do not need links. ",
+        "suffix": " Drop casual mentions/examples, disambiguate `candidateTargets` from surrounding code context wh"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_c6893cfd-0b9d-4c5a-8fec-6bf0c7e1ef29",
+      "path": "skills/kankei-bootstrap/SKILL.md",
+      "kind": "selection",
+      "label": "Drop casual mentions/examples, disambiguate `candidateTargets` from surrounding code context when multiple symbols match",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 4243,
+        "end": 4522,
+        "exact": "Drop casual mentions/examples, disambiguate `candidateTargets` from surrounding code context when multiple symbols match, and for pure editor navigation without CI drift gating recommend `\"commentMentions\": true` in `kankei.config.json` instead of polluting `.kankei/links.json`.",
+        "prefix": "riant, assumption, or sync requirement** (e.g., *\"must match\"*, *\"assumes\"*, *\"keep in sync\"*). ",
         "suffix": "\n   - **Supplement with 1–3 semantic invariants** that static heuristics missed — especially"
       },
       "status": "resolved"
@@ -1617,9 +1773,9 @@
       "label": "Use MCP `find_anchors` to confirm exact locators.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 3942,
-        "end": 3991,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 4742,
+        "end": 4791,
         "exact": "Use MCP `find_anchors` to confirm exact locators.",
         "prefix": "cs (*\"by default\"*, *\"does not support\"*, *\"minimum\"*, *\"always\"*, *\"in the following order\"*). ",
         "suffix": "\n   - **Rewrite each `note`** into a crisp, PR-reviewable contract statement (why drifting these"
@@ -1634,9 +1790,9 @@
       "label": "**Rewrite each `note`** into a crisp, PR-reviewable contract statement (why drifting these two spans would break users).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 3997,
-        "end": 4117,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 4797,
+        "end": 4917,
         "exact": "**Rewrite each `note`** into a crisp, PR-reviewable contract statement (why drifting these two spans would break users).",
         "prefix": "*\"always\"*, *\"in the following order\"*). Use MCP `find_anchors` to confirm exact locators.\n   - ",
         "suffix": "\n\n## 2b. Spec-Driven Development (SDD) Presets (Spec Kit / Kiro / OpenSpec)\n\nWhen `kankei doctor"
@@ -1650,9 +1806,9 @@
       "label": "When `kankei doctor` or `discover_links` detects an SDD layout (`workspace.sdd` / `sddPresets` is non-empty):",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 4194,
-        "end": 4303,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 4994,
+        "end": 5103,
         "exact": "When `kankei doctor` or `discover_links` detects an SDD layout (`workspace.sdd` / `sddPresets` is non-empty):",
         "prefix": "would break users).\n\n## 2b. Spec-Driven Development (SDD) Presets (Spec Kit / Kiro / OpenSpec)\n\n",
         "suffix": "\n\n| Preset | Tool | Detected Spec Layout |\n| --- | --- | --- |\n| `spec-kit` | GitHub Spec Kit | "
@@ -1665,9 +1821,9 @@
       "label": "| `spec-kit` | GitHub Spec Kit | `.specify/specs/<feature>/spec.md`, `.specify/memory/constitution.md`, `specs/<feature>",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 4366,
-        "end": 4497,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 5166,
+        "end": 5297,
         "exact": "| `spec-kit` | GitHub Spec Kit | `.specify/specs/<feature>/spec.md`, `.specify/memory/constitution.md`, `specs/<feature>/spec.md` |",
         "prefix": "dd` / `sddPresets` is non-empty):\n\n| Preset | Tool | Detected Spec Layout |\n| --- | --- | --- |\n",
         "suffix": "\n| `kiro` | AWS Kiro | `.kiro/specs/<feature>/requirements.md`, `.kiro/steering/*.md` |\n| `opens"
@@ -1681,9 +1837,9 @@
       "label": "| `kiro` | AWS Kiro | `.kiro/specs/<feature>/requirements.md`, `.kiro/steering/*.md` |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 4498,
-        "end": 4584,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 5298,
+        "end": 5384,
         "exact": "| `kiro` | AWS Kiro | `.kiro/specs/<feature>/requirements.md`, `.kiro/steering/*.md` |",
         "prefix": "pecify/specs/<feature>/spec.md`, `.specify/memory/constitution.md`, `specs/<feature>/spec.md` |\n",
         "suffix": "\n| `openspec` | OpenSpec | `openspec/specs/<feature>/spec.md` (primary), `openspec/changes/<chan"
@@ -1697,9 +1853,9 @@
       "label": "| `openspec` | OpenSpec | `openspec/specs/<feature>/spec.md` (primary), `openspec/changes/<change>/` (secondary) |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 4585,
-        "end": 4699,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 5385,
+        "end": 5499,
         "exact": "| `openspec` | OpenSpec | `openspec/specs/<feature>/spec.md` (primary), `openspec/changes/<change>/` (secondary) |",
         "prefix": "ec.md` |\n| `kiro` | AWS Kiro | `.kiro/specs/<feature>/requirements.md`, `.kiro/steering/*.md` |\n",
         "suffix": "\n| `sdd` | Any SDD layout | All detected SDD specs across the above tools |\n\n1. Scope discovery "
@@ -1713,9 +1869,9 @@
       "label": "| `sdd` | Any SDD layout | All detected SDD specs across the above tools |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 4700,
-        "end": 4774,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 5500,
+        "end": 5574,
         "exact": "| `sdd` | Any SDD layout | All detected SDD specs across the above tools |",
         "prefix": "Spec | `openspec/specs/<feature>/spec.md` (primary), `openspec/changes/<change>/` (secondary) |\n",
         "suffix": "\n\n1. Scope discovery with `discover_links({ preset: \"sdd\" })` (or `preset: \"spec-kit\" | \"kiro\" |"
@@ -1730,9 +1886,9 @@
       "label": "Scope discovery with `discover_links({ preset: \"sdd\" })` (or `preset: \"spec-kit\" | \"kiro\" | \"openspec\"`, CLI: `kankei di",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 4779,
-        "end": 4921,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 5579,
+        "end": 5721,
         "exact": "Scope discovery with `discover_links({ preset: \"sdd\" })` (or `preset: \"spec-kit\" | \"kiro\" | \"openspec\"`, CLI: `kankei discover --preset sdd`).",
         "prefix": "/` (secondary) |\n| `sdd` | Any SDD layout | All detected SDD specs across the above tools |\n\n1. ",
         "suffix": "\n2. Prefer requirement-ID locators (`specs/001-checkout/spec.md::req=FR-001` or `specs/001-check"
@@ -1746,9 +1902,9 @@
       "label": "Prefer requirement-ID locators (`specs/001-checkout/spec.md::req=FR-001` or `specs/001-checkout/spec.md::FR-001`) with `",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 4925,
-        "end": 5183,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 5725,
+        "end": 5983,
         "exact": "Prefer requirement-ID locators (`specs/001-checkout/spec.md::req=FR-001` or `specs/001-checkout/spec.md::FR-001`) with `specifies` toward implementing symbols and `verifies` from regression tests — keeping zero inline tags (`// @impl ...`) in source files.",
         "prefix": "d\" })` (or `preset: \"spec-kit\" | \"kiro\" | \"openspec\"`, CLI: `kankei discover --preset sdd`).\n2. ",
         "suffix": "\n3. For multi-feature SDD repos, group links by feature shard (`--shard <feature>` -> `.kankei/l"
@@ -1762,9 +1918,9 @@
       "label": "For multi-feature SDD repos, group links by feature shard (`--shard <feature>` -> `.kankei/links/<feature>.json`) using ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 5187,
-        "end": 5341,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 5987,
+        "end": 6141,
         "exact": "For multi-feature SDD repos, group links by feature shard (`--shard <feature>` -> `.kankei/links/<feature>.json`) using each candidate's `suggestedShard`.",
         "prefix": "rifies` from regression tests — keeping zero inline tags (`// @impl ...`) in source files.\n3. ",
         "suffix": "\n\n## 3. Present a Concise Review Table Before Writing\n\nPresent a short table (**5–8 links**, n"
@@ -1778,9 +1934,9 @@
       "label": "For monorepos or multi-feature SDD repos, suggest `--shard <domain-or-feature>` so links live in `.kankei/links/<domain-",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 5658,
-        "end": 5796,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 6458,
+        "end": 6596,
         "exact": "For monorepos or multi-feature SDD repos, suggest `--shard <domain-or-feature>` so links live in `.kankei/links/<domain-or-feature>.json`.",
         "prefix": "`from`) | Relation | Target (`to`) | Why / Contract (`note`) |\n| --- | --- | --- | --- | --- |\n\n",
         "suffix": "\n\n## 4. Apply Approved Links & Verify Zero Drift\n\n1. Call MCP `create_link` (or `kankei link ..."
@@ -1794,9 +1950,9 @@
       "label": "Remind the user to commit `.kankei/links.json` (and `.kankei/links/*.json` if sharded) plus `.kankei/.gitignore`, and op",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 6083,
-        "end": 6250,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 6883,
+        "end": 7050,
         "exact": "Remind the user to commit `.kankei/links.json` (and `.kankei/links/*.json` if sharded) plus `.kankei/.gitignore`, and optionally add the Kankei GitHub Action workflow.",
         "prefix": "ue`) or `kankei check --fast --strict` and verify 0 pending anchors and 0 pending relations.\n3. ",
         "suffix": "\n4. Note how to expand later: once these starter links prove useful on PRs, run `discover_links`"
@@ -1809,9 +1965,9 @@
       "label": "Note how to expand later: once these starter links prove useful on PRs, run `discover_links` (or `kankei discover --path",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 6254,
-        "end": 6605,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 7054,
+        "end": 7405,
         "exact": "Note how to expand later: once these starter links prove useful on PRs, run `discover_links` (or `kankei discover --path <dir>` / `--preset sdd`) again — already-linked pairs are automatically skipped so the next high-value batch (including co-linked translations such as `README.ja.md` and tests pointing at the same code symbols) surfaces cleanly.",
         "prefix": "if sharded) plus `.kankei/.gitignore`, and optionally add the Kankei GitHub Action workflow.\n4. ",
         "suffix": " Whenever one side drifts later, `review`, PR comments, and hooks automatically surface co-linke"
@@ -1825,9 +1981,9 @@
       "label": "Whenever one side drifts later, `review`, PR comments, and hooks automatically surface co-linked peers sharing the same ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
-        "start": 6606,
-        "end": 6735,
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
+        "start": 7406,
+        "end": 7535,
         "exact": "Whenever one side drifts later, `review`, PR comments, and hooks automatically surface co-linked peers sharing the same endpoint.",
         "prefix": "nslations such as `README.ja.md` and tests pointing at the same code symbols) surfaces cleanly. ",
         "suffix": "\n"
@@ -1842,7 +1998,7 @@
       "label": "Use this skill when the user wants **high-density, segment-level traceability** (or when `.kankei/coverage.json` has `\"m",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
         "start": 442,
         "end": 635,
         "exact": "Use this skill when the user wants **high-density, segment-level traceability** (or when `.kankei/coverage.json` has `\"mode\": \"dense\"`) so subtle documentation or UI copy drift is never missed.",
@@ -1858,7 +2014,7 @@
       "label": "If Kankei is not initialized yet, run `kankei init --dense`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
         "start": 885,
         "end": 945,
         "exact": "If Kankei is not initialized yet, run `kankei init --dense`.",
@@ -1874,7 +2030,7 @@
       "label": "Call MCP `inspect_coverage` (defaults to `granularity: \"segment\"`, `status: \"uncovered\"`, `limit: 50`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
         "start": 949,
         "end": 1052,
         "exact": "Call MCP `inspect_coverage` (defaults to `granularity: \"segment\"`, `status: \"uncovered\"`, `limit: 50`).",
@@ -1890,7 +2046,7 @@
       "label": "Optionally scope to a file or directory with `path` (e.g. `docs/`, `README.md`, `site/index.html`, `src/pages/Checkout.t",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
         "start": 1058,
         "end": 1183,
         "exact": "Optionally scope to a file or directory with `path` (e.g. `docs/`, `README.md`, `site/index.html`, `src/pages/Checkout.tsx`).",
@@ -1901,18 +2057,34 @@
     {
       "id": "a_55b5e630-c3c7-4332-8f1a-6dbf363752c1",
       "path": "skills/kankei-dense/SKILL.md",
-      "kind": "paragraph",
+      "kind": "selection",
       "status": "resolved",
       "label": "Segments cover individual sentences, list items, table rows, and visible HTML/JSX/TSX UI copy.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
         "start": 1189,
         "end": 1283,
         "exact": "Segments cover individual sentences, list items, table rows, and visible HTML/JSX/TSX UI copy.",
         "prefix": "tory with `path` (e.g. `docs/`, `README.md`, `site/index.html`, `src/pages/Checkout.tsx`).\n   - ",
-        "suffix": "\n   - Note that in `segment` granularity, **heading links (`#heading`), whole-file links, and mu"
+        "suffix": " Code comments are intentionally excluded from coverage denominators (most explain adjacent line"
       }
+    },
+    {
+      "id": "a_4d8d01a1-7912-4c02-b2f9-e9b26978b7c9",
+      "path": "skills/kankei-dense/SKILL.md",
+      "kind": "selection",
+      "label": "Code comments are intentionally excluded from coverage denominators (most explain adjacent lines); evaluate cross-file o",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 1284,
+        "end": 1501,
+        "exact": "Code comments are intentionally excluded from coverage denominators (most explain adjacent lines); evaluate cross-file or invariant-bearing code comments selectively via `discover_links` (`commentReferences`) instead.",
+        "prefix": " Segments cover individual sentences, list items, table rows, and visible HTML/JSX/TSX UI copy. ",
+        "suffix": "\n   - Note that in `segment` granularity, **heading links (`#heading`), whole-file links, and mu"
+      },
+      "status": "resolved"
     },
     {
       "id": "a_dee69b80-809d-4aed-a253-cd8e817a6d5b",
@@ -1922,11 +2094,11 @@
       "label": "Note that in `segment` granularity, **heading links (`#heading`), whole-file links, and multi-segment block links do not",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 1289,
-        "end": 1568,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 1507,
+        "end": 1786,
         "exact": "Note that in `segment` granularity, **heading links (`#heading`), whole-file links, and multi-segment block links do not count as covering individual segments** (`blockOnlyLinkIds` flags segments that only have a coarse block link so you can split them into segment-level links).",
-        "prefix": "ents cover individual sentences, list items, table rows, and visible HTML/JSX/TSX UI copy.\n   - ",
+        "prefix": "iant-bearing code comments selectively via `discover_links` (`commentReferences`) instead.\n   - ",
         "suffix": "\n3. If `staleAnnotations` is non-empty, the underlying segment text changed or was removed. Re-e"
       }
     },
@@ -1937,9 +2109,9 @@
       "label": "If `staleAnnotations` is non-empty, the underlying segment text changed or was removed.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 1572,
-        "end": 1659,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 1790,
+        "end": 1877,
         "exact": "If `staleAnnotations` is non-empty, the underlying segment text changed or was removed.",
         "prefix": "segments that only have a coarse block link so you can split them into segment-level links).\n3. ",
         "suffix": " Re-evaluate the newly uncovered segment(s) and call `clear_coverage({ pruneStale: true })` once"
@@ -1953,9 +2125,9 @@
       "label": "Re-evaluate the newly uncovered segment(s) and call `clear_coverage({ pruneStale: true })` once handled.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 1660,
-        "end": 1764,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 1878,
+        "end": 1982,
         "exact": "Re-evaluate the newly uncovered segment(s) and call `clear_coverage({ pruneStale: true })` once handled.",
         "prefix": "ks).\n3. If `staleAnnotations` is non-empty, the underlying segment text changed or was removed. ",
         "suffix": "\n\n## 2. Classify and Resolve Each Uncovered Segment\n\nWork through uncovered segments file by fil"
@@ -1970,9 +2142,9 @@
       "label": "Use the segment's `locator` from `inspect_coverage` (`path::unique quote` or `path::bytes=start,end`) as `from`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 2066,
-        "end": 2178,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 2284,
+        "end": 2396,
         "exact": "Use the segment's `locator` from `inspect_coverage` (`path::unique quote` or `path::bytes=start,end`) as `from`.",
         "prefix": "the codebase for the implementing symbol, config section, manifest key, test, or constant.\n   - ",
         "suffix": "\n   - Call `batch_create_links` to persist links in batches with a concise contract `note` and `"
@@ -1986,9 +2158,9 @@
       "label": "Call `batch_create_links` to persist links in batches with a concise contract `note` and `owner: \"agent\"`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 2184,
-        "end": 2290,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 2402,
+        "end": 2508,
         "exact": "Call `batch_create_links` to persist links in batches with a concise contract `note` and `owner: \"agent\"`.",
         "prefix": "ator` from `inspect_coverage` (`path::unique quote` or `path::bytes=start,end`) as `from`.\n   - ",
         "suffix": "\n   - Prefer focused targets (`src/pricing.py::amount`, `package.json::scripts`, `dir::entries`,"
@@ -2002,9 +2174,9 @@
       "label": "Prefer focused targets (`src/pricing.py::amount`, `package.json::scripts`, `dir::entries`, `test/pricing.test.ts::L10-L2",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 2296,
-        "end": 2420,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 2514,
+        "end": 2638,
         "exact": "Prefer focused targets (`src/pricing.py::amount`, `package.json::scripts`, `dir::entries`, `test/pricing.test.ts::L10-L25`).",
         "prefix": "te_links` to persist links in batches with a concise contract `note` and `owner: \"agent\"`.\n   - ",
         "suffix": "\n2. **Non-claim glue text / narrative framing → Mark `exempt`**:\n   - Examples: greetings, sec"
@@ -2018,9 +2190,9 @@
       "label": "Call `mark_coverage` with `status: \"exempt\"` and a brief `reason`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 2648,
-        "end": 2714,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 2866,
+        "end": 2932,
         "exact": "Call `mark_coverage` with `status: \"exempt\"` and a brief `reason`.",
         "prefix": " we cover...\"*), stylistic filler, or pure rhetorical framing with no verifiable contract.\n   - ",
         "suffix": "\n   - Safe by design: if the segment is later edited into a real claim, `.kankei/coverage.json` "
@@ -2034,9 +2206,9 @@
       "label": "Safe by design: if the segment is later edited into a real claim, `.kankei/coverage.json` detects the text change and au",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 2720,
-        "end": 2878,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 2938,
+        "end": 3096,
         "exact": "Safe by design: if the segment is later edited into a real claim, `.kankei/coverage.json` detects the text change and automatically returns it to `uncovered`.",
         "prefix": "rifiable contract.\n   - Call `mark_coverage` with `status: \"exempt\"` and a brief `reason`.\n   - ",
         "suffix": "\n3. **Cannot be resolved by AI → Escalate as `needs-human`**:\n   - **Never guess or attach a w"
@@ -2050,9 +2222,9 @@
       "label": "If you cannot find the backing code, suspect the documented behavior is unimplemented/outdated, or it depends on externa",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 3028,
-        "end": 3303,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 3246,
+        "end": 3521,
         "exact": "If you cannot find the backing code, suspect the documented behavior is unimplemented/outdated, or it depends on external infrastructure/manual ops, call `mark_coverage` with `status: \"needs-human\"` and a specific `reason` explaining what you searched and what hint you need.",
         "prefix": "human`**:\n   - **Never guess or attach a weak/speculative link** just to inflate coverage.\n   - ",
         "suffix": "\n\n## 3. Escalate Unresolvable Items to the Human\n\nAfter completing a pass (or when only `needs-h"
@@ -2066,9 +2238,9 @@
       "label": "Updated coverage summary (`covered / linkable`, percentage, and any generated report/badge if requested).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 3432,
-        "end": 3537,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 3650,
+        "end": 3755,
         "exact": "Updated coverage summary (`covered / linkable`, percentage, and any generated report/badge if requested).",
         "prefix": "ms to the Human\n\nAfter completing a pass (or when only `needs-human` items remain), report:\n\n1. ",
         "suffix": "\n2. A concise table of **`needs-human` segments** asking the user for hints:\n\n| File & Line | Se"
@@ -2082,9 +2254,9 @@
       "label": "A concise table of **`needs-human` segments** asking the user for hints:",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 3541,
-        "end": 3613,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 3759,
+        "end": 3831,
         "exact": "A concise table of **`needs-human` segments** asking the user for hints:",
         "prefix": "age summary (`covered / linkable`, percentage, and any generated report/badge if requested).\n2. ",
         "suffix": "\n\n| File & Line | Segment | What AI Checked / Question for Human |\n| --- | --- | --- |\n\nAsk the "
@@ -2098,9 +2270,9 @@
       "label": "Create the corresponding links via `batch_create_links` (or re-mark as `exempt`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 3946,
-        "end": 4027,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 4164,
+        "end": 4245,
         "exact": "Create the corresponding links via `batch_create_links` (or re-mark as `exempt`).",
         "prefix": " code be updated)?\n- Or should it be marked **`exempt`**?\n\nWhen the user replies with hints:\n1. ",
         "suffix": "\n2. Remove resolved `needs-human` entries via `clear_coverage({ ids: [...] })` (or overwrite via"
@@ -2114,9 +2286,9 @@
       "label": "Remove resolved `needs-human` entries via `clear_coverage({ ids: [...] })` (or overwrite via `mark_coverage`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 4031,
-        "end": 4141,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 4249,
+        "end": 4359,
         "exact": "Remove resolved `needs-human` entries via `clear_coverage({ ids: [...] })` (or overwrite via `mark_coverage`).",
         "prefix": " hints:\n1. Create the corresponding links via `batch_create_links` (or re-mark as `exempt`).\n2. ",
         "suffix": "\n\n## 4. Maintaining Dense Links After Code or Doc Edits\n\nDense links produce more drift notifica"
@@ -2130,9 +2302,9 @@
       "label": "Run `check_drift` / `list_reviews`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 4327,
-        "end": 4362,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 4545,
+        "end": 4580,
         "exact": "Run `check_drift` / `list_reviews`.",
         "prefix": "tifications when code or docs change — handle them in bulk so the human does not have to:\n\n1. ",
         "suffix": "\n2. Update any outdated documentation, UI copy, or tests to match the intentional behavior chang"
@@ -2146,9 +2318,9 @@
       "label": "Call `batch_resolve_reviews` to accept relocated anchors and confirm/retire affected links in a single round trip (omit ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 4464,
-        "end": 4720,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 4682,
+        "end": 4938,
         "exact": "Call `batch_resolve_reviews` to accept relocated anchors and confirm/retire affected links in a single round trip (omit `token` to auto-refresh link tokens after anchor relocation; omit `note` on normal confirms to preserve the durable contract statement).",
         "prefix": "date any outdated documentation, UI copy, or tests to match the intentional behavior change.\n3. ",
         "suffix": "\n4. Re-run `inspect_coverage` on edited docs to link any newly added or rewritten segments and p"
@@ -2162,9 +2334,9 @@
       "label": "Re-run `inspect_coverage` on edited docs to link any newly added or rewritten segments and prune stale annotations (`cle",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 4724,
-        "end": 4880,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 4942,
+        "end": 5098,
         "exact": "Re-run `inspect_coverage` on edited docs to link any newly added or rewritten segments and prune stale annotations (`clear_coverage({ pruneStale: true })`).",
         "prefix": "chor relocation; omit `note` on normal confirms to preserve the durable contract statement).\n4. ",
         "suffix": "\n5. Re-run `check_drift` until `drifted: false`.\n\n## 5. Coverage Reports & Badges (CLI)\n\n```sh\nk"
@@ -2178,9 +2350,9 @@
       "label": "Re-run `check_drift` until `drifted: false`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 4884,
-        "end": 4928,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 5102,
+        "end": 5146,
         "exact": "Re-run `check_drift` until `drifted: false`.",
         "prefix": " or rewritten segments and prune stale annotations (`clear_coverage({ pruneStale: true })`).\n5. ",
         "suffix": "\n\n## 5. Coverage Reports & Badges (CLI)\n\n```sh\nkankei coverage                                  "
@@ -2193,9 +2365,9 @@
       "label": "Reaching 100% segment coverage does not guarantee every semantic claim is backed (for example, a single short inline com",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 6066,
-        "end": 6290,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 6284,
+        "end": 6508,
         "exact": "Reaching 100% segment coverage does not guarantee every semantic claim is backed (for example, a single short inline command link can mask a long multi-feature sentence, or a segment referencing two files may only link one).",
         "prefix": " Remove stale annotations after edits\n```\n\n## 6. Semantic Quality Audit (Beyond 100% Coverage)\n\n",
         "suffix": " After closing uncovered segments, run a quality audit via MCP `inspect_coverage({ audit: true, "
@@ -2209,9 +2381,9 @@
       "label": "After closing uncovered segments, run a quality audit via MCP `inspect_coverage({ audit: true, includeSegments: false })",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 6291,
-        "end": 6446,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 6509,
+        "end": 6664,
         "exact": "After closing uncovered segments, run a quality audit via MCP `inspect_coverage({ audit: true, includeSegments: false })` or CLI `kankei coverage --audit`:",
         "prefix": " can mask a long multi-feature sentence, or a segment referencing two files may only link one). ",
         "suffix": "\n\n- **`missing-explicit-ref`**: Segment explicitly names a local file or directory without a dur"
@@ -2226,9 +2398,9 @@
       "label": "**`missing-explicit-ref`**: Segment explicitly names a local file or directory without a durable link to it — add links ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 6450,
-        "end": 6601,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 6668,
+        "end": 6819,
         "exact": "**`missing-explicit-ref`**: Segment explicitly names a local file or directory without a durable link to it — add links to every referenced artifact.",
         "prefix": "inspect_coverage({ audit: true, includeSegments: false })` or CLI `kankei coverage --audit`:\n\n- ",
         "suffix": "\n- **`partial-span-only`**: Long segment is covered only via short sub-span link(s) (< 50% of se"
@@ -2242,9 +2414,9 @@
       "label": "**`partial-span-only`**: Long segment is covered only via short sub-span link(s) (< 50% of segment bytes) — add a segmen",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 6604,
-        "end": 6762,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 6822,
+        "end": 6980,
         "exact": "**`partial-span-only`**: Long segment is covered only via short sub-span link(s) (< 50% of segment bytes) — add a segment-level link backing the full claim.",
         "prefix": "al file or directory without a durable link to it — add links to every referenced artifact.\n- ",
         "suffix": "\n- **`multi-claim-single-target`**: Long multi-item segment links to only 1 target — verify ev"
@@ -2258,9 +2430,9 @@
       "label": "**`multi-claim-single-target`**: Long multi-item segment links to only 1 target — verify every listed behavior is backed",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 6765,
-        "end": 6904,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 6983,
+        "end": 7122,
         "exact": "**`multi-claim-single-target`**: Long multi-item segment links to only 1 target — verify every listed behavior is backed by its own link.",
         "prefix": "ub-span link(s) (< 50% of segment bytes) — add a segment-level link backing the full claim.\n- ",
         "suffix": "\n- **`normative-exempt`**: `exempt` segment contains `MUST` / `MUST NOT` or concrete numeric lim"
@@ -2274,9 +2446,9 @@
       "label": "**`normative-exempt`**: `exempt` segment contains `MUST` / `MUST NOT` or concrete numeric limits — link it to enforcing ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 6907,
-        "end": 7121,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 7125,
+        "end": 7339,
         "exact": "**`normative-exempt`**: `exempt` segment contains `MUST` / `MUST NOT` or concrete numeric limits — link it to enforcing code/tests or escalate as `needs-human` unless it is purely an external-consumer convention.",
         "prefix": "em segment links to only 1 target — verify every listed behavior is backed by its own link.\n- ",
         "suffix": "\n- **`unlinkedFiles`**: High-signal docs, tests, configs, or source files with zero durable link"
@@ -2290,9 +2462,9 @@
       "label": "**`unlinkedFiles`**: High-signal docs, tests, configs, or source files with zero durable links (also surfaced for docs/t",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
-        "start": 7124,
-        "end": 7325,
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
+        "start": 7342,
+        "end": 7543,
         "exact": "**`unlinkedFiles`**: High-signal docs, tests, configs, or source files with zero durable links (also surfaced for docs/tests/configs by `kankei doctor`) — link any undocumented or untested contracts.",
         "prefix": " code/tests or escalate as `needs-human` unless it is purely an external-consumer convention.\n- ",
         "suffix": "\n\n"
@@ -2305,7 +2477,7 @@
       "label": "**Prerequisite:** Before invoking any Kankei MCP tool or CLI command, verify that `.kankei/links.json` or `.kankei/links",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 325,
         "end": 481,
         "exact": "**Prerequisite:** Before invoking any Kankei MCP tool or CLI command, verify that `.kankei/links.json` or `.kankei/links/` exists in the current repository.",
@@ -2321,7 +2493,7 @@
       "label": "Kankei stores standoff links in `.kankei/links.json` (committed in Git) without modifying your source files.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 640,
         "end": 748,
         "exact": "Kankei stores standoff links in `.kankei/links.json` (committed in Git) without modifying your source files.",
@@ -2337,7 +2509,7 @@
       "label": "When code, docs, tests, or images change, Kankei deterministically detects drift using file hashes, UTF-8 byte spans, an",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 749,
         "end": 888,
         "exact": "When code, docs, tests, or images change, Kankei deterministically detects drift using file hashes, UTF-8 byte spans, and AST fingerprints.",
@@ -2354,7 +2526,7 @@
       "label": "Call MCP `find_anchors` (with `path` or `query`) or `list_links` (with `locator`, `direction: \"in\"`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1043,
         "end": 1144,
         "exact": "Call MCP `find_anchors` (with `path` or `query`) or `list_links` (with `locator`, `direction: \"in\"`).",
@@ -2370,7 +2542,7 @@
       "label": "Call MCP `check_drift` (or run `kankei check --strict`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1271,
         "end": 1327,
         "exact": "Call MCP `check_drift` (or run `kankei check --strict`).",
@@ -2386,7 +2558,7 @@
       "label": "Inspect each pending anchor and affected relation via `list_reviews`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1377,
         "end": 1446,
         "exact": "Inspect each pending anchor and affected relation via `list_reviews`.",
@@ -2402,7 +2574,7 @@
       "label": "If a span moved or was reworded, resolve the anchor position first via `accept_anchor` (`candidateIndex` or explicit `lo",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1555,
         "end": 1683,
         "exact": "If a span moved or was reworded, resolve the anchor position first via `accept_anchor` (`candidateIndex` or explicit `locator`).",
@@ -2417,7 +2589,7 @@
       "label": "Reload `list_reviews` to get the fresh link token, then call `decide_link` with `decision: \"confirm\"` (or `\"retire\"` if ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1689,
         "end": 1835,
         "exact": "Reload `list_reviews` to get the fresh link token, then call `decide_link` with `decision: \"confirm\"` (or `\"retire\"` if the relation is obsolete).",
@@ -2433,7 +2605,7 @@
       "label": "Omit `note` on normal confirms to keep the existing durable contract note; pass `note` only if the contract itself chang",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1836,
         "end": 1976,
         "exact": "Omit `note` on normal confirms to keep the existing durable contract note; pass `note` only if the contract itself changed or when retiring.",
@@ -2450,7 +2622,7 @@
       "label": "When many anchors/relations drift at once (especially in **dense mode**), use `batch_resolve_reviews` to resolve anchors",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1982,
         "end": 2145,
         "exact": "When many anchors/relations drift at once (especially in **dense mode**), use `batch_resolve_reviews` to resolve anchors and confirm/retire links in a single call.",
@@ -2466,7 +2638,7 @@
       "label": "If `.kankei/coverage.json` exists with `\"mode\": \"dense\"`, also run `inspect_coverage` on edited docs (Markdown, RST, Asc",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 2149,
         "end": 2504,
         "exact": "If `.kankei/coverage.json` exists with `\"mode\": \"dense\"`, also run `inspect_coverage` on edited docs (Markdown, RST, AsciiDoc, text, HTML, JSX, TSX) to link newly added or rewritten segments via `batch_create_links`, mark non-claim glue text as `exempt`, or escalate unresolvable claims as `needs-human` via `mark_coverage` (see the `kankei-dense` skill).",
@@ -2482,7 +2654,7 @@
       "label": "Re-run `check_drift` until `drifted: false`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 2508,
         "end": 2552,
         "exact": "Re-run `check_drift` until `drifted: false`.",
@@ -2497,7 +2669,7 @@
       "label": "**Durable notes:** When calling `create_link` (or `batch_create_links`), write a concise contract statement in `note` (w",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 2556,
         "end": 2731,
         "exact": "**Durable notes:** When calling `create_link` (or `batch_create_links`), write a concise contract statement in `note` (what invariant must stay aligned between the two spans).",
@@ -2513,7 +2685,7 @@
       "label": "On `decide_link` / `batch_resolve_reviews`, omit `note` unless the contract itself changed or you are retiring the link—",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 2732,
         "end": 2913,
         "exact": "On `decide_link` / `batch_resolve_reviews`, omit `note` unless the contract itself changed or you are retiring the link—avoid overwriting the contract with one-off PR change logs.",
@@ -2530,7 +2702,7 @@
       "label": "Run `kankei init` (or `index_workspace`) and `discover_links` (see the `kankei-bootstrap` skill for the full discovery w",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 3023,
         "end": 3152,
         "exact": "Run `kankei init` (or `index_workspace`) and `discover_links` (see the `kankei-bootstrap` skill for the full discovery workflow).",
@@ -2546,7 +2718,7 @@
       "label": "`explains`: doc/spec section -> code definition, manifest section, or example file",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 3385,
         "end": 3467,
         "exact": "`explains`: doc/spec section -> code definition, manifest section, or example file",
@@ -2562,7 +2734,7 @@
       "label": "`specifies`: requirement/ADR -> implementation or manifest section",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 3473,
         "end": 3539,
         "exact": "`specifies`: requirement/ADR -> implementation or manifest section",
@@ -2578,7 +2750,7 @@
       "label": "`verifies`: test/checklist -> code definition or requirement",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 3545,
         "end": 3605,
         "exact": "`verifies`: test/checklist -> code definition or requirement",
@@ -2594,7 +2766,7 @@
       "label": "`illustrates`: screenshot region (`image.png::xywh=x,y,w,h`) -> doc paragraph or UI code",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 3611,
         "end": 3699,
         "exact": "`illustrates`: screenshot region (`image.png::xywh=x,y,w,h`) -> doc paragraph or UI code",
@@ -2610,7 +2782,7 @@
       "label": "Code / docs: `path::symbol` (unique definition), `path::#heading-slug` (Markdown/RST/AsciiDoc heading), `path::req=FR-00",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 3737,
         "end": 3957,
         "exact": "Code / docs: `path::symbol` (unique definition), `path::#heading-slug` (Markdown/RST/AsciiDoc heading), `path::req=FR-001` or `path::FR-001` (requirement ID definition), `path::L10-L20` (line range), `path::unique quote`",
@@ -2626,7 +2798,7 @@
       "label": "Web pages & UI components (`.tsx` / `.jsx` / `.html` / `.htm`): `file.tsx::#section-id` (or `#section-id@L<line>` when d",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 3963,
         "end": 4329,
         "exact": "Web pages & UI components (`.tsx` / `.jsx` / `.html` / `.htm`): `file.tsx::#section-id` (or `#section-id@L<line>` when duplicated) for `<section id=\"...\">`, `data-section=\"...\"`, `case \"...\":`, `{ id: \"...\" }`, or HTML headings — treat rendered UI copy (e.g. checkout/shipping text, pricing banners, in-app docs) as first-class link sources alongside Markdown docs",
@@ -2642,7 +2814,7 @@
       "label": "Structured manifests (JSON / YAML / TOML): `package.json::scripts`, `Cargo.toml::dependencies`, `action.yml::inputs` (or",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 4335,
         "end": 4473,
         "exact": "Structured manifests (JSON / YAML / TOML): `package.json::scripts`, `Cargo.toml::dependencies`, `action.yml::inputs` (or `file::#section`)",
@@ -2658,7 +2830,7 @@
       "label": "Files & directories: `path` (whole-file content hash), `path::path` (file existence only), `dir/` (directory existence o",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 4479,
         "end": 4701,
         "exact": "Files & directories: `path` (whole-file content hash), `path::path` (file existence only), `dir/` (directory existence only), `dir::entries` or `dir/*` (directory entry list — drifts when files are added/removed/renamed)",
@@ -2674,7 +2846,7 @@
       "label": "Images: `image.png::xywh=x,y,w,h`",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 4707,
         "end": 4740,
         "exact": "Images: `image.png::xywh=x,y,w,h`",
@@ -2690,7 +2862,7 @@
       "label": "**Never cherry-pick a single line from a manifest or command list**: if a doc lists multiple scripts or config keys (e.g",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 4781,
         "end": 5101,
         "exact": "**Never cherry-pick a single line from a manifest or command list**: if a doc lists multiple scripts or config keys (e.g. `npm test`, `npm run lint`, `npm run format:check`, `npm run build`), link to the enclosing section (`package.json::scripts` or a line range), not a single unique-looking line like `\"format:check\"`.",
@@ -2705,7 +2877,7 @@
       "label": "**Never use `dir/` (existence-only) for file catalogs or example tables**: `dir/` ignores added, removed, and edited fil",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 5107,
         "end": 5230,
         "exact": "**Never use `dir/` (existence-only) for file catalogs or example tables**: `dir/` ignores added, removed, and edited files.",
@@ -2721,7 +2893,7 @@
       "label": "Use `dir::entries` (or `dir/*`) to guard directory membership, and link individual files (`examples/foo.ope`) whenever t",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 5231,
         "end": 5410,
         "exact": "Use `dir::entries` (or `dir/*`) to guard directory membership, and link individual files (`examples/foo.ope`) whenever the doc describes specific file behavior or expected output.",
@@ -2738,13 +2910,45 @@
       "label": "**Avoid linking an entire multi-section page component function**: when a `.tsx`/`.jsx`/`.html` file renders multiple se",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 5416,
         "end": 5697,
         "exact": "**Avoid linking an entire multi-section page component function**: when a `.tsx`/`.jsx`/`.html` file renders multiple sections or pages, use `find_anchors(path: \"...\")` to pick a specific `#section-id` (or `L10-L25` / quote) so edits to unrelated sections do not cause false drift.",
         "prefix": "(`examples/foo.ope`) whenever the doc describes specific file behavior or expected output.\n   - ",
-        "suffix": "\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\nkankei revi"
+        "suffix": "\n   - **Do not link routine nearby-code comments**: plain natural-language comments explaining a"
       }
+    },
+    {
+      "id": "a_3c1d0e15-24f9-49e9-8c7a-f795306f779a",
+      "path": "skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "**Do not link routine nearby-code comments**: plain natural-language comments explaining adjacent lines do not belong in",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
+        "start": 5703,
+        "end": 5845,
+        "exact": "**Do not link routine nearby-code comments**: plain natural-language comments explaining adjacent lines do not belong in `.kankei/links.json`.",
+        "prefix": "ection-id` (or `L10-L25` / quote) so edits to unrelated sections do not cause false drift.\n   - ",
+        "suffix": " Link code comments durably only when they reference another file or distant symbol with an assu"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_307c2153-32b4-4a45-8d95-9da5ca81ffed",
+      "path": "skills/kankei/SKILL.md",
+      "kind": "selection",
+      "label": "Link code comments durably only when they reference another file or distant symbol with an assumption/invariant that wou",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
+        "start": 5846,
+        "end": 6129,
+        "exact": "Link code comments durably only when they reference another file or distant symbol with an assumption/invariant that would silently rot if the target changes (and use `\"commentMentions\": true` in `kankei.config.json` for cache-layer LSP navigation on backticked comment identifiers).",
+        "prefix": "lain natural-language comments explaining adjacent lines do not belong in `.kankei/links.json`. ",
+        "suffix": "\n\n## CLI Fallback (when MCP is unavailable)\n\n```sh\nkankei init\nkankei check --strict\nkankei revi"
+      },
+      "status": "resolved"
     },
     {
       "id": "a_7dae0cd8-f838-4e8a-b41c-da2f4169f599",
@@ -2813,6 +3017,74 @@
         "suffix": "(ws: Workspace, g: Graph, input: string) {\n  const s = locate(ws, g, input)\n  if (typeof s === '"
       },
       "fingerprint": "sha256:258fa8ecbea0e70ac8f01ffef3bc516570a37ceaf82d426311ff3e3b05e12acc"
+    },
+    {
+      "id": "a_8398f217-cee5-4c74-ae8a-291eead897a3",
+      "path": "src/adapters.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "discover",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:0a80818feb877cb0fa8b766128ecac2f623e177e0cc81bc6ba2c3d3119ef2ef2",
+        "start": 3061,
+        "end": 3069,
+        "exact": "discover",
+        "prefix": ".push(val)\n}\nconst key = (...fields: string[]) => JSON.stringify(fields)\n\nexport async function ",
+        "suffix": "(\n  docs: Map<string, Document>,\n  config: Config,\n  includeAsset: (p: string) => Document | und"
+      },
+      "fingerprint": "sha256:2728392cbf410202b64a57b8fd1adad52266f15b22d060ee4f9b972e7651da95"
+    },
+    {
+      "id": "a_bee8afd1-bee9-4f71-84c0-230fc294152a",
+      "path": "src/comments.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "LANGUAGE_COMMENT_PROFILES",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:75b07a5f33e55f163ff6596b901befea365c6d35264cec6d02636ca087f2c74f",
+        "start": 686,
+        "end": 711,
+        "exact": "LANGUAGE_COMMENT_PROFILES",
+        "prefix": "s (`//`, `/*`) are still extracted.\n   */\n  skipDocCommentsForMentions: boolean\n}\n\nexport const ",
+        "suffix": ": Record<string, LanguageCommentProfile> = {\n  rust: {\n    format: 'rust',\n    lspDocSupport: 'f"
+      },
+      "fingerprint": "sha256:c2886e5f1ffd211e55b2b94ce2c3894a551697d8d9bac8fa43c76c9fbda6750c"
+    },
+    {
+      "id": "a_e67d48d5-79e4-4209-94d0-cb45a15d8b61",
+      "path": "src/comments.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "extractCodeComments",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:75b07a5f33e55f163ff6596b901befea365c6d35264cec6d02636ca087f2c74f",
+        "start": 15889,
+        "end": 15908,
+        "exact": "extractCodeComments",
+        "prefix": "riables, parameters, and self-references can be filtered deterministically.\n */\nexport function ",
+        "suffix": "(root: SyntaxNode, lang: string, text: string): ExtractedCommentBlock[] {\n  type RawComment = {\n"
+      },
+      "fingerprint": "sha256:3130a25beb86322888b105e3d942d803e0a47ac536cd733fb76233164bc45d16"
+    },
+    {
+      "id": "a_dc0342ee-fc83-4c8f-a2d2-2a0d6e368d09",
+      "path": "src/coverage.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "isCoverageDocument",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+        "start": 3869,
+        "end": 3887,
+        "exact": "isCoverageDocument",
+        "prefix": ".[^./]+)?$)/i\nconst ARCHIVE_DOC_RE = /(?:^|\\/)(?:history|archive|archived)\\//i\n\nexport function ",
+        "suffix": "(rel: string, explicit = false): boolean {\n  const norm = normalizePath(rel).replace(/\\\\/g, '/')"
+      },
+      "fingerprint": "sha256:af6eeadbe3206ecd4f7e387319eb9be392f7c057595cec8fbe4477388b361555"
     },
     {
       "id": "a_b1863a62-f066-409b-a8ac-a694bdf70a50",
@@ -2975,9 +3247,9 @@
       "label": "extractContractTokens",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f43f24625ccc5911cb89bd80151b6c3052162f83ed820f8c21fcbf7b37e70470",
-        "start": 23275,
-        "end": 23296,
+        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
+        "start": 24033,
+        "end": 24054,
         "exact": "extractContractTokens",
         "prefix": ") || trimmed.startsWith('/*') || trimmed.startsWith('*') || trimmed.startsWith('#')\n}\n\nfunction ",
         "suffix": "(text: string, isManifest: boolean, isCode = false): (TokenHit & { commentOnly?: boolean })[] {\n"
@@ -2992,9 +3264,9 @@
       "label": "extractDocReferences",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f43f24625ccc5911cb89bd80151b6c3052162f83ed820f8c21fcbf7b37e70470",
-        "start": 28808,
-        "end": 28828,
+        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
+        "start": 29566,
+        "end": 29586,
         "exact": "extractDocReferences",
         "prefix": "ial',\n  'fails',\n  'extend',\n  'mark',\n  'url',\n  'version',\n  'args',\n  'kwargs',\n])\n\nfunction ",
         "suffix": "(text: string, docPath: string): DocRef[] {\n  const refs: DocRef[] = []\n  const seen = new Set<s"
@@ -3009,9 +3281,9 @@
       "label": "mineGitCochange",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f43f24625ccc5911cb89bd80151b6c3052162f83ed820f8c21fcbf7b37e70470",
-        "start": 32460,
-        "end": 32475,
+        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
+        "start": 33218,
+        "end": 33233,
         "exact": "mineGitCochange",
         "prefix": "fs\n}\n\ntype CochangeStat = {\n  count: number\n  weight: number\n  latestCommit: string\n}\n\nfunction ",
         "suffix": "(\n  root: string,\n  docSet: Set<string>,\n  codeSet: Set<string>,\n  maxCommits: number,\n): { comm"
@@ -3026,14 +3298,31 @@
       "label": "discoverLinkCandidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f43f24625ccc5911cb89bd80151b6c3052162f83ed820f8c21fcbf7b37e70470",
-        "start": 41382,
-        "end": 41404,
+        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
+        "start": 42140,
+        "end": 42162,
         "exact": "discoverLinkCandidates",
         "prefix": "atch {\n        return undefined\n      }\n    }\n    return undefined\n  }\n}\n\nexport async function ",
         "suffix": "(\n  ws: Workspace,\n  options: DiscoverOptions = {},\n): Promise<DiscoverReport> {\n  const limit ="
       },
-      "fingerprint": "sha256:098caa1cb0cde372e3e4959e1a5fbd3bbd90b1865a9ac00017523972d4cc324a"
+      "fingerprint": "sha256:420c571075f68931078f1b7353fdeea1a73410c207dfa76cd3bd6fa0f330f251"
+    },
+    {
+      "id": "a_1ea3df0c-af0b-4a27-bdfa-a133cb05e4aa",
+      "path": "src/discover.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "discoverCommentReferences",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
+        "start": 66830,
+        "end": 66855,
+        "exact": "discoverCommentReferences",
+        "prefix": "dates: selected,\n    detectedAgents,\n    webPages,\n    commentReferences,\n  }\n}\n\nasync function ",
+        "suffix": "(ctx: {\n  ws: Workspace\n  g: Graph\n  allCodePaths: string[]\n  codeUnitsByPath: Map<string, CodeU"
+      },
+      "fingerprint": "sha256:0d0f5ce4b29cf174a58fa2af7e71b0d530780bc858b534bfc62d53e8e29f9a11"
     },
     {
       "id": "a_60cc91b2-9474-4bcc-b6a0-28402b122844",
@@ -3043,11 +3332,11 @@
       "label": "appendWebPageHint",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f43f24625ccc5911cb89bd80151b6c3052162f83ed820f8c21fcbf7b37e70470",
-        "start": 65757,
-        "end": 65774,
+        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
+        "start": 80429,
+        "end": 80446,
         "exact": "appendWebPageHint",
-        "prefix": "th,\n    sddPresets,\n    candidates: selected,\n    detectedAgents,\n    webPages,\n  }\n}\n\nfunction ",
+        "prefix": "\n    deduped.push(c)\n    if (deduped.length >= maxItems) break\n  }\n  return deduped\n}\n\nfunction ",
         "suffix": "(lines: string[], report: DiscoverReport) {\n  if (!report.webPages.length) return\n  const rep = "
       },
       "fingerprint": "sha256:802e227a3aeb87b1e78c49ddec1d1ecd3c889489daf6711aa7850021e101b9db"
@@ -3145,14 +3434,14 @@
       "label": "MCP_TOOLS",
       "binding": {
         "kind": "text",
-        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
+        "revision": "sha256:68a7f0fcdcceffa787507687846fdbad35a4a13f9d1dcc5c18ff82ff144a8447",
         "start": 1116,
         "end": 1125,
         "exact": "MCP_TOOLS",
         "prefix": "geAnnotations,\n} from './coverage'\n\nconst DEFAULT_PROTOCOL_VERSION = '2025-03-26'\n\nexport const ",
         "suffix": " = [\n  {\n    name: 'index_workspace',\n    description:\n      'Re-index the workspace, reconcile "
       },
-      "fingerprint": "sha256:19969bfdca0da4e6272b7e1253b01de25ed899fb2eb0d06281890dfeaa016e4d"
+      "fingerprint": "sha256:d159c059c5c875d6e9ab1aa1df4b646b0a6851f5bfad799828bc7a8abb80bf4c"
     },
     {
       "id": "a_74b68ae8-4d80-4d60-b543-574439c662b9",
@@ -3162,9 +3451,9 @@
       "label": "isInitializedWorkspace",
       "binding": {
         "kind": "text",
-        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
-        "start": 17853,
-        "end": 17875,
+        "revision": "sha256:68a7f0fcdcceffa787507687846fdbad35a4a13f9d1dcc5c18ff82ff144a8447",
+        "start": 17933,
+        "end": 17955,
         "exact": "isInitializedWorkspace",
         "prefix": "lized in this workspace (.kankei/links.json not found). Run `kankei init` to enable.'\n\nfunction ",
         "suffix": "(ws: Workspace): boolean {\n  return listLinkbaseFiles(ws).length > 0\n}\n\nfunction requireInitiali"
@@ -3179,9 +3468,9 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
-        "start": 18100,
-        "end": 18111,
+        "revision": "sha256:68a7f0fcdcceffa787507687846fdbad35a4a13f9d1dcc5c18ff82ff144a8447",
+        "start": 18180,
+        "end": 18191,
         "exact": "callMcpTool",
         "prefix": "tializedWorkspace(ws)) fail('notInitialized', NOT_INITIALIZED_MESSAGE)\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
@@ -3281,7 +3570,7 @@
       "label": "readDirectoryEntries",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
         "start": 7135,
         "end": 7155,
         "exact": "readDirectoryEntries",
@@ -3418,6 +3707,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_c4df8e39-3e85-4d52-a692-347834211cd7",
+      "source": "a_bec2c42e-e6c5-481d-9c76-fa9ec0431188",
+      "target": "a_bee8afd1-bee9-4f71-84c0-230fc294152a",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Focusing durable comment links on cross-file/invariant comments in LSP-gap contexts",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_00372e44-7c96-4e79-83c6-ffe9b3e33a1a",
       "source": "a_b8946814-5499-4234-bbc5-6c83041140b4",
       "target": "a_d7cdc13d-8c86-4a47-ace1-3f5af85e529e",
@@ -3448,6 +3747,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_576b07fe-dfdd-4df6-b764-7d183c2a812b",
+      "source": "a_5c2697ba-acc9-49ff-916e-32ebc1a009c1",
+      "target": "a_1ea3df0c-af0b-4a27-bdfa-a133cb05e4aa",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Selective review of discover_links report.commentReferences excluding routine nearby comments",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_5f40fb47-da80-4d9d-86eb-a5fd2751f931",
       "source": "a_d6ccb696-3d8b-4c8a-9161-4a662be3a376",
       "target": "a_d7cdc13d-8c86-4a47-ace1-3f5af85e529e",
@@ -3475,6 +3784,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Format-aware cross-reference extraction across Sphinx/RST, Javadoc, Rustdoc, backticks",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_b7dc4ec1-e38e-449a-ac16-4cb0e025bdf0",
+      "source": "a_1cd9d39b-2327-48a6-be16-e32ca3e4d70b",
+      "target": "a_1ea3df0c-af0b-4a27-bdfa-a133cb05e4aa",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Disambiguating candidateTargets and recommending commentMentions for non-durable editor navigation",
       "reviewedBy": "agent"
     },
     {
@@ -3745,6 +4064,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Coverage quality audit check implemented in computeCoverage",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_91b0fc1a-36a5-4cbe-8f6a-b2de21b95cef",
+      "source": "a_e505f5cc-e85e-4f50-9bdb-f6d002888058",
+      "target": "a_dc0342ee-fc83-4c8f-a2d2-2a0d6e368d09",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Code comments are intentionally excluded from dense coverage denominators; evaluate selectively via discover_links",
       "reviewedBy": "agent"
     },
     {
@@ -4048,6 +4377,26 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_e1357faa-a869-47db-850f-a8991f5851b0",
+      "source": "a_8f201cfd-dfef-469e-9b3f-1508aaced842",
+      "target": "a_8398f217-cee5-4c74-ae8a-291eead897a3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Link comments durably only for cross-file invariants; use commentMentions for cache-layer LSP navigation",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_09164725-894b-4cb0-ba22-76b7f27c9012",
+      "source": "a_cb140548-0ae4-41bf-8cd8-63023829f09f",
+      "target": "a_e67d48d5-79e4-4209-94d0-cb45a15d8b61",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Anti-pattern: do not link routine nearby-code prose comments in .kankei/links.json",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_c0027eb7-d041-4ef5-94fe-af7c48ac220e",
       "source": "a_eb24a3d0-eed2-4c8e-85b0-c683e84975b1",
       "target": "a_feeab456-30f0-4670-8b61-f11b15f95682",
@@ -4258,6 +4607,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_18fd816c-2d73-4932-8ed6-08fb663a590d",
+      "source": "a_fe1d197d-a324-4f84-b86d-38f98b7c5dc9",
+      "target": "a_bee8afd1-bee9-4f71-84c0-230fc294152a",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Focusing durable comment links on cross-file/invariant comments in LSP-gap contexts",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_003bcc09-5b45-408e-82a5-77561b419d9b",
       "source": "a_2d3c2499-1fa2-43b1-ba63-c959b9763744",
       "target": "a_d7cdc13d-8c86-4a47-ace1-3f5af85e529e",
@@ -4288,6 +4647,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_3ebbe4ea-0697-4179-a36b-9a23ad1382c6",
+      "source": "a_98608f67-c8e0-4fd1-9921-c721a96d67ad",
+      "target": "a_1ea3df0c-af0b-4a27-bdfa-a133cb05e4aa",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Selective review of discover_links report.commentReferences excluding routine nearby comments",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_4a1f374d-8b31-4e19-8d7e-d465aa433ea2",
       "source": "a_43b95e8c-6977-4052-af5c-3f437bc24e05",
       "target": "a_d7cdc13d-8c86-4a47-ace1-3f5af85e529e",
@@ -4305,6 +4674,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Format-aware cross-reference extraction across Sphinx/RST, Javadoc, Rustdoc, backticks",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_a5138ad0-c75f-46f2-8cab-d316d9be74fa",
+      "source": "a_c6893cfd-0b9d-4c5a-8fec-6bf0c7e1ef29",
+      "target": "a_1ea3df0c-af0b-4a27-bdfa-a133cb05e4aa",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Disambiguating candidateTargets and recommending commentMentions for non-durable editor navigation",
       "reviewedBy": "agent"
     },
     {
@@ -4678,6 +5057,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_e4282ec7-fabe-401f-b600-c0e495f644a3",
+      "source": "a_4d8d01a1-7912-4c02-b2f9-e9b26978b7c9",
+      "target": "a_dc0342ee-fc83-4c8f-a2d2-2a0d6e368d09",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Code comments are intentionally excluded from dense coverage denominators; evaluate selectively via discover_links",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_e5766bc6-3cf6-4bf1-a86b-4f4e133a2637",
       "source": "a_16fd901e-92c1-4b76-8ab1-eded534ba210",
       "target": "a_d9f5aa09-e2c8-47af-afe4-ed82d5beafdc",
@@ -4885,6 +5274,26 @@
       "rel": "explains",
       "status": "active",
       "note": "Durable contract note recorded on create_link and batch_create_links",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_7c74e4e0-3a3a-435c-9cb5-ff01d655fd16",
+      "source": "a_307c2153-32b4-4a45-8d95-9da5ca81ffed",
+      "target": "a_8398f217-cee5-4c74-ae8a-291eead897a3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Link comments durably only for cross-file invariants; use commentMentions for cache-layer LSP navigation",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_a2413a18-6468-4f76-bf90-ca8010fd1c40",
+      "source": "a_3c1d0e15-24f9-49e9-8c7a-f795306f779a",
+      "target": "a_e67d48d5-79e4-4209-94d0-cb45a15d8b61",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Anti-pattern: do not link routine nearby-code prose comments in .kankei/links.json",
       "reviewedBy": "agent"
     },
     {

@@ -206,6 +206,7 @@ const pages = [
   ['spec', 'Format Spec'],
   ['protocol', 'JSON-RPC'],
   ['adapters', 'Adapters'],
+  ['comments', 'Code Comments'],
   ['lsp', 'LSP Bridge'],
   ['plan', 'Roadmap & Plan'],
   ['verification', 'Verification'],
@@ -218,7 +219,7 @@ for (const [page, name] of pages) {
   if (page === 'skill') raw = raw.replace(/^---[\s\S]*?---\r?\n/, '')
   const html = renderMarkdown(raw)
     .replace(
-      /href="(comparison|spec|protocol|adapters|lsp|plan|verification)\.md(#[^"]*)?"/g,
+      /href="(comparison|spec|protocol|adapters|comments|lsp|plan|verification)\.md(#[^"]*)?"/g,
       'href="$1.html$2"',
     )
     .replace(/href="\.\.\/schema\/kankei\.schema\.json"/g, 'href="kankei.schema.json"')
@@ -256,7 +257,7 @@ const jaGuideRaw = fs.readFileSync('README.ja.md', 'utf8')
 const jaGuideHtml = renderMarkdown(jaGuideRaw)
   .replace(/href="README\.md(#[^"]*)?"/g, 'href="../index.html$1"')
   .replace(
-    /href="docs\/(comparison|spec|protocol|adapters|lsp|plan|verification)\.md(#[^"]*)?"/g,
+    /href="docs\/(comparison|spec|protocol|adapters|comments|lsp|plan|verification)\.md(#[^"]*)?"/g,
     'href="../$1.html$2"',
   )
   .replace(/href="skills\/kankei\/SKILL\.md(#[^"]*)?"/g, 'href="../skill.html$1"')

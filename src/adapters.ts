@@ -8,7 +8,7 @@ import { Facts, Edge, Imported, SerializedFacts, deserializeFacts, serializeFact
 import { parseCode } from './code'
 import { parseProse, slug } from './prose'
 
-const CACHE_VERSION = 4
+const CACHE_VERSION = 5
 const CACHE_FILE = 'parse-cache.json'
 const MAX_CACHE_BYTES = 32 * 1024 * 1024
 
@@ -105,8 +105,18 @@ export async function discover(
   let cacheMisses = 0
   const defs = new Map<string, Anchor[]>(),
     names = new Map<string, Anchor[]>(),
+    qualifiedDefs = new Map<string, Anchor[]>(),
     go = new Map<string, Anchor[]>(),
     routes = new Map<string, Anchor[]>()
+  const addUnique = (map: Map<string, Anchor[]>, k: string, val: Anchor) => {
+    let bucket = map.get(k)
+    if (!bucket) {
+      bucket = [val]
+      map.set(k, bucket)
+      return
+    }
+    if (!bucket.includes(val)) bucket.push(val)
+  }
   const goKey = (f: Facts, name: string) => key(path.dirname(f.path), f.packageName ?? '', name)
   let count = 0
   const maxAnchorsPerFile = config.limits?.maxAnchorsPerFile ?? 10000
@@ -116,6 +126,7 @@ export async function discover(
       doc.info.revision,
       doc.info.format,
       config.mentions ? '1' : '0',
+      config.commentMentions ? '1' : '0',
       String(maxAnchorsPerFile),
     ].join('\0')
     let f: Facts
@@ -137,7 +148,7 @@ export async function discover(
         case 'asset':
           break
         default:
-          await parseCode(f)
+          await parseCode(f, { commentMentions: !!config.commentMentions })
       }
       nextCache.set(cacheKey, serializeFacts(f))
       cacheMisses++
@@ -161,10 +172,18 @@ export async function discover(
         `More than ${maxAnchors} anchors.${hint} Use .kankeiignore or kankei.config.json limits`,
       )
     }
+    const fileStem = path.basename(p, path.extname(p))
     for (const { a, scope } of f.definitions) {
       add(defs, key(p, scope, a.label), a)
       add(names, a.label, a)
       if (f.packageName) add(go, goKey(f, a.label), a)
+      if (scope) {
+        const qual = scope.includes(':') ? scope.slice(scope.indexOf(':') + 1) : scope
+        if (qual) addUnique(qualifiedDefs, key(qual, a.label), a)
+      } else {
+        if (fileStem) addUnique(qualifiedDefs, key(fileStem, a.label), a)
+        if (f.packageName) addUnique(qualifiedDefs, key(f.packageName, a.label), a)
+      }
     }
     for (const service of config.services ?? [])
       if (service.servers.includes(p)) {
@@ -243,6 +262,48 @@ export async function discover(
           evidence: 'unique backtick symbol',
         })
       else if (matches.length > 1) f.warn('Ambiguous mention: ' + source.label)
+    }
+    if (f.commentMentions.length) {
+      const localDefNames = new Set(f.definitions.map((d) => d.a.label))
+      const importedNames = new Set(f.imports.flatMap((imp) => [imp.local, imp.name]))
+      const commentEvidence: Record<string, string> = {
+        backtick: 'comment backtick symbol',
+        qualified: 'comment qualified symbol',
+        'sphinx-role': 'comment sphinx role',
+        'jsdoc-link': 'comment unimported jsdoc link',
+        'file-path': 'comment file reference',
+      }
+      for (const cm of f.commentMentions) {
+        if (cm.needsUnimportedCheck) {
+          const rootSym = cm.qualifier ?? cm.symbol
+          if (localDefNames.has(rootSym) || importedNames.has(rootSym)) continue
+        }
+        let target: Anchor | undefined
+        if (cm.filePath) {
+          const relFromDir = path.join(path.dirname(p), cm.filePath)
+          const dest = all.get(cm.filePath) ?? all.get(relFromDir)
+          if (dest && dest.path !== p) target = dest.whole()
+        } else if (cm.qualifier) {
+          const matches = qualifiedDefs.get(key(cm.qualifier, cm.symbol)) ?? []
+          if (matches.length === 1) target = matches[0]
+        } else {
+          const matches = names.get(cm.symbol) ?? []
+          if (matches.length === 1) {
+            target = matches[0]
+          } else if (matches.length > 1 && !cm.needsUnimportedCheck) {
+            const imported = alias.get(cm.symbol) ?? []
+            if (imported.length === 1) target = imported[0]
+          }
+        }
+        if (!target || target.id === cm.a.id) continue
+        edges.push({
+          source: cm.a,
+          target,
+          rel: 'mentions',
+          owner: 'mentions',
+          evidence: commentEvidence[cm.refKind] ?? 'comment mention',
+        })
+      }
     }
     for (const { a, method, route } of f.requests) {
       const ss = config.services?.filter((s) => s.clients.includes(p)) ?? []

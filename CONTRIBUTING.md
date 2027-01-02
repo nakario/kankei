@@ -28,7 +28,7 @@ You can point `VSCODE_EXECUTABLE_PATH` at an existing VS Code binary to skip dow
 - `src/document.ts`: UTF-8 byte-range / UTF-16 position conversion and PNG bounds validation.
 - `src/storage.ts`: Workspace traversal, nested `.gitignore` / `.kankeiignore`, atomic index locking, and graph validation.
 - `src/linkbase.ts`: Git-tracked `.kankei/links.json` (and sharded `.kankei/links/*.json`) canonical serialization and hydration.
-- `src/facts.ts`, `src/code.ts`, `src/prose.ts`, `src/adapters.ts`: Tree-sitter & Markdown fact extraction, cross-file resolution, and `.kankei/cache/parse-cache.json`.
+- `src/facts.ts`, `src/code.ts`, `src/comments.ts`, `src/prose.ts`, `src/adapters.ts`: Tree-sitter & Markdown fact extraction, code-comment reference extraction, cross-file resolution, and `.kankei/cache/parse-cache.json`.
 - `src/relocate.ts`: Anchor relocation, AST fingerprint drift detection, and non-mutating reconciliation.
 - `src/actions.ts`, `src/report.ts`, `src/cli.ts`, `src/mcp.ts`, `src/rpc.ts`, `src/lsp.ts`: User/agent workflows, Markdown PR reports, CLI, MCP stdio server, JSON-RPC, and LSP bridge.
 - `src/hook.ts` & `src/install.ts`: Unified agent lifecycle hook runner (`kankei hook`) and multi-agent installer/uninstaller (`kankei install` / `kankei uninstall`).

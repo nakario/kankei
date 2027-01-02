@@ -15,6 +15,7 @@ Use this index to find the right guide depending on what you are trying to do.
 - [AI Agent Dense Coverage Skill](skills/kankei-dense/SKILL.md)
 - [VS Code Extension Guide](extension/README.md)
 - [Supported Languages & Adapters](docs/adapters.md)
+- [Code Comment Linking & LSP Complement](docs/comments.md)
 - [LSP Integration](docs/lsp.md)
 - [JSON-RPC 2.0 & Locators](docs/protocol.md)
 

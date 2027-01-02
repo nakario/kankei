@@ -90,7 +90,7 @@ Tools encountering an unrecognized extension `binding.kind` within a supported `
 | --- | --- |
 | `references` | Use site to definition, or document link to target |
 | `calls` | API request to server handler |
-| `mentions` | Backtick identifier in prose to definition |
+| `mentions` | Backtick identifier or comment reference in prose/code comments to definition or file |
 | `explains` / `specifies` | Explanation or specification to implementation |
 | `illustrates` / `verifies` | Diagram/screenshot or test/checklist to target |
 
