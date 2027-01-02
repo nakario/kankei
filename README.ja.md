@@ -317,6 +317,7 @@ Kankei は **「コードと仕様書・テスト・UI スクショの境界」�
 **エディタ・外部連携**
 - [VS Code 拡張ガイド](extension/README.md)
 - [対応言語・アダプタ仕様](docs/adapters.md)
+- [コード内コメントのリンクと LSP 補完](docs/comments.md)
 - [LSP 連携](docs/lsp.md)
 - [JSON-RPC 2.0・ロケータ仕様](docs/protocol.md)
 

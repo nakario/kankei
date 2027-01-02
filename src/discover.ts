@@ -21,6 +21,15 @@ import {
   extractRequirements,
 } from './sdd'
 import { formatWebSectionLocators, hasRenderedWebCopy, isWebPageFile } from './webpage'
+import { parseCodeComments } from './code'
+import {
+  CommentKind,
+  CommentRefKind,
+  LspDocSupport,
+  commentProfileFor,
+  detectContractCues,
+  extractCommentRefs,
+} from './comments'
 
 export type DiscoveryLayer = 'tokens' | 'references' | 'git-cochange'
 
@@ -69,6 +78,30 @@ export type WebPageSummary = {
   sampleSections: string[]
 }
 
+export type CommentRefCandidate = {
+  from: string
+  to?: string
+  candidateTargets?: string[]
+  rel: 'references' | 'explains'
+  sourcePath: string
+  sourceLang: string
+  commentKind: CommentKind
+  lspDocSupport: LspDocSupport
+  refKind: CommentRefKind
+  refText: string
+  line: number
+  commentExcerpt: string
+  targetPath?: string
+  targetLabel?: string
+  targetExcerpt?: string
+  hasContractCue: boolean
+  contractCues: string[]
+  score: number
+  confidence: 'high' | 'medium'
+  reasons: string[]
+  suggestedNote: string
+}
+
 export type DiscoverReport = {
   mode: 'starter' | 'expand'
   preset?: SddPreset
@@ -81,6 +114,7 @@ export type DiscoverReport = {
   candidates: DiscoverCandidate[]
   detectedAgents: DetectedAgentSummary[]
   webPages: WebPageSummary[]
+  commentReferences: CommentRefCandidate[]
 }
 
 const CODE_FORMATS = new Set(['python', 'typescript', 'tsx', 'javascript', 'go', 'rust', 'java'])
@@ -1999,6 +2033,18 @@ export async function discoverLinkCandidates(
   }
   webPages.sort((a, b) => b.totalSections - a.totalSections || a.path.localeCompare(b.path))
 
+  const commentReferences = await discoverCommentReferences({
+    ws,
+    g,
+    allCodePaths,
+    codeUnitsByPath,
+    repoFiles: repoLayout.files,
+    existingFilePairs,
+    prefix,
+    includeExisting: !!options.includeExisting,
+    maxItems: Math.min(12, Math.max(limit, 8)),
+  })
+
   return {
     mode: durableLinks.length === 0 ? 'starter' : 'expand',
     ...(preset ? { preset } : {}),
@@ -2011,7 +2057,333 @@ export async function discoverLinkCandidates(
     candidates: selected,
     detectedAgents,
     webPages,
+    commentReferences,
   }
+}
+
+async function discoverCommentReferences(ctx: {
+  ws: Workspace
+  g: Graph
+  allCodePaths: string[]
+  codeUnitsByPath: Map<string, CodeUnit[]>
+  repoFiles: Set<string>
+  existingFilePairs: Set<string>
+  prefix?: string
+  includeExisting: boolean
+  maxItems: number
+}): Promise<CommentRefCandidate[]> {
+  const { ws, g, allCodePaths, codeUnitsByPath, repoFiles, existingFilePairs, prefix, includeExisting, maxItems } = ctx
+
+  const unitsBySymbol = new Map<string, CodeUnit[]>()
+  const unitsByQualified = new Map<string, CodeUnit[]>()
+  const pushUnique = (map: Map<string, CodeUnit[]>, k: string, unit: CodeUnit) => {
+    let list = map.get(k)
+    if (!list) {
+      list = [unit]
+      map.set(k, list)
+      return
+    }
+    if (!list.includes(unit)) list.push(unit)
+  }
+
+  for (const [p, units] of codeUnitsByPath) {
+    const fileStem = path.posix.basename(p, path.posix.extname(p))
+    let currentType: string | undefined
+    for (const cu of units) {
+      if (cu.isManifest) continue
+      pushUnique(unitsBySymbol, cu.label, cu)
+      const firstLine = cu.text.slice(0, cu.text.indexOf('\n') < 0 ? cu.text.length : cu.text.indexOf('\n'))
+      const indented = /^[ \t]+/.test(firstLine)
+      const goRecv = /^func\s*\([^)]*\*?([A-Za-z_][A-Za-z0-9_]*)\)/.exec(firstLine.trim())
+      if (goRecv) {
+        pushUnique(unitsByQualified, `${goRecv[1]}\0${cu.label}`, cu)
+      }
+      const typeDecl =
+        /^(?:export\s+)?(?:default\s+)?(?:abstract\s+|pub(?:\([^)]*\))?\s+|public\s+|private\s+|protected\s+)?(?:class|interface|struct|enum|trait|type)\s+([A-Za-z_$][A-Za-z0-9_$]*)/.exec(
+          firstLine.trim(),
+        )
+      if (typeDecl && !indented) {
+        currentType = typeDecl[1]
+        if (fileStem) pushUnique(unitsByQualified, `${fileStem}\0${cu.label}`, cu)
+      } else if (indented && currentType) {
+        pushUnique(unitsByQualified, `${currentType}\0${cu.label}`, cu)
+      } else {
+        if (!indented) currentType = undefined
+        if (fileStem) pushUnique(unitsByQualified, `${fileStem}\0${cu.label}`, cu)
+      }
+    }
+  }
+
+  const rawCandidates: CommentRefCandidate[] = []
+  const scannedCodeFiles = allCodePaths.slice(0, 500)
+
+  for (const p of scannedCodeFiles) {
+    let doc: Document
+    try {
+      doc = ws.read(p)
+    } catch {
+      continue
+    }
+    if (doc.data.length > 256 * 1024) continue
+    const lang = doc.info.format
+    const profile = commentProfileFor(lang)
+    let blocks
+    try {
+      blocks = await parseCodeComments(doc)
+    } catch {
+      continue
+    }
+    if (!blocks.length) continue
+
+    for (const block of blocks) {
+      const cueInfo = detectContractCues(block.text)
+      // Skip purely illustrative example comments (e.g. `foo`) unless they also carry a contract cue.
+      if (!cueInfo.hasContractCue && /(?:\be\.g\.|\b(?:for\s+example|such\s+as)\b|例えば|例:)/i.test(block.text)) {
+        continue
+      }
+      // For Tier 1 languages whose LSP natively handles doc-comment links (Rust/Go/Java),
+      // skip routine doc comments and surface only strong contract/invariant doc comments
+      // (which guard against semantic drift) plus all normal comments.
+      if (block.kind === 'doc' && profile.skipDocCommentsForMentions && cueInfo.strength !== 'strong') {
+        continue
+      }
+      const refs = extractCommentRefs(block, lang)
+      if (!refs.length) continue
+
+      for (const ref of refs) {
+        const refLine = lineIndexForChar(doc.lines, ref.start) + 1
+        const fromStartLine = block.endLine - block.startLine > 4 ? refLine : block.startLine
+        const fromEndLine = block.endLine - block.startLine > 4 ? refLine : block.endLine
+        const rawFrom = lineRangeLocator(p, fromStartLine, fromEndLine)
+
+        // 1. File path reference inside a comment (e.g. `docs/spec.md`, `src/pricing.py`)
+        if (ref.filePath) {
+          const relFromDir = path.posix.join(path.posix.dirname(p), ref.filePath)
+          const resolvedPath = repoFiles.has(ref.filePath)
+            ? ref.filePath
+            : repoFiles.has(relFromDir)
+              ? relFromDir
+              : undefined
+          if (!resolvedPath || resolvedPath === p) continue
+          if (prefix && !matchesPrefix(p, prefix) && !matchesPrefix(resolvedPath, prefix)) continue
+          if (!includeExisting && existingFilePairs.has(`${p}\0${resolvedPath}`)) continue
+
+          let score = 3.2 + 1.2 + 0.6 // unique + cross-file + explicit file path
+          const reasons: string[] = [`comment references file \`${ref.rawText}\``]
+          if (block.kind === 'normal') {
+            score += 0.8
+            reasons.push('normal comment (not covered by native LSP)')
+          } else if (profile.lspDocSupport !== 'full') {
+            score += profile.lspDocSupport === 'none' ? 0.9 : 0.5
+          }
+          if (cueInfo.strength === 'strong') {
+            score += 2.0
+            reasons.push(`contract cue (${cueInfo.cues.slice(0, 2).join(', ')})`)
+          } else if (cueInfo.strength === 'medium') {
+            score += 0.9
+            reasons.push(`cue (${cueInfo.cues.slice(0, 2).join(', ')})`)
+          }
+
+          const fromLoc = verifyLocator(ws, g, rawFrom, lineRangeLocator(p, refLine, refLine))
+          const toLoc = verifyLocator(ws, g, resolvedPath, resolvedPath)
+          if (!fromLoc || !toLoc) continue
+          const rounded = Math.round(score * 100) / 100
+          rawCandidates.push({
+            from: fromLoc,
+            to: toLoc,
+            rel: 'references',
+            sourcePath: p,
+            sourceLang: lang,
+            commentKind: block.kind,
+            lspDocSupport: profile.lspDocSupport,
+            refKind: ref.refKind,
+            refText: ref.rawText,
+            line: refLine,
+            commentExcerpt: excerptOf(block.text),
+            targetPath: resolvedPath,
+            targetLabel: path.posix.basename(resolvedPath),
+            hasContractCue: cueInfo.hasContractCue,
+            contractCues: cueInfo.cues,
+            score: rounded,
+            confidence: rounded >= 5.2 || cueInfo.strength === 'strong' ? 'high' : 'medium',
+            reasons,
+            suggestedNote: cueInfo.hasContractCue
+              ? `Keep comment assumption at ${p}:L${refLine} aligned with ${resolvedPath}`
+              : `Comment at ${p}:L${refLine} references ${resolvedPath}`,
+          })
+          continue
+        }
+
+        // 2. Symbol reference (qualified, Sphinx role, JSDoc link, or bare backtick)
+        const rawMatches = ref.qualifier
+          ? (unitsByQualified.get(`${ref.qualifier}\0${ref.symbol}`) ?? [])
+          : (unitsBySymbol.get(ref.symbol) ?? [])
+        if (!rawMatches.length) continue
+
+        // Exclude targets immediately adjacent in the same file (nearby-code explanation).
+        const matches = rawMatches.filter(
+          (cu) => cu.path !== p || Math.abs(cu.startLine - refLine) > 30,
+        )
+        if (!matches.length) continue
+
+        const isUnique = matches.length === 1
+        const hasCrossFile = matches.some((cu) => cu.path !== p)
+        // Only surface ambiguous symbols (2..5 targets) when there is a contract cue + cross-file target
+        // so an AI agent can disambiguate them from comment context without noise.
+        if (!isUnique && (!cueInfo.hasContractCue || !hasCrossFile || matches.length > 5)) continue
+
+        const calledLocally = block.calledInScope.has(ref.symbol)
+        if (isUnique && matches[0].path === p && calledLocally && !cueInfo.hasContractCue) continue
+
+        if (prefix) {
+          const matchesAnyTarget = matches.some((cu) => matchesPrefix(cu.path, prefix))
+          if (!matchesPrefix(p, prefix) && !matchesAnyTarget) continue
+        }
+
+        if (isUnique) {
+          const target = matches[0]
+          if (!includeExisting && existingFilePairs.has(`${p}\0${target.path}`)) continue
+
+          const crossFile = target.path !== p
+          let score = 2.6
+          const reasons: string[] = []
+          if (ref.refKind === 'sphinx-role') {
+            score += 0.6
+            reasons.push(`Sphinx role \`${ref.rawText}\` -> ${target.locator}`)
+          } else if (ref.refKind === 'qualified') {
+            score += 0.6
+            reasons.push(`qualified comment ref \`${ref.rawText}\` -> ${target.locator}`)
+          } else if (ref.refKind === 'jsdoc-link') {
+            score += 0.4
+            reasons.push(`JSDoc link \`${ref.rawText}\` -> ${target.locator}`)
+          } else {
+            reasons.push(`backtick comment ref \`${ref.rawText}\` -> ${target.locator}`)
+          }
+
+          if (crossFile) {
+            score += 1.2
+            reasons.push('cross-file target')
+          }
+          if (!calledLocally) {
+            score += 0.8
+            reasons.push('comment-only coupling (not directly called in scope)')
+          }
+          if (block.kind === 'normal') {
+            score += 0.8
+            reasons.push('normal comment (not covered by native LSP)')
+          } else if (profile.lspDocSupport === 'none') {
+            score += 0.9
+            reasons.push(`${lang} docstrings lack native LSP cross-ref linking`)
+          } else if (profile.lspDocSupport === 'partial') {
+            score += 0.5
+            reasons.push(`${lang} LSP does not link backtick/unimported comment refs`)
+          }
+          if (cueInfo.strength === 'strong') {
+            score += 2.0
+            reasons.push(`contract cue (${cueInfo.cues.slice(0, 2).join(', ')})`)
+          } else if (cueInfo.strength === 'medium') {
+            score += 0.9
+            reasons.push(`cue (${cueInfo.cues.slice(0, 2).join(', ')})`)
+          }
+
+          if (score < 3.6) continue
+
+          const fromLoc = verifyLocator(ws, g, rawFrom, lineRangeLocator(p, refLine, refLine))
+          const toFallback = lineRangeLocator(target.path, target.startLine, target.startLine)
+          const toLoc = verifyLocator(ws, g, target.locator, toFallback)
+          if (!fromLoc || !toLoc) continue
+
+          const rounded = Math.round(score * 100) / 100
+          rawCandidates.push({
+            from: fromLoc,
+            to: toLoc,
+            rel: cueInfo.hasContractCue ? 'explains' : 'references',
+            sourcePath: p,
+            sourceLang: lang,
+            commentKind: block.kind,
+            lspDocSupport: profile.lspDocSupport,
+            refKind: ref.refKind,
+            refText: ref.rawText,
+            line: refLine,
+            commentExcerpt: excerptOf(block.text),
+            targetPath: target.path,
+            targetLabel: target.label,
+            targetExcerpt: target.excerpt,
+            hasContractCue: cueInfo.hasContractCue,
+            contractCues: cueInfo.cues,
+            score: rounded,
+            confidence: rounded >= 5.2 || cueInfo.strength === 'strong' ? 'high' : 'medium',
+            reasons,
+            suggestedNote: cueInfo.hasContractCue
+              ? `Keep comment contract at ${p}:L${refLine} aligned with ${target.locator}`
+              : `Comment at ${p}:L${refLine} references ${target.locator}`,
+          })
+        } else {
+          // Ambiguous contract-bearing comment reference: surface candidateTargets for AI disambiguation.
+          const candidateLocators: string[] = []
+          for (const cu of matches) {
+            if (!includeExisting && existingFilePairs.has(`${p}\0${cu.path}`)) continue
+            const loc = verifyLocator(ws, g, cu.locator, lineRangeLocator(cu.path, cu.startLine, cu.startLine))
+            if (loc) candidateLocators.push(loc)
+          }
+          if (candidateLocators.length < 2) continue
+
+          let score = 2.2 + 1.2 // ambiguous contract base + cross-file
+          if (cueInfo.strength === 'strong') score += 2.0
+          else if (cueInfo.strength === 'medium') score += 0.9
+          if (block.kind === 'normal') score += 0.8
+          else if (profile.lspDocSupport === 'none') score += 0.9
+          if (!calledLocally) score += 0.5
+          if (score < 4.2) continue
+
+          const fromLoc = verifyLocator(ws, g, rawFrom, lineRangeLocator(p, refLine, refLine))
+          if (!fromLoc) continue
+          const rounded = Math.round(score * 100) / 100
+          rawCandidates.push({
+            from: fromLoc,
+            candidateTargets: candidateLocators,
+            rel: 'explains',
+            sourcePath: p,
+            sourceLang: lang,
+            commentKind: block.kind,
+            lspDocSupport: profile.lspDocSupport,
+            refKind: ref.refKind,
+            refText: ref.rawText,
+            line: refLine,
+            commentExcerpt: excerptOf(block.text),
+            hasContractCue: cueInfo.hasContractCue,
+            contractCues: cueInfo.cues,
+            score: rounded,
+            confidence: 'medium',
+            reasons: [
+              `ambiguous comment ref \`${ref.rawText}\` (${candidateLocators.length} candidate targets — AI disambiguation recommended)`,
+              `contract cue (${cueInfo.cues.slice(0, 2).join(', ')})`,
+            ],
+            suggestedNote: `Disambiguate \`${ref.rawText}\` at ${p}:L${refLine} and link if behaviorally coupled`,
+          })
+        }
+      }
+    }
+  }
+
+  rawCandidates.sort(
+    (a, b) =>
+      b.score - a.score ||
+      a.sourcePath.localeCompare(b.sourcePath) ||
+      a.line - b.line ||
+      a.refText.localeCompare(b.refText),
+  )
+
+  const deduped: CommentRefCandidate[] = []
+  const seen = new Set<string>()
+  for (const c of rawCandidates) {
+    const k = `${c.sourcePath}\0${c.targetPath ?? c.refText}`
+    if (seen.has(k)) continue
+    seen.add(k)
+    deduped.push(c)
+    if (deduped.length >= maxItems) break
+  }
+  return deduped
 }
 
 function appendWebPageHint(lines: string[], report: DiscoverReport) {
@@ -2034,6 +2406,23 @@ function appendWebPageHint(lines: string[], report: DiscoverReport) {
       `  kankei link '${rep.sampleLocator}' explains '<target-file>::<symbol>' --note 'Keep UI copy aligned with implementation'`,
     )
   }
+}
+
+function appendCommentRefHint(lines: string[], report: DiscoverReport) {
+  if (!report.commentReferences.length) return
+  const shown = report.commentReferences.slice(0, 5)
+  lines.push('')
+  lines.push(
+    `Code comment references detected (${report.commentReferences.length} candidate(s) — review for contract/invariant drift before linking):`,
+  )
+  for (const c of shown) {
+    const targetDisplay = c.to ?? `(${c.candidateTargets?.length ?? 0} candidates: ${(c.candidateTargets ?? []).slice(0, 2).join(', ')})`
+    const tag = c.hasContractCue ? `${c.commentKind}, contract` : c.commentKind
+    lines.push(`  • [${tag}] ${c.from} --${c.rel}--> ${targetDisplay} (\`${c.refText}\`)`)
+  }
+  lines.push(
+    `  • Tip: Enable \`"commentMentions": true\` in kankei.config.json for zero-noise cache-layer LSP navigation, or link invariant-bearing comments durably after AI/human review.`,
+  )
 }
 
 export function formatDiscoverReport(report: DiscoverReport, options?: { applied?: number }): string {
@@ -2060,6 +2449,7 @@ export function formatDiscoverReport(report: DiscoverReport, options?: { applied
     lines.push('No additional high-confidence candidates matched the current filters.')
     lines.push('Tip: lower --min-score, scope with --path <dir>, or ask your AI coding agent to propose semantic links via `kankei-bootstrap`.')
     appendWebPageHint(lines, report)
+    appendCommentRefHint(lines, report)
     return lines.join('\n')
   }
 
@@ -2100,6 +2490,7 @@ export function formatDiscoverReport(report: DiscoverReport, options?: { applied
       )
     }
     appendWebPageHint(lines, report)
+    appendCommentRefHint(lines, report)
   }
 
   return lines.join('\n')

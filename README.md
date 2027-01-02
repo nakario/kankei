@@ -317,6 +317,7 @@ See **[docs/comparison.md](docs/comparison.md)** for the full comparison matrix,
 **Integrations**
 - [VS Code Extension Guide](extension/README.md)
 - [Supported Languages & Adapters](docs/adapters.md)
+- [Code Comment Linking & LSP Complement](docs/comments.md)
 - [LSP Integration](docs/lsp.md)
 - [JSON-RPC & Locators](docs/protocol.md)
 

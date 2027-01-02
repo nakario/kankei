@@ -3,21 +3,21 @@
   "resources": [
     {
       "path": "KANKEI.md",
-      "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+      "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
       "format": "markdown",
-      "size": 1154
+      "size": 1214
     },
     {
       "path": "README.ja.md",
-      "revision": "sha256:be27e171b26003eb4aa060690f6928f279e175c92627beb3a9637c77b8c57bcc",
+      "revision": "sha256:1c6b16a9ab84b0a0deb71fff1c130cafc151376f62e68e720c0650acd88a214a",
       "format": "markdown",
-      "size": 22729
+      "size": 22802
     },
     {
       "path": "README.md",
-      "revision": "sha256:bb78c7777d118db94403434dc3e2049c8370f1fe5fa89330cf09399dbffc20c1",
+      "revision": "sha256:b288a45d14001522678d2e969874d3e792ed8fcf0be91656ffe711c489fa49ae",
       "format": "markdown",
-      "size": 18742
+      "size": 18802
     },
     {
       "path": "SECURITY.md",
@@ -27,9 +27,9 @@
     },
     {
       "path": "docs/adapters.md",
-      "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+      "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
       "format": "markdown",
-      "size": 7842
+      "size": 8319
     },
     {
       "path": "docs/plan.md",
@@ -45,9 +45,9 @@
     },
     {
       "path": "docs/spec.md",
-      "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+      "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
       "format": "markdown",
-      "size": 14003
+      "size": 14046
     },
     {
       "path": "extension/README.md",
@@ -75,27 +75,27 @@
     },
     {
       "path": "skills/kankei-bootstrap/SKILL.md",
-      "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+      "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
       "format": "markdown",
-      "size": 6736
+      "size": 7536
     },
     {
       "path": "skills/kankei-dense/SKILL.md",
-      "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+      "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
       "format": "markdown",
-      "size": 7327
+      "size": 7545
     },
     {
       "path": "skills/kankei/SKILL.md",
-      "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+      "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
       "format": "markdown",
-      "size": 6031
+      "size": 6463
     },
     {
       "path": "src/code.ts",
-      "revision": "sha256:8aa4c2dad64109db157da79f9639a95457ef7328a5b51c80975dd35eb8a134fb",
+      "revision": "sha256:6f66348f4222dab395f41e3dcf8bc1f40a260e42258e6ceee0df688dc09fefae",
       "format": "typescript",
-      "size": 23109
+      "size": 24680
     },
     {
       "path": "src/coverage.ts",
@@ -105,9 +105,9 @@
     },
     {
       "path": "src/discover.ts",
-      "revision": "sha256:f43f24625ccc5911cb89bd80151b6c3052162f83ed820f8c21fcbf7b37e70470",
+      "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
       "format": "typescript",
-      "size": 70118
+      "size": 85771
     },
     {
       "path": "src/doctor.ts",
@@ -141,9 +141,9 @@
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
+      "revision": "sha256:68a7f0fcdcceffa787507687846fdbad35a4a13f9d1dcc5c18ff82ff144a8447",
       "format": "typescript",
-      "size": 46843
+      "size": 46923
     },
     {
       "path": "src/relocate.ts",
@@ -159,9 +159,9 @@
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+      "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
       "format": "typescript",
-      "size": 20206
+      "size": 20305
     },
     {
       "path": "src/web.ts",
@@ -185,7 +185,7 @@
       "label": "[AI Agent Dense Coverage Skill](skills/kankei-dense/SKILL.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
         "start": 499,
         "end": 560,
         "exact": "[AI Agent Dense Coverage Skill](skills/kankei-dense/SKILL.md)",
@@ -201,7 +201,7 @@
       "label": "AI コーディングエージェント連携",
       "binding": {
         "kind": "text",
-        "revision": "sha256:be27e171b26003eb4aa060690f6928f279e175c92627beb3a9637c77b8c57bcc",
+        "revision": "sha256:1c6b16a9ab84b0a0deb71fff1c130cafc151376f62e68e720c0650acd88a214a",
         "start": 8368,
         "end": 8413,
         "exact": "AI コーディングエージェント連携",
@@ -218,7 +218,7 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:be27e171b26003eb4aa060690f6928f279e175c92627beb3a9637c77b8c57bcc",
+        "revision": "sha256:1c6b16a9ab84b0a0deb71fff1c130cafc151376f62e68e720c0650acd88a214a",
         "start": 15541,
         "end": 15554,
         "exact": "GitHub Action",
@@ -235,7 +235,7 @@
       "label": "リポジトリに作成されるファイル",
       "binding": {
         "kind": "text",
-        "revision": "sha256:be27e171b26003eb4aa060690f6928f279e175c92627beb3a9637c77b8c57bcc",
+        "revision": "sha256:1c6b16a9ab84b0a0deb71fff1c130cafc151376f62e68e720c0650acd88a214a",
         "start": 18034,
         "end": 18079,
         "exact": "リポジトリに作成されるファイル",
@@ -252,7 +252,7 @@
       "label": "AI Coding Agents",
       "binding": {
         "kind": "text",
-        "revision": "sha256:bb78c7777d118db94403434dc3e2049c8370f1fe5fa89330cf09399dbffc20c1",
+        "revision": "sha256:b288a45d14001522678d2e969874d3e792ed8fcf0be91656ffe711c489fa49ae",
         "start": 6613,
         "end": 6629,
         "exact": "AI Coding Agents",
@@ -269,7 +269,7 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:bb78c7777d118db94403434dc3e2049c8370f1fe5fa89330cf09399dbffc20c1",
+        "revision": "sha256:b288a45d14001522678d2e969874d3e792ed8fcf0be91656ffe711c489fa49ae",
         "start": 12541,
         "end": 12554,
         "exact": "GitHub Action",
@@ -286,7 +286,7 @@
       "label": "What Kankei Stores in Your Repository",
       "binding": {
         "kind": "text",
-        "revision": "sha256:bb78c7777d118db94403434dc3e2049c8370f1fe5fa89330cf09399dbffc20c1",
+        "revision": "sha256:b288a45d14001522678d2e969874d3e792ed8fcf0be91656ffe711c489fa49ae",
         "start": 14722,
         "end": 14759,
         "exact": "What Kankei Stores in Your Repository",
@@ -319,7 +319,7 @@
       "label": "Automatic Extraction Coverage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 325,
         "end": 354,
         "exact": "Automatic Extraction Coverage",
@@ -385,7 +385,7 @@
       "label": "1. What Is Exchanged",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 477,
         "end": 497,
         "exact": "1. What Is Exchanged",
@@ -402,7 +402,7 @@
       "label": "3. Anchors",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 2986,
         "end": 2996,
         "exact": "3. Anchors",
@@ -419,9 +419,9 @@
       "label": "5. State Transitions and Consistency",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 9453,
-        "end": 9489,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 9496,
+        "end": 9532,
         "exact": "5. State Transitions and Consistency",
         "prefix": "tc.)\n\n`owner` and `reviewedBy` are informational labels, not cryptographic identity proofs.\n\n## ",
         "suffix": "\n\n1. Readers **MUST** limit normal navigation to `active` links whose endpoints are both `resolv"
@@ -519,7 +519,7 @@
       "label": "1. Diagnose the Repository",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 744,
         "end": 770,
         "exact": "1. Diagnose the Repository",
@@ -536,14 +536,14 @@
       "label": "2. Run Deterministic Discovery (discover_links) & Semantically Review Candidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
         "start": 1383,
         "end": 1465,
         "exact": "2. Run Deterministic Discovery (`discover_links`) & Semantically Review Candidates",
         "prefix": " 5–8 unlinked invariants (optionally scoped to a user-chosen subsystem via `pathPrefix`).\n\n## ",
         "suffix": "\n\n1. Call MCP `discover_links` (default `limit: 8`) — or run `kankei discover --json` — to g"
       },
-      "fingerprint": "sha256:f2bb0179f2debe134506900f87dcf13460122312df04949bc2ec92233665359d"
+      "fingerprint": "sha256:8679aef0866a687cbf9ec0b989fed3fdb7629a111a71ed47c373cb7039c0c7fc"
     },
     {
       "id": "a_a7ca8307-9f9a-42fd-bbfa-6beb7d906023",
@@ -553,7 +553,7 @@
       "label": "skills/kankei-dense/SKILL.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67"
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d"
       }
     },
     {
@@ -564,7 +564,7 @@
       "label": "2. After Editing (Detect & Resolve Drift)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
         "start": 1225,
         "end": 1266,
         "exact": "2. After Editing (Detect & Resolve Drift)",
@@ -581,14 +581,14 @@
       "label": "parseCode",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8aa4c2dad64109db157da79f9639a95457ef7328a5b51c80975dd35eb8a134fb",
-        "start": 17479,
-        "end": 17488,
+        "revision": "sha256:6f66348f4222dab395f41e3dcf8bc1f40a260e42258e6ceee0df688dc09fefae",
+        "start": 18536,
+        "end": 18545,
         "exact": "parseCode",
-        "prefix": "return replaced !== text ? replaced : undefined\n  }\n  return undefined\n}\n\nexport async function ",
-        "suffix": "(f: Facts) {\n  const { text, info } = f.doc,\n    lang = info.format\n  if (!text) return\n  const "
+        "prefix": "omments(tree.rootNode, lang, text)\n  } finally {\n    tree.delete()\n  }\n}\n\nexport async function ",
+        "suffix": "(f: Facts, options?: { commentMentions?: boolean }) {\n  const { text, info } = f.doc,\n    lang ="
       },
-      "fingerprint": "sha256:7292c5c18390135aa61be35769279172c36d09b948a113da6b9160e1f76c9ab4"
+      "fingerprint": "sha256:6e1fe42d378dbea1eab7c2ad5826dc2fc592bb27b71126acb9dabe7e2a24d0e1"
     },
     {
       "id": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
@@ -615,14 +615,14 @@
       "label": "discoverLinkCandidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:f43f24625ccc5911cb89bd80151b6c3052162f83ed820f8c21fcbf7b37e70470",
-        "start": 41382,
-        "end": 41404,
+        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
+        "start": 42140,
+        "end": 42162,
         "exact": "discoverLinkCandidates",
         "prefix": "atch {\n        return undefined\n      }\n    }\n    return undefined\n  }\n}\n\nexport async function ",
         "suffix": "(\n  ws: Workspace,\n  options: DiscoverOptions = {},\n): Promise<DiscoverReport> {\n  const limit ="
       },
-      "fingerprint": "sha256:098caa1cb0cde372e3e4959e1a5fbd3bbd90b1865a9ac00017523972d4cc324a"
+      "fingerprint": "sha256:420c571075f68931078f1b7353fdeea1a73410c207dfa76cd3bd6fa0f330f251"
     },
     {
       "id": "a_837de79d-1236-4c75-a3c7-80c08f24b7f9",
@@ -734,9 +734,9 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
-        "start": 18100,
-        "end": 18111,
+        "revision": "sha256:68a7f0fcdcceffa787507687846fdbad35a4a13f9d1dcc5c18ff82ff144a8447",
+        "start": 18180,
+        "end": 18191,
         "exact": "callMcpTool",
         "prefix": "tializedWorkspace(ws)) fail('notInitialized', NOT_INITIALIZED_MESSAGE)\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
@@ -751,9 +751,9 @@
       "label": "handleMcpMessage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
-        "start": 40871,
-        "end": 40887,
+        "revision": "sha256:68a7f0fcdcceffa787507687846fdbad35a4a13f9d1dcc5c18ff82ff144a8447",
+        "start": 40951,
+        "end": 40967,
         "exact": "handleMcpMessage",
         "prefix": "03,\n        message: e.message ?? 'Internal error',\n      },\n    }\n  }\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, line: string) {\n  let msg: any\n  try {\n    msg = JSON.parse(line)\n  } catch {\n  "
@@ -802,14 +802,14 @@
       "label": "Workspace",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
         "start": 5809,
         "end": 5818,
         "exact": "Workspace",
         "prefix": "ON.parse(readFile(file, MAX_GRAPH).toString('utf8'))\n  checkGraph(g)\n  return g\n}\n\nexport class ",
         "suffix": " {\n  readonly root: string\n  readonly dir: string\n  readonly cacheDir: string\n  readonly file: s"
       },
-      "fingerprint": "sha256:8b882db1661d554f3273629aa6d6ca24486142ad6fef5df1f265c72f12dfa182"
+      "fingerprint": "sha256:839cc63b973ea4d9300771276ef6f0cb9d709ba2d795563ab70b80276df9211e"
     },
     {
       "id": "a_977e9554-d0ce-4d75-9afb-162234e0c6cf",

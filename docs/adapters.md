@@ -31,6 +31,7 @@ Place `kankei.config.json` at the workspace root (features are opt-in and disabl
 ```json
 {
   "mentions": true,
+  "commentMentions": true,
   "services": [
     {"name": "shop", "clients": ["client.ts"], "servers": ["server.py"]}
   ],
@@ -45,6 +46,7 @@ Place `kankei.config.json` at the workspace root (features are opt-in and disabl
 ```
 
 - `mentions`: Creates a `mentions` link when a standalone backticked identifier in Markdown/text matches a unique definition in the workspace.
+- `commentMentions`: Creates cache-layer `mentions` links from code comments (backticked identifiers, qualified `Class.method` / `module.fn` names, Python Sphinx roles, unimported JS/TS JSDoc `{@link}` targets, and workspace file paths), deferring Tier 1 native-LSP doc comments (Rust `///`, Go declaration doc comments, Java `/** */`) and filtering out local variables, parameters, and adjacent declarations — see [docs/comments.md](comments.md).
 - `services`: Maps exact workspace-relative client and server file paths (not globs). Matches static root-relative `fetch("/path", { method })` calls in JS/TS against Python `@app.<method>("/path")` or `@router.<method>("/path")` handlers for `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, and `HEAD`.
 - `limits`: Optional workspace scale limits for larger monorepos (defaults: `maxFiles: 5000`, `maxTotalBytes: 67108864` [64 MiB], `maxEntries: 50000`, `maxAnchors: 80000`, `maxAnchorsPerFile: 10000`; upper bounds: `maxFiles <= 50000`, `maxTotalBytes <= 536870912` [512 MiB], `maxEntries <= 500000`, `maxAnchors <= 500000`, `maxAnchorsPerFile <= 100000`).
 - A `calls` link is emitted only when `(service, method, route)` resolves to a unique handler. Dynamic routes, router prefixes, path parameters, and proxy rewrites are not guessed.

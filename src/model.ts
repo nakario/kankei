@@ -79,6 +79,7 @@ export type ConfigLimits = {
 }
 export type Config = {
   mentions?: boolean
+  commentMentions?: boolean
   services?: { name: string; clients: string[]; servers: string[] }[]
   limits?: ConfigLimits
 }

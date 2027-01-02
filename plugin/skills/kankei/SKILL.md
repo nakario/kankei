@@ -51,6 +51,7 @@ When asked to connect existing specs/docs/tests to code:
    - **Never cherry-pick a single line from a manifest or command list**: if a doc lists multiple scripts or config keys (e.g. `npm test`, `npm run lint`, `npm run format:check`, `npm run build`), link to the enclosing section (`package.json::scripts` or a line range), not a single unique-looking line like `"format:check"`.
    - **Never use `dir/` (existence-only) for file catalogs or example tables**: `dir/` ignores added, removed, and edited files. Use `dir::entries` (or `dir/*`) to guard directory membership, and link individual files (`examples/foo.ope`) whenever the doc describes specific file behavior or expected output.
    - **Avoid linking an entire multi-section page component function**: when a `.tsx`/`.jsx`/`.html` file renders multiple sections or pages, use `find_anchors(path: "...")` to pick a specific `#section-id` (or `L10-L25` / quote) so edits to unrelated sections do not cause false drift.
+   - **Do not link routine nearby-code comments**: plain natural-language comments explaining adjacent lines do not belong in `.kankei/links.json`. Link code comments durably only when they reference another file or distant symbol with an assumption/invariant that would silently rot if the target changes (and use `"commentMentions": true` in `kankei.config.json` for cache-layer LSP navigation on backticked comment identifiers).
 
 ## CLI Fallback (when MCP is unavailable)
 

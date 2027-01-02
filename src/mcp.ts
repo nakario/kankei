@@ -245,7 +245,7 @@ export const MCP_TOOLS = [
   {
     name: 'discover_links',
     description:
-      'Discover a concise, precision-ranked starter set (or next expansion batch) of high-signal doc-to-code link candidates using shared contract tokens, format-aware cross-references, and git co-change history. Always review candidates semantically before calling create_link.',
+      'Discover a concise, precision-ranked starter set (or next expansion batch) of high-signal doc-to-code link candidates using shared contract tokens, format-aware cross-references, and git co-change history, plus cross-file/contract code-comment reference candidates (commentReferences). Always review candidates semantically before calling create_link.',
     inputSchema: {
       type: 'object',
       properties: {

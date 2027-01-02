@@ -14,7 +14,7 @@ Unlike `kankei-bootstrap` (which starts with 5–8 coarse block links for manual
 1. If Kankei is not initialized yet, run `kankei init --dense`.
 2. Call MCP `inspect_coverage` (defaults to `granularity: "segment"`, `status: "uncovered"`, `limit: 50`).
    - Optionally scope to a file or directory with `path` (e.g. `docs/`, `README.md`, `site/index.html`, `src/pages/Checkout.tsx`).
-   - Segments cover individual sentences, list items, table rows, and visible HTML/JSX/TSX UI copy.
+   - Segments cover individual sentences, list items, table rows, and visible HTML/JSX/TSX UI copy. Code comments are intentionally excluded from coverage denominators (most explain adjacent lines); evaluate cross-file or invariant-bearing code comments selectively via `discover_links` (`commentReferences`) instead.
    - Note that in `segment` granularity, **heading links (`#heading`), whole-file links, and multi-segment block links do not count as covering individual segments** (`blockOnlyLinkIds` flags segments that only have a coarse block link so you can split them into segment-level links).
 3. If `staleAnnotations` is non-empty, the underlying segment text changed or was removed. Re-evaluate the newly uncovered segment(s) and call `clear_coverage({ pruneStale: true })` once handled.
 

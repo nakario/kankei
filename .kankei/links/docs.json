@@ -57,15 +57,15 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
+      "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
       "format": "markdown",
-      "size": 2543
+      "size": 2597
     },
     {
       "path": "KANKEI.md",
-      "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+      "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
       "format": "markdown",
-      "size": 1154
+      "size": 1214
     },
     {
       "path": "LICENSE.txt",
@@ -75,15 +75,15 @@
     },
     {
       "path": "README.ja.md",
-      "revision": "sha256:be27e171b26003eb4aa060690f6928f279e175c92627beb3a9637c77b8c57bcc",
+      "revision": "sha256:1c6b16a9ab84b0a0deb71fff1c130cafc151376f62e68e720c0650acd88a214a",
       "format": "markdown",
-      "size": 22729
+      "size": 22802
     },
     {
       "path": "README.md",
-      "revision": "sha256:bb78c7777d118db94403434dc3e2049c8370f1fe5fa89330cf09399dbffc20c1",
+      "revision": "sha256:b288a45d14001522678d2e969874d3e792ed8fcf0be91656ffe711c489fa49ae",
       "format": "markdown",
-      "size": 18742
+      "size": 18802
     },
     {
       "path": "SECURITY.md",
@@ -99,9 +99,15 @@
     },
     {
       "path": "docs/adapters.md",
-      "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+      "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
       "format": "markdown",
-      "size": 7842
+      "size": 8319
+    },
+    {
+      "path": "docs/comments.md",
+      "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+      "format": "markdown",
+      "size": 8481
     },
     {
       "path": "docs/comparison.md",
@@ -117,9 +123,9 @@
     },
     {
       "path": "docs/lsp.md",
-      "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+      "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
       "format": "markdown",
-      "size": 3854
+      "size": 4143
     },
     {
       "path": "docs/plan.md",
@@ -135,9 +141,9 @@
     },
     {
       "path": "docs/spec.md",
-      "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+      "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
       "format": "markdown",
-      "size": 14003
+      "size": 14046
     },
     {
       "path": "docs/verification.md",
@@ -249,21 +255,21 @@
     },
     {
       "path": "skills/kankei-bootstrap/SKILL.md",
-      "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
+      "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
       "format": "markdown",
-      "size": 6736
+      "size": 7536
     },
     {
       "path": "skills/kankei-dense/SKILL.md",
-      "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+      "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d",
       "format": "markdown",
-      "size": 7327
+      "size": 7545
     },
     {
       "path": "skills/kankei/SKILL.md",
-      "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1",
+      "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f",
       "format": "markdown",
-      "size": 6031
+      "size": 6463
     },
     {
       "path": "src/actions.ts",
@@ -273,9 +279,9 @@
     },
     {
       "path": "src/adapters.ts",
-      "revision": "sha256:da7deac8e0ada456e65a25a89411748259071c92979ba597b9fc30228b5434af",
+      "revision": "sha256:0a80818feb877cb0fa8b766128ecac2f623e177e0cc81bc6ba2c3d3119ef2ef2",
       "format": "typescript",
-      "size": 10586
+      "size": 13152
     },
     {
       "path": "src/cli.ts",
@@ -285,9 +291,27 @@
     },
     {
       "path": "src/code.ts",
-      "revision": "sha256:8aa4c2dad64109db157da79f9639a95457ef7328a5b51c80975dd35eb8a134fb",
+      "revision": "sha256:6f66348f4222dab395f41e3dcf8bc1f40a260e42258e6ceee0df688dc09fefae",
       "format": "typescript",
-      "size": 23109
+      "size": 24680
+    },
+    {
+      "path": "src/comments.ts",
+      "revision": "sha256:75b07a5f33e55f163ff6596b901befea365c6d35264cec6d02636ca087f2c74f",
+      "format": "typescript",
+      "size": 26606
+    },
+    {
+      "path": "src/coverage.ts",
+      "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+      "format": "typescript",
+      "size": 59219
+    },
+    {
+      "path": "src/discover.ts",
+      "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
+      "format": "typescript",
+      "size": 85771
     },
     {
       "path": "src/document.ts",
@@ -297,9 +321,9 @@
     },
     {
       "path": "src/facts.ts",
-      "revision": "sha256:10bce3272a74de4e470588a7e7201faccf0d60bb6567801d6a06d7f835f8a20c",
+      "revision": "sha256:3688fe811326fbec3dbac04c1bce342454767ab0695f89d2fa20829eb590db74",
       "format": "typescript",
-      "size": 5227
+      "size": 6594
     },
     {
       "path": "src/hook.ts",
@@ -327,15 +351,15 @@
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
+      "revision": "sha256:68a7f0fcdcceffa787507687846fdbad35a4a13f9d1dcc5c18ff82ff144a8447",
       "format": "typescript",
-      "size": 46843
+      "size": 46923
     },
     {
       "path": "src/model.ts",
-      "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+      "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
       "format": "typescript",
-      "size": 6674
+      "size": 6702
     },
     {
       "path": "src/prose.ts",
@@ -375,9 +399,9 @@
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+      "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
       "format": "typescript",
-      "size": 20206
+      "size": 20305
     },
     {
       "path": "src/suggest.ts",
@@ -390,6 +414,12 @@
       "revision": "sha256:767433f2f9aaf6924be234e0c9283830e28d9b7632cfec59c2e550a7790c2141",
       "format": "javascript",
       "size": 5187
+    },
+    {
+      "path": "test/comments.test.cjs",
+      "revision": "sha256:5968f3ea2f1296aefebd72710d8bbf91660b735581a24a10a33fcde577746b15",
+      "format": "javascript",
+      "size": 12634
     },
     {
       "path": "test/coverage.test.cjs",
@@ -590,7 +620,7 @@
       "label": "CONTRIBUTING.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a"
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e"
       }
     },
     {
@@ -600,7 +630,7 @@
       "label": "Node.js 22+ (or 20.19+), npm, and Python 3.10+ are recommended.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
         "start": 48,
         "end": 111,
         "exact": "Node.js 22+ (or 20.19+), npm, and Python 3.10+ are recommended.",
@@ -616,7 +646,7 @@
       "label": "You can point `VSCODE_EXECUTABLE_PATH` at an existing VS Code binary to skip downloading one.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
         "start": 350,
         "end": 443,
         "exact": "You can point `VSCODE_EXECUTABLE_PATH` at an existing VS Code binary to skip downloading one.",
@@ -632,7 +662,7 @@
       "label": "Press `F5` in VS Code at the repository root to debug the extension.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
         "start": 444,
         "end": 512,
         "exact": "Press `F5` in VS Code at the repository root to debug the extension.",
@@ -649,7 +679,7 @@
       "label": "`src/model.ts` & `schema/kankei.schema.json`: Core data model and JSON Schema (keep them updated together).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
         "start": 536,
         "end": 643,
         "exact": "`src/model.ts` & `schema/kankei.schema.json`: Core data model and JSON Schema (keep them updated together).",
@@ -665,7 +695,7 @@
       "label": "`src/document.ts`: UTF-8 byte-range / UTF-16 position conversion and PNG bounds validation.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
         "start": 646,
         "end": 737,
         "exact": "`src/document.ts`: UTF-8 byte-range / UTF-16 position conversion and PNG bounds validation.",
@@ -681,7 +711,7 @@
       "label": "`src/storage.ts`: Workspace traversal, nested `.gitignore` / `.kankeiignore`, atomic index locking, and graph validation",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
         "start": 740,
         "end": 861,
         "exact": "`src/storage.ts`: Workspace traversal, nested `.gitignore` / `.kankeiignore`, atomic index locking, and graph validation.",
@@ -697,27 +727,27 @@
       "label": "`src/linkbase.ts`: Git-tracked `.kankei/links.json` (and sharded `.kankei/links/*.json`) canonical serialization and hyd",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
         "start": 864,
         "end": 991,
         "exact": "`src/linkbase.ts`: Git-tracked `.kankei/links.json` (and sharded `.kankei/links/*.json`) canonical serialization and hydration.",
         "prefix": "traversal, nested `.gitignore` / `.kankeiignore`, atomic index locking, and graph validation.\n- ",
-        "suffix": "\n- `src/facts.ts`, `src/code.ts`, `src/prose.ts`, `src/adapters.ts`: Tree-sitter & Markdown fact"
+        "suffix": "\n- `src/facts.ts`, `src/code.ts`, `src/comments.ts`, `src/prose.ts`, `src/adapters.ts`: Tree-sit"
       }
     },
     {
       "id": "a_98f029cb-3027-437b-8f2e-d5c839982b47",
       "path": "CONTRIBUTING.md",
-      "kind": "paragraph",
+      "kind": "selection",
       "status": "resolved",
-      "label": "`src/facts.ts`, `src/code.ts`, `src/prose.ts`, `src/adapters.ts`: Tree-sitter & Markdown fact extraction, cross-file res",
+      "label": "- `src/facts.ts`, `src/code.ts`, `src/comments.ts`, `src/prose.ts`, `src/adapters.ts`: Tree-sitter & Markdown fact extra",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
-        "start": 994,
-        "end": 1160,
-        "exact": "`src/facts.ts`, `src/code.ts`, `src/prose.ts`, `src/adapters.ts`: Tree-sitter & Markdown fact extraction, cross-file resolution, and `.kankei/cache/parse-cache.json`.",
-        "prefix": "ankei/links.json` (and sharded `.kankei/links/*.json`) canonical serialization and hydration.\n- ",
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
+        "start": 992,
+        "end": 1214,
+        "exact": "- `src/facts.ts`, `src/code.ts`, `src/comments.ts`, `src/prose.ts`, `src/adapters.ts`: Tree-sitter & Markdown fact extraction, code-comment reference extraction, cross-file resolution, and `.kankei/cache/parse-cache.json`.",
+        "prefix": ".kankei/links.json` (and sharded `.kankei/links/*.json`) canonical serialization and hydration.\n",
         "suffix": "\n- `src/relocate.ts`: Anchor relocation, AST fingerprint drift detection, and non-mutating recon"
       }
     },
@@ -729,11 +759,11 @@
       "label": "`src/relocate.ts`: Anchor relocation, AST fingerprint drift detection, and non-mutating reconciliation.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
-        "start": 1163,
-        "end": 1266,
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
+        "start": 1217,
+        "end": 1320,
         "exact": "`src/relocate.ts`: Anchor relocation, AST fingerprint drift detection, and non-mutating reconciliation.",
-        "prefix": "tter & Markdown fact extraction, cross-file resolution, and `.kankei/cache/parse-cache.json`.\n- ",
+        "prefix": "de-comment reference extraction, cross-file resolution, and `.kankei/cache/parse-cache.json`.\n- ",
         "suffix": "\n- `src/actions.ts`, `src/report.ts`, `src/cli.ts`, `src/mcp.ts`, `src/rpc.ts`, `src/lsp.ts`: Us"
       }
     },
@@ -745,9 +775,9 @@
       "label": "`src/actions.ts`, `src/report.ts`, `src/cli.ts`, `src/mcp.ts`, `src/rpc.ts`, `src/lsp.ts`: User/agent workflows, Markdow",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
-        "start": 1269,
-        "end": 1451,
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
+        "start": 1323,
+        "end": 1505,
         "exact": "`src/actions.ts`, `src/report.ts`, `src/cli.ts`, `src/mcp.ts`, `src/rpc.ts`, `src/lsp.ts`: User/agent workflows, Markdown PR reports, CLI, MCP stdio server, JSON-RPC, and LSP bridge.",
         "prefix": "ate.ts`: Anchor relocation, AST fingerprint drift detection, and non-mutating reconciliation.\n- ",
         "suffix": "\n- `src/hook.ts` & `src/install.ts`: Unified agent lifecycle hook runner (`kankei hook`) and mul"
@@ -761,9 +791,9 @@
       "label": "`src/hook.ts` & `src/install.ts`: Unified agent lifecycle hook runner (`kankei hook`) and multi-agent installer/uninstal",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
-        "start": 1454,
-        "end": 1618,
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
+        "start": 1508,
+        "end": 1672,
         "exact": "`src/hook.ts` & `src/install.ts`: Unified agent lifecycle hook runner (`kankei hook`) and multi-agent installer/uninstaller (`kankei install` / `kankei uninstall`).",
         "prefix": ": User/agent workflows, Markdown PR reports, CLI, MCP stdio server, JSON-RPC, and LSP bridge.\n- ",
         "suffix": "\n- `scripts/action.mjs` & `action.yml`: Composite GitHub Action for PR drift comments and CI gat"
@@ -777,9 +807,9 @@
       "label": "`scripts/action.mjs` & `action.yml`: Composite GitHub Action for PR drift comments and CI gating.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
-        "start": 1621,
-        "end": 1718,
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
+        "start": 1675,
+        "end": 1772,
         "exact": "`scripts/action.mjs` & `action.yml`: Composite GitHub Action for PR drift comments and CI gating.",
         "prefix": "`kankei hook`) and multi-agent installer/uninstaller (`kankei install` / `kankei uninstall`).\n- ",
         "suffix": "\n- `extension/`: VS Code extension (uses `extension/worker.ts` for background indexing; run `npm"
@@ -793,9 +823,9 @@
       "label": "`extension/`: VS Code extension (uses `extension/worker.ts` for background indexing; run `npm run build` after editing `",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
-        "start": 1721,
-        "end": 1848,
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
+        "start": 1775,
+        "end": 1902,
         "exact": "`extension/`: VS Code extension (uses `extension/worker.ts` for background indexing; run `npm run build` after editing `src/`).",
         "prefix": "ipts/action.mjs` & `action.yml`: Composite GitHub Action for PR drift comments and CI gating.\n- ",
         "suffix": "\n- `tools/kankei_sqlite.py`: Independent Python stdlib SQLite reader — verify compatibility wh"
@@ -809,9 +839,9 @@
       "label": "`tools/kankei_sqlite.py`: Independent Python stdlib SQLite reader — verify compatibility whenever changing the exchange ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
-        "start": 1851,
-        "end": 1980,
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
+        "start": 1905,
+        "end": 2034,
         "exact": "`tools/kankei_sqlite.py`: Independent Python stdlib SQLite reader — verify compatibility whenever changing the exchange format.",
         "prefix": "ses `extension/worker.ts` for background indexing; run `npm run build` after editing `src/`).\n- ",
         "suffix": "\n\n## Dogfooding Check\n\nBefore opening a pull request, run Kankei's own drift check against `.kan"
@@ -825,9 +855,9 @@
       "label": "Before opening a pull request, run Kankei's own drift check against `.kankei/links.json`:",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
-        "start": 2003,
-        "end": 2092,
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
+        "start": 2057,
+        "end": 2146,
         "exact": "Before opening a pull request, run Kankei's own drift check against `.kankei/links.json`:",
         "prefix": "te reader — verify compatibility whenever changing the exchange format.\n\n## Dogfooding Check\n\n",
         "suffix": "\n\n```sh\nnode dist/cli.cjs check --strict\n```\n\nIf your PR updates linked specs or core functions,"
@@ -841,9 +871,9 @@
       "label": "If your PR updates linked specs or core functions, resolve any flagged drift and commit the updated `.kankei/links.json`",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
-        "start": 2138,
-        "end": 2281,
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
+        "start": 2192,
+        "end": 2335,
         "exact": "If your PR updates linked specs or core functions, resolve any flagged drift and commit the updated `.kankei/links.json` with a clear `--note`.",
         "prefix": "ei's own drift check against `.kankei/links.json`:\n\n```sh\nnode dist/cli.cjs check --strict\n```\n\n",
         "suffix": "\n\n## Reporting Issues\n\nPlease include OS, Node.js version, minimal synthetic reproduction files,"
@@ -856,9 +886,9 @@
       "label": "Never attach sensitive real-world `.kankei/cache/index.json` or `.kankei/links.json` excerpts containing private code.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
-        "start": 2424,
-        "end": 2542,
+        "revision": "sha256:71bcf3f980a4874f8db17565f72299aca0ed91cb452847a3b93851c5e415ef3e",
+        "start": 2478,
+        "end": 2596,
         "exact": "Never attach sensitive real-world `.kankei/cache/index.json` or `.kankei/links.json` excerpts containing private code.",
         "prefix": "js version, minimal synthetic reproduction files, commands run, and expected vs. actual output. ",
         "suffix": "\n"
@@ -873,7 +903,7 @@
       "label": "[README — Overview & Quick Start](README.md) ([日本語ガイド](README.ja.md))",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
         "start": 127,
         "end": 210,
         "exact": "[README — Overview & Quick Start](README.md) ([日本語ガイド](README.ja.md))",
@@ -889,7 +919,7 @@
       "label": "[Comparison, SDD Recipe & Stack Fit](docs/comparison.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
         "start": 213,
         "end": 269,
         "exact": "[Comparison, SDD Recipe & Stack Fit](docs/comparison.md)",
@@ -905,7 +935,7 @@
       "label": "[Vision, Design Principles & Roadmap](docs/plan.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
         "start": 272,
         "end": 323,
         "exact": "[Vision, Design Principles & Roadmap](docs/plan.md)",
@@ -921,7 +951,7 @@
       "label": "[AI Agent Daily Workflow Skill (MCP)](skills/kankei/SKILL.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
         "start": 356,
         "end": 417,
         "exact": "[AI Agent Daily Workflow Skill (MCP)](skills/kankei/SKILL.md)",
@@ -937,7 +967,7 @@
       "label": "[AI Agent Bootstrap Skill (Starter Links)](skills/kankei-bootstrap/SKILL.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
         "start": 420,
         "end": 496,
         "exact": "[AI Agent Bootstrap Skill (Starter Links)](skills/kankei-bootstrap/SKILL.md)",
@@ -953,12 +983,12 @@
       "label": "[VS Code Extension Guide](extension/README.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
         "start": 563,
         "end": 609,
         "exact": "[VS Code Extension Guide](extension/README.md)",
         "prefix": "ls/kankei-bootstrap/SKILL.md)\n- [AI Agent Dense Coverage Skill](skills/kankei-dense/SKILL.md)\n- ",
-        "suffix": "\n- [Supported Languages & Adapters](docs/adapters.md)\n- [LSP Integration](docs/lsp.md)\n- [JSON-R"
+        "suffix": "\n- [Supported Languages & Adapters](docs/adapters.md)\n- [Code Comment Linking & LSP Complement]("
       }
     },
     {
@@ -969,11 +999,27 @@
       "label": "[Supported Languages & Adapters](docs/adapters.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
         "start": 612,
         "end": 662,
         "exact": "[Supported Languages & Adapters](docs/adapters.md)",
         "prefix": "overage Skill](skills/kankei-dense/SKILL.md)\n- [VS Code Extension Guide](extension/README.md)\n- ",
+        "suffix": "\n- [Code Comment Linking & LSP Complement](docs/comments.md)\n- [LSP Integration](docs/lsp.md)\n- "
+      }
+    },
+    {
+      "id": "a_64642ee1-27aa-4dd8-ab00-46e9201c5866",
+      "path": "KANKEI.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "[Code Comment Linking & LSP Complement](docs/comments.md)",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
+        "start": 665,
+        "end": 722,
+        "exact": "[Code Comment Linking & LSP Complement](docs/comments.md)",
+        "prefix": "de Extension Guide](extension/README.md)\n- [Supported Languages & Adapters](docs/adapters.md)\n- ",
         "suffix": "\n- [LSP Integration](docs/lsp.md)\n- [JSON-RPC 2.0 & Locators](docs/protocol.md)\n\n## Specificatio"
       }
     },
@@ -985,11 +1031,11 @@
       "label": "[LSP Integration](docs/lsp.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
-        "start": 665,
-        "end": 695,
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
+        "start": 725,
+        "end": 755,
         "exact": "[LSP Integration](docs/lsp.md)",
-        "prefix": "de Extension Guide](extension/README.md)\n- [Supported Languages & Adapters](docs/adapters.md)\n- ",
+        "prefix": "ges & Adapters](docs/adapters.md)\n- [Code Comment Linking & LSP Complement](docs/comments.md)\n- ",
         "suffix": "\n- [JSON-RPC 2.0 & Locators](docs/protocol.md)\n\n## Specification & Verification\n\n- [Exchange For"
       }
     },
@@ -1001,11 +1047,11 @@
       "label": "[JSON-RPC 2.0 & Locators](docs/protocol.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
-        "start": 698,
-        "end": 741,
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
+        "start": 758,
+        "end": 801,
         "exact": "[JSON-RPC 2.0 & Locators](docs/protocol.md)",
-        "prefix": "DME.md)\n- [Supported Languages & Adapters](docs/adapters.md)\n- [LSP Integration](docs/lsp.md)\n- ",
+        "prefix": "\n- [Code Comment Linking & LSP Complement](docs/comments.md)\n- [LSP Integration](docs/lsp.md)\n- ",
         "suffix": "\n\n## Specification & Verification\n\n- [Exchange Format Specification](docs/spec.md) & [JSON Schem"
       }
     },
@@ -1017,9 +1063,9 @@
       "label": "[Exchange Format Specification](docs/spec.md) & [JSON Schema](schema/kankei.schema.json)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
-        "start": 778,
-        "end": 866,
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
+        "start": 838,
+        "end": 926,
         "exact": "[Exchange Format Specification](docs/spec.md) & [JSON Schema](schema/kankei.schema.json)",
         "prefix": "(docs/lsp.md)\n- [JSON-RPC 2.0 & Locators](docs/protocol.md)\n\n## Specification & Verification\n\n- ",
         "suffix": "\n- [Testing & Verification](docs/verification.md)\n\n## Project & Policies\n\n- [Security & Data Han"
@@ -1033,9 +1079,9 @@
       "label": "[Testing & Verification](docs/verification.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
-        "start": 869,
-        "end": 915,
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
+        "start": 929,
+        "end": 975,
         "exact": "[Testing & Verification](docs/verification.md)",
         "prefix": "n\n\n- [Exchange Format Specification](docs/spec.md) & [JSON Schema](schema/kankei.schema.json)\n- ",
         "suffix": "\n\n## Project & Policies\n\n- [Security & Data Handling](SECURITY.md)\n- [Contributing](CONTRIBUTING"
@@ -1049,9 +1095,9 @@
       "label": "[Security & Data Handling](SECURITY.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
-        "start": 942,
-        "end": 981,
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
+        "start": 1002,
+        "end": 1041,
         "exact": "[Security & Data Handling](SECURITY.md)",
         "prefix": "/kankei.schema.json)\n- [Testing & Verification](docs/verification.md)\n\n## Project & Policies\n\n- ",
         "suffix": "\n- [Contributing](CONTRIBUTING.md)\n- [Changelog](CHANGELOG.md)\n\n## Archive\n\n- [Historical v0.1 D"
@@ -1065,9 +1111,9 @@
       "label": "[Contributing](CONTRIBUTING.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
-        "start": 984,
-        "end": 1015,
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
+        "start": 1044,
+        "end": 1075,
         "exact": "[Contributing](CONTRIBUTING.md)",
         "prefix": "tion](docs/verification.md)\n\n## Project & Policies\n\n- [Security & Data Handling](SECURITY.md)\n- ",
         "suffix": "\n- [Changelog](CHANGELOG.md)\n\n## Archive\n\n- [Historical v0.1 Design Notes](docs/history/IFLP-v0."
@@ -1081,9 +1127,9 @@
       "label": "[Changelog](CHANGELOG.md)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
-        "start": 1018,
-        "end": 1043,
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
+        "start": 1078,
+        "end": 1103,
         "exact": "[Changelog](CHANGELOG.md)",
         "prefix": "oject & Policies\n\n- [Security & Data Handling](SECURITY.md)\n- [Contributing](CONTRIBUTING.md)\n- ",
         "suffix": "\n\n## Archive\n\n- [Historical v0.1 Design Notes](docs/history/IFLP-v0.1.md) & [v0.1 Test Vectors]("
@@ -1097,9 +1143,9 @@
       "label": "[Historical v0.1 Design Notes](docs/history/IFLP-v0.1.md) & [v0.1 Test Vectors](scenario.json)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:ba35ca311d39cffe6c532a0135c9f7287848e8315f5cb3641fc4ded8aa7aa773",
-        "start": 1059,
-        "end": 1153,
+        "revision": "sha256:4102c8a74e477df73e7f395e36c3e5c13bbc55071513b8c74b9f4a238324e245",
+        "start": 1119,
+        "end": 1213,
         "exact": "[Historical v0.1 Design Notes](docs/history/IFLP-v0.1.md) & [v0.1 Test Vectors](scenario.json)",
         "prefix": "ling](SECURITY.md)\n- [Contributing](CONTRIBUTING.md)\n- [Changelog](CHANGELOG.md)\n\n## Archive\n\n- ",
         "suffix": "\n"
@@ -1124,7 +1170,7 @@
       "label": "README.ja.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:be27e171b26003eb4aa060690f6928f279e175c92627beb3a9637c77b8c57bcc"
+        "revision": "sha256:1c6b16a9ab84b0a0deb71fff1c130cafc151376f62e68e720c0650acd88a214a"
       }
     },
     {
@@ -1135,7 +1181,7 @@
       "label": "README.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:bb78c7777d118db94403434dc3e2049c8370f1fe5fa89330cf09399dbffc20c1"
+        "revision": "sha256:b288a45d14001522678d2e969874d3e792ed8fcf0be91656ffe711c489fa49ae"
       }
     },
     {
@@ -1376,7 +1422,7 @@
       "label": "docs/adapters.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4"
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728"
       }
     },
     {
@@ -1386,7 +1432,7 @@
       "label": "Kankei separates per-file fact extraction from cross-file relation resolution.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 30,
         "end": 108,
         "exact": "Kankei separates per-file fact extraction from cross-file relation resolution.",
@@ -1402,7 +1448,7 @@
       "label": "Supported extensions live in `src/document.ts`, Tree-sitter code extraction in `src/code.ts`, prose/Markdown extraction ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 109,
         "end": 320,
         "exact": "Supported extensions live in `src/document.ts`, Tree-sitter code extraction in `src/code.ts`, prose/Markdown extraction in `src/prose.ts`, and cross-file linking + incremental parse caching in `src/adapters.ts`.",
@@ -1418,7 +1464,7 @@
       "label": "| Python (`.py`, `.pyi`) | Top-level functions, classes, module-level assignments, class methods, `self.method()` intra-",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 427,
         "end": 697,
         "exact": "| Python (`.py`, `.pyi`) | Top-level functions, classes, module-level assignments, class methods, `self.method()` intra-class calls, direct calls, static & relative `from ... import ...`, FastAPI `@app`/`@router` routes | No dynamic dispatch or runtime type resolution |",
@@ -1434,7 +1480,7 @@
       "label": "| JavaScript (`.js`, `.mjs`, `.cjs`, `.jsx`) | Functions, function expressions/arrows, top-level `const`/`let`/`var` dec",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 698,
         "end": 1032,
         "exact": "| JavaScript (`.js`, `.mjs`, `.cjs`, `.jsx`) | Functions, function expressions/arrows, top-level `const`/`let`/`var` declarations, classes & methods, `this.method()`, relative imports (named, aliased, default), barrel re-exports (`export { ... } from`, `export * from`), CommonJS `require` / `module.exports` | No dynamic `import()` |",
@@ -1450,7 +1496,7 @@
       "label": "| TypeScript (`.ts`, `.tsx`, `.mts`, `.cts`, `.d.ts`) | Everything in JS plus `interface`, `type`, `enum`, ambient `decl",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 1033,
         "end": 1292,
         "exact": "| TypeScript (`.ts`, `.tsx`, `.mts`, `.cts`, `.d.ts`) | Everything in JS plus `interface`, `type`, `enum`, ambient `declare` / `namespace` declarations, TSX calls, and TS 4.7+ variance modifiers | No `tsconfig` path aliases or type-level overload resolution |",
@@ -1466,7 +1512,7 @@
       "label": "| Go (`.go`) | Package-level functions, receiver methods (`func (r *T) Method()`), and top-level `var`, `const`, and `ty",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 1293,
         "end": 1538,
         "exact": "| Go (`.go`) | Package-level functions, receiver methods (`func (r *T) Method()`), and top-level `var`, `const`, and `type` declarations within the same package (including Go 1.26 `new(expr)`) | No build tags or cross-package module resolution |",
@@ -1482,7 +1528,7 @@
       "label": "| Rust (`.rs`) | File-level functions, `impl` block methods, `self.method()` intra-impl calls, and top-level `struct`, `",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 1539,
         "end": 1826,
         "exact": "| Rust (`.rs`) | File-level functions, `impl` block methods, `self.method()` intra-impl calls, and top-level `struct`, `enum`, `trait`, `type`, `const`, and `static` items (same-file `impl` blocks included in `struct`/`enum` fingerprints) | No macro expansion or cross-crate resolution |",
@@ -1498,7 +1544,7 @@
       "label": "| Java (`.java`) | Classes, interfaces, enums, `static final` constant fields, methods within a class, and unqualified i",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 1827,
         "end": 2003,
         "exact": "| Java (`.java`) | Classes, interfaces, enums, `static final` constant fields, methods within a class, and unqualified intra-class calls | Ambiguous overloads are not guessed |",
@@ -1514,7 +1560,7 @@
       "label": "| Markdown (`.md`, `.markdown`, `.mdx`) | Headings (with section-body fingerprints, MkDocs/VitePress `{#id}` explicit ID",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 2004,
         "end": 2299,
         "exact": "| Markdown (`.md`, `.markdown`, `.mdx`) | Headings (with section-body fingerprints, MkDocs/VitePress `{#id}` explicit IDs, and inline HTML tag cleanup), YAML/TOML frontmatter masking, paragraphs, relative inline links, heading fragments | MDX parsed as Markdown; reference-style links excluded |",
@@ -1530,7 +1576,7 @@
       "label": "| reStructuredText / AsciiDoc (`.rst`, `.adoc`, `.asciidoc`) | Section headings (with `#heading` locators & section-body",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 2300,
         "end": 2558,
         "exact": "| reStructuredText / AsciiDoc (`.rst`, `.adoc`, `.asciidoc`) | Section headings (with `#heading` locators & section-body fingerprints) and blank-line-delimited paragraphs; opt-in backtick symbol mentions | Directive/role syntax not expanded into code calls |",
@@ -1546,7 +1592,7 @@
       "label": "| Plain text (`.txt`, `.text`) | Non-empty lines (capped gracefully at `limits.maxAnchorsPerFile`); opt-in backtick symb",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 2559,
         "end": 2708,
         "exact": "| Plain text (`.txt`, `.text`) | Non-empty lines (capped gracefully at `limits.maxAnchorsPerFile`); opt-in backtick symbol mentions | Line-oriented |",
@@ -1562,7 +1608,7 @@
       "label": "| Images (`.png`, `.jpg`, `.jpeg`, `.webp`) | Pixel rectangle regions (`xywh=x,y,w,h`, EXIF-orientation aware) via CLI/M",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 2709,
         "end": 2913,
         "exact": "| Images (`.png`, `.jpg`, `.jpeg`, `.webp`) | Pixel rectangle regions (`xywh=x,y,w,h`, EXIF-orientation aware) via CLI/MCP, rendered with overlay in VS Code | Image replacement or resize requires review |",
@@ -1578,7 +1624,7 @@
       "label": "| Other formats | Whole-file anchors (`path`), or explicit UTF-8 spans if valid UTF-8 text | Linked manually or via loca",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 2914,
         "end": 3052,
         "exact": "| Other formats | Whole-file anchors (`path`), or explicit UTF-8 spans if valid UTF-8 text | Linked manually or via local Markdown links |",
@@ -1595,7 +1641,7 @@
       "label": "Calls from test files (`*.test.*`, `*.spec.*`, `test_*.py`, `*_test.py`, `*_test.go`, `*_test.rs`, `*Test.java`, or file",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 3054,
         "end": 3319,
         "exact": "Calls from test files (`*.test.*`, `*.spec.*`, `test_*.py`, `*_test.py`, `*_test.go`, `*_test.rs`, `*Test.java`, or files under `test/`, `tests/`, `__tests__/`) to definitions in non-test files are automatically emitted with relation `verifies` (`owner: \"syntax\"`).",
@@ -1611,7 +1657,7 @@
       "label": "Subdirectory `.gitignore` and `.kankeiignore` files are evaluated hierarchically during workspace traversal, and unchang",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 3321,
         "end": 3525,
         "exact": "Subdirectory `.gitignore` and `.kankeiignore` files are evaluated hierarchically during workspace traversal, and unchanged file parse results are reused incrementally via `.kankei/cache/parse-cache.json`.",
@@ -1626,7 +1672,7 @@
       "label": "Bundled Tree-sitter WASM grammars provide fast, deterministic static extraction without requiring external compilers or ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 3527,
         "end": 3664,
         "exact": "Bundled Tree-sitter WASM grammars provide fast, deterministic static extraction without requiring external compilers or language servers.",
@@ -1643,12 +1689,12 @@
       "label": "Place `kankei.config.json` at the workspace root (features are opt-in and disabled by default):",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
         "start": 3844,
         "end": 3939,
         "exact": "Place `kankei.config.json` at the workspace root (features are opt-in and disabled by default):",
         "prefix": "S Code's language-provider capture commands.\n\n## Optional Configuration (`kankei.config.json`)\n\n",
-        "suffix": "\n\n```json\n{\n  \"mentions\": true,\n  \"services\": [\n    {\"name\": \"shop\", \"clients\": [\"client.ts\"], \""
+        "suffix": "\n\n```json\n{\n  \"mentions\": true,\n  \"commentMentions\": true,\n  \"services\": [\n    {\"name\": \"shop\", "
       }
     },
     {
@@ -1659,11 +1705,27 @@
       "label": "`mentions`: Creates a `mentions` link when a standalone backticked identifier in Markdown/text matches a unique definiti",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 4230,
-        "end": 4370,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 4257,
+        "end": 4397,
         "exact": "`mentions`: Creates a `mentions` link when a standalone backticked identifier in Markdown/text matches a unique definition in the workspace.",
         "prefix": "    \"maxEntries\": 100000,\n    \"maxAnchors\": 200000,\n    \"maxAnchorsPerFile\": 20000\n  }\n}\n```\n\n- ",
+        "suffix": "\n- `commentMentions`: Creates cache-layer `mentions` links from code comments (backticked identi"
+      }
+    },
+    {
+      "id": "a_9da0eeee-6c42-4863-861a-10e100a9a56f",
+      "path": "docs/adapters.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`commentMentions`: Creates cache-layer `mentions` links from code comments (backticked identifiers, qualified `Class.met",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 4400,
+        "end": 4847,
+        "exact": "`commentMentions`: Creates cache-layer `mentions` links from code comments (backticked identifiers, qualified `Class.method` / `module.fn` names, Python Sphinx roles, unimported JS/TS JSDoc `{@link}` targets, and workspace file paths), deferring Tier 1 native-LSP doc comments (Rust `///`, Go declaration doc comments, Java `/** */`) and filtering out local variables, parameters, and adjacent declarations — see [docs/comments.md](comments.md).",
+        "prefix": "andalone backticked identifier in Markdown/text matches a unique definition in the workspace.\n- ",
         "suffix": "\n- `services`: Maps exact workspace-relative client and server file paths (not globs). Matches s"
       }
     },
@@ -1674,11 +1736,11 @@
       "label": "`services`: Maps exact workspace-relative client and server file paths (not globs).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 4373,
-        "end": 4456,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 4850,
+        "end": 4933,
         "exact": "`services`: Maps exact workspace-relative client and server file paths (not globs).",
-        "prefix": "andalone backticked identifier in Markdown/text matches a unique definition in the workspace.\n- ",
+        "prefix": "cal variables, parameters, and adjacent declarations — see [docs/comments.md](comments.md).\n- ",
         "suffix": " Matches static root-relative `fetch(\"/path\", { method })` calls in JS/TS against Python `@app.<"
       },
       "status": "resolved"
@@ -1690,11 +1752,11 @@
       "label": "Matches static root-relative `fetch(\"/path\", { method })` calls in JS/TS against Python `@app.<method>(\"/path\")` or `@ro",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 4457,
-        "end": 4666,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 4934,
+        "end": 5143,
         "exact": "Matches static root-relative `fetch(\"/path\", { method })` calls in JS/TS against Python `@app.<method>(\"/path\")` or `@router.<method>(\"/path\")` handlers for `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, and `HEAD`.",
-        "prefix": "orkspace.\n- `services`: Maps exact workspace-relative client and server file paths (not globs). ",
+        "prefix": "ents.md).\n- `services`: Maps exact workspace-relative client and server file paths (not globs). ",
         "suffix": "\n- `limits`: Optional workspace scale limits for larger monorepos (defaults: `maxFiles: 5000`, `"
       },
       "status": "resolved"
@@ -1707,9 +1769,9 @@
       "label": "`limits`: Optional workspace scale limits for larger monorepos (defaults: `maxFiles: 5000`, `maxTotalBytes: 67108864` [6",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 4669,
-        "end": 5021,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 5146,
+        "end": 5498,
         "exact": "`limits`: Optional workspace scale limits for larger monorepos (defaults: `maxFiles: 5000`, `maxTotalBytes: 67108864` [64 MiB], `maxEntries: 50000`, `maxAnchors: 80000`, `maxAnchorsPerFile: 10000`; upper bounds: `maxFiles <= 50000`, `maxTotalBytes <= 536870912` [512 MiB], `maxEntries <= 500000`, `maxAnchors <= 500000`, `maxAnchorsPerFile <= 100000`).",
         "prefix": "`@router.<method>(\"/path\")` handlers for `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, and `HEAD`.\n- ",
         "suffix": "\n- A `calls` link is emitted only when `(service, method, route)` resolves to a unique handler. "
@@ -1722,9 +1784,9 @@
       "label": "A `calls` link is emitted only when `(service, method, route)` resolves to a unique handler.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 5024,
-        "end": 5116,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 5501,
+        "end": 5593,
         "exact": "A `calls` link is emitted only when `(service, method, route)` resolves to a unique handler.",
         "prefix": "2` [512 MiB], `maxEntries <= 500000`, `maxAnchors <= 500000`, `maxAnchorsPerFile <= 100000`).\n- ",
         "suffix": " Dynamic routes, router prefixes, path parameters, and proxy rewrites are not guessed.\n- Markdow"
@@ -1738,9 +1800,9 @@
       "label": "Dynamic routes, router prefixes, path parameters, and proxy rewrites are not guessed.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 5117,
-        "end": 5202,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 5594,
+        "end": 5679,
         "exact": "Dynamic routes, router prefixes, path parameters, and proxy rewrites are not guessed.",
         "prefix": "\n- A `calls` link is emitted only when `(service, method, route)` resolves to a unique handler. ",
         "suffix": "\n- Markdown heading slugs lowercase the heading text, strip punctuation outside letters/numbers/"
@@ -1754,9 +1816,9 @@
       "label": "Markdown heading slugs lowercase the heading text, strip punctuation outside letters/numbers/combining marks/spaces/hyph",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 5205,
-        "end": 5416,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 5682,
+        "end": 5893,
         "exact": "Markdown heading slugs lowercase the heading text, strip punctuation outside letters/numbers/combining marks/spaces/hyphens/underscores, and replace whitespace runs with `-` (duplicates receive `-1`, `-2`, ...).",
         "prefix": "andler. Dynamic routes, router prefixes, path parameters, and proxy rewrites are not guessed.\n- ",
         "suffix": " Explicit `{#id}` / `{ #id }` attributes and inline HTML `<a id=\"...\">` tags are also registered"
@@ -1770,9 +1832,9 @@
       "label": "Explicit `{#id}` / `{ #id }` attributes and inline HTML `<a id=\"...\">` tags are also registered as heading targets.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 5417,
-        "end": 5532,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 5894,
+        "end": 6009,
         "exact": "Explicit `{#id}` / `{ #id }` attributes and inline HTML `<a id=\"...\">` tags are also registered as heading targets.",
         "prefix": "hyphens/underscores, and replace whitespace runs with `-` (duplicates receive `-1`, `-2`, ...). ",
         "suffix": "\n\n## Behavior on Edits\n\nRe-indexing tracks anchors in order: identical revision/range, unique qu"
@@ -1786,9 +1848,9 @@
       "label": "Re-indexing tracks anchors in order: identical revision/range, unique quote match, unique surrounding context match, and",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 5556,
-        "end": 5784,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 6033,
+        "end": 6261,
         "exact": "Re-indexing tracks anchors in order: identical revision/range, unique quote match, unique surrounding context match, and unique AST `fingerprint` match (allowing pure function renames to auto-relocate with zero false positives).",
         "prefix": " inline HTML `<a id=\"...\">` tags are also registered as heading targets.\n\n## Behavior on Edits\n\n",
         "suffix": " Unchanged file moves of the same format preserve path and IDs automatically.\n\nFor large reposit"
@@ -1802,9 +1864,9 @@
       "label": "Unchanged file moves of the same format preserve path and IDs automatically.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 5785,
-        "end": 5861,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 6262,
+        "end": 6338,
         "exact": "Unchanged file moves of the same format preserve path and IDs automatically.",
         "prefix": "fingerprint` match (allowing pure function renames to auto-relocate with zero false positives). ",
         "suffix": "\n\nFor large repositories and agent hooks, `kankei check --fast` (also used by `kankei hook`, the"
@@ -1818,9 +1880,9 @@
       "label": "When a linked definition's body changes (AST fingerprint changes), a linked heading's section body changes (section fing",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 6321,
-        "end": 6560,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 6798,
+        "end": 7037,
         "exact": "When a linked definition's body changes (AST fingerprint changes), a linked heading's section body changes (section fingerprint changes), or a linked prose span/adjacent block context changes, attached durable links transition to `review`.",
         "prefix": "ll workspace scan whenever a linked file is missing so unchanged file moves are still tracked.\n\n",
         "suffix": " Captured (`owner: \"capture\"`, from LSP or SCIP) links require reconfirmation whenever an endpoi"
@@ -1834,9 +1896,9 @@
       "label": "Captured (`owner: \"capture\"`, from LSP or SCIP) links require reconfirmation whenever an endpoint file revision changes.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 6561,
-        "end": 6681,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 7038,
+        "end": 7158,
         "exact": "Captured (`owner: \"capture\"`, from LSP or SCIP) links require reconfirmation whenever an endpoint file revision changes.",
         "prefix": "inked prose span/adjacent block context changes, attached durable links transition to `review`. ",
         "suffix": " Syntax errors suspend generated edges for that file while preserving durable links for review. "
@@ -1850,9 +1912,9 @@
       "label": "Syntax errors suspend generated edges for that file while preserving durable links for review.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 6682,
-        "end": 6776,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 7159,
+        "end": 7253,
         "exact": "Syntax errors suspend generated edges for that file while preserving durable links for review.",
         "prefix": "e\"`, from LSP or SCIP) links require reconfirmation whenever an endpoint file revision changes. ",
         "suffix": " Advisory workspace diagnostics on unlinked files are still reported without failing `kankei che"
@@ -1866,9 +1928,9 @@
       "label": "Advisory workspace diagnostics on unlinked files are still reported without failing `kankei check --strict`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 6777,
-        "end": 6885,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 7254,
+        "end": 7362,
         "exact": "Advisory workspace diagnostics on unlinked files are still reported without failing `kankei check --strict`.",
         "prefix": " Syntax errors suspend generated edges for that file while preserving durable links for review. ",
         "suffix": "\n\n## Optional Local Ollama Candidate Suggestions\n\nDefault relocation runs 100% locally using exa"
@@ -1882,9 +1944,9 @@
       "label": "Default relocation runs 100% locally using exact quotes, context similarity, and bigrams.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 6935,
-        "end": 7024,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 7412,
+        "end": 7501,
         "exact": "Default relocation runs 100% locally using exact quotes, context similarity, and bigrams.",
         "prefix": "orted without failing `kankei check --strict`.\n\n## Optional Local Ollama Candidate Suggestions\n\n",
         "suffix": " If you want additional candidate lines for a drifted Markdown/text anchor (<= 16 KiB), you can "
@@ -1898,9 +1960,9 @@
       "label": "If you want additional candidate lines for a drifted Markdown/text anchor (<= 16 KiB), you can explicitly invoke a local",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 7025,
-        "end": 7159,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 7502,
+        "end": 7636,
         "exact": "If you want additional candidate lines for a drifted Markdown/text anchor (<= 16 KiB), you can explicitly invoke a local Ollama model:",
         "prefix": "ions\n\nDefault relocation runs 100% locally using exact quotes, context similarity, and bigrams. ",
         "suffix": "\n\n```sh\nkankei review\nkankei suggest <ANCHOR_ID> --model <LOCAL_MODEL>\nkankei review\n```\n\nOnly `"
@@ -1914,9 +1976,9 @@
       "label": "Only `suggest` contacts `127.0.0.1:11434/api/generate`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 7249,
-        "end": 7304,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 7726,
+        "end": 7781,
         "exact": "Only `suggest` contacts `127.0.0.1:11434/api/generate`.",
         "prefix": "model:\n\n```sh\nkankei review\nkankei suggest <ANCHOR_ID> --model <LOCAL_MODEL>\nkankei review\n```\n\n",
         "suffix": " The model proposes a line number; Kankei verifies that the line exists in the current file and "
@@ -1930,9 +1992,9 @@
       "label": "The model proposes a line number; Kankei verifies that the line exists in the current file and leaves the anchor in `rev",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 7305,
-        "end": 7447,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 7782,
+        "end": 7924,
         "exact": "The model proposes a line number; Kankei verifies that the line exists in the current file and leaves the anchor in `review` for confirmation.",
         "prefix": "-model <LOCAL_MODEL>\nkankei review\n```\n\nOnly `suggest` contacts `127.0.0.1:11434/api/generate`. ",
         "suffix": "\n\n## Adding an Adapter\n\nPopulate `Facts` with anchors and symbol/call candidates, then resolve c"
@@ -1946,9 +2008,9 @@
       "label": "Populate `Facts` with anchors and symbol/call candidates, then resolve cross-file edges in `discover()`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 7471,
-        "end": 7575,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 7948,
+        "end": 8052,
         "exact": "Populate `Facts` with anchors and symbol/call candidates, then resolve cross-file edges in `discover()`.",
         "prefix": " in the current file and leaves the anchor in `review` for confirmation.\n\n## Adding an Adapter\n\n",
         "suffix": " Always compute spans with `Document.range()`. Test ambiguous matches, renames, UTF-8/CRLF/astra"
@@ -1962,9 +2024,9 @@
       "label": "Always compute spans with `Document.range()`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 7576,
-        "end": 7621,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 8053,
+        "end": 8098,
         "exact": "Always compute spans with `Document.range()`.",
         "prefix": "`Facts` with anchors and symbol/call candidates, then resolve cross-file edges in `discover()`. ",
         "suffix": " Test ambiguous matches, renames, UTF-8/CRLF/astral characters, syntax errors, and preservation "
@@ -1978,9 +2040,9 @@
       "label": "Test ambiguous matches, renames, UTF-8/CRLF/astral characters, syntax errors, and preservation of durable links.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 7622,
-        "end": 7734,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 8099,
+        "end": 8211,
         "exact": "Test ambiguous matches, renames, UTF-8/CRLF/astral characters, syntax errors, and preservation of durable links.",
         "prefix": "s, then resolve cross-file edges in `discover()`. Always compute spans with `Document.range()`. ",
         "suffix": " External tools can also inject verified references via JSON-RPC `adapter/references` or MCP `cr"
@@ -1994,14 +2056,377 @@
       "label": "External tools can also inject verified references via JSON-RPC `adapter/references` or MCP `create_link`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:28fc3334312bff2894d615726f80b1bc1511baa1ef54e79336190a3d4047a0e4",
-        "start": 7735,
-        "end": 7841,
+        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "start": 8212,
+        "end": 8318,
         "exact": "External tools can also inject verified references via JSON-RPC `adapter/references` or MCP `create_link`.",
         "prefix": "tches, renames, UTF-8/CRLF/astral characters, syntax errors, and preservation of durable links. ",
         "suffix": "\n"
       },
       "status": "resolved"
+    },
+    {
+      "id": "a_32efb4ff-f7cb-4af9-b485-d435527b9bb3",
+      "path": "docs/comments.md",
+      "kind": "file",
+      "status": "resolved",
+      "label": "docs/comments.md",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695"
+      }
+    },
+    {
+      "id": "a_e5a6fd31-0df3-417b-971a-6f0b53e0a827",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**Mechanical cache-layer navigation (`\"commentMentions\": true`)**: Deterministically links backticked identifiers, quali",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 374,
+        "end": 790,
+        "exact": "**Mechanical cache-layer navigation (`\"commentMentions\": true`)**: Deterministically links backticked identifiers, qualified symbols, Sphinx roles, unimported JSDoc `{@link}` targets, and workspace file paths inside code comments into `.kankei/cache/index.json` (`owner: \"mentions\"`), powering Go to Definition and Find References via `kankei lsp`, VS Code, and `kankei links` without polluting `.kankei/links.json`.",
+        "prefix": ".\n\nKankei complements native LSPs rather than duplicating them, using a two-layer strategy:\n\n1. ",
+        "suffix": "\n2. **Mechanical candidate extraction → AI / human semantic review (`discover_links`)**: Surfa"
+      }
+    },
+    {
+      "id": "a_f7bc8a16-2a3e-4b3e-8112-83eb8184a8ae",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**Mechanical candidate extraction → AI / human semantic review (`discover_links`)**: Surfaces cross-file or invariant-be",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 794,
+        "end": 1156,
+        "exact": "**Mechanical candidate extraction → AI / human semantic review (`discover_links`)**: Surfaces cross-file or invariant-bearing code-comment references in `DiscoverReport.commentReferences` (including ambiguous `candidateTargets` for AI disambiguation) so only true assumptions/contracts are promoted to durable `.kankei/links.json` links for CI drift detection.",
+        "prefix": "rences via `kankei lsp`, VS Code, and `kankei links` without polluting `.kankei/links.json`.\n2. ",
+        "suffix": "\n\n---\n\n## Language Support Matrix (Rich Doc Formats & LSP Coverage)\n\n### Tier 1 — Official Ric"
+      }
+    },
+    {
+      "id": "a_379512c1-dfd7-45dd-a646-085f0df56ae0",
+      "path": "docs/comments.md",
+      "kind": "selection",
+      "label": "Kankei **defers Tier 1 doc comments to the native LSP** during `\"commentMentions\": true`, while still handling **normal ",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 1407,
+        "end": 1722,
+        "exact": "Kankei **defers Tier 1 doc comments to the native LSP** during `\"commentMentions\": true`, while still handling **normal comments (`//`, `/* */`)** and surfacing **strong behavioral-invariant doc comments** in `discover_links` (since LSP only tracks symbol existence/renames, not implementation-body semantic drift).",
+        "prefix": "e languages, native LSPs already provide Go to Definition, Rename, and broken-link diagnostics. ",
+        "suffix": "\n\n| Language | Official Doc Syntax | Native LSP Support | Remaining Gaps Kankei Fills |\n| --- | "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_1c352e21-0ff7-419f-8691-03ae001b528a",
+      "path": "docs/comments.md",
+      "kind": "selection",
+      "label": "| **Rust** (adapter built-in) | `///`, `//!` (Rustdoc `[Foo]`, `` [`Foo::bar`] ``) | `rust-analyzer` (definition, hover,",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 1836,
+        "end": 2071,
+        "exact": "| **Rust** (adapter built-in) | `///`, `//!` (Rustdoc `[Foo]`, `` [`Foo::bar`] ``) | `rust-analyzer` (definition, hover, rename) + `rustdoc::broken_intra_doc_links` | Normal `//` comments, cross-language/non-code refs, semantic drift |",
+        "prefix": "icial Doc Syntax | Native LSP Support | Remaining Gaps Kankei Fills |\n| --- | --- | --- | --- |\n",
+        "suffix": "\n| **Go** (adapter built-in) | Leading `//` on declarations (Go 1.19+ `[Name]`, `[pkg.Name]`) | "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_9a390f51-df3e-4776-a18d-808022773daf",
+      "path": "docs/comments.md",
+      "kind": "selection",
+      "label": "| **Go** (adapter built-in) | Leading `//` on declarations (Go 1.19+ `[Name]`, `[pkg.Name]`) | `gopls` (definition, hove",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 2072,
+        "end": 2320,
+        "exact": "| **Go** (adapter built-in) | Leading `//` on declarations (Go 1.19+ `[Name]`, `[pkg.Name]`) | `gopls` (definition, hover, references, rename from doc links) | In-function `//` comments, backticked `` `sym` ``, unimported packages, semantic drift |",
+        "prefix": ":broken_intra_doc_links` | Normal `//` comments, cross-language/non-code refs, semantic drift |\n",
+        "suffix": "\n| **Java** (adapter built-in) | `/** */` (`{@link}`, `@see`), JDK 23+ `///` Markdown `[Class#m]"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_de159855-048c-4139-937c-13ce13cfd118",
+      "path": "docs/comments.md",
+      "kind": "selection",
+      "label": "| **Java** (adapter built-in) | `/** */` (`{@link}`, `@see`), JDK 23+ `///` Markdown `[Class#m]` | `jdtls` / IntelliJ + ",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 2321,
+        "end": 2514,
+        "exact": "| **Java** (adapter built-in) | `/** */` (`{@link}`, `@see`), JDK 23+ `///` Markdown `[Class#m]` | `jdtls` / IntelliJ + DocLint | Normal `//` / `/* */` comments, non-code refs, semantic drift |",
+        "prefix": "nks) | In-function `//` comments, backticked `` `sym` ``, unimported packages, semantic drift |\n",
+        "suffix": "\n| **C#** | `///` XML Doc `<see cref=\"...\"/>` | Roslyn / C# Dev Kit (definition, references, ren"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_2f6c8033-229e-4068-bb1a-751d313a3f7a",
+      "path": "docs/comments.md",
+      "kind": "selection",
+      "label": "| **TypeScript / JavaScript** (adapter built-in) | `/** */` JSDoc / TSDoc (`{@link}`, `@see`) | `tsserver` / `vtsls` / `",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 3117,
+        "end": 3567,
+        "exact": "| **TypeScript / JavaScript** (adapter built-in) | `/** */` JSDoc / TSDoc (`{@link}`, `@see`) | `tsserver` / `vtsls` / `tsgo` cannot resolve unimported cross-file `{@link}` targets; `tsc` does not warn on broken `{@link}`; backticks `` `sym` `` and `//` comments are ignored | Extracts backticked symbols in both JSDoc and normal comments, plus **unimported** `{@link}` / `@see` targets (skipping local/imported `{@link}` already handled by TS LSP) |",
+        "prefix": "uage | Doc Syntax | Native LSP Limitations | How Kankei Complements |\n| --- | --- | --- | --- |\n",
+        "suffix": "\n| **Kotlin** | `/** */` KDoc `[Symbol]` | Strong in IntelliJ; uneven across standalone LSP clie"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_8a31c2e7-f254-467a-a8ec-0b6c1869c1c2",
+      "path": "docs/comments.md",
+      "kind": "selection",
+      "label": "| **Python** (adapter built-in) | PEP 257 docstrings (Sphinx `:func:` / Google / NumPy / Markdown) + `#` comments | `pyr",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 4211,
+        "end": 4700,
+        "exact": "| **Python** (adapter built-in) | PEP 257 docstrings (Sphinx `:func:` / Google / NumPy / Markdown) + `#` comments | `pyright` / `basedpyright` / `pylsp` / `ty` / `pyrefly` do not provide docstring symbol Go to Definition, Rename, or CI broken-link checks | **Highest value**: extracts backticks `` `sym` ``, RST `` ``sym`` ``, Sphinx roles (`:func:`, `:class:`, `:meth:`, `:attr:`, `:data:`, `:exc:`, `:obj:`, `:mod:`), qualified names, and file paths in both docstrings and `#` comments |",
+        "prefix": "ment / Doc Ecosystem | Native LSP Coverage | How Kankei Complements |\n| --- | --- | --- | --- |\n",
+        "suffix": "\n| **C / C++** | Doxygen (`@ref`, `\\see`) + `//`, `/* */` | `clangd` has heuristic Go to Definit"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_840f739a-6fcf-4b48-bda0-eef4ad6ca426",
+      "path": "docs/comments.md",
+      "kind": "selection",
+      "label": "For that reason, code comments are intentionally excluded from Dense Mode coverage denominators (`kankei coverage`).",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 5436,
+        "end": 5552,
+        "exact": "For that reason, code comments are intentionally excluded from Dense Mode coverage denominators (`kankei coverage`).",
+        "prefix": "language comments usually explain the lines immediately next to them and **do not need links**. ",
+        "suffix": "\n\nInstead, Kankei targets explicit reference signals inside comments (especially backticked iden"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_b8a599fc-f139-4c5f-b368-97278a55e0ad",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Instead, Kankei targets explicit reference signals inside comments (especially backticked identifiers like `` `normalize",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 5554,
+        "end": 5843,
+        "exact": "Instead, Kankei targets explicit reference signals inside comments (especially backticked identifiers like `` `normalizePath` ``, qualified names like `` `Tax.calculate` ``, Sphinx roles like `` :func:`pricing.amount` ``, and file paths like `` `docs/rules.md` ``) and separates two goals:",
+        "prefix": "comments are intentionally excluded from Dense Mode coverage denominators (`kankei coverage`).\n\n",
+        "suffix": "\n\n### 1. Navigation & Reverse Lookup (Mechanical, Non-Durable)\n\nEnable opt-in cache-layer commen"
+      }
+    },
+    {
+      "id": "a_2de4fc40-3519-41fd-a39d-9068fbe0d33c",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Enable opt-in cache-layer comment mention indexing in `kankei.config.json`:",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 5907,
+        "end": 5982,
+        "exact": "Enable opt-in cache-layer comment mention indexing in `kankei.config.json`:",
+        "prefix": "md` ``) and separates two goals:\n\n### 1. Navigation & Reverse Lookup (Mechanical, Non-Durable)\n\n",
+        "suffix": "\n\n```json\n{\n  \"commentMentions\": true\n}\n```\n\nWhen enabled, `kankei index` parses code comments w"
+      }
+    },
+    {
+      "id": "a_5cb85758-c175-415d-9a3d-3812793a8826",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "When enabled, `kankei index` parses code comments with Tree-sitter (`src/comments.ts`, `src/code.ts`) and resolves uniqu",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 6027,
+        "end": 6178,
+        "exact": "When enabled, `kankei index` parses code comments with Tree-sitter (`src/comments.ts`, `src/code.ts`) and resolves unique matches in `src/adapters.ts`:",
+        "prefix": "r comment mention indexing in `kankei.config.json`:\n\n```json\n{\n  \"commentMentions\": true\n}\n```\n\n",
+        "suffix": "\n\n- **Language-aware deferral**: Skips Tier 1 doc comments (Rust `///`/`//!`, Go leading declara"
+      }
+    },
+    {
+      "id": "a_b88d2d72-c793-4778-b029-d385c605be8c",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**Language-aware deferral**: Skips Tier 1 doc comments (Rust `///`/`//!`, Go leading declaration `//`, Java `/** */`/`//",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 6182,
+        "end": 6410,
+        "exact": "**Language-aware deferral**: Skips Tier 1 doc comments (Rust `///`/`//!`, Go leading declaration `//`, Java `/** */`/`///`) and skips TS/JS JSDoc `{@link}`/`@see` when the symbol is already declared or imported in the same file.",
+        "prefix": "-sitter (`src/comments.ts`, `src/code.ts`) and resolves unique matches in `src/adapters.ts`:\n\n- ",
+        "suffix": "\n- **Noise filtering**:\n  - Masks fenced code blocks (` ```...``` `) inside docstrings and block"
+      }
+    },
+    {
+      "id": "a_2fffb5bd-4b7e-4870-8b01-b75bd17d2234",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Masks fenced code blocks (` ```...``` `) inside docstrings and block comments.",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 6438,
+        "end": 6516,
+        "exact": "Masks fenced code blocks (` ```...``` `) inside docstrings and block comments.",
+        "prefix": "e` when the symbol is already declared or imported in the same file.\n- **Noise filtering**:\n  - ",
+        "suffix": "\n  - Excludes the enclosing or immediately following declaration's own name, parameters, and loc"
+      }
+    },
+    {
+      "id": "a_6a0adb23-e7b7-4f44-8971-ca2a8829ae5e",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Excludes the enclosing or immediately following declaration's own name, parameters, and local variable bindings.",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 6521,
+        "end": 6633,
+        "exact": "Excludes the enclosing or immediately following declaration's own name, parameters, and local variable bindings.",
+        "prefix": "ering**:\n  - Masks fenced code blocks (` ```...``` `) inside docstrings and block comments.\n  - ",
+        "suffix": "\n  - Excludes language keywords, primitive/stdlib names, and generic words (`config`, `result`, "
+      }
+    },
+    {
+      "id": "a_7ae2e8a3-a4a1-421e-8646-de977c384819",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Excludes language keywords, primitive/stdlib names, and generic words (`config`, `result`, `value`, etc.) for unqualifie",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 6638,
+        "end": 6771,
+        "exact": "Excludes language keywords, primitive/stdlib names, and generic words (`config`, `result`, `value`, etc.) for unqualified bare names.",
+        "prefix": "g or immediately following declaration's own name, parameters, and local variable bindings.\n  - ",
+        "suffix": "\n  - Resolves unique bare symbols, qualified `Class.method` / `Struct::fn` / `module.fn` / `pkg."
+      }
+    },
+    {
+      "id": "a_ea92a8f2-dbaa-47d5-8719-2855cdf27939",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Resolves unique bare symbols, qualified `Class.method` / `Struct::fn` / `module.fn` / `pkg.Func` symbols, and existing w",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 6776,
+        "end": 6966,
+        "exact": "Resolves unique bare symbols, qualified `Class.method` / `Struct::fn` / `module.fn` / `pkg.Func` symbols, and existing workspace file paths silently (without spamming ambiguity diagnostics).",
+        "prefix": "ib names, and generic words (`config`, `result`, `value`, etc.) for unqualified bare names.\n  - ",
+        "suffix": "\n- **Zero linkbase pollution**: Edges live in `.kankei/cache/index.json` (`owner: \"mentions\"`, `"
+      }
+    },
+    {
+      "id": "a_8e2c813c-1763-4cf1-8a9c-96e003dc3001",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**Zero linkbase pollution**: Edges live in `.kankei/cache/index.json` (`owner: \"mentions\"`, `rel: \"mentions\"`) and immed",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 6969,
+        "end": 7204,
+        "exact": "**Zero linkbase pollution**: Edges live in `.kankei/cache/index.json` (`owner: \"mentions\"`, `rel: \"mentions\"`) and immediately work in `kankei lsp` (`textDocument/definition` and `textDocument/references`), VS Code, and `kankei links`.",
+        "prefix": "symbols, and existing workspace file paths silently (without spamming ambiguity diagnostics).\n- ",
+        "suffix": "\n\n### 2. Drift Protection for Implicit Contracts (Mechanical Candidates → AI Review → Durabl"
+      }
+    },
+    {
+      "id": "a_500ca55a-1ef5-4732-b1c9-fd0ba66c0438",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Instead, `kankei discover` and MCP `discover_links` run a precision-ranked scan and return `commentReferences` in `Disco",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 7483,
+        "end": 7614,
+        "exact": "Instead, `kankei discover` and MCP `discover_links` run a precision-ranked scan and return `commentReferences` in `DiscoverReport`:",
+        "prefix": "es review fatigue because casual examples (e.g., `// e.g. \\`parseCode\\``) should not block CI.\n\n",
+        "suffix": "\n\n- Prioritizes **cross-file targets**, **comment-only coupling** (symbols not already directly "
+      }
+    },
+    {
+      "id": "a_e7a6881b-2835-4260-be99-0edd96d3b31b",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Prioritizes **cross-file targets**, **comment-only coupling** (symbols not already directly called in the enclosing func",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 7618,
+        "end": 7990,
+        "exact": "Prioritizes **cross-file targets**, **comment-only coupling** (symbols not already directly called in the enclosing function), **LSP-gap contexts** (normal comments, Python docstrings, TS backticks/unimported links), and **contract/invariant cues** (`must match`, `keep in sync`, `assumes`, `depends on`, `invariant`, `workaround for`, `前提`, `同期`, `一致`, etc.).",
+        "prefix": "cover_links` run a precision-ranked scan and return `commentReferences` in `DiscoverReport`:\n\n- ",
+        "suffix": "\n- Even in Tier 1 languages (Rust/Go/Java), surfaces doc comments with **strong contract cues** "
+      }
+    },
+    {
+      "id": "a_6bdfc7e3-af9c-4042-865e-fa8a856b6bf4",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Even in Tier 1 languages (Rust/Go/Java), surfaces doc comments with **strong contract cues** so semantic-drift-sensitive",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 7993,
+        "end": 8179,
+        "exact": "Even in Tier 1 languages (Rust/Go/Java), surfaces doc comments with **strong contract cues** so semantic-drift-sensitive assumptions can be guarded against target implementation changes.",
+        "prefix": " `assumes`, `depends on`, `invariant`, `workaround for`, `前提`, `同期`, `一致`, etc.).\n- ",
+        "suffix": "\n- When a contract-bearing comment references an **ambiguous** symbol (2–5 candidate definitio"
+      }
+    },
+    {
+      "id": "a_a27bd785-8620-4a29-864b-35be69d58901",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "When a contract-bearing comment references an **ambiguous** symbol (2–5 candidate definitions), returns `candidateTarget",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+        "start": 8182,
+        "end": 8480,
+        "exact": "When a contract-bearing comment references an **ambiguous** symbol (2–5 candidate definitions), returns `candidateTargets` alongside `commentExcerpt` so an AI agent (`kankei-bootstrap`) can disambiguate it from context and promote only real invariants to `.kankei/links.json` with a clear `note`.",
+        "prefix": "so semantic-drift-sensitive assumptions can be guarded against target implementation changes.\n- ",
+        "suffix": "\n"
+      }
     },
     {
       "id": "a_e35ddd88-c34f-4fd9-9920-7e7e90202d17",
@@ -2289,7 +2714,7 @@
       "label": "docs/lsp.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee"
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143"
       }
     },
     {
@@ -2299,7 +2724,7 @@
       "label": "Kankei provides both an LSP capture client (importing type-checked references from any existing language server) and a r",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 19,
         "end": 228,
         "exact": "Kankei provides both an LSP capture client (importing type-checked references from any existing language server) and a read-only LSP server (exposing the saved Kankei graph to editors such as Neovim or Helix).",
@@ -2316,7 +2741,7 @@
       "label": "`FILE` is workspace-relative",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 596,
         "end": 624,
         "exact": "`FILE` is workspace-relative",
@@ -2332,7 +2757,7 @@
       "label": "`LINE` and `COLUMN` are **1-based** (column in UTF-16 code units)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 627,
         "end": 692,
         "exact": "`LINE` and `COLUMN` are **1-based** (column in UTF-16 code units)",
@@ -2348,7 +2773,7 @@
       "label": "The server runs with the workspace root as `cwd` without invoking a shell",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 695,
         "end": 768,
         "exact": "The server runs with the workspace root as `cwd` without invoking a shell",
@@ -2363,7 +2788,7 @@
       "label": "Because `cart.total()` is a member call on an arbitrary variable, static syntax extraction alone does not guess its rece",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 1110,
         "end": 1240,
         "exact": "Because `cart.total()` is a member call on an arbitrary variable, static syntax extraction alone does not guess its receiver type.",
@@ -2379,7 +2804,7 @@
       "label": "Capturing from TypeScript's language server records a durable `owner: \"capture\"` reference (`evidence: \"lsp\"`) and syncs",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 1241,
         "end": 1394,
         "exact": "Capturing from TypeScript's language server records a durable `owner: \"capture\"` reference (`evidence: \"lsp\"`) and syncs `.kankei/links.json` if present.",
@@ -2395,7 +2820,7 @@
       "label": "Both endpoints must be saved and indexed, ambiguous definitions are rejected, and changing either file flags the capture",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 1395,
         "end": 1541,
         "exact": "Both endpoints must be saved and indexed, ambiguous definitions are rejected, and changing either file flags the captured link for reconfirmation.",
@@ -2412,7 +2837,7 @@
       "label": "Limits: UTF-16 positions, stdio transport, 1 local definition, up to 500 references, 30-second timeout.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 1543,
         "end": 1646,
         "exact": "Limits: UTF-16 positions, stdio transport, 1 local definition, up to 500 references, 30-second timeout.",
@@ -2428,7 +2853,7 @@
       "label": "When you already generate compiler-verified [SCIP](https://github.com/sourcegraph/scip) indexes (for example via `scip-t",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 1701,
         "end": 1959,
         "exact": "When you already generate compiler-verified [SCIP](https://github.com/sourcegraph/scip) indexes (for example via `scip-typescript`, `scip-go`, `scip-python`, `rust-analyzer scip`, or `scip-java`), you can import references without starting a language server:",
@@ -2444,7 +2869,7 @@
       "label": "Records durable `owner: \"capture\"` (`rel: \"references\"`) links with `evidence: \"scip:<symbol>\"`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 2103,
         "end": 2199,
         "exact": "Records durable `owner: \"capture\"` (`rel: \"references\"`) links with `evidence: \"scip:<symbol>\"`.",
@@ -2460,7 +2885,7 @@
       "label": "Supports SCIP UTF-8, UTF-16, and UTF-32 `position_encoding` and both 3-element and 4-element ranges.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 2202,
         "end": 2302,
         "exact": "Supports SCIP UTF-8, UTF-16, and UTF-32 `position_encoding` and both 3-element and 4-element ranges.",
@@ -2476,7 +2901,7 @@
       "label": "Defaults to cross-file references only (pass `--include-same-file` to include intra-file references) and a 1,000-link ca",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 2305,
         "end": 2488,
         "exact": "Defaults to cross-file references only (pass `--include-same-file` to include intra-file references) and a 1,000-link cap (`--max-links` up to 50,000; `.scip` file size up to 64 MiB).",
@@ -2491,7 +2916,7 @@
       "label": "Skips external symbols, `local` symbols, ambiguous multi-definition symbols, and unindexed files.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 2491,
         "end": 2588,
         "exact": "Skips external symbols, `local` symbols, ambiguous multi-definition symbols, and unindexed files.",
@@ -2507,7 +2932,7 @@
       "label": "Changing either endpoint file flags the captured link for reconfirmation.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 2589,
         "end": 2662,
         "exact": "Changing either endpoint file flags the captured link for reconfirmation.",
@@ -2524,7 +2949,7 @@
       "label": "Advertises UTF-16 encoding, full text sync, `definitionProvider`, and `referencesProvider`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 2880,
         "end": 2971,
         "exact": "Advertises UTF-16 encoding, full text sync, `definitionProvider`, and `referencesProvider`.",
@@ -2540,7 +2965,7 @@
       "label": "`textDocument/definition` returns outgoing active text link targets from the cursor span.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 2974,
         "end": 3063,
         "exact": "`textDocument/definition` returns outgoing active text link targets from the cursor span.",
@@ -2556,7 +2981,7 @@
       "label": "`textDocument/references` returns incoming links (and when invoked on a use site, also sibling references to its target)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 3066,
         "end": 3187,
         "exact": "`textDocument/references` returns incoming links (and when invoked on a use site, also sibling references to its target).",
@@ -2572,7 +2997,7 @@
       "label": "Never jumps to stale positions when the open buffer differs from disk or when the index revision is outdated.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 3190,
         "end": 3299,
         "exact": "Never jumps to stale positions when the open buffer differs from disk or when the index revision is outdated.",
@@ -2587,7 +3012,7 @@
       "label": "Supports `shutdown` and `exit`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 3302,
         "end": 3333,
         "exact": "Supports `shutdown` and `exit`.",
@@ -2603,12 +3028,28 @@
       "label": "Re-run `kankei index` (or let an editor/watcher refresh it) to pick up edits.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
         "start": 3334,
         "end": 3411,
         "exact": "Re-run `kankei index` (or let an editor/watcher refresh it) to pick up edits.",
         "prefix": "fer differs from disk or when the index revision is outdated.\n- Supports `shutdown` and `exit`. ",
         "suffix": "\n\nExample Neovim 0.11+ configuration:\n\n```lua\nlocal root = vim.fn.getcwd()\nvim.lsp.start({\n  nam"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_ab1304bc-9d00-4408-8fa3-989177cd28d9",
+      "path": "docs/lsp.md",
+      "kind": "selection",
+      "label": "Enabling `\"commentMentions\": true` in `kankei.config.json` lets `kankei lsp` provide Go to Definition and Find Reference",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
+        "start": 3703,
+        "end": 3991,
+        "exact": "Enabling `\"commentMentions\": true` in `kankei.config.json` lets `kankei lsp` provide Go to Definition and Find References for backticked identifiers, Sphinx roles, and unimported JSDoc links inside code comments where native LSPs do not resolve them (see [docs/comments.md](comments.md)).",
+        "prefix": "r = root,\n})\n```\n\nKankei's read-only LSP server runs cleanly alongside native language servers. ",
+        "suffix": " Image pixel regions (PNG, JPEG, WebP) cannot be represented as LSP text locations; use the VS C"
       },
       "status": "resolved"
     },
@@ -2619,11 +3060,11 @@
       "label": "Image pixel regions (PNG, JPEG, WebP) cannot be represented as LSP text locations; use the VS Code extension, CLI, MCP, ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0357b5d2662e39362abc31e55ca07a28b8ef269af3d38f71afe449dcb29b13ee",
-        "start": 3703,
-        "end": 3853,
+        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
+        "start": 3992,
+        "end": 4142,
         "exact": "Image pixel regions (PNG, JPEG, WebP) cannot be represented as LSP text locations; use the VS Code extension, CLI, MCP, or JSON-RPC for image regions.",
-        "prefix": "r = root,\n})\n```\n\nKankei's read-only LSP server runs cleanly alongside native language servers. ",
+        "prefix": "side code comments where native LSPs do not resolve them (see [docs/comments.md](comments.md)). ",
         "suffix": "\n"
       },
       "status": "resolved"
@@ -3570,7 +4011,7 @@
       "label": "docs/spec.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac"
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de"
       }
     },
     {
@@ -3580,7 +4021,7 @@
       "label": "Open format draft specifying the `\"kankei\": \"0.3\"` JSON exchange format (versioned independently from Kankei CLI and edi",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 30,
         "end": 172,
         "exact": "Open format draft specifying the `\"kankei\": \"0.3\"` JSON exchange format (versioned independently from Kankei CLI and editor release versions).",
@@ -3596,7 +4037,7 @@
       "label": "See the machine-readable schema in [`schema/kankei.schema.json`](../schema/kankei.schema.json) (JSON Schema draft-07).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 354,
         "end": 472,
         "exact": "See the machine-readable schema in [`schema/kankei.schema.json`](../schema/kankei.schema.json) (JSON Schema draft-07).",
@@ -3612,7 +4053,7 @@
       "label": "Kankei exchanges a UTF-8 JSON object scoped to a single workspace.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 499,
         "end": 565,
         "exact": "Kankei exchanges a UTF-8 JSON object scoped to a single workspace.",
@@ -3628,7 +4069,7 @@
       "label": "| `kankei` | Format version (`\"0.3\"`). Unknown versions **MUST NOT** be silently overwritten |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 716,
         "end": 810,
         "exact": "| `kankei` | Format version (`\"0.3\"`). Unknown versions **MUST NOT** be silently overwritten |",
@@ -3644,7 +4085,7 @@
       "label": "| `resources` | Workspace-relative path, revision digest, format, and byte size (one entry per path) |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 811,
         "end": 913,
         "exact": "| `resources` | Workspace-relative path, revision digest, format, and byte size (one entry per path) |",
@@ -3660,7 +4101,7 @@
       "label": "| `anchors` | Persistent span identity and last confirmed binding per revision |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 914,
         "end": 994,
         "exact": "| `anchors` | Persistent span identity and last confirmed binding per revision |",
@@ -3676,7 +4117,7 @@
       "label": "| `links` | Directed typed relations between two anchors |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 995,
         "end": 1053,
         "exact": "| `links` | Directed typed relations between two anchors |",
@@ -3692,7 +4133,7 @@
       "label": "| `diagnostics` | Warnings such as parse limits, syntax failures, or unresolved local URLs |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 1054,
         "end": 1146,
         "exact": "| `diagnostics` | Warnings such as parse limits, syntax failures, or unresolved local URLs |",
@@ -3708,7 +4149,7 @@
       "label": "| `policy` | Optional digest of ignore rules and configuration used to build the workspace index |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 1147,
         "end": 1245,
         "exact": "| `policy` | Optional digest of ignore rules and configuration used to build the workspace index |",
@@ -3725,7 +4166,7 @@
       "label": "**Canonical Git-tracked linkbase**: `.kankei/links.json` (plus optional sharded `.kankei/links/*.json` files and `.kanke",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 1280,
         "end": 1581,
         "exact": "**Canonical Git-tracked linkbase**: `.kankei/links.json` (plus optional sharded `.kankei/links/*.json` files and `.kankei/.gitignore`) stored as deterministically sorted, pretty-printed Kankei JSON containing only durable links (`human`, `agent`, `capture`) and their referenced anchors and resources.",
@@ -3741,7 +4182,7 @@
       "label": "**Local cache directory (gitignored via `.kankei/.gitignore`)**: `.kankei/cache/` containing `.kankei/cache/index.json` ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 1584,
         "end": 1836,
         "exact": "**Local cache directory (gitignored via `.kankei/.gitignore`)**: `.kankei/cache/` containing `.kankei/cache/index.json` (both durable and auto-generated anchors/links for fast local navigation), incremental parse cache, lockfile, and atomic temp files.",
@@ -3756,7 +4197,7 @@
       "label": "`path` **MUST** be relative to the workspace root using `/` separators.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 2017,
         "end": 2088,
         "exact": "`path` **MUST** be relative to the workspace root using `/` separators.",
@@ -3772,7 +4213,7 @@
       "label": "Absolute paths, empty segments, `.`, `..`, backslashes, control characters, and colons are **MUST NOT** be used.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 2089,
         "end": 2201,
         "exact": "Absolute paths, empty segments, `.`, `..`, backslashes, control characters, and colons are **MUST NOT** be used.",
@@ -3788,7 +4229,7 @@
       "label": "The reference implementation also rejects symlinks, `.git`/`.kankei` directories, and Windows reserved filenames.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 2202,
         "end": 2315,
         "exact": "The reference implementation also rejects symlinks, `.git`/`.kankei` directories, and Windows reserved filenames.",
@@ -3804,7 +4245,7 @@
       "label": "`revision` is `\"sha256:\"` followed by the 64-character lowercase hexadecimal SHA-256 digest of the raw file bytes withou",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 2412,
         "end": 2780,
         "exact": "`revision` is `\"sha256:\"` followed by the 64-character lowercase hexadecimal SHA-256 digest of the raw file bytes without newline, Unicode, or BOM normalization. `size` is the exact byte length. `format` identifies the parser category (`python`, `typescript`, `tsx`, `javascript`, `go`, `rust`, `java`, `markdown`, `text`, `png`, `jpeg`, `webp`, `asset`, `directory`).",
@@ -3820,7 +4261,7 @@
       "label": "Directory resources use `format: \"directory\"`, `size: 0`, and the fixed revision digest of `\"directory\"`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 2781,
         "end": 2886,
         "exact": "Directory resources use `format: \"directory\"`, `size: 0`, and the fixed revision digest of `\"directory\"`.",
@@ -3836,7 +4277,7 @@
       "label": "`id` is a persistent identifier within a workspace graph that is preserved across renames and moves when identity is con",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 2998,
         "end": 3344,
         "exact": "`id` is a persistent identifier within a workspace graph that is preserved across renames and moves when identity is confirmed (the reference implementation uses `a_` + UUID). `kind` is one of `definition`, `use`, `heading`, `paragraph`, `mention`, `url`, `request`, `selection`, `file`, `path`, `directory`, or `region`. `label` is display text.",
@@ -3852,7 +4293,7 @@
       "label": "A definition and each of its call sites have distinct anchor IDs.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 3345,
         "end": 3410,
         "exact": "A definition and each of its call sites have distinct anchor IDs.",
@@ -3868,7 +4309,7 @@
       "label": "`binding` records the last confirmed location.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 3412,
         "end": 3458,
         "exact": "`binding` records the last confirmed location.",
@@ -3884,7 +4325,7 @@
       "label": "Content-bound kinds (`text`, `rect`, `file`, and extension bindings) require `kind` and `revision`; existence-bound kind",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 3459,
         "end": 3623,
         "exact": "Content-bound kinds (`text`, `rect`, `file`, and extension bindings) require `kind` and `revision`; existence-bound kinds (`path`, `directory`) require only `kind`.",
@@ -3900,7 +4341,7 @@
       "label": "The containing file or directory path is stored on the anchor's `path`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 3624,
         "end": 3695,
         "exact": "The containing file or directory path is stored on the anchor's `path`.",
@@ -3916,7 +4357,7 @@
       "label": "| `text` | `revision, start, end, exact, prefix, suffix` | 0-based half-open UTF-8 byte span `[start, end)` on character",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 3766,
         "end": 3917,
         "exact": "| `text` | `revision, start, end, exact, prefix, suffix` | 0-based half-open UTF-8 byte span `[start, end)` on character boundaries, 1–16,384 bytes |",
@@ -3932,7 +4373,7 @@
       "label": "| `rect` | `revision, x, y, width, height` | Integer pixel rectangle from top-left origin of an orientation-corrected PN",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 3918,
         "end": 4107,
         "exact": "| `rect` | `revision, x, y, width, height` | Integer pixel rectangle from top-left origin of an orientation-corrected PNG, JPEG, or WebP image (`width >= 1`, `height >= 1`, within bounds) |",
@@ -3948,7 +4389,7 @@
       "label": "| `file` | `revision` | Entire file contents, format-agnostic (drifts when file bytes change) |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 4108,
         "end": 4203,
         "exact": "| `file` | `revision` | Entire file contents, format-agnostic (drifts when file bytes change) |",
@@ -3964,7 +4405,7 @@
       "label": "| `path` | *(none)* | File path/existence only (does not drift when file bytes change; transitions to `review`/`unresolv",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 4204,
         "end": 4359,
         "exact": "| `path` | *(none)* | File path/existence only (does not drift when file bytes change; transitions to `review`/`unresolved` on rename, move, or deletion) |",
@@ -3980,7 +4421,7 @@
       "label": "| `directory` | *(none; optional `revision`)* | Without `revision`: directory path/existence only (ignores files inside;",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 4360,
         "end": 4629,
         "exact": "| `directory` | *(none; optional `revision`)* | Without `revision`: directory path/existence only (ignores files inside; reviews rename, move, or deletion). With `revision`: directory entry-list digest (drifts when direct child entries are added, removed, or renamed) |",
@@ -3996,7 +4437,7 @@
       "label": "The UTF-8 bytes of `exact` **MUST** equal the source file's bytes in `[start, end)`. `prefix` and `suffix` hold up to 96",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 4631,
         "end": 4880,
         "exact": "The UTF-8 bytes of `exact` **MUST** equal the source file's bytes in `[start, end)`. `prefix` and `suffix` hold up to 96 UTF-8 bytes immediately before/after `exact`, truncated on UTF-8 character boundaries (empty string allowed at file boundaries).",
@@ -4012,7 +4453,7 @@
       "label": "For example, in `😀x`, `x` is byte span `[4, 5)` (whereas UTF-16 LSP coordinates are `[2, 3)`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 4881,
         "end": 4978,
         "exact": "For example, in `😀x`, `x` is byte span `[4, 5)` (whereas UTF-16 LSP coordinates are `[2, 3)`).",
@@ -4028,7 +4469,7 @@
       "label": "`fingerprint` is optional.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 4980,
         "end": 5006,
         "exact": "`fingerprint` is optional.",
@@ -4044,7 +4485,7 @@
       "label": "The reference implementation hashes the AST node type and declaration/call body with the declared identifier omitted.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 5007,
         "end": 5124,
         "exact": "The reference implementation hashes the AST node type and declaration/call body with the declared identifier omitted.",
@@ -4060,7 +4501,7 @@
       "label": "A fingerprint **MUST NOT** be treated as a globally unique permanent ID.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 5125,
         "end": 5197,
         "exact": "A fingerprint **MUST NOT** be treated as a globally unique permanent ID.",
@@ -4076,7 +4517,7 @@
       "label": "| `resolved` | Navigable if current file/directory and binding still match |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 5244,
         "end": 5320,
         "exact": "| `resolved` | Navigable if current file/directory and binding still match |",
@@ -4092,7 +4533,7 @@
       "label": "| `review` | Awaiting location confirmation; `candidates` contains proposed bindings (with optional `path` for cross-pat",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 5321,
         "end": 5472,
         "exact": "| `review` | Awaiting location confirmation; `candidates` contains proposed bindings (with optional `path` for cross-path moves) and `reason` strings |",
@@ -4108,7 +4549,7 @@
       "label": "| `unresolved` | Target not found; retains last binding so users or agents can rebind explicitly |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 5473,
         "end": 5571,
         "exact": "| `unresolved` | Target not found; retains last binding so users or agents can rebind explicitly |",
@@ -4124,7 +4565,7 @@
       "label": "`issue` optionally describes why an anchor is pending.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 5573,
         "end": 5627,
         "exact": "`issue` optionally describes why an anchor is pending.",
@@ -4140,7 +4581,7 @@
       "label": "Readers **MUST NOT** display a stale binding as a current file location.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 5628,
         "end": 5700,
         "exact": "Readers **MUST NOT** display a stale binding as a current file location.",
@@ -4156,7 +4597,7 @@
       "label": "When a file disappears, its path may be absent from `resources`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 5701,
         "end": 5765,
         "exact": "When a file disappears, its path may be absent from `resources`.",
@@ -4172,7 +4613,7 @@
       "label": "The core binding kinds defined by this specification are `text`, `rect`, `file`, `path`, and `directory`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 5817,
         "end": 5922,
         "exact": "The core binding kinds defined by this specification are `text`, `rect`, `file`, `path`, and `directory`.",
@@ -4188,7 +4629,7 @@
       "label": "Future formats (such as PDF page regions or audio/video time ranges) may introduce additional `binding.kind` values matc",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 5923,
         "end": 6135,
         "exact": "Future formats (such as PDF page regions or audio/video time ranges) may introduce additional `binding.kind` values matching `^[a-z][a-z0-9._-]{0,63}$` (excluding `text`, `rect`, `file`, `path`, and `directory`).",
@@ -4204,7 +4645,7 @@
       "label": "Extension bindings **MUST** include `kind` and `revision`, may carry arbitrary format-specific JSON fields, and **MUST**",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 6136,
         "end": 6330,
         "exact": "Extension bindings **MUST** include `kind` and `revision`, may carry arbitrary format-specific JSON fields, and **MUST** be attached to anchors with `anchor.kind` set to `region` or `selection`.",
@@ -4221,7 +4662,7 @@
       "label": "**Lossless preservation**: Consumers and updaters **MUST** accept and preserve the unknown binding object (including all",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 6468,
         "end": 6702,
         "exact": "**Lossless preservation**: Consumers and updaters **MUST** accept and preserve the unknown binding object (including all extension fields) intact across loads, saves, linkbase syncs, and exports, rather than rejecting or stripping it.",
@@ -4237,7 +4678,7 @@
       "label": "**Revision verification**: Readers and validators **MUST** still verify that the target file exists and that `binding.re",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 6706,
         "end": 6907,
         "exact": "**Revision verification**: Readers and validators **MUST** still verify that the target file exists and that `binding.revision` matches the current file bytes; sub-file coordinates are not interpreted.",
@@ -4252,7 +4693,7 @@
       "label": "**No silent carry-over on edits**: Unchanged file moves (identical `revision`) preserve the anchor as `resolved`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 6911,
         "end": 7024,
         "exact": "**No silent carry-over on edits**: Unchanged file moves (identical `revision`) preserve the anchor as `resolved`.",
@@ -4268,7 +4709,7 @@
       "label": "When file bytes change (`revision` mismatch), an updater that does not support that `binding.kind` **MUST NOT** guess or",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 7025,
         "end": 7306,
         "exact": "When file bytes change (`revision` mismatch), an updater that does not support that `binding.kind` **MUST NOT** guess or carry over old coordinates; it **MUST** retain the previous `binding`, set the anchor to `unresolved`, and transition attached active durable links to `review`.",
@@ -4285,7 +4726,7 @@
       "label": "**Reader fallback**: Interactive readers that cannot render an unknown sub-file `binding.kind` **MUST** explicitly indic",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 7310,
         "end": 7554,
         "exact": "**Reader fallback**: Interactive readers that cannot render an unknown sub-file `binding.kind` **MUST** explicitly indicate that sub-file display is unsupported and fall back to opening the whole file (provided the file revision still matches).",
@@ -4300,7 +4741,7 @@
       "label": "**Version boundary**: Adding an extension `binding.kind` is forward-compatible within a `kankei` format version.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 7558,
         "end": 7670,
         "exact": "**Version boundary**: Adding an extension `binding.kind` is forward-compatible within a `kankei` format version.",
@@ -4316,7 +4757,7 @@
       "label": "Breaking changes to core binding semantics (such as changing `start`/`end` byte units or required core fields) require i",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 7671,
         "end": 7902,
         "exact": "Breaking changes to core binding semantics (such as changing `start`/`end` byte units or required core fields) require incrementing the top-level `kankei` version, and unknown `kankei` versions **MUST NOT** be silently overwritten.",
@@ -4332,7 +4773,7 @@
       "label": "`source` and `target` **MUST** be distinct existing anchor IDs.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 8151,
         "end": 8214,
         "exact": "`source` and `target` **MUST** be distinct existing anchor IDs.",
@@ -4348,7 +4789,7 @@
       "label": "Reverse traversal uses the same record without duplicating edges. `id` is unique within `links`, and duplicate `(source,",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 8215,
         "end": 8391,
         "exact": "Reverse traversal uses the same record without duplicating edges. `id` is unique within `links`, and duplicate `(source, target, rel, owner)` tuples are **MUST NOT** be stored.",
@@ -4364,12 +4805,12 @@
       "label": "| `references` | Use site to definition, or document link to target |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 8429,
         "end": 8498,
         "exact": "| `references` | Use site to definition, or document link to target |",
         "prefix": "e, target, rel, owner)` tuples are **MUST NOT** be stored.\n\n| `rel` | Direction |\n| --- | --- |\n",
-        "suffix": "\n| `calls` | API request to server handler |\n| `mentions` | Backtick identifier in prose to defi"
+        "suffix": "\n| `calls` | API request to server handler |\n| `mentions` | Backtick identifier or comment refer"
       },
       "status": "resolved"
     },
@@ -4380,12 +4821,12 @@
       "label": "| `calls` | API request to server handler |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 8499,
         "end": 8542,
         "exact": "| `calls` | API request to server handler |",
         "prefix": "Direction |\n| --- | --- |\n| `references` | Use site to definition, or document link to target |\n",
-        "suffix": "\n| `mentions` | Backtick identifier in prose to definition |\n| `explains` / `specifies` | Explan"
+        "suffix": "\n| `mentions` | Backtick identifier or comment reference in prose/code comments to definition or"
       },
       "status": "resolved"
     },
@@ -4393,13 +4834,13 @@
       "id": "a_cb3e4e14-8171-452c-a520-2150f56303fc",
       "path": "docs/spec.md",
       "kind": "selection",
-      "label": "| `mentions` | Backtick identifier in prose to definition |",
+      "label": "| `mentions` | Backtick identifier or comment reference in prose/code comments to definition or file |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
         "start": 8543,
-        "end": 8602,
-        "exact": "| `mentions` | Backtick identifier in prose to definition |",
+        "end": 8645,
+        "exact": "| `mentions` | Backtick identifier or comment reference in prose/code comments to definition or file |",
         "prefix": "se site to definition, or document link to target |\n| `calls` | API request to server handler |\n",
         "suffix": "\n| `explains` / `specifies` | Explanation or specification to implementation |\n| `illustrates` /"
       },
@@ -4412,11 +4853,11 @@
       "label": "| `explains` / `specifies` | Explanation or specification to implementation |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 8603,
-        "end": 8680,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 8646,
+        "end": 8723,
         "exact": "| `explains` / `specifies` | Explanation or specification to implementation |",
-        "prefix": "` | API request to server handler |\n| `mentions` | Backtick identifier in prose to definition |\n",
+        "prefix": "ions` | Backtick identifier or comment reference in prose/code comments to definition or file |\n",
         "suffix": "\n| `illustrates` / `verifies` | Diagram/screenshot or test/checklist to target |\n\nCustom relatio"
       },
       "status": "resolved"
@@ -4428,11 +4869,11 @@
       "label": "| `illustrates` / `verifies` | Diagram/screenshot or test/checklist to target |",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 8681,
-        "end": 8760,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 8724,
+        "end": 8803,
         "exact": "| `illustrates` / `verifies` | Diagram/screenshot or test/checklist to target |",
-        "prefix": "e to definition |\n| `explains` / `specifies` | Explanation or specification to implementation |\n",
+        "prefix": "inition or file |\n| `explains` / `specifies` | Explanation or specification to implementation |\n",
         "suffix": "\n\nCustom relations matching `^[a-z][a-z0-9._-]{0,63}$` are allowed. `owner` distinguishes durabl"
       },
       "status": "resolved"
@@ -4444,9 +4885,9 @@
       "label": "Custom relations matching `^[a-z][a-z0-9._-]{0,63}$` are allowed. `owner` distinguishes durable links (`human`, `agent`,",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 8762,
-        "end": 8968,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 8805,
+        "end": 9011,
         "exact": "Custom relations matching `^[a-z][a-z0-9._-]{0,63}$` are allowed. `owner` distinguishes durable links (`human`, `agent`, `capture`) from regenerable adapter links (`syntax`, `markdown`, `mentions`, `http`).",
         "prefix": "plementation |\n| `illustrates` / `verifies` | Diagram/screenshot or test/checklist to target |\n\n",
         "suffix": " Optional metadata fields:\n- `evidence` (up to 2,000 chars): technical generation rationale\n- `n"
@@ -4461,9 +4902,9 @@
       "label": "`evidence` (up to 2,000 chars): technical generation rationale",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 8997,
-        "end": 9059,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 9040,
+        "end": 9102,
         "exact": "`evidence` (up to 2,000 chars): technical generation rationale",
         "prefix": "generable adapter links (`syntax`, `markdown`, `mentions`, `http`). Optional metadata fields:\n- ",
         "suffix": "\n- `note` (up to 2,000 chars): durable human- and agent-readable contract statement describing w"
@@ -4477,9 +4918,9 @@
       "label": "`note` (up to 2,000 chars): durable human- and agent-readable contract statement describing what must stay aligned (show",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 9062,
-        "end": 9272,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 9105,
+        "end": 9315,
         "exact": "`note` (up to 2,000 chars): durable human- and agent-readable contract statement describing what must stay aligned (shown in reviews, hooks, UIs, and Git PR diffs; preserved across confirmations unless updated)",
         "prefix": "). Optional metadata fields:\n- `evidence` (up to 2,000 chars): technical generation rationale\n- ",
         "suffix": "\n- `reviewedBy` (up to 120 chars): reviewer identifier (`human`, `agent`, username, etc.)\n\n`owne"
@@ -4493,9 +4934,9 @@
       "label": "`reviewedBy` (up to 120 chars): reviewer identifier (`human`, `agent`, username, etc.)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 9275,
-        "end": 9361,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 9318,
+        "end": 9404,
         "exact": "`reviewedBy` (up to 120 chars): reviewer identifier (`human`, `agent`, username, etc.)",
         "prefix": "hown in reviews, hooks, UIs, and Git PR diffs; preserved across confirmations unless updated)\n- ",
         "suffix": "\n\n`owner` and `reviewedBy` are informational labels, not cryptographic identity proofs.\n\n## 5. S"
@@ -4509,9 +4950,9 @@
       "label": "Readers **MUST** limit normal navigation to `active` links whose endpoints are both `resolved` and match the current fil",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 9494,
-        "end": 9630,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 9537,
+        "end": 9673,
         "exact": "Readers **MUST** limit normal navigation to `active` links whose endpoints are both `resolved` and match the current file bytes on disk.",
         "prefix": "ational labels, not cryptographic identity proofs.\n\n## 5. State Transitions and Consistency\n\n1. ",
         "suffix": "\n2. Updaters compute candidates from unchanged file moves, unique quotes, surrounding context, a"
@@ -4524,9 +4965,9 @@
       "label": "Updaters compute candidates from unchanged file moves, unique quotes, surrounding context, and unique AST fingerprints.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 9634,
-        "end": 9753,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 9677,
+        "end": 9796,
         "exact": "Updaters compute candidates from unchanged file moves, unique quotes, surrounding context, and unique AST fingerprints.",
         "prefix": "`active` links whose endpoints are both `resolved` and match the current file bytes on disk.\n2. ",
         "suffix": " Ambiguous matches **MUST** be handed to explicit review. Matching heuristics are outside intero"
@@ -4540,9 +4981,9 @@
       "label": "Ambiguous matches **MUST** be handed to explicit review.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 9754,
-        "end": 9810,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 9797,
+        "end": 9853,
         "exact": "Ambiguous matches **MUST** be handed to explicit review.",
         "prefix": "tes from unchanged file moves, unique quotes, surrounding context, and unique AST fingerprints. ",
         "suffix": " Matching heuristics are outside interoperability requirements.\n3. Active durable links attached"
@@ -4556,9 +4997,9 @@
       "label": "Active durable links attached to a modified, relocated-with-change, or unconfirmed anchor transition to `review`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 9877,
-        "end": 9990,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 9920,
+        "end": 10033,
         "exact": "Active durable links attached to a modified, relocated-with-change, or unconfirmed anchor transition to `review`.",
         "prefix": "be handed to explicit review. Matching heuristics are outside interoperability requirements.\n3. ",
         "suffix": " Confirming a relocated anchor position and confirming whether the relation still holds **MUST**"
@@ -4572,9 +5013,9 @@
       "label": "Confirming a relocated anchor position and confirming whether the relation still holds **MUST** be separate steps.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 9991,
-        "end": 10105,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 10034,
+        "end": 10148,
         "exact": "Confirming a relocated anchor position and confirming whether the relation still holds **MUST** be separate steps.",
         "prefix": "ks attached to a modified, relocated-with-change, or unconfirmed anchor transition to `review`. ",
         "suffix": " Returning a link to `active` re-verifies both current endpoints.\n4. `retired` marks an ended re"
@@ -4588,9 +5029,9 @@
       "label": "Returning a link to `active` re-verifies both current endpoints.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 10106,
-        "end": 10170,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 10149,
+        "end": 10213,
         "exact": "Returning a link to `active` re-verifies both current endpoints.",
         "prefix": "ted anchor position and confirming whether the relation still holds **MUST** be separate steps. ",
         "suffix": "\n4. `retired` marks an ended relation excluded from navigation and pending review queues (deleti"
@@ -4604,9 +5045,9 @@
       "label": "`retired` marks an ended relation excluded from navigation and pending review queues (deletion is a separate `unlink` op",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 10174,
-        "end": 10303,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 10217,
+        "end": 10346,
         "exact": "`retired` marks an ended relation excluded from navigation and pending review queues (deletion is a separate `unlink` operation).",
         "prefix": "**MUST** be separate steps. Returning a link to `active` re-verifies both current endpoints.\n4. ",
         "suffix": " Re-indexing **MUST NOT** silently delete durable links.\n5. The reference implementation uses a "
@@ -4620,9 +5061,9 @@
       "label": "Re-indexing **MUST NOT** silently delete durable links.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 10304,
-        "end": 10359,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 10347,
+        "end": 10402,
         "exact": "Re-indexing **MUST NOT** silently delete durable links.",
         "prefix": "excluded from navigation and pending review queues (deletion is a separate `unlink` operation). ",
         "suffix": "\n5. The reference implementation uses a single-writer lockfile and atomic temp-file rename in `."
@@ -4636,9 +5077,9 @@
       "label": "The reference implementation uses a single-writer lockfile and atomic temp-file rename in `.kankei/cache/`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 10363,
-        "end": 10470,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 10406,
+        "end": 10513,
         "exact": "The reference implementation uses a single-writer lockfile and atomic temp-file rename in `.kankei/cache/`.",
         "prefix": "n is a separate `unlink` operation). Re-indexing **MUST NOT** silently delete durable links.\n5. ",
         "suffix": " Stale review tokens **MUST** be rejected with `revisionMismatch`.\n\n## 6. Interoperability\n\n`exa"
@@ -4652,9 +5093,9 @@
       "label": "Stale review tokens **MUST** be rejected with `revisionMismatch`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 10471,
-        "end": 10536,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 10514,
+        "end": 10579,
         "exact": "Stale review tokens **MUST** be rejected with `revisionMismatch`.",
         "prefix": "e implementation uses a single-writer lockfile and atomic temp-file rename in `.kankei/cache/`. ",
         "suffix": "\n\n## 6. Interoperability\n\n`examples/shop/shop.kankei` is a valid portable linkbase example. Impo"
@@ -4668,9 +5109,9 @@
       "label": "`examples/shop/shop.kankei` is a valid portable linkbase example.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 10562,
-        "end": 10627,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 10605,
+        "end": 10670,
         "exact": "`examples/shop/shop.kankei` is a valid portable linkbase example.",
         "prefix": "e/`. Stale review tokens **MUST** be rejected with `revisionMismatch`.\n\n## 6. Interoperability\n\n",
         "suffix": " Importing it into an existing index maps matching bindings to existing anchor IDs and links end"
@@ -4684,9 +5125,9 @@
       "label": "Importing it into an existing index maps matching bindings to existing anchor IDs and links endpoints consistently.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 10628,
-        "end": 10743,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 10671,
+        "end": 10786,
         "exact": "Importing it into an existing index maps matching bindings to existing anchor IDs and links endpoints consistently.",
         "prefix": "ch`.\n\n## 6. Interoperability\n\n`examples/shop/shop.kankei` is a valid portable linkbase example. ",
         "suffix": " Conflicting IDs abort the import atomically. Global cross-repository ID uniqueness is not guara"
@@ -4700,9 +5141,9 @@
       "label": "Conflicting IDs abort the import atomically.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 10744,
-        "end": 10788,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 10787,
+        "end": 10831,
         "exact": "Conflicting IDs abort the import atomically.",
         "prefix": " existing index maps matching bindings to existing anchor IDs and links endpoints consistently. ",
         "suffix": " Global cross-repository ID uniqueness is not guaranteed.\n\nThe historical `0.1` test vector file"
@@ -4717,9 +5158,9 @@
       "label": "The historical `0.1` test vector file (`scenario.json`) stores step-by-step fixtures rather than a workspace graph; `tes",
       "binding": {
         "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 10847,
-        "end": 11036,
+        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "start": 10890,
+        "end": 11079,
         "exact": "The historical `0.1` test vector file (`scenario.json`) stores step-by-step fixtures rather than a workspace graph; `test/invariants.test.cjs` verifies `0.3` behavior against those vectors.",
         "prefix": "ting IDs abort the import atomically. Global cross-repository ID uniqueness is not guaranteed.\n\n",
         "suffix": "\n\n## 7. Design Rationale: Why Not W3C Web Annotation Data Model Directly?\n\nTo avoid reinventing "
@@ -5648,7 +6089,7 @@
       "label": "skills/kankei-bootstrap/SKILL.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd"
+        "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43"
       }
     },
     {
@@ -5659,7 +6100,7 @@
       "label": "skills/kankei-dense/SKILL.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67"
+        "revision": "sha256:0d7fbaaaa9393d3ba8937f57c6456b46ddcdb2b7c1a24a2c8af1655b0ce5c12d"
       }
     },
     {
@@ -5670,7 +6111,7 @@
       "label": "skills/kankei/SKILL.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1"
+        "revision": "sha256:b811bcaf32543f3ebfd35246c46c9b33b66198849cadb8ca12ed4eb77bfd3a4f"
       }
     },
     {
@@ -5895,7 +6336,7 @@
       "label": "src/adapters.ts",
       "binding": {
         "kind": "file",
-        "revision": "sha256:da7deac8e0ada456e65a25a89411748259071c92979ba597b9fc30228b5434af"
+        "revision": "sha256:0a80818feb877cb0fa8b766128ecac2f623e177e0cc81bc6ba2c3d3119ef2ef2"
       },
       "status": "resolved"
     },
@@ -5907,7 +6348,7 @@
       "label": "loadParseCache",
       "binding": {
         "kind": "text",
-        "revision": "sha256:da7deac8e0ada456e65a25a89411748259071c92979ba597b9fc30228b5434af",
+        "revision": "sha256:0a80818feb877cb0fa8b766128ecac2f623e177e0cc81bc6ba2c3d3119ef2ef2",
         "start": 577,
         "end": 591,
         "exact": "loadParseCache",
@@ -5924,7 +6365,7 @@
       "label": "isTestFile",
       "binding": {
         "kind": "text",
-        "revision": "sha256:da7deac8e0ada456e65a25a89411748259071c92979ba597b9fc30228b5434af",
+        "revision": "sha256:0a80818feb877cb0fa8b766128ecac2f623e177e0cc81bc6ba2c3d3119ef2ef2",
         "start": 1975,
         "end": 1985,
         "exact": "isTestFile",
@@ -5941,14 +6382,14 @@
       "label": "discover",
       "binding": {
         "kind": "text",
-        "revision": "sha256:da7deac8e0ada456e65a25a89411748259071c92979ba597b9fc30228b5434af",
+        "revision": "sha256:0a80818feb877cb0fa8b766128ecac2f623e177e0cc81bc6ba2c3d3119ef2ef2",
         "start": 3061,
         "end": 3069,
         "exact": "discover",
         "prefix": ".push(val)\n}\nconst key = (...fields: string[]) => JSON.stringify(fields)\n\nexport async function ",
         "suffix": "(\n  docs: Map<string, Document>,\n  config: Config,\n  includeAsset: (p: string) => Document | und"
       },
-      "fingerprint": "sha256:82dbf2530018b6aabd1a41eb63e0f9da8dde6e25c2d00b95d6bb175703ab8cfa"
+      "fingerprint": "sha256:2728392cbf410202b64a57b8fd1adad52266f15b22d060ee4f9b972e7651da95"
     },
     {
       "id": "a_a896a86b-6977-4c26-8678-f4a6cf5825e3",
@@ -5974,7 +6415,7 @@
       "label": "src/code.ts",
       "binding": {
         "kind": "file",
-        "revision": "sha256:8aa4c2dad64109db157da79f9639a95457ef7328a5b51c80975dd35eb8a134fb"
+        "revision": "sha256:6f66348f4222dab395f41e3dcf8bc1f40a260e42258e6ceee0df688dc09fefae"
       },
       "status": "resolved"
     },
@@ -5986,9 +6427,9 @@
       "label": "signature",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8aa4c2dad64109db157da79f9639a95457ef7328a5b51c80975dd35eb8a134fb",
-        "start": 1673,
-        "end": 1682,
+        "revision": "sha256:6f66348f4222dab395f41e3dcf8bc1f40a260e42258e6ceee0df688dc09fefae",
+        "start": 1831,
+        "end": 1840,
         "exact": "signature",
         "prefix": "ull) {\n  if (!n) return undefined\n  return n.text.match(/^[\"']([^\"'\\n]+)[\"']$/)?.[1]\n}\nfunction ",
         "suffix": "(n: SyntaxNode, id: SyntaxNode, origText: string, extra?: string) {\n  let end = n.endIndex\n  if "
@@ -6003,9 +6444,9 @@
       "label": "request",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8aa4c2dad64109db157da79f9639a95457ef7328a5b51c80975dd35eb8a134fb",
-        "start": 5874,
-        "end": 5881,
+        "revision": "sha256:6f66348f4222dab395f41e3dcf8bc1f40a260e42258e6ceee0df688dc09fefae",
+        "start": 6032,
+        "end": 6039,
         "exact": "request",
         "prefix": "prop)\n      if (right.type === 'identifier') exportedNames.add(right.text)\n    }\n  }\n}\nfunction ",
         "suffix": "(f: Facts, n: SyntaxNode) {\n  const args = field(n, 'arguments')\n  if (!args) return\n  const [ur"
@@ -6020,9 +6461,9 @@
       "label": "pythonRoutes",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8aa4c2dad64109db157da79f9639a95457ef7328a5b51c80975dd35eb8a134fb",
-        "start": 6714,
-        "end": 6726,
+        "revision": "sha256:6f66348f4222dab395f41e3dcf8bc1f40a260e42258e6ceee0df688dc09fefae",
+        "start": 6872,
+        "end": 6884,
         "exact": "pythonRoutes",
         "prefix": "ge(n.startIndex, end), method + ' ' + route)\n  f.requests.push({ a, method, route })\n}\nfunction ",
         "suffix": "(f: Facts, n: SyntaxNode, a: ReturnType<Facts['add']>) {\n  if (n.parent?.type !== 'decorated_def"
@@ -6037,14 +6478,178 @@
       "label": "parseCode",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8aa4c2dad64109db157da79f9639a95457ef7328a5b51c80975dd35eb8a134fb",
-        "start": 17479,
-        "end": 17488,
+        "revision": "sha256:6f66348f4222dab395f41e3dcf8bc1f40a260e42258e6ceee0df688dc09fefae",
+        "start": 18536,
+        "end": 18545,
         "exact": "parseCode",
-        "prefix": "return replaced !== text ? replaced : undefined\n  }\n  return undefined\n}\n\nexport async function ",
-        "suffix": "(f: Facts) {\n  const { text, info } = f.doc,\n    lang = info.format\n  if (!text) return\n  const "
+        "prefix": "omments(tree.rootNode, lang, text)\n  } finally {\n    tree.delete()\n  }\n}\n\nexport async function ",
+        "suffix": "(f: Facts, options?: { commentMentions?: boolean }) {\n  const { text, info } = f.doc,\n    lang ="
       },
-      "fingerprint": "sha256:7292c5c18390135aa61be35769279172c36d09b948a113da6b9160e1f76c9ab4"
+      "fingerprint": "sha256:6e1fe42d378dbea1eab7c2ad5826dc2fc592bb27b71126acb9dabe7e2a24d0e1"
+    },
+    {
+      "id": "a_fd18d004-cb12-416f-949b-92e658ea4faa",
+      "path": "src/comments.ts",
+      "kind": "file",
+      "label": "src/comments.ts",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:75b07a5f33e55f163ff6596b901befea365c6d35264cec6d02636ca087f2c74f"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_bee8afd1-bee9-4f71-84c0-230fc294152a",
+      "path": "src/comments.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "LANGUAGE_COMMENT_PROFILES",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:75b07a5f33e55f163ff6596b901befea365c6d35264cec6d02636ca087f2c74f",
+        "start": 686,
+        "end": 711,
+        "exact": "LANGUAGE_COMMENT_PROFILES",
+        "prefix": "s (`//`, `/*`) are still extracted.\n   */\n  skipDocCommentsForMentions: boolean\n}\n\nexport const ",
+        "suffix": ": Record<string, LanguageCommentProfile> = {\n  rust: {\n    format: 'rust',\n    lspDocSupport: 'f"
+      },
+      "fingerprint": "sha256:c2886e5f1ffd211e55b2b94ce2c3894a551697d8d9bac8fa43c76c9fbda6750c"
+    },
+    {
+      "id": "a_be4d4e48-cfae-49e8-af21-bc885aac1056",
+      "path": "src/comments.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "COMMENT_IGNORED_WORDS",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:75b07a5f33e55f163ff6596b901befea365c6d35264cec6d02636ca087f2c74f",
+        "start": 3632,
+        "end": 3653,
+        "exact": "COMMENT_IGNORED_WORDS",
+        "prefix": "in names that should not\n// auto-link as unqualified bare identifiers in comments.\nexport const ",
+        "suffix": " = new Set([\n  // Language keywords & literals\n  'true',\n  'false',\n  'null',\n  'none',\n  'nil',"
+      },
+      "fingerprint": "sha256:cbee9d7248c6b7bc169b8a4556c8ceea31572a33fc95b55618f8a3141cdffdc9"
+    },
+    {
+      "id": "a_3a41b001-8da9-49d0-9c33-a333c36a6cfb",
+      "path": "src/comments.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "detectContractCues",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:75b07a5f33e55f163ff6596b901befea365c6d35264cec6d02636ca087f2c74f",
+        "start": 8363,
+        "end": 8381,
+        "exact": "detectContractCues",
+        "prefix": "e cue'],\n  [/参照|定義|実装|仕様|注意/, '参照/仕様キュー'],\n]\n\nexport function ",
+        "suffix": "(commentText: string): {\n  hasContractCue: boolean\n  strength: 'strong' | 'medium' | 'none'\n  cu"
+      },
+      "fingerprint": "sha256:9b91605753f80b2af202aec771f9b75f2bb2a58d5b06f81fc2d4bdcec243dae1"
+    },
+    {
+      "id": "a_915e49a7-d620-4a31-8d35-34cfac0467e7",
+      "path": "src/comments.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "collectScopeContext",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:75b07a5f33e55f163ff6596b901befea365c6d35264cec6d02636ca087f2c74f",
+        "start": 10703,
+        "end": 10722,
+        "exact": "collectScopeContext",
+        "prefix": "tifier_pattern', 'type_identifier'])) {\n    if (id && id.text) out.add(id.text)\n  }\n}\n\nfunction ",
+        "suffix": "(scopeNode: SyntaxNode | null, localExcluded: Set<string>, calledInScope: Set<string>) {\n  if (!"
+      },
+      "fingerprint": "sha256:70700effdb062c1c2ff6a9248b81ec9fd834f9873d62eed7c53b6c0d894c58f1"
+    },
+    {
+      "id": "a_de9dfb07-1148-4475-bf0c-5e00710006b7",
+      "path": "src/comments.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "maskFencedCodeBlocks",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:75b07a5f33e55f163ff6596b901befea365c6d35264cec6d02636ca087f2c74f",
+        "start": 19041,
+        "end": 19061,
+        "exact": "maskFencedCodeBlocks",
+        "prefix": "me,\n      localExcluded,\n      calledInScope,\n    })\n    i = j\n  }\n\n  return blocks\n}\n\nfunction ",
+        "suffix": "(raw: string): string {\n  // Replace ```...``` fenced blocks inside docstrings/comments with spa"
+      },
+      "fingerprint": "sha256:19e206682af72581fe9e3edb63ea8ffc7e257e6b54b6a4ea3b0644b653d213ee"
+    },
+    {
+      "id": "a_94a99b54-69e5-4524-a9ae-446c34dba5cb",
+      "path": "src/comments.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "extractCommentRefs",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:75b07a5f33e55f163ff6596b901befea365c6d35264cec6d02636ca087f2c74f",
+        "start": 20727,
+        "end": 20745,
+        "exact": "extractCommentRefs",
+        "prefix": "omment block, applying\n * scope-local exclusion and generic-word filtering.\n */\nexport function ",
+        "suffix": "(\n  block: ExtractedCommentBlock,\n  lang: string,\n): ExtractedCommentRef[] {\n  const masked = ma"
+      },
+      "fingerprint": "sha256:e4a1cf9953254adb27abcc77b8fdec66660e1f951247f47af287400b78b89f8e"
+    },
+    {
+      "id": "a_dc0342ee-fc83-4c8f-a2d2-2a0d6e368d09",
+      "path": "src/coverage.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "isCoverageDocument",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+        "start": 3869,
+        "end": 3887,
+        "exact": "isCoverageDocument",
+        "prefix": ".[^./]+)?$)/i\nconst ARCHIVE_DOC_RE = /(?:^|\\/)(?:history|archive|archived)\\//i\n\nexport function ",
+        "suffix": "(rel: string, explicit = false): boolean {\n  const norm = normalizePath(rel).replace(/\\\\/g, '/')"
+      },
+      "fingerprint": "sha256:af6eeadbe3206ecd4f7e387319eb9be392f7c057595cec8fbe4477388b361555"
+    },
+    {
+      "id": "a_d7cdc13d-8c86-4a47-ace1-3f5af85e529e",
+      "path": "src/discover.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "discoverLinkCandidates",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
+        "start": 42140,
+        "end": 42162,
+        "exact": "discoverLinkCandidates",
+        "prefix": "atch {\n        return undefined\n      }\n    }\n    return undefined\n  }\n}\n\nexport async function ",
+        "suffix": "(\n  ws: Workspace,\n  options: DiscoverOptions = {},\n): Promise<DiscoverReport> {\n  const limit ="
+      },
+      "fingerprint": "sha256:420c571075f68931078f1b7353fdeea1a73410c207dfa76cd3bd6fa0f330f251"
+    },
+    {
+      "id": "a_1ea3df0c-af0b-4a27-bdfa-a133cb05e4aa",
+      "path": "src/discover.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "discoverCommentReferences",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
+        "start": 66830,
+        "end": 66855,
+        "exact": "discoverCommentReferences",
+        "prefix": "dates: selected,\n    detectedAgents,\n    webPages,\n    commentReferences,\n  }\n}\n\nasync function ",
+        "suffix": "(ctx: {\n  ws: Workspace\n  g: Graph\n  allCodePaths: string[]\n  codeUnitsByPath: Map<string, CodeU"
+      },
+      "fingerprint": "sha256:0d0f5ce4b29cf174a58fa2af7e71b0d530780bc858b534bfc62d53e8e29f9a11"
     },
     {
       "id": "a_3be265b3-5d10-44f9-8065-ceb09f1c4bbe",
@@ -6155,7 +6760,7 @@
       "label": "src/facts.ts",
       "binding": {
         "kind": "file",
-        "revision": "sha256:10bce3272a74de4e470588a7e7201faccf0d60bb6567801d6a06d7f835f8a20c"
+        "revision": "sha256:3688fe811326fbec3dbac04c1bce342454767ab0695f89d2fa20829eb590db74"
       },
       "status": "resolved"
     },
@@ -6167,14 +6772,14 @@
       "label": "Facts",
       "binding": {
         "kind": "text",
-        "revision": "sha256:10bce3272a74de4e470588a7e7201faccf0d60bb6567801d6a06d7f835f8a20c",
-        "start": 1248,
-        "end": 1253,
+        "revision": "sha256:3688fe811326fbec3dbac04c1bce342454767ab0695f89d2fa20829eb590db74",
+        "start": 1715,
+        "end": 1720,
         "exact": "Facts",
-        "prefix": "ons: number[]\n  fileIdx?: number\n  diagnostics: string[]\n  packageName?: string\n}\n\nexport class ",
+        "prefix": "mentMention[]\n  fileIdx?: number\n  diagnostics: string[]\n  packageName?: string\n}\n\nexport class ",
         "suffix": " {\n  items: Anchor[] = []\n  definitions: SymbolFact[] = []\n  uses: SymbolFact[] = []\n  imports: "
       },
-      "fingerprint": "sha256:e634c8f1240ee0914e26a6d3b62361c633160c4b482b5ca777ed5adb4527a565"
+      "fingerprint": "sha256:a28369109c53f554bff880617ec2be291f263e7b02afb551626fdc7286ceaa1f"
     },
     {
       "id": "a_2f1bf558-9f38-4ee6-80f6-32f0325f7296",
@@ -6420,7 +7025,7 @@
       "label": "src/mcp.ts",
       "binding": {
         "kind": "file",
-        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd"
+        "revision": "sha256:68a7f0fcdcceffa787507687846fdbad35a4a13f9d1dcc5c18ff82ff144a8447"
       },
       "status": "resolved"
     },
@@ -6432,14 +7037,14 @@
       "label": "MCP_TOOLS",
       "binding": {
         "kind": "text",
-        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
+        "revision": "sha256:68a7f0fcdcceffa787507687846fdbad35a4a13f9d1dcc5c18ff82ff144a8447",
         "start": 1116,
         "end": 1125,
         "exact": "MCP_TOOLS",
         "prefix": "geAnnotations,\n} from './coverage'\n\nconst DEFAULT_PROTOCOL_VERSION = '2025-03-26'\n\nexport const ",
         "suffix": " = [\n  {\n    name: 'index_workspace',\n    description:\n      'Re-index the workspace, reconcile "
       },
-      "fingerprint": "sha256:19969bfdca0da4e6272b7e1253b01de25ed899fb2eb0d06281890dfeaa016e4d"
+      "fingerprint": "sha256:d159c059c5c875d6e9ab1aa1df4b646b0a6851f5bfad799828bc7a8abb80bf4c"
     },
     {
       "id": "a_ab477660-fc3e-4bcc-a15e-2f1f6a833dbd",
@@ -6449,9 +7054,9 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
-        "start": 18100,
-        "end": 18111,
+        "revision": "sha256:68a7f0fcdcceffa787507687846fdbad35a4a13f9d1dcc5c18ff82ff144a8447",
+        "start": 18180,
+        "end": 18191,
         "exact": "callMcpTool",
         "prefix": "tializedWorkspace(ws)) fail('notInitialized', NOT_INITIALIZED_MESSAGE)\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
@@ -6466,9 +7071,9 @@
       "label": "serveMcp",
       "binding": {
         "kind": "text",
-        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
-        "start": 41282,
-        "end": 41290,
+        "revision": "sha256:68a7f0fcdcceffa787507687846fdbad35a4a13f9d1dcc5c18ff82ff144a8447",
+        "start": 41362,
+        "end": 41370,
         "exact": "serveMcp",
         "prefix": "dableStream\n  output?: NodeJS.WritableStream\n  rootsTimeoutMs?: number\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, opts?: ServeMcpOptions) {\n  let currentWs = ws\n  const fixedRoot = !!opts?.fixed"
@@ -6482,7 +7087,7 @@
       "label": "src/model.ts",
       "binding": {
         "kind": "file",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602"
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883"
       },
       "status": "resolved"
     },
@@ -6494,7 +7099,7 @@
       "label": "VERSION",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 67,
         "end": 74,
         "exact": "VERSION",
@@ -6511,7 +7116,7 @@
       "label": "SupportedVersion",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 131,
         "end": 147,
         "exact": "SupportedVersion",
@@ -6528,7 +7133,7 @@
       "label": "Selector",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 518,
         "end": 526,
         "exact": "Selector",
@@ -6545,7 +7150,7 @@
       "label": "TextBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 635,
         "end": 646,
         "exact": "TextBinding",
@@ -6562,7 +7167,7 @@
       "label": "FileBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 737,
         "end": 748,
         "exact": "FileBinding",
@@ -6579,7 +7184,7 @@
       "label": "RectBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 798,
         "end": 809,
         "exact": "RectBinding",
@@ -6596,7 +7201,7 @@
       "label": "PathBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 852,
         "end": 863,
         "exact": "PathBinding",
@@ -6613,7 +7218,7 @@
       "label": "DirectoryBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 895,
         "end": 911,
         "exact": "DirectoryBinding",
@@ -6630,7 +7235,7 @@
       "label": "extensionBindingKind",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 1189,
         "end": 1209,
         "exact": "extensionBindingKind",
@@ -6647,7 +7252,7 @@
       "label": "ExtensionBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 1300,
         "end": 1316,
         "exact": "ExtensionBinding",
@@ -6664,7 +7269,7 @@
       "label": "Binding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 1404,
         "end": 1411,
         "exact": "Binding",
@@ -6681,7 +7286,7 @@
       "label": "isExistenceBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 1458,
         "end": 1476,
         "exact": "isExistenceBinding",
@@ -6698,7 +7303,7 @@
       "label": "isCoreBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 1646,
         "end": 1659,
         "exact": "isCoreBinding",
@@ -6715,7 +7320,7 @@
       "label": "Candidate",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 1835,
         "end": 1844,
         "exact": "Candidate",
@@ -6732,7 +7337,7 @@
       "label": "Anchor",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 1911,
         "end": 1917,
         "exact": "Anchor",
@@ -6749,7 +7354,7 @@
       "label": "Link",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 2337,
         "end": 2341,
         "exact": "Link",
@@ -6766,7 +7371,7 @@
       "label": "Resource",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 2540,
         "end": 2548,
         "exact": "Resource",
@@ -6783,7 +7388,7 @@
       "label": "Diagnostic",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
         "start": 2628,
         "end": 2638,
         "exact": "Diagnostic",
@@ -6800,9 +7405,9 @@
       "label": "hash",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
-        "start": 3586,
-        "end": 3590,
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
+        "start": 3614,
+        "end": 3618,
         "exact": "hash",
         "prefix": "ed | null, code: string, message: string): T {\n  return v ?? fail(code, message)\n}\nexport const ",
         "suffix": " = (bytes: Buffer | string) => 'sha256:' + createHash('sha256').update(bytes).digest('hex')\nexpo"
@@ -6817,9 +7422,9 @@
       "label": "DIRECTORY_REVISION",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
-        "start": 3695,
-        "end": 3713,
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
+        "start": 3723,
+        "end": 3741,
         "exact": "DIRECTORY_REVISION",
         "prefix": ": Buffer | string) => 'sha256:' + createHash('sha256').update(bytes).digest('hex')\nexport const ",
         "suffix": " = hash('directory')\nexport const fresh = (type: 'a' | 'l') => type + '_' + randomUUID()\nexport "
@@ -6834,9 +7439,9 @@
       "label": "pair",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
-        "start": 5002,
-        "end": 5006,
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
+        "start": 5030,
+        "end": 5034,
         "exact": "pair",
         "prefix": "d' && k !== 'revision'))\n  return 'x:' + String(b.kind) + ':' + stableJson(rest)\n}\nexport const ",
         "suffix": " = (l: Pick<Link, 'source' | 'target' | 'rel' | 'owner'>) =>\n  JSON.stringify([l.source, l.targe"
@@ -6851,9 +7456,9 @@
       "label": "durable",
       "binding": {
         "kind": "text",
-        "revision": "sha256:53b1827c86f0ebadc0c502eaf0efa655aa29947312ebd19a9e0ce3cefb866602",
-        "start": 5135,
-        "end": 5142,
+        "revision": "sha256:a137a6f7f6d640b68f3ec0c0266a1f6eb7a153b6f361952d52810062b73ad883",
+        "start": 5163,
+        "end": 5170,
         "exact": "durable",
         "prefix": "get' | 'rel' | 'owner'>) =>\n  JSON.stringify([l.source, l.target, l.rel, l.owner])\nexport const ",
         "suffix": " = (l: Link) => l.owner === 'human' || l.owner === 'agent' || l.owner === 'capture'\nexport const"
@@ -7230,7 +7835,7 @@
       "label": "excluded",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
         "start": 544,
         "end": 552,
         "exact": "excluded",
@@ -7247,7 +7852,7 @@
       "label": "assertPath",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
         "start": 1238,
         "end": 1248,
         "exact": "assertPath",
@@ -7264,7 +7869,7 @@
       "label": "validateBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
         "start": 1740,
         "end": 1755,
         "exact": "validateBinding",
@@ -7281,7 +7886,7 @@
       "label": "checkGraph",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
         "start": 2052,
         "end": 2062,
         "exact": "checkGraph",
@@ -7298,14 +7903,14 @@
       "label": "Workspace",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
         "start": 5809,
         "end": 5818,
         "exact": "Workspace",
         "prefix": "ON.parse(readFile(file, MAX_GRAPH).toString('utf8'))\n  checkGraph(g)\n  return g\n}\n\nexport class ",
         "suffix": " {\n  readonly root: string\n  readonly dir: string\n  readonly cacheDir: string\n  readonly file: s"
       },
-      "fingerprint": "sha256:8b882db1661d554f3273629aa6d6ca24486142ad6fef5df1f265c72f12dfa182"
+      "fingerprint": "sha256:839cc63b973ea4d9300771276ef6f0cb9d709ba2d795563ab70b80276df9211e"
     },
     {
       "id": "a_3fa6c162-d216-4dce-a250-4c28fd6cf097",
@@ -7315,7 +7920,7 @@
       "label": "read",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
         "start": 6522,
         "end": 6526,
         "exact": "read",
@@ -7332,7 +7937,7 @@
       "label": "update",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
         "start": 9902,
         "end": 9908,
         "exact": "update",
@@ -7349,7 +7954,7 @@
       "label": "collectIgnoreChain",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
         "start": 11428,
         "end": 11446,
         "exact": "collectIgnoreChain",
@@ -7366,7 +7971,7 @@
       "label": "resolvedLimits",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
         "start": 12089,
         "end": 12103,
         "exact": "resolvedLimits",
@@ -7383,7 +7988,7 @@
       "label": "policy",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
         "start": 12426,
         "end": 12432,
         "exact": "policy",
@@ -7400,14 +8005,14 @@
       "label": "config",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
+        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
         "start": 13674,
         "end": 13680,
         "exact": "config",
         "prefix": "p + '/', nextChain)\n      }\n    }\n    walk('', [])\n    return hash(JSON.stringify(items))\n  }\n  ",
         "suffix": "(): Config {\n    const raw = this.optional('kankei.config.json')\n    if (raw === undefined) retu"
       },
-      "fingerprint": "sha256:d7678f04b3311057b6fe1b2f2d4ed46c7d95866f085f86df30c162c65f1d3ed4"
+      "fingerprint": "sha256:a07fcd3ca73a8f2b4becc5b24d04061198580571771e9bd1b33633d77efc434e"
     },
     {
       "id": "a_628e1ded-b8d4-42f5-a385-473d6811d1b9",
@@ -7417,9 +8022,9 @@
       "label": "scan",
       "binding": {
         "kind": "text",
-        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
-        "start": 15641,
-        "end": 15645,
+        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
+        "start": 15740,
+        "end": 15744,
         "exact": "scan",
         "prefix": "h {\n      // Fall through to strict revision check.\n    }\n    this.current(rel, revision)\n  }\n  ",
         "suffix": "(extra: Set<string>, diagnostics: Diagnostic[], cfg?: Config) {\n    const limits = this.resolved"
@@ -7468,6 +8073,17 @@
       "binding": {
         "kind": "file",
         "revision": "sha256:767433f2f9aaf6924be234e0c9283830e28d9b7632cfec59c2e550a7790c2141"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_f9b7cffb-0c56-408f-9870-82e70157318e",
+      "path": "test/comments.test.cjs",
+      "kind": "file",
+      "label": "test/comments.test.cjs",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:5968f3ea2f1296aefebd72710d8bbf91660b735581a24a10a33fcde577746b15"
       },
       "status": "resolved"
     },
@@ -7942,6 +8558,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_fc82c3df-a7f5-4ec5-90df-9e165a3a4711",
+      "source": "a_98f029cb-3027-437b-8f2e-d5c839982b47",
+      "target": "a_fd18d004-cb12-416f-949b-92e658ea4faa",
+      "owner": "agent",
+      "rel": "references",
+      "status": "active",
+      "note": "Explicitly referenced artifact src/comments.ts",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_ebac99d7-9467-42fd-88dd-d0123608279a",
       "source": "a_986d57b7-e3d0-4ade-b2a8-e97596079a7c",
       "target": "a_c81300df-99fc-48f0-8adc-5ea3daabb38d",
@@ -8122,6 +8748,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_bb44657a-c36c-4968-88b2-8760acaa7b4a",
+      "source": "a_64642ee1-27aa-4dd8-ab00-46e9201c5866",
+      "target": "a_32efb4ff-f7cb-4af9-b485-d435527b9bb3",
+      "owner": "agent",
+      "rel": "references",
+      "status": "active",
+      "note": "Index entry for code comment linking and LSP complement guide",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_40604bb6-0849-4d4f-b1a9-e776d99c1a52",
       "source": "a_0d6f15bb-923c-45b2-95aa-fba199605ecb",
       "target": "a_a5c26d3c-ddd2-4c3d-8679-09de79ae6e1f",
@@ -8279,6 +8915,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Opt-in mentions link resolution for unique backticked identifiers",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_60648013-93cd-4917-b74c-2cba4358910a",
+      "source": "a_9da0eeee-6c42-4863-861a-10e100a9a56f",
+      "target": "a_8398f217-cee5-4c74-ae8a-291eead897a3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Opt-in commentMentions cache-layer comment linking and Tier 1 LSP deferral",
       "reviewedBy": "agent"
     },
     {
@@ -8692,6 +9338,286 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_888afbe6-8c02-43b3-898d-2f4f8fefad16",
+      "source": "a_9da0eeee-6c42-4863-861a-10e100a9a56f",
+      "target": "a_32efb4ff-f7cb-4af9-b485-d435527b9bb3",
+      "owner": "agent",
+      "rel": "references",
+      "status": "active",
+      "note": "Explicitly referenced guide docs/comments.md",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_6c8c4b54-201e-410d-b58d-0e20de606ab7",
+      "source": "a_e5a6fd31-0df3-417b-971a-6f0b53e0a827",
+      "target": "a_8398f217-cee5-4c74-ae8a-291eead897a3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Mechanical cache-layer commentMentions navigation resolving backticks, qualified names, Sphinx roles, unimported JSDoc, and files",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_713dbb26-fd2f-4b74-9565-df40fc747b60",
+      "source": "a_5cb85758-c175-415d-9a3d-3812793a8826",
+      "target": "a_8398f217-cee5-4c74-ae8a-291eead897a3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Cross-file resolution of commentMentions in src/adapters.ts",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_eac8b022-728e-4fbc-be78-2d0a982d11cf",
+      "source": "a_ea92a8f2-dbaa-47d5-8719-2855cdf27939",
+      "target": "a_8398f217-cee5-4c74-ae8a-291eead897a3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Silent resolution of unique bare, qualified, and file-path comment mentions without diagnostic spam",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_2595ca29-3c00-44ed-bbc9-e2bd11a27a6c",
+      "source": "a_5cb85758-c175-415d-9a3d-3812793a8826",
+      "target": "a_e052db87-e692-405e-9344-536753e0079f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Tree-sitter code comment extraction invoked during parseCode when commentMentions is enabled",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_259dbec4-8984-4782-8372-2e3f30a99b0c",
+      "source": "a_9a390f51-df3e-4776-a18d-808022773daf",
+      "target": "a_bee8afd1-bee9-4f71-84c0-230fc294152a",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Go Tier 1 comment profile deferring leading declaration doc comments to gopls",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_2a971f9c-c48a-4a03-b4c1-8267aa016d7e",
+      "source": "a_b8a599fc-f139-4c5f-b368-97278a55e0ad",
+      "target": "a_94a99b54-69e5-4524-a9ae-446c34dba5cb",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicit reference signals targeted inside comments (backticks, qualified names, Sphinx roles, file paths)",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_74bb2e0a-f0e1-42f0-b65f-4812c6085941",
+      "source": "a_8a31c2e7-f254-467a-a8ec-0b6c1869c1c2",
+      "target": "a_94a99b54-69e5-4524-a9ae-446c34dba5cb",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Python Tier 3 comment extraction for docstrings, # comments, Sphinx roles, RST double-backticks, and file paths",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_8ae7778f-2439-4ebd-9b8a-0cb8add288e4",
+      "source": "a_7ae2e8a3-a4a1-421e-8646-de977c384819",
+      "target": "a_be4d4e48-cfae-49e8-af21-bc885aac1056",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Keyword, primitive, and generic-word exclusion list for unqualified bare comment mentions",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_a4acee0f-94da-4a9d-a0b5-4c1215364230",
+      "source": "a_6a0adb23-e7b7-4f44-8971-ca2a8829ae5e",
+      "target": "a_915e49a7-d620-4a31-8d35-34cfac0467e7",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "AST scope filtering excluding enclosing/following declaration name, parameters, and local bindings",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_a5da6a3f-9993-4a3d-b946-cbdeffaaae70",
+      "source": "a_5cb85758-c175-415d-9a3d-3812793a8826",
+      "target": "a_fd18d004-cb12-416f-949b-92e658ea4faa",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced comment extraction module src/comments.ts",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_ac2d315b-1f55-495b-ba7a-7bb3c7d4317c",
+      "source": "a_2f6c8033-229e-4068-bb1a-751d313a3f7a",
+      "target": "a_94a99b54-69e5-4524-a9ae-446c34dba5cb",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "TypeScript/JavaScript Tier 2 comment extraction for backticks and unimported JSDoc {@link}/@see",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_c4a17cf7-cf51-4107-b9fd-26690202c81b",
+      "source": "a_e7a6881b-2835-4260-be99-0edd96d3b31b",
+      "target": "a_3a41b001-8da9-49d0-9c33-a333c36a6cfb",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Contract/invariant cue detection and scoring priorities for commentReferences",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_c7e486e2-1f5d-485f-ba7b-cecacf46342a",
+      "source": "a_379512c1-dfd7-45dd-a646-085f0df56ae0",
+      "target": "a_bee8afd1-bee9-4f71-84c0-230fc294152a",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Tier 1 doc comments defer to native LSP for commentMentions while normal comments and strong-invariant doc comments are still handled",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_d16bbdfd-a25c-406a-9e86-651d87a3cf53",
+      "source": "a_2fffb5bd-4b7e-4870-8b01-b75bd17d2234",
+      "target": "a_de9dfb07-1148-4475-bf0c-5e00710006b7",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Fenced code block masking inside docstrings and block comments",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_d3e09b9a-3520-45ea-a413-29bf7e784917",
+      "source": "a_b88d2d72-c793-4778-b029-d385c605be8c",
+      "target": "a_bee8afd1-bee9-4f71-84c0-230fc294152a",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Language-aware deferral of Tier 1 doc comments and in-scope TS/JS JSDoc links",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_de2569a1-8917-4e4a-8f7a-32647c8687eb",
+      "source": "a_de159855-048c-4139-937c-13ce13cfd118",
+      "target": "a_bee8afd1-bee9-4f71-84c0-230fc294152a",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Java Tier 1 comment profile deferring Javadoc /** */ and /// comments to jdtls",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_ea6668aa-ca9e-4828-aced-74c7c1464749",
+      "source": "a_1c352e21-0ff7-419f-8691-03ae001b528a",
+      "target": "a_bee8afd1-bee9-4f71-84c0-230fc294152a",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Rust Tier 1 comment profile deferring Rustdoc /// and //! doc comments to rust-analyzer",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_67dd5a48-150c-43cb-8c50-ff1a01b18151",
+      "source": "a_840f739a-6fcf-4b48-bda0-eef4ad6ca426",
+      "target": "a_dc0342ee-fc83-4c8f-a2d2-2a0d6e368d09",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Code comments are intentionally excluded from Dense Mode coverage denominators",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_32091e17-f869-4eac-bb16-73a2970e0aea",
+      "source": "a_f7bc8a16-2a3e-4b3e-8112-83eb8184a8ae",
+      "target": "a_1ea3df0c-af0b-4a27-bdfa-a133cb05e4aa",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "discover_links surfaces cross-file/invariant commentReferences and ambiguous candidateTargets for AI review",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_821ae597-8a80-4d10-b987-fd4cd45cb589",
+      "source": "a_a27bd785-8620-4a29-864b-35be69d58901",
+      "target": "a_1ea3df0c-af0b-4a27-bdfa-a133cb05e4aa",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Ambiguous contract-bearing comment references emit candidateTargets for AI disambiguation",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_912e9225-a223-4247-9577-e86a75e1e2dc",
+      "source": "a_500ca55a-1ef5-4732-b1c9-fd0ba66c0438",
+      "target": "a_d7cdc13d-8c86-4a47-ace1-3f5af85e529e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "discoverLinkCandidates returns precision-ranked commentReferences in DiscoverReport",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_b2d29fe2-3f00-47da-8753-5807daede358",
+      "source": "a_6bdfc7e3-af9c-4042-865e-fa8a856b6bf4",
+      "target": "a_1ea3df0c-af0b-4a27-bdfa-a133cb05e4aa",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Strong-contract Tier 1 doc comments surfaced in discoverCommentReferences for semantic drift protection",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_f35fcdeb-c63a-4572-bb62-fa54391e39f5",
+      "source": "a_e7a6881b-2835-4260-be99-0edd96d3b31b",
+      "target": "a_1ea3df0c-af0b-4a27-bdfa-a133cb05e4aa",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Priority ranking of cross-file, comment-only coupled, LSP-gap, and contract-cued references",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_8b6e6c1c-48aa-4c64-b049-209e24c9b637",
+      "source": "a_e5a6fd31-0df3-417b-971a-6f0b53e0a827",
+      "target": "a_c091f1c4-8168-45ff-b7a0-641b196a9796",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "commentMentions edges power Go to Definition and Find References via kankei lsp",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_e3f2a3aa-d984-4a68-8b33-b8efae12b63a",
+      "source": "a_8e2c813c-1763-4cf1-8a9c-96e003dc3001",
+      "target": "a_c091f1c4-8168-45ff-b7a0-641b196a9796",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Cache-layer comment mention edges surfaced by kankei lsp, VS Code, and kankei links",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_9bb2de81-0050-4654-bd61-53bf04f6eaba",
+      "source": "a_2de4fc40-3519-41fd-a39d-9068fbe0d33c",
+      "target": "a_292a6204-9ea1-4daa-a9e0-957a46ad499f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Opt-in commentMentions boolean option validated in kankei.config.json",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_511444ab-e5d2-4fe5-b400-e7477ac6d38e",
+      "source": "a_a27bd785-8620-4a29-864b-35be69d58901",
+      "target": "a_2fe92d97-a56b-43e3-9c1d-bbef23455ad0",
+      "owner": "agent",
+      "rel": "references",
+      "status": "active",
+      "note": "kankei-bootstrap skill workflow for reviewing and disambiguating commentReferences",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_903334e9-36af-48ef-a3c2-eceeacee2a1b",
       "source": "a_844fcb9b-478b-40bb-b4b0-b98ffdf2327c",
       "target": "a_3d66e0b3-5ed4-4783-a0c6-dcd65de2f4e4",
@@ -8912,6 +9838,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_293f623b-e635-47a6-9d97-d9684acaba46",
+      "source": "a_ab1304bc-9d00-4408-8fa3-989177cd28d9",
+      "target": "a_c091f1c4-8168-45ff-b7a0-641b196a9796",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Read-only LSP server navigating commentMentions links alongside native LSPs",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_4c22fb05-b3d3-46a4-9b74-5789ef0069c0",
       "source": "a_50563ce5-79cf-42bc-a756-4fddeb8473f0",
       "target": "a_c8af487d-0396-40c3-9a23-c5a0927f03fb",
@@ -9079,6 +10015,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Offline SCIP index import via kankei capture --scip",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_d684929b-320a-4d1c-92db-5f30a9c96de4",
+      "source": "a_ab1304bc-9d00-4408-8fa3-989177cd28d9",
+      "target": "a_32efb4ff-f7cb-4af9-b485-d435527b9bb3",
+      "owner": "agent",
+      "rel": "references",
+      "status": "active",
+      "note": "Explicitly referenced guide docs/comments.md",
       "reviewedBy": "agent"
     },
     {
@@ -10008,7 +10954,7 @@
       "owner": "agent",
       "rel": "specifies",
       "status": "active",
-      "note": "mentions relation kind for backticked identifiers in prose",
+      "note": "mentions relation kind for backticked identifiers in prose and code comments",
       "reviewedBy": "agent"
     },
     {
@@ -10999,6 +11945,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Two-layer .kankei/links.json and gitignored .kankei/cache/index.json storage",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_2d602ab3-41da-4e35-810a-d9e98b60bc22",
+      "source": "a_f9b7cffb-0c56-408f-9870-82e70157318e",
+      "target": "a_94a99b54-69e5-4524-a9ae-446c34dba5cb",
+      "owner": "agent",
+      "rel": "verifies",
+      "status": "active",
+      "note": "End-to-end verification of comment extraction, LSP deferral, commentMentions, and discover commentReferences",
       "reviewedBy": "agent"
     }
   ],
