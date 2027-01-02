@@ -471,3 +471,131 @@ test('coverage respects .kankeiignore and .gitignore for HTML files', () => {
   }
 })
 
+test('coverage --audit and MCP inspect_coverage(audit) detect explicit ref gaps, partial-span masking, multi-claim links, normative exempts, and unlinked files', async () => {
+  const root = makeTempDir('kankei-cov-audit-')
+  try {
+    writeFiles(root, {
+      '.kankeiignore': 'ignored/\n',
+      'ignored/skip.md': 'Ignored doc should not appear anywhere.\n',
+      'tsconfig.json': '{"compilerOptions":{"strict":true}}\n',
+      'schema/data.json': '{"type":"object"}\n',
+      'src/app.ts': 'export function run() { return 1 }\nexport function helper() { return 2 }\n',
+      'src/orphan.ts': 'export function orphan() { return 3 }\n',
+      'test/app.test.js': 'console.log("ok")\n',
+      'docs/history/old.md': 'Legacy rule MUST NOT trigger normative exempt warning.\n',
+      'docs/guide.md': [
+        '# Guide',
+        '',
+        '- See [Schema](schema/data.json) and `src/app.ts` for data types.',
+        '',
+        'The command `kankei run` performs deterministic validation, reconciles all workspace anchors, checks byte ranges, and updates lockfiles safely across repositories.',
+        '',
+        'Advanced mode combines `alphaFlag`, `betaLimit`, `gammaCache`, `deltaHook`, `epsilonAudit`, and `zetaSync` into one unified pipeline across modules with deterministic verification and reporting behavior.',
+        '',
+        'Tools encountering unknown fields MUST follow these rules:',
+        '',
+        'Consumers MUST NOT execute received paths as shell commands.',
+        '',
+      ].join('\n'),
+    })
+
+    runCli(root, ['init', '--dense'])
+    // Link only src/app.ts on line 3 (missing schema/data.json)
+    runCli(root, [
+      'link',
+      'docs/guide.md::See [Schema](schema/data.json) and `src/app.ts` for data types.',
+      'explains',
+      'src/app.ts::run',
+    ])
+    // Link only a short sub-span ("kankei run") on line 5 -> partial-span-only masking
+    runCli(root, ['link', 'docs/guide.md::kankei run', 'explains', 'src/app.ts::run'])
+    // Link long multi-claim sentence to only 1 target -> multi-claim-single-target info
+    runCli(root, [
+      'link',
+      'docs/guide.md::Advanced mode combines `alphaFlag`, `betaLimit`, `gammaCache`, `deltaHook`, `epsilonAudit`, and `zetaSync` into one unified pipeline across modules with deterministic verification and reporting behavior.',
+      'explains',
+      'src/app.ts::run',
+    ])
+    // Exempt lead-in (should NOT trigger), normative MUST NOT (SHOULD trigger), and history archive (should NOT trigger)
+    runCli(root, [
+      'exempt',
+      'docs/guide.md::Tools encountering unknown fields MUST follow these rules:',
+      '--reason',
+      'Lead-in line',
+    ])
+    runCli(root, [
+      'exempt',
+      'docs/guide.md::Consumers MUST NOT execute received paths as shell commands.',
+      '--reason',
+      'External consumer warning',
+    ])
+    runCli(root, [
+      'exempt',
+      'docs/history/old.md::Legacy rule MUST NOT trigger normative exempt warning.',
+      '--reason',
+      'Archived design doc',
+    ])
+
+    // Standard coverage is 100%, yet audit catches all semantic gaps
+    const std = JSON.parse(runCli(root, ['coverage', '--format', 'json']))
+    assert.equal(std.summary.coveragePercent, 100)
+    assert.equal(std.audit, undefined)
+
+    const audited = JSON.parse(runCli(root, ['coverage', '--audit', '--format', 'json']))
+    assert.ok(audited.audit)
+    assert.equal(audited.audit.summary.missingExplicitRefs, 1)
+    assert.equal(audited.audit.summary.partialSpanOnly, 1)
+    assert.equal(audited.audit.summary.multiClaimSingleTarget, 1)
+    assert.equal(audited.audit.summary.normativeExempt, 1)
+    assert.equal(audited.audit.summary.warnings, 3)
+    assert.equal(audited.audit.summary.infos, 1)
+
+    const missingRef = audited.audit.findings.find((f) => f.kind === 'missing-explicit-ref')
+    assert.deepEqual(missingRef.missingRefs, ['schema/data.json'])
+    const partial = audited.audit.findings.find((f) => f.kind === 'partial-span-only')
+    assert.equal(partial.severity, 'warning')
+    const multi = audited.audit.findings.find((f) => f.kind === 'multi-claim-single-target')
+    assert.equal(multi.severity, 'info')
+    const normative = audited.audit.findings.find((f) => f.kind === 'normative-exempt')
+    assert.equal(normative.path, 'docs/guide.md')
+
+    // Unlinked files include exempt-only doc, test, configs, and orphan source, while respecting .kankeiignore
+    assert.deepEqual(audited.audit.unlinkedFiles.docs, ['docs/history/old.md'])
+    assert.ok(!audited.audit.unlinkedFiles.docs.includes('docs/guide.md'))
+    assert.ok(audited.audit.unlinkedFiles.tests.includes('test/app.test.js'))
+    assert.ok(audited.audit.unlinkedFiles.configs.includes('tsconfig.json'))
+    assert.ok(audited.audit.unlinkedFiles.configs.includes('schema/data.json'))
+    assert.ok(audited.audit.unlinkedFiles.sources.includes('src/orphan.ts'))
+    assert.ok(!audited.audit.unlinkedFiles.docs.includes('ignored/skip.md'))
+
+    // --audit --strict exits with code 2 when warning findings exist
+    const strictFail = spawnSync(process.execPath, [cli, 'coverage', '--audit', '--strict', '--root', root], {
+      encoding: 'utf8',
+    })
+    assert.equal(strictFail.status, 2)
+    assert.match(strictFail.stdout, /Coverage Quality Audit:/)
+
+    // Markdown output includes audit table
+    const md = runCli(root, ['coverage', '--audit', '--format', 'markdown'])
+    assert.match(md, /### Coverage Quality Audit/)
+    assert.match(md, /missing-explicit-ref/)
+
+    // MCP inspect_coverage({ audit: true }) returns the same audit object
+    const ws = new api.Workspace(root)
+    const mcpRes = await api.callMcpTool(ws, 'inspect_coverage', { includeSegments: false, audit: true })
+    assert.equal(mcpRes.audit.summary.warnings, 3)
+    assert.equal(mcpRes.audit.summary.infos, 1)
+
+    // Doctor respects .kankeiignore and reports unlinkedConfigs
+    const docReport = await api.runDoctor({ root, scope: 'local', homeDir: root })
+    assert.ok(!docReport.suggestions.unlinkedDocs.includes('ignored/skip.md'))
+    assert.ok(docReport.suggestions.unlinkedTests.includes('test/app.test.js'))
+    assert.ok(docReport.suggestions.unlinkedConfigs.includes('tsconfig.json'))
+    const formattedDoctor = api.formatDoctorReport(docReport)
+    assert.match(formattedDoctor, /Configs \(\d+\):/)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+

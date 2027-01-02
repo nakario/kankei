@@ -216,6 +216,7 @@ npx kankei init --dense
 
 # セグメント単位のカバレッジを確認（見出しリンクや複数セグメントのブロックリンクだけではカバー済みにしない）
 npx kankei coverage
+npx kankei coverage --audit             # 明示参照漏れ・短スパンマスク・規範 exempt・未リンクファイルを監査
 npx kankei coverage --format markdown --badge badges/doc-coverage.svg --badge-json badges/doc-coverage.json
 npx kankei coverage --min-coverage 90   # 下回ると終了コード 2 で失敗
 

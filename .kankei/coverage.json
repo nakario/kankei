@@ -3182,23 +3182,6 @@
       "updatedAt": "2027-01-01T08:09:42.795Z"
     },
     {
-      "id": "c_aa5efdaf-e7d5-48d7-b02c-21f464c0b5d1",
-      "path": "docs/spec.md",
-      "status": "exempt",
-      "reason": "Normative warning against using fingerprints as globally unique IDs",
-      "owner": "agent",
-      "binding": {
-        "kind": "text",
-        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
-        "start": 5125,
-        "end": 5197,
-        "exact": "A fingerprint **MUST NOT** be treated as a globally unique permanent ID.",
-        "prefix": "tation hashes the AST node type and declaration/call body with the declared identifier omitted. ",
-        "suffix": "\n\n| `status` | Reader behavior |\n| --- | --- |\n| `resolved` | Navigable if current file/director"
-      },
-      "updatedAt": "2027-01-01T08:09:42.795Z"
-    },
-    {
       "id": "c_050aaf9b-e49f-41fd-84fd-177793f511d0",
       "path": "docs/spec.md",
       "status": "exempt",

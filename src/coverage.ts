@@ -88,6 +88,51 @@ export type FileCoverageSummary = {
   segments?: EvaluatedSegment[]
 }
 
+export type CoverageAuditKind =
+  | 'missing-explicit-ref'
+  | 'partial-span-only'
+  | 'multi-claim-single-target'
+  | 'normative-exempt'
+
+export type CoverageAuditSeverity = 'warning' | 'info'
+
+export type CoverageAuditFinding = {
+  kind: CoverageAuditKind
+  severity: CoverageAuditSeverity
+  path: string
+  startLine: number
+  endLine: number
+  locator: string
+  text: string
+  message: string
+  missingRefs?: string[]
+  linkIds?: string[]
+  annotationId?: string
+  reason?: string
+}
+
+export type CoverageAuditUnlinkedFiles = {
+  docs: string[]
+  tests: string[]
+  configs: string[]
+  sources: string[]
+}
+
+export type CoverageAuditReport = {
+  summary: {
+    totalFindings: number
+    warnings: number
+    infos: number
+    missingExplicitRefs: number
+    partialSpanOnly: number
+    multiClaimSingleTarget: number
+    normativeExempt: number
+    unlinkedFiles: number
+  }
+  findings: CoverageAuditFinding[]
+  unlinkedFiles: CoverageAuditUnlinkedFiles
+}
+
 export type CoverageReport = {
   mode: CoverageMode
   granularity: CoverageGranularity
@@ -104,12 +149,16 @@ export type CoverageReport = {
   }
   files: FileCoverageSummary[]
   staleAnnotations: StaleAnnotation[]
+  audit?: CoverageAuditReport
 }
 
 const PROSE_EXT_RE = /\.(?:md|markdown|mdx|rst|adoc|asciidoc|txt)$/i
+const CODE_EXT_RE = /\.(?:ts|tsx|mts|cts|js|jsx|mjs|cjs|py|pyi|go|rs|java)$/i
 const TEST_FILE_RE = /(?:^|\/)(?:test|tests|__tests__)\/|\.(?:test|spec)\.[^./]+$/i
+const TEST_HELPER_RE = /(?:^|\/)(?:test|tests|__tests__)\/(?:helpers?|utils?|fixtures?|mocks?|setup)\.[^./]+$/i
 const EXCLUDED_DOC_RE =
   /(?:^|\/)(?:licenses\/|license(?:\.[^./]+)?$|third-party-notices(?:\.[^./]+)?$|changelog(?:\.[^./]+)?$)/i
+const ARCHIVE_DOC_RE = /(?:^|\/)(?:history|archive|archived)\//i
 
 export function isCoverageDocument(rel: string, explicit = false): boolean {
   const norm = normalizePath(rel).replace(/\\/g, '/')
@@ -119,6 +168,72 @@ export function isCoverageDocument(rel: string, explicit = false): boolean {
   if (explicit) return true
   if (EXCLUDED_DOC_RE.test(norm)) return false
   if (isWeb && TEST_FILE_RE.test(norm)) return false
+  return true
+}
+
+export function isTestCandidateFile(rel: string): boolean {
+  const norm = normalizePath(rel).replace(/\\/g, '/').toLowerCase()
+  const base = path.posix.basename(norm)
+  if (!CODE_EXT_RE.test(norm) || norm.endsWith('.d.ts')) return false
+  if (TEST_HELPER_RE.test(norm)) return false
+  return (
+    /(?:^|\/)(?:test|tests|__tests__)\//.test(norm) ||
+    /\.(?:test|spec)\.[^./]+$/.test(base) ||
+    /^test_.*\.py$/.test(base) ||
+    /_test\.(?:py|go|rs)$/.test(base) ||
+    /test\.java$/.test(base)
+  )
+}
+
+export function isHighSignalConfigFile(rel: string): boolean {
+  const norm = normalizePath(rel).replace(/\\/g, '/')
+  const lower = norm.toLowerCase()
+  const base = path.posix.basename(lower)
+  if (
+    base === 'package-lock.json' ||
+    base === 'yarn.lock' ||
+    base === 'pnpm-lock.yaml' ||
+    base === '.gitignore' ||
+    base === '.prettierrc' ||
+    base === '.gitattributes' ||
+    base === '.editorconfig' ||
+    base === '.npmrc' ||
+    lower.startsWith('badges/')
+  ) {
+    return false
+  }
+  if (
+    base === '.kankeiignore' ||
+    base === 'kankei.config.json' ||
+    base === 'action.yml' ||
+    base === 'action.yaml' ||
+    base === 'package.json' ||
+    base === 'cargo.toml' ||
+    base === 'pyproject.toml' ||
+    base === 'go.mod' ||
+    base === '.vscodeignore' ||
+    /^tsconfig(?:\.[^./]+)?\.json$/.test(base) ||
+    /^package\.nls(?:\.[^./]+)?\.json$/.test(base)
+  ) {
+    return true
+  }
+  if (/^\.github\/workflows\/[^/]+\.ya?ml$/.test(lower)) return true
+  if (/^(?:schema|schemas)\/[^/]+\.json$/.test(lower)) return true
+  if (
+    /^(?:plugin|\.claude-plugin|\.agents\/plugins)\/(?:.+\/)?(?:plugin|marketplace|gemini-extension|hooks|mcp|mcp_config)\.json$/.test(
+      lower,
+    )
+  ) {
+    return true
+  }
+  return false
+}
+
+export function isHighSignalSourceFile(rel: string): boolean {
+  const norm = normalizePath(rel).replace(/\\/g, '/')
+  const lower = norm.toLowerCase()
+  if (!CODE_EXT_RE.test(lower) || lower.endsWith('.d.ts')) return false
+  if (isTestCandidateFile(norm) || TEST_HELPER_RE.test(lower)) return false
   return true
 }
 
@@ -684,25 +799,195 @@ export type ComputeCoverageOptions = {
   includeSegments?: boolean
   limit?: number
   offset?: number
+  audit?: boolean
 }
 
-function listCandidateDocuments(ws: Workspace, g: Graph): string[] {
+function listCandidateDocuments(ws: Workspace, g: Graph, trackedFiles?: string[]): string[] {
   const found = new Set<string>()
   for (const r of g.resources) {
     if (r.format !== 'directory' && isCoverageDocument(r.path, false)) {
       found.add(r.path)
     }
   }
-  // Also include .html/.htm files (which formatOf treats as 'asset' until linked)
-  // while respecting .gitignore, .kankeiignore, and built-in exclusions via ws.scan().
-  const scan = ws.scan(new Set(), [])
-  for (const p of scan.docs.keys()) {
+  const files = trackedFiles ?? ws.listFiles()
+  for (const p of files) {
     if (isCoverageDocument(p, false)) found.add(p)
   }
-  for (const p of scan.assets) {
-    if (isHtmlFile(p) && isCoverageDocument(p, false)) found.add(p)
-  }
   return [...found].sort(compareText)
+}
+
+const GENERIC_BACKTICK_NAMES = new Set([
+  '.gitignore',
+  '.kankeiignore',
+  'package.json',
+  'readme.md',
+  'readme.ja.md',
+  'docs',
+  'src',
+  'test',
+  'tests',
+  'scripts',
+  'dist',
+  'build',
+])
+
+function isInsideExampleParen(text: string, index: number): boolean {
+  const before = text.slice(Math.max(0, index - 160), index)
+  const openIdx = before.lastIndexOf('(')
+  const openJaIdx = before.lastIndexOf('（')
+  const start = Math.max(openIdx, openJaIdx)
+  if (start < 0) return false
+  const between = before.slice(start)
+  if (between.includes(')') || between.includes('）')) return false
+  return /(?:e\.g\.|for example|such as|like\s|例[:：]|など)/i.test(between)
+}
+
+function resolveCandidateRef(
+  raw: string,
+  docPath: string,
+  trackedFiles: Set<string>,
+  trackedDirs: Set<string>,
+  fromMarkdownLink: boolean,
+): string | null {
+  let token = raw.trim()
+  if (!token) return null
+  if (/^(?:https?:|mailto:|tel:|data:|#)/i.test(token)) return null
+  // Backtick locator examples like `package.json::scripts` or `src/pricing.py::amount` are syntax examples, not file refs.
+  if (!fromMarkdownLink && token.includes('::')) return null
+  token = token.split('#')[0].split('?')[0].trim()
+  if (!token || token.startsWith('/') || token.includes('*') || /\s/.test(token)) return null
+
+  const isExplicitDir = token.endsWith('/')
+  const cleaned = token.replace(/^\.\//, '').replace(/\/+$/, '')
+  if (!cleaned || cleaned === '.' || cleaned === '..') return null
+  if (cleaned === '.kankei' || cleaned.startsWith('.kankei/') || cleaned.startsWith('badges/')) return null
+  if (!fromMarkdownLink && GENERIC_BACKTICK_NAMES.has(cleaned.toLowerCase())) return null
+
+  const docDir = path.posix.dirname(docPath)
+  const candidates: string[] = []
+  if (!cleaned.startsWith('../')) {
+    candidates.push(path.posix.normalize(cleaned))
+  }
+  if (docDir && docDir !== '.') {
+    const relJoined = path.posix.normalize(path.posix.join(docDir, cleaned))
+    if (!relJoined.startsWith('../') && !candidates.includes(relJoined)) {
+      candidates.push(relJoined)
+    }
+  }
+
+  for (const cand of candidates) {
+    if (cand === docPath || cand === '.kankei' || cand.startsWith('.kankei/') || cand.startsWith('badges/')) {
+      continue
+    }
+    if (!isExplicitDir && trackedFiles.has(cand)) return cand
+    if (trackedDirs.has(cand)) return cand + '/'
+  }
+  return null
+}
+
+function extractExplicitLocalRefs(
+  exact: string,
+  docPath: string,
+  trackedFiles: Set<string>,
+  trackedDirs: Set<string>,
+): string[] {
+  const refs = new Set<string>()
+  // Markdown inline links [text](target)
+  const mdLinkRe = /!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g
+  let m: RegExpExecArray | null
+  while ((m = mdLinkRe.exec(exact)) !== null) {
+    const resolved = resolveCandidateRef(m[1], docPath, trackedFiles, trackedDirs, true)
+    if (resolved) refs.add(resolved)
+  }
+  // Backtick code spans `path/to/file` or `dir/`
+  const codeRe = /`([^`\n]{2,200})`/g
+  while ((m = codeRe.exec(exact)) !== null) {
+    if (isInsideExampleParen(exact, m.index)) continue
+    const inner = m[1].trim()
+    // Only treat tokens that look like paths (contain `/` or a dot/extension)
+    if (!inner.includes('/') && !inner.includes('.')) continue
+    const resolved = resolveCandidateRef(inner, docPath, trackedFiles, trackedDirs, false)
+    if (resolved) refs.add(resolved)
+  }
+  return [...refs].sort(compareText)
+}
+
+function isRefSatisfied(ref: string, linkedTargetPaths: Set<string>, linkedDirPaths: Set<string>): boolean {
+  if (ref.endsWith('/')) {
+    const dir = ref.slice(0, -1)
+    if (linkedTargetPaths.has(dir) || linkedDirPaths.has(dir)) return true
+    for (const p of linkedTargetPaths) {
+      if (p.startsWith(ref)) return true
+    }
+    return false
+  }
+  if (linkedTargetPaths.has(ref)) return true
+  for (const dir of linkedDirPaths) {
+    if (ref.startsWith(dir + '/')) return true
+  }
+  return false
+}
+
+function mergedOverlapBytes(ranges: [number, number][], segStart: number, segEnd: number): number {
+  const clipped: [number, number][] = []
+  for (const [s, e] of ranges) {
+    const cs = Math.max(s, segStart)
+    const ce = Math.min(e, segEnd)
+    if (ce > cs) clipped.push([cs, ce])
+  }
+  if (!clipped.length) return 0
+  clipped.sort((a, b) => a[0] - b[0] || a[1] - b[1])
+  let total = 0
+  let curS = clipped[0][0]
+  let curE = clipped[0][1]
+  for (let i = 1; i < clipped.length; i++) {
+    const [s, e] = clipped[i]
+    if (s <= curE) {
+      if (e > curE) curE = e
+    } else {
+      total += curE - curS
+      curS = s
+      curE = e
+    }
+  }
+  total += curE - curS
+  return total
+}
+
+function countDistinctBacktickTokens(exact: string): number {
+  const tokens = new Set<string>()
+  const re = /`([^`\n]{2,120})`/g
+  let m: RegExpExecArray | null
+  while ((m = re.exec(exact)) !== null) {
+    const t = m[1].trim()
+    if (!t || /^--?[a-z0-9-]+$/i.test(t)) continue
+    tokens.add(t)
+  }
+  return tokens.size
+}
+
+function detectNormativeExempt(exact: string, docPath: string): string | null {
+  if (ARCHIVE_DOC_RE.test(docPath)) return null
+  const trimmed = exact.trim()
+  if (!trimmed) return null
+  // Lead-in lines introducing a list of normative items below are valid structural glue.
+  if (trimmed.endsWith(':') || trimmed.endsWith('：')) return null
+  // RFC 2119 terminology definition preamble.
+  if (/\bkeywords\b/i.test(trimmed) && /\bMUST\b/.test(trimmed)) return null
+
+  const rfcMatch = trimmed.match(/\b(MUST NOT|MUST|SHALL NOT|SHALL|REQUIRED)\b/)
+  if (rfcMatch) {
+    return `Exempt segment contains normative keyword "${rfcMatch[1]}" — verify whether it should be linked to code/tests or escalated`
+  }
+  const jaMatch = trimmed.match(/(してはならない|しなければならない|禁止です|必須です)/)
+  if (jaMatch) {
+    return `Exempt segment contains normative requirement "${jaMatch[1]}" — verify whether it should be linked to code/tests or escalated`
+  }
+  const limitMatch = trimmed.match(/((?:<=|>=)\s*\d+|\b\d+(?:,\d+)*\s*(?:MiB|KiB|GiB|bytes)\b)/i)
+  if (limitMatch) {
+    return `Exempt segment states a concrete limit "${limitMatch[1]}" — verify whether it should be linked to enforcing code/config`
+  }
+  return null
 }
 
 export function computeCoverage(
@@ -715,7 +1000,10 @@ export function computeCoverage(
   const granularity: CoverageGranularity = options?.granularity ?? 'segment'
   const statusFilter = options?.status ?? 'all'
   const includeSegments = options?.includeSegments ?? true
+  const auditEnabled = !!options?.audit
   const pathFilter = options?.path ? normalizePath(options.path).replace(/\\/g, '/') : undefined
+
+  const trackedFileList = ws.listFiles()
 
   // Gather candidate document paths
   let docPaths: string[]
@@ -730,21 +1018,29 @@ export function computeCoverage(
       docPaths = [pathFilter]
     } else {
       const prefix = pathFilter.endsWith('/') ? pathFilter : pathFilter + '/'
-      docPaths = listCandidateDocuments(ws, g).filter((p) => p.startsWith(prefix))
+      docPaths = listCandidateDocuments(ws, g, trackedFileList).filter((p) => p.startsWith(prefix))
     }
   } else {
-    docPaths = listCandidateDocuments(ws, g)
+    docPaths = listCandidateDocuments(ws, g, trackedFileList)
   }
   docPaths.sort(compareText)
 
+  const anchorById = new Map<string, Anchor>()
+  for (const a of g.anchors) anchorById.set(a.id, a)
+
   // Index non-retired durable links (active or awaiting drift review) by resolved text anchor per file
   const activeLinkIdsByAnchor = new Map<string, string[]>()
+  const durableLinksById = new Map<string, { source: string; target: string }>()
+  const linkedFilePaths = new Set<string>()
   for (const l of g.links) {
     if (l.status === 'retired' || !durable(l)) continue
+    durableLinksById.set(l.id, { source: l.source, target: l.target })
     for (const aid of [l.source, l.target]) {
       const arr = activeLinkIdsByAnchor.get(aid)
       if (arr) arr.push(l.id)
       else activeLinkIdsByAnchor.set(aid, [l.id])
+      const a = anchorById.get(aid)
+      if (a) linkedFilePaths.add(a.path)
     }
   }
 
@@ -765,9 +1061,28 @@ export function computeCoverage(
     else annotationsByPath.set(ann.path, [ann])
   }
 
+  const trackedFiles = new Set<string>(trackedFileList)
+  for (const r of g.resources) {
+    if (r.format !== 'directory') trackedFiles.add(r.path)
+  }
+  const trackedDirs = new Set<string>()
+  if (auditEnabled) {
+    for (const f of trackedFiles) {
+      let dir = path.posix.dirname(f)
+      while (dir && dir !== '.') {
+        trackedDirs.add(dir)
+        dir = path.posix.dirname(dir)
+      }
+    }
+    for (const r of g.resources) {
+      if (r.format === 'directory') trackedDirs.add(r.path)
+    }
+  }
+
   const fileReports: FileCoverageSummary[] = []
   const staleAnnotations: StaleAnnotation[] = []
   const matchedAnnotationIds = new Set<string>()
+  const auditFindings: CoverageAuditFinding[] = []
 
   let totalAll = 0
   let linkableAll = 0
@@ -793,6 +1108,10 @@ export function computeCoverage(
     const fileAnchors = anchorsByPath.get(rel) ?? []
     const segmentLinkIds: Map<number, Set<string>> = new Map()
     const segmentBlockOnlyLinkIds: Map<number, Set<string>> = new Map()
+    const segmentAnchorRanges: Map<number, [number, number][]> = new Map()
+    const segmentPeerKeys: Map<number, Set<string>> = new Map()
+    const segmentPeerPaths: Map<number, Set<string>> = new Map()
+    const segmentPeerDirPaths: Map<number, Set<string>> = new Map()
 
     for (const a of fileAnchors) {
       if (a.binding.kind !== 'text') continue
@@ -820,6 +1139,41 @@ export function computeCoverage(
             segmentLinkIds.set(idx, set)
           }
           for (const lid of linkIds) set.add(lid)
+          if (auditEnabled) {
+            let ranges = segmentAnchorRanges.get(idx)
+            if (!ranges) {
+              ranges = []
+              segmentAnchorRanges.set(idx, ranges)
+            }
+            ranges.push([a.binding.start, a.binding.end])
+
+            let peerKeys = segmentPeerKeys.get(idx)
+            if (!peerKeys) {
+              peerKeys = new Set()
+              segmentPeerKeys.set(idx, peerKeys)
+            }
+            let peerPaths = segmentPeerPaths.get(idx)
+            if (!peerPaths) {
+              peerPaths = new Set()
+              segmentPeerPaths.set(idx, peerPaths)
+            }
+            let peerDirs = segmentPeerDirPaths.get(idx)
+            if (!peerDirs) {
+              peerDirs = new Set()
+              segmentPeerDirPaths.set(idx, peerDirs)
+            }
+            for (const lid of linkIds) {
+              const link = durableLinksById.get(lid)
+              if (!link) continue
+              const peerId = link.source === a.id ? link.target : link.source
+              const peer = anchorById.get(peerId)
+              if (peer) {
+                peerPaths.add(peer.path)
+                if (peer.binding.kind === 'directory') peerDirs.add(peer.path)
+                peerKeys.add(`${peer.path}\0${peer.kind}\0${peer.label}`)
+              }
+            }
+          }
         }
       }
     }
@@ -867,6 +1221,83 @@ export function computeCoverage(
       } else {
         status = 'uncovered'
         uncovered++
+      }
+
+      if (auditEnabled) {
+        if (status === 'covered') {
+          const peerPaths = segmentPeerPaths.get(u.index) ?? new Set<string>()
+          const peerDirs = segmentPeerDirPaths.get(u.index) ?? new Set<string>()
+          const peerKeys = segmentPeerKeys.get(u.index) ?? new Set<string>()
+          const explicitRefs = extractExplicitLocalRefs(u.exact, rel, trackedFiles, trackedDirs)
+          const missingRefs = explicitRefs.filter((r) => !isRefSatisfied(r, peerPaths, peerDirs))
+          if (missingRefs.length) {
+            auditFindings.push({
+              kind: 'missing-explicit-ref',
+              severity: 'warning',
+              path: rel,
+              startLine: u.startLine,
+              endLine: u.endLine,
+              locator: u.locator,
+              text: u.text,
+              message: `Segment explicitly references ${missingRefs.join(', ')} without a durable link to ${missingRefs.length === 1 ? 'it' : 'them'}`,
+              missingRefs,
+              linkIds,
+            })
+          }
+
+          const segBytes = u.endByte - u.startByte
+          const ranges = segmentAnchorRanges.get(u.index) ?? []
+          if (granularity === 'segment' && segBytes >= 80) {
+            const coveredBytes = mergedOverlapBytes(ranges, u.startByte, u.endByte)
+            const ratio = coveredBytes / segBytes
+            if (ratio < 0.5) {
+              auditFindings.push({
+                kind: 'partial-span-only',
+                severity: 'warning',
+                path: rel,
+                startLine: u.startLine,
+                endLine: u.endLine,
+                locator: u.locator,
+                text: u.text,
+                message: `Segment is marked covered only via short sub-span link(s) (${Math.round(ratio * 100)}% of segment bytes); verify the full claim is backed`,
+                linkIds,
+              })
+            }
+          }
+
+          if (peerKeys.size === 1 && !missingRefs.length) {
+            const backtickCount = countDistinctBacktickTokens(u.exact)
+            if (u.exact.length >= 200 && backtickCount >= 5) {
+              auditFindings.push({
+                kind: 'multi-claim-single-target',
+                severity: 'info',
+                path: rel,
+                startLine: u.startLine,
+                endLine: u.endLine,
+                locator: u.locator,
+                text: u.text,
+                message: `Long multi-item segment (${u.exact.length} chars, ${backtickCount} code tokens) is linked to only 1 target; verify all listed behaviors are backed`,
+                linkIds,
+              })
+            }
+          }
+        } else if (status === 'exempt' && ann) {
+          const normativeMsg = detectNormativeExempt(u.exact, rel)
+          if (normativeMsg) {
+            auditFindings.push({
+              kind: 'normative-exempt',
+              severity: 'warning',
+              path: rel,
+              startLine: u.startLine,
+              endLine: u.endLine,
+              locator: u.locator,
+              text: u.text,
+              message: normativeMsg,
+              annotationId: ann.id,
+              reason: ann.reason,
+            })
+          }
+        }
       }
 
       if (includeSegments && (statusFilter === 'all' || statusFilter === status)) {
@@ -935,6 +1366,72 @@ export function computeCoverage(
 
   const coveragePercentAll = linkableAll === 0 ? 100 : Math.round((coveredAll / linkableAll) * 1000) / 10
 
+  let audit: CoverageAuditReport | undefined
+  if (auditEnabled) {
+    const unlinkedDocs: string[] = []
+    const unlinkedTests: string[] = []
+    const unlinkedConfigs: string[] = []
+    const unlinkedSources: string[] = []
+
+    const scopePrefix = pathFilter
+      ? pathFilter.endsWith('/')
+        ? pathFilter
+        : pathFilter + '/'
+      : undefined
+
+    for (const rel of trackedFileList) {
+      if (pathFilter && rel !== pathFilter && !rel.startsWith(scopePrefix!)) continue
+      if (linkedFilePaths.has(rel)) continue
+      if (isCoverageDocument(rel, false)) {
+        unlinkedDocs.push(rel)
+      } else if (isTestCandidateFile(rel)) {
+        unlinkedTests.push(rel)
+      } else if (isHighSignalConfigFile(rel)) {
+        unlinkedConfigs.push(rel)
+      } else if (isHighSignalSourceFile(rel)) {
+        unlinkedSources.push(rel)
+      }
+    }
+
+    let warnings = 0
+    let infos = 0
+    let missingExplicitRefs = 0
+    let partialSpanOnly = 0
+    let multiClaimSingleTarget = 0
+    let normativeExempt = 0
+    for (const f of auditFindings) {
+      if (f.severity === 'warning') warnings++
+      else infos++
+      if (f.kind === 'missing-explicit-ref') missingExplicitRefs++
+      else if (f.kind === 'partial-span-only') partialSpanOnly++
+      else if (f.kind === 'multi-claim-single-target') multiClaimSingleTarget++
+      else if (f.kind === 'normative-exempt') normativeExempt++
+    }
+
+    const unlinkedCount =
+      unlinkedDocs.length + unlinkedTests.length + unlinkedConfigs.length + unlinkedSources.length
+
+    audit = {
+      summary: {
+        totalFindings: auditFindings.length,
+        warnings,
+        infos,
+        missingExplicitRefs,
+        partialSpanOnly,
+        multiClaimSingleTarget,
+        normativeExempt,
+        unlinkedFiles: unlinkedCount,
+      },
+      findings: auditFindings,
+      unlinkedFiles: {
+        docs: unlinkedDocs,
+        tests: unlinkedTests,
+        configs: unlinkedConfigs,
+        sources: unlinkedSources,
+      },
+    }
+  }
+
   return {
     mode,
     granularity,
@@ -951,6 +1448,7 @@ export function computeCoverage(
     },
     files: fileReports,
     staleAnnotations,
+    ...(audit ? { audit } : {}),
   }
 }
 
@@ -1133,6 +1631,22 @@ export function formatCoverageText(report: CoverageReport): string {
       lines.push(`          L${u.startLine} ${tag} ${u.text}${blockHint}${reason}`)
     }
   }
+  if (report.audit) {
+    const a = report.audit
+    lines.push(
+      '',
+      `Coverage Quality Audit: ${a.summary.totalFindings} finding(s), ${a.summary.unlinkedFiles} unlinked high-signal file(s)` +
+        ` (missing-explicit-ref=${a.summary.missingExplicitRefs}, partial-span-only=${a.summary.partialSpanOnly}, multi-claim=${a.summary.multiClaimSingleTarget}, normative-exempt=${a.summary.normativeExempt})`,
+    )
+    for (const item of a.findings) {
+      lines.push(`  [${item.kind}] ${item.path}:L${item.startLine} — ${item.message}`)
+    }
+    const { docs, tests, configs, sources } = a.unlinkedFiles
+    if (docs.length) lines.push(`  Unlinked docs (${docs.length}): ${docs.join(', ')}`)
+    if (tests.length) lines.push(`  Unlinked tests (${tests.length}): ${tests.join(', ')}`)
+    if (configs.length) lines.push(`  Unlinked configs (${configs.length}): ${configs.join(', ')}`)
+    if (sources.length) lines.push(`  Unlinked sources (${sources.length}): ${sources.join(', ')}`)
+  }
   return lines.join('\n')
 }
 
@@ -1173,6 +1687,35 @@ export function formatCoverageMarkdown(report: CoverageReport): string {
       '| --- | --- | --- |',
       ...needsHumanRows,
     )
+  }
+
+  if (report.audit) {
+    const a = report.audit
+    lines.push(
+      '',
+      `### Coverage Quality Audit (${a.summary.totalFindings} finding(s), ${a.summary.unlinkedFiles} unlinked file(s))`,
+      '',
+      `- Missing explicit refs: **${a.summary.missingExplicitRefs}** | Partial-span only: **${a.summary.partialSpanOnly}** | Multi-claim single-target: **${a.summary.multiClaimSingleTarget}** | Normative exempt: **${a.summary.normativeExempt}**`,
+    )
+    if (a.findings.length) {
+      lines.push(
+        '',
+        '| Check | Location | Detail |',
+        '| --- | --- | --- |',
+        ...a.findings.map(
+          (item) =>
+            `| \`${item.kind}\` | \`${escapeMd(item.path)}:L${item.startLine}\` | ${escapeMd(item.message)} |`,
+        ),
+      )
+    }
+    const { docs, tests, configs, sources } = a.unlinkedFiles
+    if (docs.length || tests.length || configs.length || sources.length) {
+      lines.push('')
+      if (docs.length) lines.push(`- **Unlinked docs (${docs.length})**: ${docs.map((p) => `\`${p}\``).join(', ')}`)
+      if (tests.length) lines.push(`- **Unlinked tests (${tests.length})**: ${tests.map((p) => `\`${p}\``).join(', ')}`)
+      if (configs.length) lines.push(`- **Unlinked configs (${configs.length})**: ${configs.map((p) => `\`${p}\``).join(', ')}`)
+      if (sources.length) lines.push(`- **Unlinked sources (${sources.length})**: ${sources.map((p) => `\`${p}\``).join(', ')}`)
+    }
   }
 
   return lines.join('\n') + '\n'

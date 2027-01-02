@@ -541,6 +541,44 @@ export class Workspace {
       includeAsset: (p: string) => (assets.delete(p) ? include(p) : undefined),
     }
   }
+  listFiles(maxEntries = 10000): string[] {
+    const files: string[] = []
+    let entries = 0
+    const visit = (dir: string, chain: { prefix: string; rules: ReturnType<typeof ignore> }[]) => {
+      if (entries >= maxEntries) return
+      const nextChain = this.collectIgnoreChain(dir, chain)
+      let dirEntries: fs.Dirent[]
+      try {
+        dirEntries = fs
+          .readdirSync(path.join(this.root, dir), { withFileTypes: true })
+          .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+      } catch {
+        return
+      }
+      for (const entry of dirEntries) {
+        if (++entries > maxEntries) return
+        const p = dir + entry.name
+        if (
+          excluded.has(entry.name) ||
+          entry.isSymbolicLink() ||
+          this.isIgnored(p, entry.isDirectory(), nextChain)
+        )
+          continue
+        try {
+          assertPath(p)
+        } catch {
+          continue
+        }
+        if (entry.isDirectory()) {
+          visit(p + '/', nextChain)
+        } else if (entry.isFile()) {
+          files.push(p)
+        }
+      }
+    }
+    visit('', [])
+    return files
+  }
 }
 export function reviewKey(item: unknown) {
   return hash(JSON.stringify(item)).slice(7, 31)

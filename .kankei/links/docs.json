@@ -2,10 +2,46 @@
   "kankei": "0.3",
   "resources": [
     {
+      "path": ".agents/plugins/marketplace.json",
+      "revision": "sha256:446acf694e2ac50558d64861aaa8f5ef6816ffe02bd5053252688df36b3780f5",
+      "format": "asset",
+      "size": 458
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "revision": "sha256:d87dcca26c5cea6c0584dce280154e7fa218764798741cf297961d76992b4c26",
+      "format": "asset",
+      "size": 639
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "revision": "sha256:a9eb1a3210497d7b3b7a3e8ba3ac615cca9e3d825b73e4d6a0c33689ee45cb5e",
+      "format": "asset",
+      "size": 607
+    },
+    {
       "path": ".github/workflows/kankei.yml",
       "revision": "sha256:bb561ec4091b1bbf5db9f4adb3ff01b208ec7ae393667a720f1a00f569a88b1a",
       "format": "asset",
       "size": 502
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "revision": "sha256:2a0406297c55a095d02ddc1a4feb838f12eb35fe04bd8010d47aadd0ea1819b2",
+      "format": "asset",
+      "size": 875
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "revision": "sha256:98b2e8e0efe423aa213dc8c39db8c9269da6905dc998717e32618067392645ae",
+      "format": "asset",
+      "size": 1156
+    },
+    {
+      "path": ".kankeiignore",
+      "revision": "sha256:205ca8f7bdc99d8d15ae53d3b6dfb8d47a573790ac60efcfbb19d15abcf8d719",
+      "format": "asset",
+      "size": 206
     },
     {
       "path": ".vscode/launch.json",
@@ -38,10 +74,16 @@
       "size": 1076
     },
     {
-      "path": "README.md",
-      "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
+      "path": "README.ja.md",
+      "revision": "sha256:be27e171b26003eb4aa060690f6928f279e175c92627beb3a9637c77b8c57bcc",
       "format": "markdown",
-      "size": 18618
+      "size": 22729
+    },
+    {
+      "path": "README.md",
+      "revision": "sha256:bb78c7777d118db94403434dc3e2049c8370f1fe5fa89330cf09399dbffc20c1",
+      "format": "markdown",
+      "size": 18742
     },
     {
       "path": "SECURITY.md",
@@ -66,6 +108,12 @@
       "revision": "sha256:e48ed9411c4554d1456f313c175051076338347026c7798d9e149e83803d23bc",
       "format": "markdown",
       "size": 10134
+    },
+    {
+      "path": "docs/history/IFLP-v0.1.md",
+      "revision": "sha256:f1233abfdb72c02833d17e92e008153a9ad1fe30475efbbb83188d27b0237832",
+      "format": "markdown",
+      "size": 9548
     },
     {
       "path": "docs/lsp.md",
@@ -93,9 +141,15 @@
     },
     {
       "path": "docs/verification.md",
-      "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+      "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
       "format": "markdown",
-      "size": 2980
+      "size": 3982
+    },
+    {
+      "path": "extension/.vscodeignore",
+      "revision": "sha256:1e9a232e4471e453a7c4d1dab44c8e9349ef55e91c5802371a237fdc4568a58b",
+      "format": "asset",
+      "size": 82
     },
     {
       "path": "extension/README.md",
@@ -122,6 +176,12 @@
       "size": 1573
     },
     {
+      "path": "extension/package.nls.json",
+      "revision": "sha256:81ac41cd8d506a0f8ef4a210c3d7a7be0351cda2774b5c3c79526cd5b7330a02",
+      "format": "asset",
+      "size": 1200
+    },
+    {
       "path": "extension/session.ts",
       "revision": "sha256:823bf2e21b3908425ece391c4fe345dd70a80263a1d4ede62d68f780328ad6ea",
       "format": "typescript",
@@ -138,6 +198,12 @@
       "revision": "sha256:df39d90fb2375f8fc84edb2e1ca51697ab97bf1177d7bd65c8859cd470e26047",
       "format": "asset",
       "size": 2350
+    },
+    {
+      "path": "plugin/plugin.json",
+      "revision": "sha256:bb942f9dedcb26592ecf0ce0d82961e56b0450ef55e2151c507bd96931ab7bca",
+      "format": "asset",
+      "size": 552
     },
     {
       "path": "scenario.json",
@@ -170,6 +236,12 @@
       "size": 4604
     },
     {
+      "path": "scripts/site.mjs",
+      "revision": "sha256:51094f296d2bfeb9372fac963950ac53d8d18f36d67079fc571e29bd6332f211",
+      "format": "javascript",
+      "size": 11619
+    },
+    {
       "path": "scripts/test-vscode.mjs",
       "revision": "sha256:9de4820d26e4eb6ea4c1684073e1c514b2428cbffd84bf909a97e667acb5a8c6",
       "format": "javascript",
@@ -180,6 +252,12 @@
       "revision": "sha256:b49ccaaf88822d561469a93570a94d9dd0993bdc360d46144dc70617f1890bbd",
       "format": "markdown",
       "size": 6736
+    },
+    {
+      "path": "skills/kankei-dense/SKILL.md",
+      "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+      "format": "markdown",
+      "size": 7327
     },
     {
       "path": "skills/kankei/SKILL.md",
@@ -201,9 +279,9 @@
     },
     {
       "path": "src/cli.ts",
-      "revision": "sha256:952567b492290016e7856c6de934e2fa4f1107483b7b6e26fddcc33dcbd5d62b",
+      "revision": "sha256:7301c2b829cb03a9b62d99739c46167962aca33e2157150852438761232f33e7",
       "format": "typescript",
-      "size": 26082
+      "size": 26302
     },
     {
       "path": "src/code.ts",
@@ -249,9 +327,9 @@
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:e7971dbe70019a370d82f20be29ccf90cb25fcd828648dc10aa0c3499a1ff766",
+      "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
       "format": "typescript",
-      "size": 46398
+      "size": 46843
     },
     {
       "path": "src/model.ts",
@@ -270,6 +348,12 @@
       "revision": "sha256:412aae72313544b4acad7734b9a3734e3f1ac4f76abc8f1210a247bef3bcf502",
       "format": "typescript",
       "size": 24410
+    },
+    {
+      "path": "src/report.ts",
+      "revision": "sha256:466a4b468279856ba75f509b340abc9f9a52e4225f15ac6ac84d71035b04ea6b",
+      "format": "typescript",
+      "size": 4777
     },
     {
       "path": "src/rpc.ts",
@@ -291,9 +375,9 @@
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+      "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
       "format": "typescript",
-      "size": 19077
+      "size": 20206
     },
     {
       "path": "src/suggest.ts",
@@ -306,6 +390,12 @@
       "revision": "sha256:767433f2f9aaf6924be234e0c9283830e28d9b7632cfec59c2e550a7790c2141",
       "format": "javascript",
       "size": 5187
+    },
+    {
+      "path": "test/coverage.test.cjs",
+      "revision": "sha256:8f8002bd013fb828cebf2a71c1f497a666b43b6ddab497ec97ef5106f839a48f",
+      "format": "javascript",
+      "size": 24157
     },
     {
       "path": "test/graph.test.cjs",
@@ -326,10 +416,34 @@
       "size": 6096
     },
     {
+      "path": "test/kankei.test.cjs",
+      "revision": "sha256:e12a33dd8d38132ecb540ec088900b2c49a7c1591306c07df41cab7f0895997d",
+      "format": "javascript",
+      "size": 114669
+    },
+    {
       "path": "test/lsp.test.cjs",
       "revision": "sha256:338dab5c85ec974a036210e45761d1fe454fe84028f3074c603d1ce3b162ffff",
       "format": "javascript",
       "size": 4513
+    },
+    {
+      "path": "test/mcp.test.cjs",
+      "revision": "sha256:0f922c97b46c80496b8d64cc15ee1058806747f1997adca01c27450f6f9073c0",
+      "format": "javascript",
+      "size": 12293
+    },
+    {
+      "path": "test/scip.test.cjs",
+      "revision": "sha256:0900cd06ac0f9ab5dff6e21ba2fbb95bb44f57f06fc6a38fa8f260d50ed4fabb",
+      "format": "javascript",
+      "size": 9872
+    },
+    {
+      "path": "test/sdd.test.cjs",
+      "revision": "sha256:b26d323b390af1ba89faaadc13817ac69e0cf368f6c07c9ed58a08ded9f11ce3",
+      "format": "javascript",
+      "size": 13408
     },
     {
       "path": "test/site.cjs",
@@ -344,13 +458,64 @@
       "size": 1571
     },
     {
+      "path": "test/vscode.cjs",
+      "revision": "sha256:2a4d3acff7fb7e5529af5ca5d64626d727b85befd8172ff345a4d307785944a0",
+      "format": "javascript",
+      "size": 4021
+    },
+    {
+      "path": "test/web.test.cjs",
+      "revision": "sha256:cc53f68a53d3f4470f9d504e0c457f2b873d55e5067d3d02a297ce007c6190a6",
+      "format": "javascript",
+      "size": 19185
+    },
+    {
       "path": "tools/kankei_sqlite.py",
       "revision": "sha256:2ef47e0f854900a1cc7c5c312c786d282f3b14552de105662a8dabeb58cc25fa",
       "format": "python",
       "size": 4215
+    },
+    {
+      "path": "tsconfig.json",
+      "revision": "sha256:b1d08d88928b2a2b0bf5cc8e2d9468a17783dba3c510ee8b008f23c801931773",
+      "format": "asset",
+      "size": 382
     }
   ],
   "anchors": [
+    {
+      "id": "a_ffc71b29-e2b0-4347-9625-9c283516eb36",
+      "path": ".agents/plugins/marketplace.json",
+      "kind": "file",
+      "label": ".agents/plugins/marketplace.json",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:446acf694e2ac50558d64861aaa8f5ef6816ffe02bd5053252688df36b3780f5"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_2a25d479-43a6-455a-891a-14ed9f17a45f",
+      "path": ".claude-plugin/marketplace.json",
+      "kind": "file",
+      "label": ".claude-plugin/marketplace.json",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:d87dcca26c5cea6c0584dce280154e7fa218764798741cf297961d76992b4c26"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_ff13402e-19cf-4ef9-8d00-7ebae20de4e8",
+      "path": ".github/workflows/ci.yml",
+      "kind": "file",
+      "label": ".github/workflows/ci.yml",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:a9eb1a3210497d7b3b7a3e8ba3ac615cca9e3d825b73e4d6a0c33689ee45cb5e"
+      },
+      "status": "resolved"
+    },
     {
       "id": "a_25f0900a-9a51-43c7-b027-1d61334db0ec",
       "path": ".github/workflows/kankei.yml",
@@ -359,6 +524,39 @@
       "binding": {
         "kind": "file",
         "revision": "sha256:bb561ec4091b1bbf5db9f4adb3ff01b208ec7ae393667a720f1a00f569a88b1a"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_77dcf291-060a-4cb4-8afa-3e9d68334534",
+      "path": ".github/workflows/pages.yml",
+      "kind": "file",
+      "label": ".github/workflows/pages.yml",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:2a0406297c55a095d02ddc1a4feb838f12eb35fe04bd8010d47aadd0ea1819b2"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_84c0ea85-f9cd-448b-8d9c-cf0fa8919158",
+      "path": ".github/workflows/release.yml",
+      "kind": "file",
+      "label": ".github/workflows/release.yml",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:98b2e8e0efe423aa213dc8c39db8c9269da6905dc998717e32618067392645ae"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_e7d217f4-58ac-478c-9505-c9bfc7015229",
+      "path": ".kankeiignore",
+      "kind": "file",
+      "label": ".kankeiignore",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:205ca8f7bdc99d8d15ae53d3b6dfb8d47a573790ac60efcfbb19d15abcf8d719"
       },
       "status": "resolved"
     },
@@ -553,6 +751,22 @@
         "exact": "`src/actions.ts`, `src/report.ts`, `src/cli.ts`, `src/mcp.ts`, `src/rpc.ts`, `src/lsp.ts`: User/agent workflows, Markdown PR reports, CLI, MCP stdio server, JSON-RPC, and LSP bridge.",
         "prefix": "ate.ts`: Anchor relocation, AST fingerprint drift detection, and non-mutating reconciliation.\n- ",
         "suffix": "\n- `src/hook.ts` & `src/install.ts`: Unified agent lifecycle hook runner (`kankei hook`) and mul"
+      }
+    },
+    {
+      "id": "a_a0cb6557-bee4-4eef-8d18-17bc113aa0a0",
+      "path": "CONTRIBUTING.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`src/hook.ts` & `src/install.ts`: Unified agent lifecycle hook runner (`kankei hook`) and multi-agent installer/uninstal",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:8fda8a6152a78ca92688fdcaf1be1e43946df19b638117c1d9f2e62b1a858a3a",
+        "start": 1454,
+        "end": 1618,
+        "exact": "`src/hook.ts` & `src/install.ts`: Unified agent lifecycle hook runner (`kankei hook`) and multi-agent installer/uninstaller (`kankei install` / `kankei uninstall`).",
+        "prefix": ": User/agent workflows, Markdown PR reports, CLI, MCP stdio server, JSON-RPC, and LSP bridge.\n- ",
+        "suffix": "\n- `scripts/action.mjs` & `action.yml`: Composite GitHub Action for PR drift comments and CI gat"
       }
     },
     {
@@ -903,6 +1117,17 @@
       }
     },
     {
+      "id": "a_6712f1ee-ad49-4fd6-9ebc-f923cce5c0bd",
+      "path": "README.ja.md",
+      "kind": "file",
+      "status": "resolved",
+      "label": "README.ja.md",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:be27e171b26003eb4aa060690f6928f279e175c92627beb3a9637c77b8c57bcc"
+      }
+    },
+    {
       "id": "a_e65e247f-5c73-4dc2-b844-b5ffa8a3c9f0",
       "path": "README.md",
       "kind": "file",
@@ -910,7 +1135,7 @@
       "label": "README.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21"
+        "revision": "sha256:bb78c7777d118db94403434dc3e2049c8370f1fe5fa89330cf09399dbffc20c1"
       }
     },
     {
@@ -2046,6 +2271,17 @@
       }
     },
     {
+      "id": "a_9a0e320e-4989-4a6b-bd66-a85ce7ecd680",
+      "path": "docs/history/IFLP-v0.1.md",
+      "kind": "file",
+      "status": "resolved",
+      "label": "docs/history/IFLP-v0.1.md",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:f1233abfdb72c02833d17e92e008153a9ad1fe30475efbbb83188d27b0237832"
+      }
+    },
+    {
       "id": "a_2b9dc79f-5957-4b9a-a993-f5af68537751",
       "path": "docs/lsp.md",
       "kind": "file",
@@ -2436,6 +2672,22 @@
       "status": "resolved"
     },
     {
+      "id": "a_824ac52b-924f-4781-8465-7c90b4cfec1b",
+      "path": "docs/plan.md",
+      "kind": "selection",
+      "label": "| Pull request CI check | Did this PR change behavior without updating linked specs or tests? | GitHub Action (`kankei c",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+        "start": 736,
+        "end": 882,
+        "exact": "| Pull request CI check | Did this PR change behavior without updating linked specs or tests? | GitHub Action (`kankei check --format markdown`) |",
+        "prefix": "or screenshots depend on this function? | `kankei links <locator> --in` (or MCP `list_links`) |\n",
+        "suffix": "\n| Spec writer updating documentation | Does this edited rule still match the implementation? | "
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_61cb141f-da67-4f63-9a33-742cf86410ae",
       "path": "docs/plan.md",
       "kind": "selection",
@@ -2577,6 +2829,38 @@
         "exact": "  - Two-layer Git linkbase (`.kankei/links.json` + `.kankei/links/*.json` + `.kankei/coverage.json` + `.kankei/.gitignore`) with transparent auto-sync, stale-cache sync safety, dot-prefixed file scanning, and fresh-clone CI checks",
         "prefix": "ema with `owner: \"agent\"` and unified `owner: \"capture\"` (LSP & SCIP), `note`, and `reviewedBy`\n",
         "suffix": "\n  - Dense Mode segment-level document link coverage (`kankei init --dense`, `kankei coverage`, "
+      }
+    },
+    {
+      "id": "a_1488e1d5-9afa-4b92-affc-f2a403715ce7",
+      "path": "docs/plan.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Dense Mode segment-level document link coverage (`kankei init --dense`, `kankei coverage`, `kankei exempt`, `kankei esca",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+        "start": 2999,
+        "end": 3289,
+        "exact": "Dense Mode segment-level document link coverage (`kankei init --dense`, `kankei coverage`, `kankei exempt`, `kankei escalate`, `kankei coverage-clear`), SVG / Shields.io badge generation, GitHub Action `coverage` / `min-coverage` / badge outputs, and reusable `skills/kankei-dense/SKILL.md`",
+        "prefix": "t auto-sync, stale-cache sync safety, dot-prefixed file scanning, and fresh-clone CI checks\n  - ",
+        "suffix": "\n  - Local web link & coverage explorer (`kankei view`) with Browser History API navigation, key"
+      }
+    },
+    {
+      "id": "a_3c20799a-08e7-4014-b683-ac6d71f121b4",
+      "path": "docs/plan.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Zero-dependency MCP stdio server (`kankei mcp`, 16 tools including `discover_links`, workspace root auto-resolution & `r",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:9d5c1536d081ec0ce84a668f1ddeeda495f33746cc89a4a78408ed38e59aff2b",
+        "start": 3546,
+        "end": 4312,
+        "exact": "Zero-dependency MCP stdio server (`kankei mcp`, 16 tools including `discover_links`, workspace root auto-resolution & `roots/list`, and dense-mode coverage/batch tools), reusable agent skills (`skills/kankei/SKILL.md`, `skills/kankei-bootstrap/SKILL.md`, `skills/kankei-dense/SKILL.md`), multi-agent native plugin bundle (`plugin/`, `.claude-plugin/`, `.agents/plugins/`), one-command local-first installer (`kankei install` / `uninstall`), starter-set link discovery (`kankei discover` with priority-ranked primary/translation docs, file-catalog discovery, and monorepo affinity), co-linked sibling peer visibility in drift reports/reviews/hooks, workspace/agent diagnostics (`kankei doctor`), and automatic end-of-turn / post-tool drift-check hooks (`kankei hook`)",
+        "prefix": "t overlays (`uncovered` / `needs-human` / `exempt`), and inline coverage annotation editing\n  - ",
+        "suffix": "\n  - Composite GitHub Action (`action.yml`) with single-comment PR upsert, linked-files fast pat"
       }
     },
     {
@@ -3770,6 +4054,22 @@
       "status": "resolved"
     },
     {
+      "id": "a_1eaec741-99ee-4048-b155-98f624979a0f",
+      "path": "docs/spec.md",
+      "kind": "selection",
+      "label": "A fingerprint **MUST NOT** be treated as a globally unique permanent ID.",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:9f88d7cd842900cfa5a63d3e98ba7f1020c4e0c01df8c0a71f0b98df2e9fa7ac",
+        "start": 5125,
+        "end": 5197,
+        "exact": "A fingerprint **MUST NOT** be treated as a globally unique permanent ID.",
+        "prefix": "tation hashes the AST node type and declaration/call body with the declared identifier omitted. ",
+        "suffix": "\n\n| `status` | Reader behavior |\n| --- | --- |\n| `resolved` | Navigable if current file/director"
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_2c806c1f-2b7a-472b-88cc-397fc0c13686",
       "path": "docs/spec.md",
       "kind": "selection",
@@ -4433,7 +4733,7 @@
       "label": "docs/verification.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c"
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b"
       }
     },
     {
@@ -4443,7 +4743,7 @@
       "label": "| `npm test` | TypeScript typecheck (`tsc --noEmit`), `esbuild` bundles + WASM grammars, 6 language adapters, nested ign",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
         "start": 87,
         "end": 427,
         "exact": "| `npm test` | TypeScript typecheck (`tsc --noEmit`), `esbuild` bundles + WASM grammars, 6 language adapters, nested ignore files, incremental parse cache, UTF-8/UTF-16 round-trips, review conflict tokens, two-layer `.kankei/links.json` & shard sync, CLI, JSON-RPC, MCP stdio server, GitHub Action helpers, and live TypeScript LSP capture |",
@@ -4459,7 +4759,7 @@
       "label": "| `npm run test:python` | Independent Python stdlib SQLite projection (`tools/kankei_sqlite.py`): backlinks, foreign-key",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
         "start": 428,
         "end": 593,
         "exact": "| `npm run test:python` | Independent Python stdlib SQLite projection (`tools/kankei_sqlite.py`): backlinks, foreign-key integrity, and UTF-8 byte-range validation |",
@@ -4475,7 +4775,7 @@
       "label": "| `npm run test:vscode` | Isolated VS Code host running the extension: indexing, manual links, definitions/references, H",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
         "start": 594,
         "end": 742,
         "exact": "| `npm run test:vscode` | Isolated VS Code host running the extension: indexing, manual links, definitions/references, HTTP links, and review flow |",
@@ -4491,7 +4791,7 @@
       "label": "| `npm run release` | Runs `npm test` + `npm run test:python`, packages VSIX, CLI `.tgz`, full source ZIP, and `SHA256SU",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
         "start": 743,
         "end": 925,
         "exact": "| `npm run release` | Runs `npm test` + `npm run test:python`, packages VSIX, CLI `.tgz`, full source ZIP, and `SHA256SUMS`, and smoke-tests CLI execution from an extracted archive |",
@@ -4507,7 +4807,7 @@
       "label": "| `npm run test:site` | Builds the interactive static demo site (`artifacts/site/`) and validates all HTML pages, intern",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
         "start": 926,
         "end": 1128,
         "exact": "| `npm run test:site` | Builds the interactive static demo site (`artifacts/site/`) and validates all HTML pages, internal links, SHA-256 download checksums, setup tabs, and interactive JSDOM playback |",
@@ -4517,6 +4817,22 @@
       "status": "resolved"
     },
     {
+      "id": "a_def4bfaf-a927-49ab-b426-e96a3327efce",
+      "path": "docs/verification.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`test/kankei.test.cjs`: `kankei init`, fresh-clone CI check (pure rename vs. body/spec drift without dirtying `.kankei/l",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
+        "start": 1161,
+        "end": 1662,
+        "exact": "`test/kankei.test.cjs`: `kankei init`, fresh-clone CI check (pure rename vs. body/spec drift without dirtying `.kankei/links.json`), sharded `.kankei/links/*.json`, full MCP stdio workflow, multi-agent `kankei install` / `uninstall` & `kankei hook` (Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Git pre-commit), GitHub Action PR comment upsert & release tarball download, nested `.gitignore`, incremental parse cache, `L10-L20` / `#heading` locators, and TS/JS/Python/Go/Rust adapter coverage.",
+        "prefix": "ownload checksums, setup tabs, and interactive JSDOM playback |\n\n## Key Invariant Test Files\n\n- ",
+        "suffix": "\n- `test/invariants.test.cjs`: Replays the original `0.1` `scenario.json` vectors against `0.3` "
+      }
+    },
+    {
       "id": "a_38db57f0-c5a8-4b4b-8f5c-0b0673da0a8e",
       "path": "docs/verification.md",
       "kind": "paragraph",
@@ -4524,7 +4840,7 @@
       "label": "`test/invariants.test.cjs`: Replays the original `0.1` `scenario.json` vectors against `0.3` (rename preservation, seque",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
         "start": 1665,
         "end": 1857,
         "exact": "`test/invariants.test.cjs`: Replays the original `0.1` `scenario.json` vectors against `0.3` (rename preservation, sequential prose edits, stale token rejection, surrounding-line sensitivity).",
@@ -4540,7 +4856,7 @@
       "label": "`test/graph.test.cjs`: Shop round-trip, ambiguous quotes, unchanged file moves, PNG bounds & modification review, and lo",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
         "start": 1860,
         "end": 2013,
         "exact": "`test/graph.test.cjs`: Shop round-trip, ambiguous quotes, unchanged file moves, PNG bounds & modification review, and local Ollama suggestion validation.",
@@ -4556,7 +4872,7 @@
       "label": "`test/adapters.test.cjs`: Comments, string literals, import aliases, shadowed parameters, HTTP method separation, syntax",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
         "start": 2016,
         "end": 2183,
         "exact": "`test/adapters.test.cjs`: Comments, string literals, import aliases, shadowed parameters, HTTP method separation, syntax error suspension, and ignore-rule enforcement.",
@@ -4572,7 +4888,7 @@
       "label": "`test/interop.test.cjs`: JSON-RPC framing & error codes, batch `adapter/references`, CLI `--no-sync` vs. auto-reconcile,",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
         "start": 2186,
         "end": 2367,
         "exact": "`test/interop.test.cjs`: JSON-RPC framing & error codes, batch `adapter/references`, CLI `--no-sync` vs. auto-reconcile, path traversal & symlink rejection, and lockfile contention.",
@@ -4588,11 +4904,91 @@
       "label": "`test/lsp.test.cjs`: Read-only LSP server UTF-16 navigation and live `typescript-language-server` reference capture.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
         "start": 2370,
         "end": 2486,
         "exact": "`test/lsp.test.cjs`: Read-only LSP server UTF-16 navigation and live `typescript-language-server` reference capture.",
         "prefix": " `--no-sync` vs. auto-reconcile, path traversal & symlink rejection, and lockfile contention.\n- ",
+        "suffix": "\n- `test/coverage.test.cjs`: Dense-mode segment extraction (Markdown/HTML/JSX/TSX), `.kankei/cov"
+      }
+    },
+    {
+      "id": "a_437f3f97-1685-47e1-a058-bc4a61763e58",
+      "path": "docs/verification.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`test/coverage.test.cjs`: Dense-mode segment extraction (Markdown/HTML/JSX/TSX), `.kankei/coverage.json` `exempt` / `nee",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
+        "start": 2489,
+        "end": 2737,
+        "exact": "`test/coverage.test.cjs`: Dense-mode segment extraction (Markdown/HTML/JSX/TSX), `.kankei/coverage.json` `exempt` / `needs-human` / stale handling, CLI badges & `--min-coverage` gate, MCP `batch_resolve_reviews`, and GitHub Action coverage outputs.",
+        "prefix": "ad-only LSP server UTF-16 navigation and live `typescript-language-server` reference capture.\n- ",
+        "suffix": "\n- `test/mcp.test.cjs`: MCP stdio workspace-root auto-resolution, `.git` boundary fallback, `roo"
+      }
+    },
+    {
+      "id": "a_6ee3f31a-bacd-429c-9abd-50e5ea9f9369",
+      "path": "docs/verification.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`test/mcp.test.cjs`: MCP stdio workspace-root auto-resolution, `.git` boundary fallback, `roots/list` & `notifications/r",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
+        "start": 2740,
+        "end": 2914,
+        "exact": "`test/mcp.test.cjs`: MCP stdio workspace-root auto-resolution, `.git` boundary fallback, `roots/list` & `notifications/roots/list_changed` switching, and `--root` precedence.",
+        "prefix": "ges & `--min-coverage` gate, MCP `batch_resolve_reviews`, and GitHub Action coverage outputs.\n- ",
+        "suffix": "\n- `test/scip.test.cjs`: SCIP Protobuf decoding (`parseScipIndex`), cross-file `captureScip` imp"
+      }
+    },
+    {
+      "id": "a_ce9c2d51-6dc4-4222-9709-861ab17a4044",
+      "path": "docs/verification.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`test/scip.test.cjs`: SCIP Protobuf decoding (`parseScipIndex`), cross-file `captureScip` import (`owner: \"capture\"`), s",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
+        "start": 2917,
+        "end": 3102,
+        "exact": "`test/scip.test.cjs`: SCIP Protobuf decoding (`parseScipIndex`), cross-file `captureScip` import (`owner: \"capture\"`), shard/filter options, and UTF-8/UTF-16/UTF-32 position conversion.",
+        "prefix": "llback, `roots/list` & `notifications/roots/list_changed` switching, and `--root` precedence.\n- ",
+        "suffix": "\n- `test/sdd.test.cjs`: Spec Kit / Kiro / OpenSpec preset detection, requirement-ID (`FR-###` / "
+      }
+    },
+    {
+      "id": "a_b98dbe49-cd86-4ffb-93f9-ed49c5bb3788",
+      "path": "docs/verification.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`test/sdd.test.cjs`: Spec Kit / Kiro / OpenSpec preset detection, requirement-ID (`FR-###` / `REQ-###`) locator resoluti",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
+        "start": 3105,
+        "end": 3286,
+        "exact": "`test/sdd.test.cjs`: Spec Kit / Kiro / OpenSpec preset detection, requirement-ID (`FR-###` / `REQ-###`) locator resolution, and `discover --preset sdd` / `doctor` / MCP integration.",
+        "prefix": "port (`owner: \"capture\"`), shard/filter options, and UTF-8/UTF-16/UTF-32 position conversion.\n- ",
+        "suffix": "\n- `test/web.test.cjs`: Local web explorer (`kankei view`) API & security headers, owner filteri"
+      }
+    },
+    {
+      "id": "a_e6d62c92-b0b4-4565-b7d9-f966f48d89fb",
+      "path": "docs/verification.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`test/web.test.cjs`: Local web explorer (`kankei view`) API & security headers, owner filtering, History API navigation,",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
+        "start": 3289,
+        "end": 3488,
+        "exact": "`test/web.test.cjs`: Local web explorer (`kankei view`) API & security headers, owner filtering, History API navigation, drift review, and Coverage tab / segment overlays / inline annotation editing.",
+        "prefix": "#` / `REQ-###`) locator resolution, and `discover --preset sdd` / `doctor` / MCP integration.\n- ",
         "suffix": "\n\n## Exit Codes\n\n- `0`: Clean / no drift\n- `1`: Usage, I/O, schema, or stale-snapshot error (e.g"
       }
     },
@@ -4604,11 +5000,11 @@
       "label": "`0`: Clean / no drift",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
-        "start": 2505,
-        "end": 2526,
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
+        "start": 3507,
+        "end": 3528,
         "exact": "`0`: Clean / no drift",
-        "prefix": "er UTF-16 navigation and live `typescript-language-server` reference capture.\n\n## Exit Codes\n\n- ",
+        "prefix": "rift review, and Coverage tab / segment overlays / inline annotation editing.\n\n## Exit Codes\n\n- ",
         "suffix": "\n- `1`: Usage, I/O, schema, or stale-snapshot error (e.g., `check --no-sync` when files changed)"
       }
     },
@@ -4620,11 +5016,11 @@
       "label": "`1`: Usage, I/O, schema, or stale-snapshot error (e.g., `check --no-sync` when files changed)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
-        "start": 2529,
-        "end": 2622,
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
+        "start": 3531,
+        "end": 3624,
         "exact": "`1`: Usage, I/O, schema, or stale-snapshot error (e.g., `check --no-sync` when files changed)",
-        "prefix": " live `typescript-language-server` reference capture.\n\n## Exit Codes\n\n- `0`: Clean / no drift\n- ",
+        "prefix": "e tab / segment overlays / inline annotation editing.\n\n## Exit Codes\n\n- `0`: Clean / no drift\n- ",
         "suffix": "\n- `2`: Drift or diagnostics detected with `--strict` (pending anchors, pending relations, or di"
       }
     },
@@ -4636,9 +5032,9 @@
       "label": "`2`: Drift or diagnostics detected with `--strict` (pending anchors, pending relations, or diagnostics > 0)",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
-        "start": 2625,
-        "end": 2732,
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
+        "start": 3627,
+        "end": 3734,
         "exact": "`2`: Drift or diagnostics detected with `--strict` (pending anchors, pending relations, or diagnostics > 0)",
         "prefix": "`1`: Usage, I/O, schema, or stale-snapshot error (e.g., `check --no-sync` when files changed)\n- ",
         "suffix": "\n\n## Dogfooding Verification\n\nThis repository verifies its own specs, adapters, MCP skill, and t"
@@ -4652,13 +5048,24 @@
       "label": "This repository verifies its own specs, adapters, MCP skill, and tests on every pull request using `.kankei/links.json` ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c7bc14682d0f6c8622ba37de7b3ca3a13c73516297e8bd2d26450e44e8af143c",
-        "start": 2762,
-        "end": 2917,
+        "revision": "sha256:e914fcbafe0210b50247377ab04a9662a1fc195be76505199f6fb9a1833e358b",
+        "start": 3764,
+        "end": 3919,
         "exact": "This repository verifies its own specs, adapters, MCP skill, and tests on every pull request using `.kankei/links.json` and `.github/workflows/kankei.yml`:",
         "prefix": "--strict` (pending anchors, pending relations, or diagnostics > 0)\n\n## Dogfooding Verification\n\n",
         "suffix": "\n\n```sh\nnode dist/cli.cjs check --strict --format markdown\n```\n"
       }
+    },
+    {
+      "id": "a_621a049f-ca5f-46ac-9de7-0bcf8f3e4597",
+      "path": "extension/.vscodeignore",
+      "kind": "file",
+      "label": "extension/.vscodeignore",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:1e9a232e4471e453a7c4d1dab44c8e9349ef55e91c5802371a237fdc4568a58b"
+      },
+      "status": "resolved"
     },
     {
       "id": "a_b7b96332-4cb9-416d-9eef-edae87b4317a",
@@ -4816,6 +5223,22 @@
       }
     },
     {
+      "id": "a_69db9ac7-6337-472f-bf47-fcde4fe0ba88",
+      "path": "extension/README.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Run **Kankei: Show Document Link Coverage** to inspect segment-level coverage; in dense mode (`.kankei/coverage.json`), ",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
+        "start": 1631,
+        "end": 1911,
+        "exact": "Run **Kankei: Show Document Link Coverage** to inspect segment-level coverage; in dense mode (`.kankei/coverage.json`), Kankei highlights uncovered and `needs-human` document segments, adds a **Document Coverage** tree section, and shows workspace/file coverage in the status bar.",
+        "prefix": "ges from Language Provider** to import references from any installed VS Code language server.\n- ",
+        "suffix": "\n- Configure `kankei.navigation` (Go to Definition / References integration), `kankei.codeLens`,"
+      }
+    },
+    {
       "id": "a_e1ea3fe9-b1ad-40cb-9755-6c1dbf326d41",
       "path": "extension/README.md",
       "kind": "selection",
@@ -4915,6 +5338,22 @@
       "status": "resolved"
     },
     {
+      "id": "a_5c133d2b-c00a-41e7-84ba-cd8c3238b03b",
+      "path": "extension/README.md",
+      "kind": "selection",
+      "label": "手動リンクやレビュー結果は Git 管理用の `.kankei/links.json` と自動的に同期され、Dense Mode（`.kankei/coverage.json`）では未リンク段落の装飾とステータスバーのカバレッジ表示も有効に",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:be73a4f5dd20fb1ddb5887ee610876794523cdd5e658842a7235242844023427",
+        "start": 2463,
+        "end": 2718,
+        "exact": "手動リンクやレビュー結果は Git 管理用の `.kankei/links.json` と自動的に同期され、Dense Mode（`.kankei/coverage.json`）では未リンク段落の装飾とステータスバーのカバレッジ表示も有効になります。",
+        "prefix": "ガイド・確認メモ・画像領域（PNG / JPEG / WebP）を双方向にたどれます。",
+        "suffix": "\n\n## License\n\nMIT\n"
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_2022b4b5-3da4-4f66-b3c9-e4431c5fcb08",
       "path": "extension/README.md",
       "kind": "paragraph",
@@ -4992,6 +5431,34 @@
       "status": "resolved"
     },
     {
+      "id": "a_0b696138-f1f7-419e-b141-4a2bfb0145a4",
+      "path": "extension/package.nls.json",
+      "kind": "file",
+      "label": "extension/package.nls.json",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:81ac41cd8d506a0f8ef4a210c3d7a7be0351cda2774b5c3c79526cd5b7330a02"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_0c628a53-d995-4998-98a1-313ef402ab68",
+      "path": "extension/session.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "Session",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:823bf2e21b3908425ece391c4fe345dd70a80263a1d4ede62d68f780328ad6ea",
+        "start": 1315,
+        "end": 1322,
+        "exact": "Session",
+        "prefix": "   if (code) reject(new Error('Kankei worker exited with ' + code))\n    })\n  })\n}\n\nexport class ",
+        "suffix": " implements vscode.Disposable {\n  readonly ws: Workspace\n  graph?: Graph\n  coverage?: CoverageRe"
+      },
+      "fingerprint": "sha256:874ad0f5bb735f8ca06055da0884f24330df5abd0f506275cacf6128f61252e8"
+    },
+    {
       "id": "a_69be057c-69d3-4513-be42-79f0fb798c0e",
       "path": "extension/session.ts",
       "kind": "definition",
@@ -5063,6 +5530,17 @@
       "status": "resolved"
     },
     {
+      "id": "a_b2675195-f819-4e0e-a838-ebcda960f318",
+      "path": "plugin/plugin.json",
+      "kind": "file",
+      "label": "plugin/plugin.json",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:bb942f9dedcb26592ecf0ce0d82961e56b0450ef55e2151c507bd96931ab7bca"
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_ae8505db-ea7a-4208-9055-028312bc7b5b",
       "path": "scenario.json",
       "kind": "file",
@@ -5083,6 +5561,17 @@
         "kind": "file",
         "revision": "sha256:113865d56a1ed09dc4f79c63bf1b62bda3ef896908a25cfd6746512aaa75a825"
       }
+    },
+    {
+      "id": "a_66a2ec82-ea67-4d9c-a27c-c4c778e4d2a5",
+      "path": "scripts/action.mjs",
+      "kind": "file",
+      "label": "scripts/action.mjs",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:4dce2127cfba3eea1319952d991be32fa4f93d334860046962b0748dd919c3b4"
+      },
+      "status": "resolved"
     },
     {
       "id": "a_a5c26d3c-ddd2-4c3d-8679-09de79ae6e1f",
@@ -5130,6 +5619,17 @@
       "status": "resolved"
     },
     {
+      "id": "a_16fe017c-d2b1-4c6f-9dd0-037047774fb2",
+      "path": "scripts/site.mjs",
+      "kind": "file",
+      "label": "scripts/site.mjs",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:51094f296d2bfeb9372fac963950ac53d8d18f36d67079fc571e29bd6332f211"
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_0e61385a-799a-427b-9171-fdcf8626cafa",
       "path": "scripts/test-vscode.mjs",
       "kind": "file",
@@ -5152,6 +5652,17 @@
       }
     },
     {
+      "id": "a_a7ca8307-9f9a-42fd-bbfa-6beb7d906023",
+      "path": "skills/kankei-dense/SKILL.md",
+      "kind": "file",
+      "status": "resolved",
+      "label": "skills/kankei-dense/SKILL.md",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67"
+      }
+    },
+    {
       "id": "a_e8394e8b-4f62-4acb-a177-bf51be7be667",
       "path": "skills/kankei/SKILL.md",
       "kind": "file",
@@ -5161,6 +5672,17 @@
         "kind": "file",
         "revision": "sha256:1a08e62b6823677f9afe5a1b8066e52ecd8ed9e00637d228833b0660e26fedd1"
       }
+    },
+    {
+      "id": "a_9a456bea-c0f8-42f6-b8a5-ff151a934606",
+      "path": "src/actions.ts",
+      "kind": "file",
+      "label": "src/actions.ts",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:e39463eb5a967b5aa4e70fdf24dccdf8e739509e525f5335895b8f5085c304d2"
+      },
+      "status": "resolved"
     },
     {
       "id": "a_993d3a44-3c54-4a1a-a24e-616bb5fb9648",
@@ -5367,6 +5889,17 @@
       "fingerprint": "sha256:258fa8ecbea0e70ac8f01ffef3bc516570a37ceaf82d426311ff3e3b05e12acc"
     },
     {
+      "id": "a_1d39c0ce-e687-49d0-a7c6-343e5421c4aa",
+      "path": "src/adapters.ts",
+      "kind": "file",
+      "label": "src/adapters.ts",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:da7deac8e0ada456e65a25a89411748259071c92979ba597b9fc30228b5434af"
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_a4a60992-cbdf-49e4-a312-487ab4277780",
       "path": "src/adapters.ts",
       "kind": "definition",
@@ -5425,14 +5958,25 @@
       "label": "main",
       "binding": {
         "kind": "text",
-        "revision": "sha256:952567b492290016e7856c6de934e2fa4f1107483b7b6e26fddcc33dcbd5d62b",
-        "start": 6436,
-        "end": 6440,
+        "revision": "sha256:7301c2b829cb03a9b62d99739c46167962aca33e2157150852438761232f33e7",
+        "start": 6492,
+        "end": 6496,
         "exact": "main",
         "prefix": "by ' + link.reviewedBy : '') +\n  ')' +\n  (link.note ? ' — ' + link.note : '')\n\nasync function ",
         "suffix": "() {\n  const {\n    values: v,\n    positionals: [cmd, ...args],\n  } = parseArgs({\n    allowPositi"
       },
-      "fingerprint": "sha256:d7afad668daa5f1649a8bb6c745c9f4f2f2c8d23c21b0bec90d411beb2de6794"
+      "fingerprint": "sha256:a4926395255e23a86991aaed203746be31d760bf3775c2c5a451b869b0edc796"
+    },
+    {
+      "id": "a_3a98d023-069b-476c-a68b-6979b85e3182",
+      "path": "src/code.ts",
+      "kind": "file",
+      "label": "src/code.ts",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:8aa4c2dad64109db157da79f9639a95457ef7328a5b51c80975dd35eb8a134fb"
+      },
+      "status": "resolved"
     },
     {
       "id": "a_748f3f8b-8287-40bb-b6b8-2962814e05c7",
@@ -5605,6 +6149,17 @@
       "fingerprint": "sha256:307619e8aa6368995c61d8c6e7b2ed2484c907bd5557624e4bde8f27b5e54392"
     },
     {
+      "id": "a_08df2620-2b40-43b2-b2ac-5567db8548ba",
+      "path": "src/facts.ts",
+      "kind": "file",
+      "label": "src/facts.ts",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:10bce3272a74de4e470588a7e7201faccf0d60bb6567801d6a06d7f835f8a20c"
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_e6f46473-9736-4943-ad39-190aca5bfaf7",
       "path": "src/facts.ts",
       "kind": "definition",
@@ -5620,6 +6175,17 @@
         "suffix": " {\n  items: Anchor[] = []\n  definitions: SymbolFact[] = []\n  uses: SymbolFact[] = []\n  imports: "
       },
       "fingerprint": "sha256:e634c8f1240ee0914e26a6d3b62361c633160c4b482b5ca777ed5adb4527a565"
+    },
+    {
+      "id": "a_2f1bf558-9f38-4ee6-80f6-32f0325f7296",
+      "path": "src/hook.ts",
+      "kind": "file",
+      "label": "src/hook.ts",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:423a1dc5b116221aa0fd5372cb9cecb6f40a12d5c8b1c466a926e84b3e4db22e"
+      },
+      "status": "resolved"
     },
     {
       "id": "a_cf76e127-0508-4ab3-90aa-758ea40e333c",
@@ -5654,6 +6220,17 @@
         "suffix": "(\n  payload: Record<string, any>,\n  opts?: { agent?: string; event?: string; root?: string; cwd?"
       },
       "fingerprint": "sha256:17a34a7d4a6a6a42ba171c2433e78c463713ded00e44058c6693a47536c618cf"
+    },
+    {
+      "id": "a_58ee65df-cd36-4c16-a291-2dc2dce2fcde",
+      "path": "src/install.ts",
+      "kind": "file",
+      "label": "src/install.ts",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:03858813cfad0de5e113d35b073ae3874287cf679032ee3de914ba61c21ebc95"
+      },
+      "status": "resolved"
     },
     {
       "id": "a_9d1baaa8-93ab-4c8a-8373-eb4e072e5edf",
@@ -5741,6 +6318,17 @@
       "fingerprint": "sha256:42d33b476eeb83a754eb562c450e8cd7c4495a8ba7459bb2bee1f508b8af7519"
     },
     {
+      "id": "a_f0df7717-c77b-402c-b622-3683c210623b",
+      "path": "src/lsp.ts",
+      "kind": "file",
+      "label": "src/lsp.ts",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:1e4699e870da2fe36e995f4c387b26d6af0d7a57c42995e6cfaa209b97e0df2b"
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_bfc94572-7223-4339-b4b6-b852eb2766fc",
       "path": "src/lsp.ts",
       "kind": "definition",
@@ -5826,6 +6414,17 @@
       "fingerprint": "sha256:0647dfc2270af918eacd2516a6f6967806280edf606c200a1cca5492d39b8777"
     },
     {
+      "id": "a_6d9f1c8c-a8f5-4151-8a13-e3fe8c131093",
+      "path": "src/mcp.ts",
+      "kind": "file",
+      "label": "src/mcp.ts",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd"
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_4108f609-c545-4bc2-ac12-904562160653",
       "path": "src/mcp.ts",
       "kind": "definition",
@@ -5833,14 +6432,14 @@
       "label": "MCP_TOOLS",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e7971dbe70019a370d82f20be29ccf90cb25fcd828648dc10aa0c3499a1ff766",
+        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
         "start": 1116,
         "end": 1125,
         "exact": "MCP_TOOLS",
         "prefix": "geAnnotations,\n} from './coverage'\n\nconst DEFAULT_PROTOCOL_VERSION = '2025-03-26'\n\nexport const ",
         "suffix": " = [\n  {\n    name: 'index_workspace',\n    description:\n      'Re-index the workspace, reconcile "
       },
-      "fingerprint": "sha256:24a62409b91a73e1a7114fee4bf6f88fa435a810eb7f833ad9cda0e255621f89"
+      "fingerprint": "sha256:19969bfdca0da4e6272b7e1253b01de25ed899fb2eb0d06281890dfeaa016e4d"
     },
     {
       "id": "a_ab477660-fc3e-4bcc-a15e-2f1f6a833dbd",
@@ -5850,14 +6449,14 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e7971dbe70019a370d82f20be29ccf90cb25fcd828648dc10aa0c3499a1ff766",
-        "start": 17781,
-        "end": 17792,
+        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
+        "start": 18100,
+        "end": 18111,
         "exact": "callMcpTool",
         "prefix": "tializedWorkspace(ws)) fail('notInitialized', NOT_INITIALIZED_MESSAGE)\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
       },
-      "fingerprint": "sha256:241f2dd82b15105055d89dc0bfbf49042eb37327c14b38cf108a6578f390d3f8"
+      "fingerprint": "sha256:7ef4102009bf3e0057875300c85d33ae56078d0461ee61d7983bce71ae6e7656"
     },
     {
       "id": "a_b7dcef0a-f33f-4f97-a208-85104078ad16",
@@ -5867,9 +6466,9 @@
       "label": "serveMcp",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e7971dbe70019a370d82f20be29ccf90cb25fcd828648dc10aa0c3499a1ff766",
-        "start": 40837,
-        "end": 40845,
+        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
+        "start": 41282,
+        "end": 41290,
         "exact": "serveMcp",
         "prefix": "dableStream\n  output?: NodeJS.WritableStream\n  rootsTimeoutMs?: number\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, opts?: ServeMcpOptions) {\n  let currentWs = ws\n  const fixedRoot = !!opts?.fixed"
@@ -6262,6 +6861,17 @@
       "fingerprint": "sha256:acfb87867d89d717304bed16db67b3a373997bd0be275b2906146783532dc6fa"
     },
     {
+      "id": "a_c13816e2-7f2d-4aaf-88f3-3e5741c8e753",
+      "path": "src/prose.ts",
+      "kind": "file",
+      "label": "src/prose.ts",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:aea850ff1e44182eedbcf6a0d074d1d48cdd0443575afc1449fb458d27f2d6ad"
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_b6bf8a9e-395e-4a32-bbc4-7b1d4cfb2fa8",
       "path": "src/prose.ts",
       "kind": "definition",
@@ -6449,6 +7059,34 @@
       "fingerprint": "sha256:077bb3be8b0225b22f389fb88e03b1f738d95b72fdcebbe38ba8925857694497"
     },
     {
+      "id": "a_0677ca04-c83d-4690-99d1-89c6d848c309",
+      "path": "src/report.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "renderMarkdownReport",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:466a4b468279856ba75f509b340abc9f9a52e4225f15ac6ac84d71035b04ea6b",
+        "start": 726,
+        "end": 746,
+        "exact": "renderMarkdownReport",
+        "prefix": "y entries)' : '(directory)'\n  return `${String(a.binding.kind)}: ${a.label}`\n}\n\nexport function ",
+        "suffix": "(g: Graph): string {\n  const s = stats(g)\n  const q = review(g)\n  const drifted = s.pendingAncho"
+      },
+      "fingerprint": "sha256:f46706ac9ce4688006fda48f88ee76b8c31c7481d1c1dfdfa171bf9fcc5cdaea"
+    },
+    {
+      "id": "a_0f1dc0dd-c347-4fe8-90a7-1af45a268f4d",
+      "path": "src/rpc.ts",
+      "kind": "file",
+      "label": "src/rpc.ts",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:5e36a472522c5d60524a62492a0c4dbdd2643917b84d72d4e8cfaf1b030b36da"
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_f7199e9c-9f5e-4b07-b510-1f389831b265",
       "path": "src/rpc.ts",
       "kind": "definition",
@@ -6592,7 +7230,7 @@
       "label": "excluded",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
         "start": 544,
         "end": 552,
         "exact": "excluded",
@@ -6609,7 +7247,7 @@
       "label": "assertPath",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
         "start": 1238,
         "end": 1248,
         "exact": "assertPath",
@@ -6626,7 +7264,7 @@
       "label": "validateBinding",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
         "start": 1740,
         "end": 1755,
         "exact": "validateBinding",
@@ -6643,7 +7281,7 @@
       "label": "checkGraph",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
         "start": 2052,
         "end": 2062,
         "exact": "checkGraph",
@@ -6660,14 +7298,14 @@
       "label": "Workspace",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
         "start": 5809,
         "end": 5818,
         "exact": "Workspace",
         "prefix": "ON.parse(readFile(file, MAX_GRAPH).toString('utf8'))\n  checkGraph(g)\n  return g\n}\n\nexport class ",
         "suffix": " {\n  readonly root: string\n  readonly dir: string\n  readonly cacheDir: string\n  readonly file: s"
       },
-      "fingerprint": "sha256:7738f9a89c5459448dbda32a8509d1de0f644342c869973c19c2773045591360"
+      "fingerprint": "sha256:8b882db1661d554f3273629aa6d6ca24486142ad6fef5df1f265c72f12dfa182"
     },
     {
       "id": "a_3fa6c162-d216-4dce-a250-4c28fd6cf097",
@@ -6677,7 +7315,7 @@
       "label": "read",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
         "start": 6522,
         "end": 6526,
         "exact": "read",
@@ -6694,7 +7332,7 @@
       "label": "update",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
         "start": 9902,
         "end": 9908,
         "exact": "update",
@@ -6711,7 +7349,7 @@
       "label": "collectIgnoreChain",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
         "start": 11428,
         "end": 11446,
         "exact": "collectIgnoreChain",
@@ -6728,7 +7366,7 @@
       "label": "resolvedLimits",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
         "start": 12089,
         "end": 12103,
         "exact": "resolvedLimits",
@@ -6745,7 +7383,7 @@
       "label": "policy",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
         "start": 12426,
         "end": 12432,
         "exact": "policy",
@@ -6762,7 +7400,7 @@
       "label": "config",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
         "start": 13674,
         "end": 13680,
         "exact": "config",
@@ -6779,7 +7417,7 @@
       "label": "scan",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
         "start": 15641,
         "end": 15645,
         "exact": "scan",
@@ -6834,6 +7472,17 @@
       "status": "resolved"
     },
     {
+      "id": "a_f23cd498-ada2-43a8-b265-f5248bc30a9b",
+      "path": "test/coverage.test.cjs",
+      "kind": "file",
+      "label": "test/coverage.test.cjs",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:8f8002bd013fb828cebf2a71c1f497a666b43b6ddab497ec97ef5106f839a48f"
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_da051d2d-047a-4b0f-ad68-7f4093a9e4f9",
       "path": "test/graph.test.cjs",
       "kind": "file",
@@ -6867,6 +7516,17 @@
       "status": "resolved"
     },
     {
+      "id": "a_749ba951-cb47-47e0-a5b8-fd8e9204f33f",
+      "path": "test/kankei.test.cjs",
+      "kind": "file",
+      "label": "test/kankei.test.cjs",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:e12a33dd8d38132ecb540ec088900b2c49a7c1591306c07df41cab7f0895997d"
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_ed4775c8-f361-4273-aa1c-35c375b35d64",
       "path": "test/lsp.test.cjs",
       "kind": "file",
@@ -6874,6 +7534,39 @@
       "binding": {
         "kind": "file",
         "revision": "sha256:338dab5c85ec974a036210e45761d1fe454fe84028f3074c603d1ce3b162ffff"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_ae41abf6-6110-46ba-baed-3fe46ba06868",
+      "path": "test/mcp.test.cjs",
+      "kind": "file",
+      "label": "test/mcp.test.cjs",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:0f922c97b46c80496b8d64cc15ee1058806747f1997adca01c27450f6f9073c0"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_25ab6b1f-45e5-4620-8e86-934e4a98817d",
+      "path": "test/scip.test.cjs",
+      "kind": "file",
+      "label": "test/scip.test.cjs",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:0900cd06ac0f9ab5dff6e21ba2fbb95bb44f57f06fc6a38fa8f260d50ed4fabb"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_89fdd13c-d990-4a07-af6c-a024d6c0f96f",
+      "path": "test/sdd.test.cjs",
+      "kind": "file",
+      "label": "test/sdd.test.cjs",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:b26d323b390af1ba89faaadc13817ac69e0cf368f6c07c9ed58a08ded9f11ce3"
       },
       "status": "resolved"
     },
@@ -6906,6 +7599,39 @@
       "fingerprint": "sha256:61c0b7cd955ee921a5c6facbde0405736e892e5450ef0de12a12bec2d9a0233d"
     },
     {
+      "id": "a_dcd1e5c3-913a-4759-baa6-164d32b3d802",
+      "path": "test/vscode.cjs",
+      "kind": "file",
+      "label": "test/vscode.cjs",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:2a4d3acff7fb7e5529af5ca5d64626d727b85befd8172ff345a4d307785944a0"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_01a613f5-4df7-43c5-a265-ed393ab50c5b",
+      "path": "test/web.test.cjs",
+      "kind": "file",
+      "label": "test/web.test.cjs",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:cc53f68a53d3f4470f9d504e0c457f2b873d55e5067d3d02a297ce007c6190a6"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_13f5e7f4-435a-4ae6-b41d-a612c9cccd48",
+      "path": "tools/kankei_sqlite.py",
+      "kind": "file",
+      "status": "resolved",
+      "label": "tools/kankei_sqlite.py",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:2ef47e0f854900a1cc7c5c312c786d282f3b14552de105662a8dabeb58cc25fa"
+      }
+    },
+    {
       "id": "a_c1a0dddd-eb3e-4b16-b22b-451a07608864",
       "path": "tools/kankei_sqlite.py",
       "kind": "definition",
@@ -6921,6 +7647,17 @@
         "suffix": "(conn: sqlite3.Connection, graph: dict) -> None:\n    if graph[\"kankei\"] != \"0.3\":\n        raise "
       },
       "fingerprint": "sha256:09884618e0bd937278b17b9c6e5d88c56305bcd1dbbffc25a0dfb8d08477c618"
+    },
+    {
+      "id": "a_64dd93cf-cf4b-4fd0-86fa-1797bbd4862b",
+      "path": "tsconfig.json",
+      "kind": "file",
+      "label": "tsconfig.json",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:b1d08d88928b2a2b0bf5cc8e2d9468a17783dba3c510ee8b008f23c801931773"
+      },
+      "status": "resolved"
     }
   ],
   "links": [
@@ -6985,6 +7722,26 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_7fe068aa-efdc-4b09-91ea-30539ea0e053",
+      "source": "a_ea55041c-4c36-4959-a08f-708be234979e",
+      "target": "a_a8be9aaa-7c68-4a32-ac2c-342848652738",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "JSON Schema kept in sync with src/model.ts",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_f8971a4b-da93-4efa-b49c-4177f4638f53",
+      "source": "a_15444814-9808-4873-8463-bfb6f7daec42",
+      "target": "a_66a2ec82-ea67-4d9c-a27c-c4c778e4d2a5",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact scripts/action.mjs",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_36b71d6f-184c-4fa3-b6fd-9ea8bb6d6b49",
       "source": "a_d89e81ad-f67b-488c-959f-5b5221f98894",
       "target": "a_0e61385a-799a-427b-9171-fdcf8626cafa",
@@ -6992,6 +7749,16 @@
       "rel": "explains",
       "status": "active",
       "note": "VSCODE_EXECUTABLE_PATH environment variable skips VS Code download in test-vscode.mjs",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_f161178c-d446-4218-a995-e1ef1368fa8a",
+      "source": "a_9c0945d3-d705-4503-8d89-a35f498161fd",
+      "target": "a_9a456bea-c0f8-42f6-b8a5-ff151a934606",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact src/actions.ts",
       "reviewedBy": "agent"
     },
     {
@@ -7025,6 +7792,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_db6de3f3-b6cb-4f5f-b428-a547a7c6260b",
+      "source": "a_98f029cb-3027-437b-8f2e-d5c839982b47",
+      "target": "a_3a98d023-069b-476c-a68b-6979b85e3182",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact src/code.ts",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_5bc94c91-25e1-464e-a7e0-33d0a738d437",
       "source": "a_0cb19a73-5d09-456d-8066-31b4841cdbff",
       "target": "a_a1d58f5f-6446-463a-8e8d-d564ec51ff3d",
@@ -7032,6 +7809,36 @@
       "rel": "explains",
       "status": "active",
       "note": "UTF-8 byte-range/UTF-16 conversion and image bounds validation in src/document.ts",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_7461dcdf-a176-401b-a99c-3c94cd09d544",
+      "source": "a_98f029cb-3027-437b-8f2e-d5c839982b47",
+      "target": "a_08df2620-2b40-43b2-b2ac-5567db8548ba",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact src/facts.ts",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_d3db396e-9d60-471a-bd71-94cb56c4945f",
+      "source": "a_a0cb6557-bee4-4eef-8d18-17bc113aa0a0",
+      "target": "a_2f1bf558-9f38-4ee6-80f6-32f0325f7296",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact src/hook.ts",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_87d7bfa7-5518-4773-a7b1-43d416e5f992",
+      "source": "a_a0cb6557-bee4-4eef-8d18-17bc113aa0a0",
+      "target": "a_58ee65df-cd36-4c16-a291-2dc2dce2fcde",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact src/install.ts",
       "reviewedBy": "agent"
     },
     {
@@ -7045,6 +7852,26 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_510d2577-e09d-4783-8838-725f1a67fe6a",
+      "source": "a_9c0945d3-d705-4503-8d89-a35f498161fd",
+      "target": "a_f0df7717-c77b-402c-b622-3683c210623b",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact src/lsp.ts",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_98f0f3c4-4d1a-44f4-b758-67e132ae3de3",
+      "source": "a_9c0945d3-d705-4503-8d89-a35f498161fd",
+      "target": "a_6d9f1c8c-a8f5-4151-8a13-e3fe8c131093",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact src/mcp.ts",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_8ef1946a-5dc6-4a40-8b98-86fd215903f2",
       "source": "a_ea55041c-4c36-4959-a08f-708be234979e",
       "target": "a_1f3551b2-7796-4a0e-9618-b92e80f4bac1",
@@ -7055,6 +7882,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_e07153f3-ef66-4c10-8844-4215b5d68adc",
+      "source": "a_98f029cb-3027-437b-8f2e-d5c839982b47",
+      "target": "a_c13816e2-7f2d-4aaf-88f3-3e5741c8e753",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact src/prose.ts",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_411ec879-061d-43e6-9537-c9b1823c0adf",
       "source": "a_eff7562a-d51a-4fb2-861f-165b86165dd6",
       "target": "a_460ae745-571f-42b9-a61e-d3a1bef83c86",
@@ -7062,6 +7899,26 @@
       "rel": "explains",
       "status": "active",
       "note": "Anchor relocation, AST fingerprint drift detection, and reconciliation in src/relocate.ts",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_6b5eec73-c0b4-427c-8043-65dc6874cbf5",
+      "source": "a_9c0945d3-d705-4503-8d89-a35f498161fd",
+      "target": "a_0677ca04-c83d-4690-99d1-89c6d848c309",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Markdown drift report and PR comment renderer",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_9d5ffac1-961e-4e71-873f-47becaafe8ac",
+      "source": "a_9c0945d3-d705-4503-8d89-a35f498161fd",
+      "target": "a_0f1dc0dd-c347-4fe8-90a7-1af45a268f4d",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact src/rpc.ts",
       "reviewedBy": "agent"
     },
     {
@@ -7105,6 +7962,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_83c98052-713f-4116-8124-d06342aefaa5",
+      "source": "a_af15c32e-b816-46be-8b9a-914a69e5a9c0",
+      "target": "a_6712f1ee-ad49-4fd6-9ebc-f923cce5c0bd",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Index entry for Japanese README guide",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_8f46673d-24a2-4497-ad4b-b387065f4b11",
       "source": "a_af15c32e-b816-46be-8b9a-914a69e5a9c0",
       "target": "a_e65e247f-5c73-4dc2-b844-b5ffa8a3c9f0",
@@ -7142,6 +8009,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Index entry for comparison and SDD integration guide",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_eefacdea-b0fb-4da1-91b4-41ccc70efe2b",
+      "source": "a_8eafebf5-fb15-41f8-9071-5dc40fd55558",
+      "target": "a_9a0e320e-4989-4a6b-bd66-a85ce7ecd680",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Index entry for archived v0.1 design notes",
       "reviewedBy": "agent"
     },
     {
@@ -7212,6 +8089,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Index entry for archived v0.1 test vectors",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_c3a6b55e-3f1e-42aa-842b-6770e5a3e810",
+      "source": "a_fdbb0efb-3677-4d29-a123-86090a58fb4c",
+      "target": "a_a8be9aaa-7c68-4a32-ac2c-342848652738",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Index entry for Kankei exchange format JSON Schema",
       "reviewedBy": "agent"
     },
     {
@@ -7395,6 +8282,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_68b804be-a117-4d2a-b643-cd728ad07efb",
+      "source": "a_924cd460-dd5a-4df9-908c-49950e62497a",
+      "target": "a_1d39c0ce-e687-49d0-a7c6-343e5421c4aa",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact src/adapters.ts",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_8304d927-2752-460d-9e8c-0ea21b66f6cc",
       "source": "a_ac701514-0290-41c8-8f50-7b2e304c2532",
       "target": "a_a4a60992-cbdf-49e4-a312-487ab4277780",
@@ -7462,6 +8359,16 @@
       "rel": "explains",
       "status": "active",
       "note": "TypeScript Tree-sitter extraction: interfaces, types, enums, ambient declarations, and TSX",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_688500da-2c7a-4976-aa3b-2f9fb4ee3664",
+      "source": "a_924cd460-dd5a-4df9-908c-49950e62497a",
+      "target": "a_3a98d023-069b-476c-a68b-6979b85e3182",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact src/code.ts",
       "reviewedBy": "agent"
     },
     {
@@ -7585,6 +8492,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_50064ce2-5860-4d38-bf4c-0466a47d5594",
+      "source": "a_924cd460-dd5a-4df9-908c-49950e62497a",
+      "target": "a_c13816e2-7f2d-4aaf-88f3-3e5741c8e753",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact src/prose.ts",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_6fafad2d-fb17-4460-b5ba-8879f5d04b42",
       "source": "a_8e13f7af-34a6-441f-9768-e5f258b9e57c",
       "target": "a_a4ff6967-28d8-4e9f-ae90-c451c1f58e1f",
@@ -7695,6 +8612,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_17f90cea-a15b-4142-8b9b-3f43c2c3c606",
+      "source": "a_ac701514-0290-41c8-8f50-7b2e304c2532",
+      "target": "a_d9b6a87f-113b-48ae-8b6e-2eb67a6a3928",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Hierarchical subdirectory .gitignore and .kankeiignore evaluation during traversal",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_52cb0795-6082-4b52-88a3-176337f2ae21",
       "source": "a_20f124ad-93aa-4f7d-88cc-118c38bfb59a",
       "target": "a_292a6204-9ea1-4daa-a9e0-957a46ad499f",
@@ -7702,6 +8629,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Workspace root kankei.config.json loading and opt-in defaults",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_af75a50f-9e93-4159-9fbe-3e052b1ec564",
+      "source": "a_7ee5dcc4-e310-4323-8c99-48607ce81fe2",
+      "target": "a_292a6204-9ea1-4daa-a9e0-957a46ad499f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Upper-bound validation for configurable workspace limits in kankei.config.json",
       "reviewedBy": "agent"
     },
     {
@@ -7762,6 +8699,26 @@
       "rel": "explains",
       "status": "active",
       "note": "Composite GitHub Action with fail-on-drift: true merge gate",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_966dba2b-8b51-41ba-a5fb-c494203aebbe",
+      "source": "a_0224e374-532a-462f-b4b5-c299a7170c9d",
+      "target": "a_2b9dc79f-5957-4b9a-a993-f5af68537751",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact docs/lsp.md",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_68cb1c07-b71c-4a9e-b7ce-49095c93a23a",
+      "source": "a_c42a0141-6df2-4a17-b6c6-97919c672ab1",
+      "target": "a_acc2133f-bf4b-413f-b514-48e9353cc578",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact docs/spec.md",
       "reviewedBy": "agent"
     },
     {
@@ -8125,6 +9082,26 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_b332a96e-43d2-4ac4-a18f-1cbe3fa11e95",
+      "source": "a_3c20799a-08e7-4014-b683-ac6d71f121b4",
+      "target": "a_ffc71b29-e2b0-4347-9625-9c283516eb36",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Agents plugin marketplace manifest",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_9c5b5acf-265d-4abc-9b47-be1ae29b06c1",
+      "source": "a_3c20799a-08e7-4014-b683-ac6d71f121b4",
+      "target": "a_2a25d479-43a6-455a-891a-14ed9f17a45f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Claude Code plugin marketplace manifest",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_d9ed89de-af65-4b5c-9edd-9c8008a11193",
       "source": "a_03e38718-b83d-4743-992e-3a006c464b72",
       "target": "a_3d66e0b3-5ed4-4783-a0c6-dcd65de2f4e4",
@@ -8132,6 +9109,36 @@
       "rel": "explains",
       "status": "active",
       "note": "Composite GitHub Action with PR comment upsert, fast path, and fail/warn modes",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_d2bc28e5-ae4e-43f2-9b02-1ddb56ab33bd",
+      "source": "a_b1e900b2-d224-414f-bcb8-c90ad7575051",
+      "target": "a_acc2133f-bf4b-413f-b514-48e9353cc578",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact docs/spec.md",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_a4e0c633-be29-42e4-b95c-90340483ec6e",
+      "source": "a_d704ffe8-395b-46a9-ae9b-fc1e6ecaa23e",
+      "target": "a_8e1a8c65-49d1-4622-aabc-b74d625f6faf",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "VS Code extension CodeLens, decorations, Explorer tree, and coverage UI",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_8c5c062f-d86c-4540-85ac-c855f6466b9a",
+      "source": "a_d704ffe8-395b-46a9-ae9b-fc1e6ecaa23e",
+      "target": "a_0c628a53-d995-4998-98a1-313ef402ab68",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "VS Code extension workspace auto-sync and coverage session state",
       "reviewedBy": "agent"
     },
     {
@@ -8145,6 +9152,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_89594aed-0ffa-4010-9171-8cd24c9a023c",
+      "source": "a_3c20799a-08e7-4014-b683-ac6d71f121b4",
+      "target": "a_b2675195-f819-4e0e-a838-ebcda960f318",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Multi-agent native plugin manifest",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_ec3e23fb-6b54-4d0d-a19e-76c7300933b0",
       "source": "a_a87af5f1-3813-4989-a552-9efcc1a4b9fe",
       "target": "a_a8be9aaa-7c68-4a32-ac2c-342848652738",
@@ -8152,6 +9169,56 @@
       "rel": "explains",
       "status": "active",
       "note": "Exchange format v0.3 schema with agent owner, note, and reviewedBy",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_a0d01931-64a2-4174-a8ce-7be8b7194b39",
+      "source": "a_d704ffe8-395b-46a9-ae9b-fc1e6ecaa23e",
+      "target": "a_16fe017c-d2b1-4c6f-9dd0-037047774fb2",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Bilingual (EN/JA) interactive static site generator",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_2b51e1d6-aa39-4f4e-9675-a9e247b4f557",
+      "source": "a_3c20799a-08e7-4014-b683-ac6d71f121b4",
+      "target": "a_2fe92d97-a56b-43e3-9c1d-bbef23455ad0",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact skills/kankei-bootstrap/SKILL.md",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_235de61c-0b47-4608-8a79-54755422af05",
+      "source": "a_1488e1d5-9afa-4b92-affc-f2a403715ce7",
+      "target": "a_a7ca8307-9f9a-42fd-bbfa-6beb7d906023",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact skills/kankei-dense/SKILL.md",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_4281ef75-fc9e-4807-b6de-206216696bcc",
+      "source": "a_3c20799a-08e7-4014-b683-ac6d71f121b4",
+      "target": "a_a7ca8307-9f9a-42fd-bbfa-6beb7d906023",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact skills/kankei-dense/SKILL.md",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_d32444f6-7607-443a-8d9f-960efc67e696",
+      "source": "a_3c20799a-08e7-4014-b683-ac6d71f121b4",
+      "target": "a_e8394e8b-4f62-4acb-a177-bf51be7be667",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact skills/kankei/SKILL.md",
       "reviewedBy": "agent"
     },
     {
@@ -8172,6 +9239,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Human-friendly symbol, line, heading, requirement ID, byte, and rect locators",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_6a247087-7d8d-4569-b253-89afc7e8c52d",
+      "source": "a_81814e28-2417-4e6b-9ec4-15b20ace6ab1",
+      "target": "a_a4a60992-cbdf-49e4-a312-487ab4277780",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Incremental .kankei/cache/parse-cache.json reuse",
       "reviewedBy": "agent"
     },
     {
@@ -8212,6 +9289,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Two-layer linkbase initialization and auto-sync",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_1cda0861-f7dd-4f94-adce-f27ad89b8f90",
+      "source": "a_d704ffe8-395b-46a9-ae9b-fc1e6ecaa23e",
+      "target": "a_c091f1c4-8168-45ff-b7a0-641b196a9796",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Read-only LSP bridge server",
       "reviewedBy": "agent"
     },
     {
@@ -8265,6 +9352,26 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_0c6a0954-aeae-4ebc-a7a5-267766eac01b",
+      "source": "a_824ac52b-924f-4781-8465-7c90b4cfec1b",
+      "target": "a_0677ca04-c83d-4690-99d1-89c6d848c309",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Markdown drift report rendered for pull request CI checks",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_c282301d-1000-49cd-8b1a-de15a2372e64",
+      "source": "a_d704ffe8-395b-46a9-ae9b-fc1e6ecaa23e",
+      "target": "a_f1a418ce-d40a-4202-bc7a-f04d92e402c7",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Local JSON-RPC 2.0 server",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_f6848230-9426-46f0-9473-70aa692c80aa",
       "source": "a_d704ffe8-395b-46a9-ae9b-fc1e6ecaa23e",
       "target": "a_8955a3b1-9185-4f5f-bd95-922ea505ea8f",
@@ -8282,6 +9389,46 @@
       "rel": "explains",
       "status": "active",
       "note": "Spec-Driven Development requirement-ID resolution and framework preset detection",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_1fb9a61f-4406-41c2-837a-c28e8945f834",
+      "source": "a_81814e28-2417-4e6b-9ec4-15b20ace6ab1",
+      "target": "a_d9b6a87f-113b-48ae-8b6e-2eb67a6a3928",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Hierarchical .gitignore and .kankeiignore evaluation",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_392b7023-83f6-4f90-bdc6-849a878bfe8c",
+      "source": "a_81814e28-2417-4e6b-9ec4-15b20ace6ab1",
+      "target": "a_292a6204-9ea1-4daa-a9e0-957a46ad499f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Configurable workspace limits validation in kankei.config.json",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_96dcd3c4-ade4-494d-a999-715acb676bc9",
+      "source": "a_81814e28-2417-4e6b-9ec4-15b20ace6ab1",
+      "target": "a_75acf5fd-eaec-4d8b-9c80-851a7c7ea52b",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Configurable workspace scale limit defaults in kankei.config.json",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_a5b4e8e3-a777-49b3-b2dd-0e832fb361d7",
+      "source": "a_d704ffe8-395b-46a9-ae9b-fc1e6ecaa23e",
+      "target": "a_c1a0dddd-eb3e-4b16-b22b-451a07608864",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Independent Python SQLite projector",
       "reviewedBy": "agent"
     },
     {
@@ -8662,6 +9809,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Subprocess round-trip verification suite for JSON-RPC protocol",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_ee21badc-18ef-4757-8c3d-e0739a846b4c",
+      "source": "a_4a51f20b-cd1e-480e-81e0-afeabbb5ff50",
+      "target": "a_ae8505db-ea7a-4208-9055-028312bc7b5b",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact scenario.json",
       "reviewedBy": "agent"
     },
     {
@@ -9215,6 +10372,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_3b6ba3b8-53ef-447b-80f6-158ea6cf8760",
+      "source": "a_1eaec741-99ee-4048-b155-98f624979a0f",
+      "target": "a_36c6df43-70bc-455f-8980-3850d0a77a23",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "Fingerprints are scoped to unique intra-file relocation matches, never treated as globally unique permanent IDs",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_5cd6c91e-9601-4b5c-b290-7304bb296252",
       "source": "a_a839e88b-ab1b-44ea-94d0-aaedda157648",
       "target": "a_460ae745-571f-42b9-a61e-d3a1bef83c86",
@@ -9375,6 +10542,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_fa093dac-4141-4ccd-b03f-95d869752088",
+      "source": "a_e6fdd1e6-c8d8-4cc9-a34a-00544b83ea5f",
+      "target": "a_ff13402e-19cf-4ef9-8d00-7ebae20de4e8",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "CI workflow running release verification, site tests, and shop dogfood check",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_d05aae05-86aa-4c19-8d77-2fc45e22901e",
       "source": "a_7afed39b-8efe-43a8-82b3-d949b5586286",
       "target": "a_25f0900a-9a51-43c7-b027-1d61334db0ec",
@@ -9382,6 +10559,46 @@
       "rel": "explains",
       "status": "active",
       "note": "Self-verification GitHub Actions workflow checking repository links",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_b8483c63-7c88-4d62-87e8-8c05ad616dbc",
+      "source": "a_70722752-df7f-4f96-94ca-3a18e757bb26",
+      "target": "a_77dcf291-060a-4cb4-8afa-3e9d68334534",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "GitHub Pages workflow building and deploying the interactive static site",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_1cda4890-c9f8-4e89-bd88-f4bcb7367d0c",
+      "source": "a_4e257b31-ed39-4822-a736-a73111e36b3b",
+      "target": "a_84c0ea85-f9cd-448b-8d9c-cf0fa8919158",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Release workflow publishing VSIX, CLI tarball, source ZIP, and SHA256SUMS",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_27d5a8d0-3834-4d7e-8606-32d0cc81e6f5",
+      "source": "a_7afed39b-8efe-43a8-82b3-d949b5586286",
+      "target": "a_e7d217f4-58ac-478c-9505-c9bfc7015229",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Root dogfooding ignore rules excluding fixtures, site bundle, and third-party notices",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_3189ab02-db0e-4378-b67a-490ec2b0edc0",
+      "source": "a_4e257b31-ed39-4822-a736-a73111e36b3b",
+      "target": "a_621a049f-ca5f-46ac-9de7-0bcf8f3e4597",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Exclusion rules for packaging the VS Code extension VSIX",
       "reviewedBy": "agent"
     },
     {
@@ -9395,6 +10612,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_5e1d1376-fbd1-4054-bf96-afeee050955f",
+      "source": "a_38db57f0-c5a8-4b4b-8f5c-0b0673da0a8e",
+      "target": "a_ae8505db-ea7a-4208-9055-028312bc7b5b",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact scenario.json",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_cab32ba4-b6d3-4b27-939f-d19a7842977f",
       "source": "a_4e257b31-ed39-4822-a736-a73111e36b3b",
       "target": "a_8f7d345b-cda9-41ae-9aa9-0c4f7b658714",
@@ -9402,6 +10629,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Release packaging script producing VSIX, tarball, ZIP, and SHA256SUMS",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_1744be60-9062-47b4-872f-0b1a302bb522",
+      "source": "a_70722752-df7f-4f96-94ca-3a18e757bb26",
+      "target": "a_16fe017c-d2b1-4c6f-9dd0-037047774fb2",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Interactive static demo site generator",
       "reviewedBy": "agent"
     },
     {
@@ -9455,6 +10692,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_04e0d5c8-5c60-42eb-a19e-8c90c0656e7c",
+      "source": "a_437f3f97-1685-47e1-a058-bc4a61763e58",
+      "target": "a_f23cd498-ada2-43a8-b265-f5248bc30a9b",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Dense-mode segment coverage, exempt/needs-human/stale, CLI badges, MCP batch, and Action coverage tests",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_b2cb5136-ac5d-4931-9c4c-df56c7fd4ebb",
       "source": "a_30c3f96b-30e7-4742-9e73-a71bedca3bcd",
       "target": "a_da051d2d-047a-4b0f-ad68-7f4093a9e4f9",
@@ -9485,6 +10732,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_934666ea-1127-4b3c-88e8-6542f9a86403",
+      "source": "a_def4bfaf-a927-49ab-b426-e96a3327efce",
+      "target": "a_749ba951-cb47-47e0-a5b8-fd8e9204f33f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Core CLI, CI check, sharded linkbase, MCP, install/hook, ignore, cache, and adapter test suite",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_bd3a1cb1-2058-46b6-b20d-bb956b2df9f9",
       "source": "a_479a668d-a0ba-4e88-88e5-ec4ddaf35309",
       "target": "a_ed4775c8-f361-4273-aa1c-35c375b35d64",
@@ -9492,6 +10749,36 @@
       "rel": "explains",
       "status": "active",
       "note": "Read-only LSP bridge and TypeScript LSP capture tests",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_3a8ba619-7728-4400-9728-1773967ecff9",
+      "source": "a_6ee3f31a-bacd-429c-9abd-50e5ea9f9369",
+      "target": "a_ae41abf6-6110-46ba-baed-3fe46ba06868",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "MCP stdio workspace root resolution and roots/list tests",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_2fac84a3-22b7-4c50-8b3f-02dd443d1691",
+      "source": "a_ce9c2d51-6dc4-4222-9709-861ab17a4044",
+      "target": "a_25ab6b1f-45e5-4620-8e86-934e4a98817d",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "SCIP Protobuf parser and captureScip import tests",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_d0778eb9-5360-4d14-86f9-ce4234b9314c",
+      "source": "a_b98dbe49-cd86-4ffb-93f9-ed49c5bb3788",
+      "target": "a_89fdd13c-d990-4a07-af6c-a024d6c0f96f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "SDD preset detection and requirement-ID locator resolution tests",
       "reviewedBy": "agent"
     },
     {
@@ -9512,6 +10799,46 @@
       "rel": "explains",
       "status": "active",
       "note": "Python stdlib SQLite projection unit test suite",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_f93af229-181c-495c-8c44-619c54965cc3",
+      "source": "a_9892005a-2a4d-46e3-8af3-38894a7c54d8",
+      "target": "a_dcd1e5c3-913a-4759-baa6-164d32b3d802",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "VS Code extension host integration test runner",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_a2a473ee-a073-412f-adaa-52a4700a3214",
+      "source": "a_e6d62c92-b0b4-4565-b7d9-f966f48d89fb",
+      "target": "a_01a613f5-4df7-43c5-a265-ed393ab50c5b",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Local web explorer API, security, navigation, drift review, and coverage UI tests",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_943e8729-b7d7-4630-a0bc-16baee596d7c",
+      "source": "a_34867bd1-3bc3-48d1-80c6-33690a69bf12",
+      "target": "a_13f5e7f4-435a-4ae6-b41d-a612c9cccd48",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Explicitly referenced artifact tools/kankei_sqlite.py",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_cf8f9657-f3d9-46f2-8e45-a75e6feeb6d9",
+      "source": "a_e6fdd1e6-c8d8-4cc9-a34a-00544b83ea5f",
+      "target": "a_64dd93cf-cf4b-4fd0-86fa-1797bbd4862b",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "TypeScript compiler configuration used by tsc --noEmit",
       "reviewedBy": "agent"
     },
     {
@@ -9542,6 +10869,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Following incoming links to highlighted image regions in VS Code",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_889025f9-db30-44d9-8b55-10d07dcecf9c",
+      "source": "a_5c133d2b-c00a-41e7-84ba-cd8c3238b03b",
+      "target": "a_8e1a8c65-49d1-4622-aabc-b74d625f6faf",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Japanese quickstart coverage decorations and status bar indicator in VS Code extension",
       "reviewedBy": "agent"
     },
     {
@@ -9612,6 +10949,26 @@
       "rel": "explains",
       "status": "active",
       "note": "Japanese localized VS Code extension quickstart and commands",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_46b4d492-a59d-482f-864d-4e84a35e7f60",
+      "source": "a_e1ea3fe9-b1ad-40cb-9755-6c1dbf326d41",
+      "target": "a_0b696138-f1f7-419e-b141-4a2bfb0145a4",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "English configuration descriptions for VS Code extension settings",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_fb48207f-6b79-45b6-afee-ddde0b93fab4",
+      "source": "a_69db9ac7-6337-472f-bf47-fcde4fe0ba88",
+      "target": "a_0b696138-f1f7-419e-b141-4a2bfb0145a4",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "English command titles and coverage setting labels for VS Code extension",
       "reviewedBy": "agent"
     },
     {

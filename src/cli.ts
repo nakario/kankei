@@ -51,8 +51,8 @@ Core workflow:
   kankei discover [--limit N] [--min-score S] [--path DIR] [--preset sdd|spec-kit|kiro|openspec] [--no-git] [--apply] [--shard NAME]
                                        Discover high-signal starter (or next expansion) doc↔code link candidates
   kankei coverage [PATH] [--granularity segment|block] [--status all|uncovered|needs-human|exempt|covered]
-                  [--format text|json|markdown] [--badge FILE.svg] [--badge-json FILE.json] [--label TEXT] [--min-coverage N] [--limit N]
-                                       Measure segment-level link coverage across docs (Markdown/RST/AsciiDoc/HTML/JSX/TSX)
+                  [--format text|json|markdown] [--badge FILE.svg] [--badge-json FILE.json] [--label TEXT] [--min-coverage N] [--limit N] [--audit] [--strict]
+                                       Measure segment-level link coverage across docs (Markdown/RST/AsciiDoc/HTML/JSX/TSX) and optionally audit semantic gaps
   kankei exempt LOCATOR --reason TEXT [--owner agent|human]
                                        Mark a non-claim segment as intentionally exempt in .kankei/coverage.json
   kankei escalate LOCATOR --reason TEXT [--hint TEXT] [--owner agent|human]
@@ -188,6 +188,7 @@ async function main() {
       reason: { type: 'string' },
       hint: { type: 'string' },
       prune: { type: 'boolean' },
+      audit: { type: 'boolean' },
     },
   })
   if (v.version) return console.log(TOOL_VERSION)
@@ -332,6 +333,7 @@ async function main() {
         granularity,
         status,
         limit,
+        audit: !!v.audit,
       })
 
       if (v.badge) {
@@ -344,7 +346,10 @@ async function main() {
         fs.mkdirSync(path.dirname(outFile), { recursive: true })
         fs.writeFileSync(outFile, JSON.stringify(renderCoverageBadgeJson(report, v.label), null, 2) + '\n')
       }
-      if (minCoverage !== undefined && report.summary.coveragePercent < minCoverage) {
+      if (
+        (minCoverage !== undefined && report.summary.coveragePercent < minCoverage) ||
+        (v.strict && v.audit && report.audit && report.audit.summary.warnings > 0)
+      ) {
         process.exitCode = 2
       }
       if (v.format === 'markdown') {

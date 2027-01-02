@@ -216,6 +216,7 @@ npx kankei init --dense
 
 # Inspect segment-level coverage (multi-segment block/heading links do not mask uncovered segments)
 npx kankei coverage
+npx kankei coverage --audit             # Audit explicit ref gaps, partial-span masking, normative exempts & unlinked files
 npx kankei coverage --format markdown --badge badges/doc-coverage.svg --badge-json badges/doc-coverage.json
 npx kankei coverage --min-coverage 90   # Exit with code 2 if below threshold
 
