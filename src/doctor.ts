@@ -15,6 +15,8 @@ import {
 import { empty } from './model'
 import { SddPresetSummary, classifySddPath, detectSddPresets } from './sdd'
 import { isHighSignalConfigFile, isTestCandidateFile } from './coverage'
+import { CustomLanguageConfig } from './languages'
+import { loadExternalAdaptersConfig } from './external-adapter'
 
 export type GitignoreStatus = 'ok' | 'ignores-linkbase' | 'missing-index-ignore' | 'missing'
 
@@ -138,7 +140,12 @@ function docPriority(rel: string): number {
   return 5
 }
 
-function findUnlinkedCandidates(ws: Workspace, linkedPaths: Set<string>, limit = 8) {
+function findUnlinkedCandidates(
+  ws: Workspace,
+  linkedPaths: Set<string>,
+  customLanguages?: CustomLanguageConfig[],
+  limit = 8,
+) {
   const docs: string[] = []
   const tests: string[] = []
   const configs: string[] = []
@@ -149,9 +156,9 @@ function findUnlinkedCandidates(ws: Workspace, linkedPaths: Set<string>, limit =
     if (isDocCandidate(rel)) {
       allDocPaths.push(rel)
       if (!linkedPaths.has(rel)) docs.push(rel)
-    } else if (!linkedPaths.has(rel) && isTestCandidateFile(rel)) {
+    } else if (!linkedPaths.has(rel) && isTestCandidateFile(rel, customLanguages)) {
       tests.push(rel)
-    } else if (!linkedPaths.has(rel) && isHighSignalConfigFile(rel)) {
+    } else if (!linkedPaths.has(rel) && isHighSignalConfigFile(rel, customLanguages)) {
       configs.push(rel)
     }
   }
@@ -207,12 +214,18 @@ export async function runDoctor(args: RunDoctorArgs = {}): Promise<DoctorReport>
     diagnostics: 0,
   }
 
+  let customLanguages: CustomLanguageConfig[] | undefined
   if (hasConfig) {
     try {
-      ws.config()
+      customLanguages = ws.config().languages
     } catch (e: any) {
       issues.push('Invalid kankei.config.json: ' + (e?.message ?? String(e)))
     }
+  }
+  try {
+    loadExternalAdaptersConfig({ homeDir })
+  } catch (e: any) {
+    issues.push('Invalid external adapters config: ' + (e?.message ?? String(e)))
   }
 
   if (initialized) {
@@ -276,7 +289,7 @@ export async function runDoctor(args: RunDoctorArgs = {}): Promise<DoctorReport>
     )
   }
 
-  const scanned = findUnlinkedCandidates(ws, linkedPaths)
+  const scanned = findUnlinkedCandidates(ws, linkedPaths, customLanguages)
   const suggestions = {
     unlinkedDocs: scanned.unlinkedDocs,
     unlinkedTests: scanned.unlinkedTests,

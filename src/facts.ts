@@ -1,12 +1,12 @@
 import { Anchor, AnchorKind, Binding, Diagnostic, Link, fresh, shortLabel, fail } from './model'
 import { Document } from './document'
-import type { CommentRefKind } from './comments'
+import type { CommentRefKind, SerializedCommentBlock } from './comments'
 
 export type Edge = { source: Anchor; target: Anchor; rel: string; owner: Link['owner']; evidence: string }
 export type SymbolFact = { a: Anchor; scope: string; exported?: boolean; defaultExport?: boolean }
 export type HttpFact = { a: Anchor; method: string; route: string }
-export type Imported = { name: string; local: string; module: string; isDefault?: boolean }
-export type Reexported = { name: string; exportedAs: string; module: string; star?: boolean }
+export type Imported = { name: string; local: string; module: string; paths?: string[]; isDefault?: boolean }
+export type Reexported = { name: string; exportedAs: string; module: string; paths?: string[]; star?: boolean }
 export type CommentMentionFact = {
   a: Anchor
   symbol: string
@@ -45,6 +45,7 @@ export type SerializedFacts = {
   headings: [string, number][]
   urls: { idx: number; url: string }[]
   mentions: number[]
+  comments?: SerializedCommentBlock[]
   commentMentions?: SerializedCommentMention[]
   fileIdx?: number
   diagnostics: string[]
@@ -62,6 +63,7 @@ export class Facts {
   headings = new Map<string, Anchor>()
   urls: { a: Anchor; url: string }[] = []
   mentions: Anchor[] = []
+  comments: SerializedCommentBlock[] = []
   commentMentions: CommentMentionFact[] = []
   file?: Anchor
   diagnostics: Diagnostic[] = []
@@ -128,6 +130,7 @@ export function serializeFacts(f: Facts): SerializedFacts {
     headings: [...f.headings.entries()].map(([k, a]) => [k, index.get(a)!]),
     urls: f.urls.map((u) => ({ idx: index.get(u.a)!, url: u.url })),
     mentions: f.mentions.map((a) => index.get(a)!),
+    ...(f.comments.length ? { comments: f.comments.map((c) => ({ ...c })) } : {}),
     ...(f.commentMentions.length
       ? {
           commentMentions: f.commentMentions.map((cm) => ({
@@ -161,13 +164,18 @@ export function deserializeFacts(doc: Document, data: SerializedFacts, maxAnchor
     })
   }
   for (const u of data.uses) f.uses.push({ a: f.items[u.idx], scope: u.scope })
-  f.imports = data.imports.map((i) => ({ ...i }))
-  f.reexports = (data.reexports ?? []).map((r) => ({ ...r }))
+  f.imports = data.imports.map((i) => ({ ...i, ...(i.paths ? { paths: [...i.paths] } : {}) }))
+  f.reexports = (data.reexports ?? []).map((r) => ({ ...r, ...(r.paths ? { paths: [...r.paths] } : {}) }))
   for (const r of data.requests) f.requests.push({ a: f.items[r.idx], method: r.method, route: r.route })
   for (const h of data.handlers) f.handlers.push({ a: f.items[h.idx], method: h.method, route: h.route })
   for (const [k, idx] of data.headings) f.headings.set(k, f.items[idx])
   for (const u of data.urls) f.urls.push({ a: f.items[u.idx], url: u.url })
   for (const idx of data.mentions) f.mentions.push(f.items[idx])
+  f.comments = (data.comments ?? []).map((c) => ({
+    ...c,
+    ...(c.localExcluded ? { localExcluded: [...c.localExcluded] } : {}),
+    ...(c.calledInScope ? { calledInScope: [...c.calledInScope] } : {}),
+  }))
   for (const cm of data.commentMentions ?? []) {
     f.commentMentions.push({
       a: f.items[cm.idx],

@@ -79,3 +79,10 @@ Instead, `kankei discover` and MCP `discover_links` run a precision-ranked scan 
 - Prioritizes **cross-file targets**, **comment-only coupling** (symbols not already directly called in the enclosing function), **LSP-gap contexts** (normal comments, Python docstrings, TS backticks/unimported links), and **contract/invariant cues** (`must match`, `keep in sync`, `assumes`, `depends on`, `invariant`, `workaround for`, `前提`, `同期`, `一致`, etc.).
 - Even in Tier 1 languages (Rust/Go/Java), surfaces doc comments with **strong contract cues** so semantic-drift-sensitive assumptions can be guarded against target implementation changes.
 - When a contract-bearing comment references an **ambiguous** symbol (2–5 candidate definitions), returns `candidateTargets` alongside `commentExcerpt` so an AI agent (`kankei-bootstrap`) can disambiguate it from context and promote only real invariants to `.kankei/links.json` with a clear `note`.
+
+### 3. Custom & Non-Built-In Languages
+
+Languages outside Kankei's 6 built-in Tree-sitter adapters can opt into both layers without modifying Kankei core (see [docs/adapters.md](adapters.md)):
+
+- **Declarative `kankei.config.json` `languages[].comments`**: Declare `line`, `block`, `docLine`, `docBlock`, and `lspDocSupport` (`"full"` / `"partial"` / `"none"`). Kankei's built-in string-aware scanner (`extractGenericCodeComments` in `src/comments.ts`) extracts comment blocks, defers Tier 1 doc comments when `lspDocSupport: "full"`, and feeds them into both `commentMentions` and `discover_links` (`commentReferences`).
+- **External Fact Adapter Protocol `0.1`**: An external adapter can return AST-accurate `comments` (with `localExcluded` / `calledInScope` for scope-aware filtering) or pre-extracted `commentMentions` for language-specific doc syntax (e.g. C# XML `<see>`, Swift DocC, Doxygen `@ref`, YARD `{Symbol}`).

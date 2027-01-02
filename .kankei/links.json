@@ -21,15 +21,27 @@
     },
     {
       "path": "SECURITY.md",
-      "revision": "sha256:b78f641e850c7ac5196ff5dba803f76ec08cbd8fa664c71ca5bd6dd304eab532",
+      "revision": "sha256:87c3c1699034165e0f695daf71946949da5bd002df5c9d3cae4defe84b4daa0b",
       "format": "markdown",
-      "size": 3662
+      "size": 4115
     },
     {
       "path": "docs/adapters.md",
-      "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+      "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
       "format": "markdown",
-      "size": 8319
+      "size": 11511
+    },
+    {
+      "path": "docs/comments.md",
+      "revision": "sha256:6c97005796d1220ab3a98d1f6ed004aa9990a912d83b1ad8f4a15107bba966cd",
+      "format": "markdown",
+      "size": 9406
+    },
+    {
+      "path": "docs/lsp.md",
+      "revision": "sha256:853a092a722444076488db0aea2e79c477e981f3c7471d7c2118081a16ca636b",
+      "format": "markdown",
+      "size": 4578
     },
     {
       "path": "docs/plan.md",
@@ -39,15 +51,15 @@
     },
     {
       "path": "docs/protocol.md",
-      "revision": "sha256:587e37f178072280944ae5b155ab2c3928ef14e65019a3649423993a7f75ffba",
+      "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
       "format": "markdown",
-      "size": 4607
+      "size": 7253
     },
     {
       "path": "docs/spec.md",
-      "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+      "revision": "sha256:5885bc1a125933332f4e3af8fe627ecd2ef67af743ba09af91465fe7d551487c",
       "format": "markdown",
-      "size": 14046
+      "size": 14204
     },
     {
       "path": "extension/README.md",
@@ -74,6 +86,12 @@
       "size": 9523
     },
     {
+      "path": "scripts/build.mjs",
+      "revision": "sha256:a2138e4753c082ce54e83d280c7fc1b0773a79dca05a515c1eec97a82066a5c8",
+      "format": "javascript",
+      "size": 2027
+    },
+    {
       "path": "skills/kankei-bootstrap/SKILL.md",
       "revision": "sha256:f033c60c92e5e317ad7fc90e54cb63ec8a12dda8165ffd23e8586ac91c2a1f43",
       "format": "markdown",
@@ -92,34 +110,58 @@
       "size": 6463
     },
     {
+      "path": "src/actions.ts",
+      "revision": "sha256:e39463eb5a967b5aa4e70fdf24dccdf8e739509e525f5335895b8f5085c304d2",
+      "format": "typescript",
+      "size": 26599
+    },
+    {
+      "path": "src/adapters.ts",
+      "revision": "sha256:fe38538000fada6678d31f171f03bb51d50e2b03214c148d6a245ef049ad1ad7",
+      "format": "typescript",
+      "size": 17004
+    },
+    {
       "path": "src/code.ts",
       "revision": "sha256:6f66348f4222dab395f41e3dcf8bc1f40a260e42258e6ceee0df688dc09fefae",
       "format": "typescript",
       "size": 24680
     },
     {
-      "path": "src/coverage.ts",
-      "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+      "path": "src/comments.ts",
+      "revision": "sha256:edf391e925bf629ebce29919e210a4196ef9de87f04be5ec18b6aea35c142ca5",
       "format": "typescript",
-      "size": 59219
+      "size": 33583
+    },
+    {
+      "path": "src/coverage.ts",
+      "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+      "format": "typescript",
+      "size": 59516
     },
     {
       "path": "src/discover.ts",
-      "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
+      "revision": "sha256:c7671abc9d97dcce640a9ea10d94b602a2ea65354640f1c4ca12d0f9d5a906b0",
       "format": "typescript",
-      "size": 85771
+      "size": 88437
     },
     {
       "path": "src/doctor.ts",
-      "revision": "sha256:404ba191759a59f48e89e250e3caba5b77834336be2075cef477f863575ebddf",
+      "revision": "sha256:c57ced0ea0f2679de13a8bf630e7b50c505235dde3249c20a2fabed55b0abb0e",
       "format": "typescript",
-      "size": 13225
+      "size": 13689
     },
     {
       "path": "src/document.ts",
-      "revision": "sha256:1147f49bf85128b1f3c59e93c808d24936f64d5d3cea4cab77be8ce761436cd3",
+      "revision": "sha256:a41b8c71a60882d46ce44bf9980d0ef7dbe8e54d6e2c7026c24c80946bcff80c",
       "format": "typescript",
-      "size": 10822
+      "size": 10480
+    },
+    {
+      "path": "src/external-adapter.ts",
+      "revision": "sha256:3a6d564bc2efeeb3ff3ec66beab90128715536f95fa7abfab2bed56f018fe7d4",
+      "format": "typescript",
+      "size": 30287
     },
     {
       "path": "src/hook.ts",
@@ -132,6 +174,12 @@
       "revision": "sha256:03858813cfad0de5e113d35b073ae3874287cf679032ee3de914ba61c21ebc95",
       "format": "typescript",
       "size": 61716
+    },
+    {
+      "path": "src/languages.ts",
+      "revision": "sha256:a5efdfb83fae6c52569ecd6c54d43170e415f944184bea4c3473bacdda113f06",
+      "format": "typescript",
+      "size": 14920
     },
     {
       "path": "src/linkbase.ts",
@@ -147,27 +195,33 @@
     },
     {
       "path": "src/relocate.ts",
-      "revision": "sha256:412aae72313544b4acad7734b9a3734e3f1ac4f76abc8f1210a247bef3bcf502",
+      "revision": "sha256:028b5941aab9843cf4984dded93d704b15f369ecb42d1f8eccb202fe71327283",
       "format": "typescript",
-      "size": 24410
+      "size": 26836
     },
     {
       "path": "src/rpc.ts",
-      "revision": "sha256:5e36a472522c5d60524a62492a0c4dbdd2643917b84d72d4e8cfaf1b030b36da",
+      "revision": "sha256:7fc2eb0f2f3d70414064a269951754cf45bffc1e786ed37460825a0df1bc64d3",
       "format": "typescript",
-      "size": 5106
+      "size": 8958
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
+      "revision": "sha256:f13c14ece6b6cefdd2b65fb7a536a8af9499671c7c65ebe5547e4fb37868c0c0",
       "format": "typescript",
-      "size": 20305
+      "size": 21181
     },
     {
       "path": "src/web.ts",
       "revision": "sha256:45f8d7608cb1545ea97bafee195dd94dfb5b9bc40f7f9df009c2ef9f0457c90f",
       "format": "typescript",
       "size": 90121
+    },
+    {
+      "path": "test/custom-adapters.test.cjs",
+      "revision": "sha256:36d86cb4028930e3d66e8b7c428eaecb27dc7990443243ec4460130dfb330d56",
+      "format": "javascript",
+      "size": 23507
     },
     {
       "path": "test/kankei.test.cjs",
@@ -302,7 +356,7 @@
       "label": "Two-layer Git hygiene",
       "binding": {
         "kind": "text",
-        "revision": "sha256:b78f641e850c7ac5196ff5dba803f76ec08cbd8fa664c71ca5bd6dd304eab532",
+        "revision": "sha256:87c3c1699034165e0f695daf71946949da5bd002df5c9d3cae4defe84b4daa0b",
         "start": 438,
         "end": 459,
         "exact": "Two-layer Git hygiene",
@@ -312,6 +366,49 @@
       "status": "resolved"
     },
     {
+      "id": "a_72cffd4d-178d-4c95-818c-47dc9d0db9fa",
+      "path": "SECURITY.md",
+      "kind": "selection",
+      "label": "External fact adapters (`src/external-adapter.ts`) are never configured in or executed from repository-level `kankei.con",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:87c3c1699034165e0f695daf71946949da5bd002df5c9d3cae4defe84b4daa0b",
+        "start": 2868,
+        "end": 3052,
+        "exact": "External fact adapters (`src/external-adapter.ts`) are never configured in or executed from repository-level `kankei.config.json` (which only accepts declarative `languages` metadata).",
+        "prefix": "file (up to 64 MiB) offline without spawning external processes or making network requests.\n  - ",
+        "suffix": " Adapter commands are loaded solely from user-owned `~/.kankei/adapters.json` (or `$KANKEI_ADAPT"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_d288a716-bde3-4789-ab2d-5ac09bf557de",
+      "path": "SECURITY.md",
+      "kind": "selection",
+      "label": "Adapter commands are loaded solely from user-owned `~/.kankei/adapters.json` (or `$KANKEI_ADAPTERS_FILE`) or explicit CL",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:87c3c1699034165e0f695daf71946949da5bd002df5c9d3cae4defe84b4daa0b",
+        "start": 3053,
+        "end": 3316,
+        "exact": "Adapter commands are loaded solely from user-owned `~/.kankei/adapters.json` (or `$KANKEI_ADAPTERS_FILE`) or explicit CLI flags (`--adapters-file` / `kankei index -- CMD [ARGS...]`), executed directly with `shell: false`, and can be disabled with `--no-adapters`.",
+        "prefix": "om repository-level `kankei.config.json` (which only accepts declarative `languages` metadata). ",
+        "suffix": "\n  - `kankei suggest` (and explicit Ollama requests in VS Code) sends the old quote and current "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_940f5f61-7685-4b7f-b890-6c149ccbb90b",
+      "path": "docs/adapters.md",
+      "kind": "file",
+      "status": "resolved",
+      "label": "docs/adapters.md",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93"
+      }
+    },
+    {
       "id": "a_9efb9359-43ca-49cf-bdf2-667488a06ab3",
       "path": "docs/adapters.md",
       "kind": "heading",
@@ -319,7 +416,7 @@
       "label": "Automatic Extraction Coverage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
         "start": 325,
         "end": 354,
         "exact": "Automatic Extraction Coverage",
@@ -327,6 +424,278 @@
         "suffix": "\n\n| Format | Extracted Automatically | Limitations |\n| --- | --- | --- |\n| Python (`.py`, `.pyi`"
       },
       "fingerprint": "sha256:26152c0acc877b367f5d4c85d2c17959eebcf417171e6f8589b65419114bfdcc"
+    },
+    {
+      "id": "a_581c5c92-7e70-45e8-a358-177468db39d3",
+      "path": "docs/adapters.md",
+      "kind": "selection",
+      "label": "`languages`: Declarative registry for languages not bundled with Kankei's built-in Tree-sitter adapters (`src/languages.",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
+        "start": 5971,
+        "end": 6096,
+        "exact": "`languages`: Declarative registry for languages not bundled with Kankei's built-in Tree-sitter adapters (`src/languages.ts`).",
+        "prefix": "2` [512 MiB], `maxEntries <= 500000`, `maxAnchors <= 500000`, `maxAnchorsPerFile <= 100000`).\n- ",
+        "suffix": " Each entry defines `id` (`^[a-z][a-z0-9._-]{0,31}$`), `extensions`, and optional `lspLanguageId"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_cc87c1aa-2401-47d0-b4f1-1dfc582b385c",
+      "path": "docs/adapters.md",
+      "kind": "selection",
+      "label": "Each entry defines `id` (`^[a-z][a-z0-9._-]{0,31}$`), `extensions`, and optional `lspLanguageId`, `testPatterns` (safe s",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
+        "start": 6097,
+        "end": 6391,
+        "exact": "Each entry defines `id` (`^[a-z][a-z0-9._-]{0,31}$`), `extensions`, and optional `lspLanguageId`, `testPatterns` (safe suffix/glob patterns such as `_spec.rb` or `spec/**`), `manifestFiles`, and `comments` (`line`, `block`, `docLine`, `docBlock`, `lspDocSupport`, `skipDocCommentsForMentions`).",
+        "prefix": "try for languages not bundled with Kankei's built-in Tree-sitter adapters (`src/languages.ts`). ",
+        "suffix": " Declaring a language here immediately integrates it into workspace indexing, `commentMentions`,"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_f51f31cc-a687-4a21-8a4e-b81671518f1f",
+      "path": "docs/adapters.md",
+      "kind": "selection",
+      "label": "Declaring a language here immediately integrates it into workspace indexing, `commentMentions`, `discover` (including `c",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
+        "start": 6392,
+        "end": 6648,
+        "exact": "Declaring a language here immediately integrates it into workspace indexing, `commentMentions`, `discover` (including `commentReferences`), Dense Mode `--audit` (`unlinkedFiles.sources`, `tests`, `configs`), `doctor`, `capture` (LSP), and `capture --scip`.",
+        "prefix": "ments` (`line`, `block`, `docLine`, `docBlock`, `lspDocSupport`, `skipDocCommentsForMentions`). ",
+        "suffix": "\n- A `calls` link is emitted only when `(service, method, route)` resolves to a unique handler. "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_9e36f385-a605-44e7-84c7-1697e4bdd01f",
+      "path": "docs/adapters.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Users can add support for any language in their own environment using three composable layers (`src/languages.ts`, `src/",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
+        "start": 9145,
+        "end": 9287,
+        "exact": "Users can add support for any language in their own environment using three composable layers (`src/languages.ts`, `src/external-adapter.ts`):",
+        "prefix": "review` for confirmation.\n\n## Adding a Custom Language Adapter (Without Modifying Kankei Core)\n\n",
+        "suffix": "\n\n1. **Declarative workspace metadata (`kankei.config.json` `languages`)**: Shared in Git with t"
+      }
+    },
+    {
+      "id": "a_cfe3340b-c5c3-4ba7-bbcc-a9c4c23d41d3",
+      "path": "docs/adapters.md",
+      "kind": "selection",
+      "label": "**Declarative workspace metadata (`kankei.config.json` `languages`)**: Shared in Git with teammates and CI; contains zer",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
+        "start": 9292,
+        "end": 9434,
+        "exact": "**Declarative workspace metadata (`kankei.config.json` `languages`)**: Shared in Git with teammates and CI; contains zero executable commands.",
+        "prefix": " environment using three composable layers (`src/languages.ts`, `src/external-adapter.ts`):\n\n1. ",
+        "suffix": " Enables first-class indexing, generic string-aware comment extraction (`commentMentions` and `d"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_19f6281d-b2ca-4f0e-a703-58332c669642",
+      "path": "docs/adapters.md",
+      "kind": "selection",
+      "label": "Enables first-class indexing, generic string-aware comment extraction (`commentMentions` and `discover` `commentReferenc",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
+        "start": 9435,
+        "end": 9672,
+        "exact": "Enables first-class indexing, generic string-aware comment extraction (`commentMentions` and `discover` `commentReferences`), Dense Mode `--audit` / `doctor` coverage of custom sources, tests, and manifests, and LSP `languageId` mapping.",
+        "prefix": "g.json` `languages`)**: Shared in Git with teammates and CI; contains zero executable commands. ",
+        "suffix": "\n2. **External Fact Adapter Protocol `0.1` (pull over stdio NDJSON)**: For full AST definitions,"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_67afd741-469c-4e36-8eca-caee715523fd",
+      "path": "docs/adapters.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**External Fact Adapter Protocol `0.1` (pull over stdio NDJSON)**: For full AST definitions, body `signature`/`fingerpri",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
+        "start": 9676,
+        "end": 10108,
+        "exact": "**External Fact Adapter Protocol `0.1` (pull over stdio NDJSON)**: For full AST definitions, body `signature`/`fingerprint` rename tracking, cross-file `uses`/`imports` (`paths`), and scope-aware `comments`, register a trusted local adapter executable outside the repository in `~/.kankei/adapters.json` (or `$KANKEI_ADAPTERS_FILE`, or pass `--adapters-file FILE` / `kankei index -- CMD [ARGS...]`; pass `--no-adapters` to disable):",
+        "prefix": "` / `doctor` coverage of custom sources, tests, and manifests, and LSP `languageId` mapping.\n2. ",
+        "suffix": "\n\n```json\n{\n  \"kankeiAdapters\": \"0.1\",\n  \"adapters\": [\n    {\n      \"name\": \"ruby\",\n      \"format"
+      }
+    },
+    {
+      "id": "a_c4ebf966-59a9-42a5-8de8-64d09e5943d5",
+      "path": "docs/adapters.md",
+      "kind": "selection",
+      "label": "Kankei spawns each adapter once per indexing pass (`shell: false`, `cwd: workspaceRoot`) and exchanges newline-delimited",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
+        "start": 10340,
+        "end": 10673,
+        "exact": "Kankei spawns each adapter once per indexing pass (`shell: false`, `cwd: workspaceRoot`) and exchanges newline-delimited JSON-RPC 2.0 messages (`initialize` → `adapter/extract` per uncached file → `shutdown` / `exit`), caching extracted facts in `.kankei/cache/parse-cache.json` keyed by file revision and adapter `name@version`.",
+        "prefix": ", \".rake\"],\n      \"command\": [\"ruby\", \"/usr/local/bin/kankei-adapter-ruby\"]\n    }\n  ]\n}\n```\n\n   ",
+        "suffix": " All offsets are 0-based half-open UTF-8 byte spans `[start, end)`. See [docs/protocol.md](proto"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_877aa22e-ebbd-4559-b36f-e6a3ccac940f",
+      "path": "docs/adapters.md",
+      "kind": "selection",
+      "label": "All offsets are 0-based half-open UTF-8 byte spans `[start, end)`.",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
+        "start": 10674,
+        "end": 10740,
+        "exact": "All offsets are 0-based half-open UTF-8 byte spans `[start, end)`.",
+        "prefix": "ed facts in `.kankei/cache/parse-cache.json` keyed by file revision and adapter `name@version`. ",
+        "suffix": " See [docs/protocol.md](protocol.md) for the full wire schema.\n3. **Push & capture integrations*"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_0cf32ff8-dba0-470c-a423-a9e005b28348",
+      "path": "docs/adapters.md",
+      "kind": "selection",
+      "label": "See [docs/protocol.md](protocol.md) for the full wire schema.",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
+        "start": 10741,
+        "end": 10802,
+        "exact": "See [docs/protocol.md](protocol.md) for the full wire schema.",
+        "prefix": " and adapter `name@version`. All offsets are 0-based half-open UTF-8 byte spans `[start, end)`. ",
+        "suffix": "\n3. **Push & capture integrations**: External tools can push verified per-file facts via JSON-RP"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_90cd1c40-c78c-475d-95d7-8b642757a085",
+      "path": "docs/adapters.md",
+      "kind": "selection",
+      "label": "**Push & capture integrations**: External tools can push verified per-file facts via JSON-RPC `adapter/facts` (stored in",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
+        "start": 10806,
+        "end": 11171,
+        "exact": "**Push & capture integrations**: External tools can push verified per-file facts via JSON-RPC `adapter/facts` (stored in `.kankei/cache/adapter-facts.json` and automatically invalidated on file revision changes) or inject durable `owner: \"capture\"` references via JSON-RPC `adapter/references`, `kankei capture` (LSP), `kankei capture --scip`, or MCP `create_link`.",
+        "prefix": "F-8 byte spans `[start, end)`. See [docs/protocol.md](protocol.md) for the full wire schema.\n3. ",
+        "suffix": "\n\nFor contributing a built-in Tree-sitter adapter directly to Kankei core, register the language"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_e0a04fde-34bf-4878-aeb5-4899d71b7541",
+      "path": "docs/adapters.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "For contributing a built-in Tree-sitter adapter directly to Kankei core, register the language in `src/languages.ts` and",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
+        "start": 11173,
+        "end": 11510,
+        "exact": "For contributing a built-in Tree-sitter adapter directly to Kankei core, register the language in `src/languages.ts` and `scripts/build.mjs`, populate `Facts` in `src/code.ts` (and comment profiles in `src/comments.ts`), and test ambiguous matches, renames, UTF-8/CRLF/astral characters, syntax errors, and preservation of durable links.",
+        "prefix": "C `adapter/references`, `kankei capture` (LSP), `kankei capture --scip`, or MCP `create_link`.\n\n",
+        "suffix": "\n"
+      }
+    },
+    {
+      "id": "a_9c35b50b-42d9-4ee1-b9a3-1940650ae63c",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Languages outside Kankei's 6 built-in Tree-sitter adapters can opt into both layers without modifying Kankei core (see [",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:6c97005796d1220ab3a98d1f6ed004aa9990a912d83b1ad8f4a15107bba966cd",
+        "start": 8522,
+        "end": 8674,
+        "exact": "Languages outside Kankei's 6 built-in Tree-sitter adapters can opt into both layers without modifying Kankei core (see [docs/adapters.md](adapters.md)):",
+        "prefix": "nvariants to `.kankei/links.json` with a clear `note`.\n\n### 3. Custom & Non-Built-In Languages\n\n",
+        "suffix": "\n\n- **Declarative `kankei.config.json` `languages[].comments`**: Declare `line`, `block`, `docLi"
+      }
+    },
+    {
+      "id": "a_a770e880-7f16-4a9f-b290-5b96c36ee58d",
+      "path": "docs/comments.md",
+      "kind": "selection",
+      "label": "**Declarative `kankei.config.json` `languages[].comments`**: Declare `line`, `block`, `docLine`, `docBlock`, and `lspDoc",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:6c97005796d1220ab3a98d1f6ed004aa9990a912d83b1ad8f4a15107bba966cd",
+        "start": 8678,
+        "end": 8843,
+        "exact": "**Declarative `kankei.config.json` `languages[].comments`**: Declare `line`, `block`, `docLine`, `docBlock`, and `lspDocSupport` (`\"full\"` / `\"partial\"` / `\"none\"`).",
+        "prefix": "an opt into both layers without modifying Kankei core (see [docs/adapters.md](adapters.md)):\n\n- ",
+        "suffix": " Kankei's built-in string-aware scanner (`extractGenericCodeComments` in `src/comments.ts`) extr"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_4426d63c-d4a3-4445-b80c-845d2ef1c54a",
+      "path": "docs/comments.md",
+      "kind": "selection",
+      "label": "Kankei's built-in string-aware scanner (`extractGenericCodeComments` in `src/comments.ts`) extracts comment blocks, defe",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:6c97005796d1220ab3a98d1f6ed004aa9990a912d83b1ad8f4a15107bba966cd",
+        "start": 8844,
+        "end": 9103,
+        "exact": "Kankei's built-in string-aware scanner (`extractGenericCodeComments` in `src/comments.ts`) extracts comment blocks, defers Tier 1 doc comments when `lspDocSupport: \"full\"`, and feeds them into both `commentMentions` and `discover_links` (`commentReferences`).",
+        "prefix": "line`, `block`, `docLine`, `docBlock`, and `lspDocSupport` (`\"full\"` / `\"partial\"` / `\"none\"`). ",
+        "suffix": "\n- **External Fact Adapter Protocol `0.1`**: An external adapter can return AST-accurate `commen"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_0aa297dc-35b4-4d6f-94c0-5a15e19c2a9e",
+      "path": "docs/comments.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**External Fact Adapter Protocol `0.1`**: An external adapter can return AST-accurate `comments` (with `localExcluded` /",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:6c97005796d1220ab3a98d1f6ed004aa9990a912d83b1ad8f4a15107bba966cd",
+        "start": 9106,
+        "end": 9405,
+        "exact": "**External Fact Adapter Protocol `0.1`**: An external adapter can return AST-accurate `comments` (with `localExcluded` / `calledInScope` for scope-aware filtering) or pre-extracted `commentMentions` for language-specific doc syntax (e.g. C# XML `<see>`, Swift DocC, Doxygen `@ref`, YARD `{Symbol}`).",
+        "prefix": "ull\"`, and feeds them into both `commentMentions` and `discover_links` (`commentReferences`).\n- ",
+        "suffix": "\n"
+      }
+    },
+    {
+      "id": "a_25900038-fb43-4ccb-b554-352e00bc5ac4",
+      "path": "docs/lsp.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`languageId` for `textDocument/didOpen` is resolved from `--language-id`, `kankei.config.json` `languages[].lspLanguageI",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:853a092a722444076488db0aea2e79c477e981f3c7471d7c2118081a16ca636b",
+        "start": 827,
+        "end": 1063,
+        "exact": "`languageId` for `textDocument/didOpen` is resolved from `--language-id`, `kankei.config.json` `languages[].lspLanguageId`, built-in formats, or common extension defaults (`ruby`, `csharp`, `cpp`, `kotlin`, `swift`, `php`, `dart`, etc.)",
+        "prefix": "xt file in the workspace)\n- `LINE` and `COLUMN` are **1-based** (column in UTF-16 code units)\n- ",
+        "suffix": "\n- The server runs with the workspace root as `cwd` without invoking a shell\n\nExample using the "
+      }
     },
     {
       "id": "a_1488e1d5-9afa-4b92-affc-f2a403715ce7",
@@ -361,6 +730,17 @@
       }
     },
     {
+      "id": "a_31df4107-b32c-4388-8637-833b6a91ffcd",
+      "path": "docs/protocol.md",
+      "kind": "file",
+      "status": "resolved",
+      "label": "docs/protocol.md",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c"
+      }
+    },
+    {
       "id": "a_c4400dd3-41e7-4328-9340-4e8cab4d3b2d",
       "path": "docs/protocol.md",
       "kind": "heading",
@@ -368,14 +748,334 @@
       "label": "Methods",
       "binding": {
         "kind": "text",
-        "revision": "sha256:587e37f178072280944ae5b155ab2c3928ef14e65019a3649423993a7f75ffba",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
         "start": 1020,
         "end": 1027,
         "exact": "Methods",
         "prefix": "sonrpc\":\"2.0\",\"id\":4,\"method\":\"link/list\",\"params\":{\"id\":\"ANCHOR_ID\",\"direction\":\"in\"}}\n```\n\n## ",
-        "suffix": "\n\n| Method | Params | Result |\n| --- | --- | --- |\n| `initialize` | optional | `kankei, methods,"
+        "suffix": "\n\n| Method | Params | Result |\n| --- | --- | --- |\n| `initialize` | optional | `kankei, adapterP"
       },
-      "fingerprint": "sha256:6d362e4ea235a2a646bbed69d086db87131598a8e2394f084c0e4c3c256200f1"
+      "fingerprint": "sha256:5f9c36c83df9e27f68345d28bf290e97cdaaddf36b7addb416fbbf437816c86b"
+    },
+    {
+      "id": "a_e5bfb0a9-842f-4a4f-9f20-1ae1107e3bd8",
+      "path": "docs/protocol.md",
+      "kind": "selection",
+      "label": "| `adapter/facts` | `files`: 1..200 `{ path, revision, format?, facts }` (or single-file shorthand), optional `adapter: ",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 2086,
+        "end": 2352,
+        "exact": "| `adapter/facts` | `files`: 1..200 `{ path, revision, format?, facts }` (or single-file shorthand), optional `adapter: { name, version }`, `reindex` | Validated counts stored in `.kankei/cache/adapter-facts.json` (all-or-nothing; optional immediate reindex stats) |",
+        "prefix": "references`: up to 500 `{ source, target }` pairs | Captured `capture` links (all-or-nothing) |\n",
+        "suffix": "\n| `review/list` | optional | `{ anchors, links }`, each paired with a conflict-detection `token"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_6af6764a-4ddb-4087-a8a0-c6732469fe46",
+      "path": "docs/protocol.md",
+      "kind": "selection",
+      "label": "External language adapters communicate with Kankei over stdio using the same NDJSON JSON-RPC 2.0 framing (`utf-8` 0-base",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 2685,
+        "end": 2846,
+        "exact": "External language adapters communicate with Kankei over stdio using the same NDJSON JSON-RPC 2.0 framing (`utf-8` 0-based half-open byte offsets `[start, end)`).",
+        "prefix": "ional `note`, `reviewedBy` | Updated durable link |\n\n## External Fact Adapter Protocol (`0.1`)\n\n",
+        "suffix": " Adapters are registered outside the repository (`~/.kankei/adapters.json`, `$KANKEI_ADAPTERS_FI"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_7344807d-360b-490f-b5de-fab469cd6ef6",
+      "path": "docs/protocol.md",
+      "kind": "selection",
+      "label": "Adapters are registered outside the repository (`~/.kankei/adapters.json`, `$KANKEI_ADAPTERS_FILE`, `--adapters-file FIL",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 2847,
+        "end": 3061,
+        "exact": "Adapters are registered outside the repository (`~/.kankei/adapters.json`, `$KANKEI_ADAPTERS_FILE`, `--adapters-file FILE`, or `kankei index -- CMD [ARGS...]`) so untrusted workspace configs never execute commands.",
+        "prefix": "g the same NDJSON JSON-RPC 2.0 framing (`utf-8` 0-based half-open byte offsets `[start, end)`). ",
+        "suffix": "\n\n1. **`initialize`** (Kankei → Adapter):\n   - Request params: `{ \"kankei\": \"0.3\", \"adapterPro"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_1a20310a-208b-441d-98a1-26dad3639043",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**`initialize`** (Kankei → Adapter):",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 3066,
+        "end": 3104,
+        "exact": "**`initialize`** (Kankei → Adapter):",
+        "prefix": " or `kankei index -- CMD [ARGS...]`) so untrusted workspace configs never execute commands.\n\n1. ",
+        "suffix": "\n   - Request params: `{ \"kankei\": \"0.3\", \"adapterProtocol\": \"0.1\", \"root\": \"/abs/workspace\", \"p"
+      }
+    },
+    {
+      "id": "a_41081d0c-88a4-4056-9f14-2c186fca2493",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Request params: `{ \"kankei\": \"0.3\", \"adapterProtocol\": \"0.1\", \"root\": \"/abs/workspace\", \"positionEncoding\": \"utf-8\" }`",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 3110,
+        "end": 3228,
+        "exact": "Request params: `{ \"kankei\": \"0.3\", \"adapterProtocol\": \"0.1\", \"root\": \"/abs/workspace\", \"positionEncoding\": \"utf-8\" }`",
+        "prefix": "usted workspace configs never execute commands.\n\n1. **`initialize`** (Kankei → Adapter):\n   - ",
+        "suffix": "\n   - Result: `{ \"name\": \"my-adapter\", \"version\": \"1.0.0\", \"adapterProtocol\": \"0.1\", \"formats\": "
+      }
+    },
+    {
+      "id": "a_ab402f9a-c100-48f9-9d8a-e242c669b02b",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Result: `{ \"name\": \"my-adapter\", \"version\": \"1.0.0\", \"adapterProtocol\": \"0.1\", \"formats\": [\"ruby\"], \"extensions\": [\".rb\"",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 3234,
+        "end": 3387,
+        "exact": "Result: `{ \"name\": \"my-adapter\", \"version\": \"1.0.0\", \"adapterProtocol\": \"0.1\", \"formats\": [\"ruby\"], \"extensions\": [\".rb\"], \"positionEncoding\": \"utf-8\" }`",
+        "prefix": " \"0.3\", \"adapterProtocol\": \"0.1\", \"root\": \"/abs/workspace\", \"positionEncoding\": \"utf-8\" }`\n   - ",
+        "suffix": "\n2. **`adapter/extract`** (Kankei → Adapter, invoked only for uncached/modified files):\n   - R"
+      }
+    },
+    {
+      "id": "a_508bf037-1c93-4f9f-b349-b5a1e2e01fda",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**`adapter/extract`** (Kankei → Adapter, invoked only for uncached/modified files):",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 3391,
+        "end": 3476,
+        "exact": "**`adapter/extract`** (Kankei → Adapter, invoked only for uncached/modified files):",
+        "prefix": "Protocol\": \"0.1\", \"formats\": [\"ruby\"], \"extensions\": [\".rb\"], \"positionEncoding\": \"utf-8\" }`\n2. ",
+        "suffix": "\n   - Request params: `{ \"path\": \"lib/tax.rb\", \"format\": \"ruby\", \"revision\": \"sha256:...\", \"text"
+      }
+    },
+    {
+      "id": "a_a69e504d-32a4-41bd-97b0-ee647f3dbb2c",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Request params: `{ \"path\": \"lib/tax.rb\", \"format\": \"ruby\", \"revision\": \"sha256:...\", \"text\": \"...\", \"options\": { \"commen",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 3482,
+        "end": 3644,
+        "exact": "Request params: `{ \"path\": \"lib/tax.rb\", \"format\": \"ruby\", \"revision\": \"sha256:...\", \"text\": \"...\", \"options\": { \"commentMentions\": true, \"maxAnchors\": 10000 } }`",
+        "prefix": "`\n2. **`adapter/extract`** (Kankei → Adapter, invoked only for uncached/modified files):\n   - ",
+        "suffix": "\n   - Result (`AdapterExtractResult`, same schema accepted by `adapter/facts`):\n     - `packageN"
+      }
+    },
+    {
+      "id": "a_77d1ee93-326f-4152-8771-27d44b6b6b93",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "Result (`AdapterExtractResult`, same schema accepted by `adapter/facts`):",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 3650,
+        "end": 3723,
+        "exact": "Result (`AdapterExtractResult`, same schema accepted by `adapter/facts`):",
+        "prefix": "sha256:...\", \"text\": \"...\", \"options\": { \"commentMentions\": true, \"maxAnchors\": 10000 } }`\n   - ",
+        "suffix": "\n     - `packageName?`: optional package/namespace name for same-directory package resolution\n  "
+      }
+    },
+    {
+      "id": "a_2686b719-a718-46a8-8f57-9cfa51a4615e",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`packageName?`: optional package/namespace name for same-directory package resolution",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 3731,
+        "end": 3816,
+        "exact": "`packageName?`: optional package/namespace name for same-directory package resolution",
+        "prefix": "0000 } }`\n   - Result (`AdapterExtractResult`, same schema accepted by `adapter/facts`):\n     - ",
+        "suffix": "\n     - `definitions?`: `[{ start, end, label?, scope?, exported?, defaultExport?, fingerprint?,"
+      }
+    },
+    {
+      "id": "a_15636bf7-b0d5-414b-8c2e-93d2522efe65",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`definitions?`: `[{ start, end, label?, scope?, exported?, defaultExport?, fingerprint?, signature? }]` (`signature` is ",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 3824,
+        "end": 4017,
+        "exact": "`definitions?`: `[{ start, end, label?, scope?, exported?, defaultExport?, fingerprint?, signature? }]` (`signature` is hashed by Kankei into a `sha256:` `fingerprint` for pure-rename tracking)",
+        "prefix": " - `packageName?`: optional package/namespace name for same-directory package resolution\n     - ",
+        "suffix": "\n     - `uses?`: `[{ start, end, label?, scope?, fingerprint?, signature? }]`\n     - `imports?` "
+      }
+    },
+    {
+      "id": "a_27796c01-91d2-45dc-a467-5787d535f933",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`uses?`: `[{ start, end, label?, scope?, fingerprint?, signature? }]`",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 4025,
+        "end": 4094,
+        "exact": "`uses?`: `[{ start, end, label?, scope?, fingerprint?, signature? }]`",
+        "prefix": "`signature` is hashed by Kankei into a `sha256:` `fingerprint` for pure-rename tracking)\n     - ",
+        "suffix": "\n     - `imports?` / `reexports?`: `[{ name, local?, module?, paths?, isDefault?, exportedAs?, s"
+      }
+    },
+    {
+      "id": "a_40b26cca-73f4-4180-9aa6-5789b9fae27d",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`imports?` / `reexports?`: `[{ name, local?, module?, paths?, isDefault?, exportedAs?, star? }]` (`paths` supplies adapt",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 4102,
+        "end": 4266,
+        "exact": "`imports?` / `reexports?`: `[{ name, local?, module?, paths?, isDefault?, exportedAs?, star? }]` (`paths` supplies adapter-resolved workspace-relative target files)",
+        "prefix": "e tracking)\n     - `uses?`: `[{ start, end, label?, scope?, fingerprint?, signature? }]`\n     - ",
+        "suffix": "\n     - `requests?` / `handlers?`: `[{ start, end, method, route }]`\n     - `comments?`: `[{ kin"
+      }
+    },
+    {
+      "id": "a_8db86e51-8063-4d8f-9e30-a30f4f82cbdf",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`requests?` / `handlers?`: `[{ start, end, method, route }]`",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 4274,
+        "end": 4334,
+        "exact": "`requests?` / `handlers?`: `[{ start, end, method, route }]`",
+        "prefix": "portedAs?, star? }]` (`paths` supplies adapter-resolved workspace-relative target files)\n     - ",
+        "suffix": "\n     - `comments?`: `[{ kind: \"doc\"|\"normal\", start, end, enclosingName?, localExcluded?, calle"
+      }
+    },
+    {
+      "id": "a_1a317290-ab50-4e38-a322-7041c5d38014",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`comments?`: `[{ kind: \"doc\"|\"normal\", start, end, enclosingName?, localExcluded?, calledInScope? }]` (Kankei runs its b",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 4342,
+        "end": 4535,
+        "exact": "`comments?`: `[{ kind: \"doc\"|\"normal\", start, end, enclosingName?, localExcluded?, calledInScope? }]` (Kankei runs its built-in comment reference extractor and LSP deferral rules automatically)",
+        "prefix": "lative target files)\n     - `requests?` / `handlers?`: `[{ start, end, method, route }]`\n     - ",
+        "suffix": "\n     - `commentMentions?`: optional pre-extracted `[{ start, end, symbol, qualifier?, filePath?"
+      }
+    },
+    {
+      "id": "a_1b91cad4-17be-4bce-b367-b983a6906fa9",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`commentMentions?`: optional pre-extracted `[{ start, end, symbol, qualifier?, filePath?, refKind?, needsUnimportedCheck",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 4543,
+        "end": 4733,
+        "exact": "`commentMentions?`: optional pre-extracted `[{ start, end, symbol, qualifier?, filePath?, refKind?, needsUnimportedCheck?, line? }]` (overrides built-in comment ref extraction when provided)",
+        "prefix": "nkei runs its built-in comment reference extractor and LSP deferral rules automatically)\n     - ",
+        "suffix": "\n     - `diagnostics?`: optional warning strings\n3. **`shutdown` / `exit`** (Kankei → Adapter)"
+      }
+    },
+    {
+      "id": "a_1651b771-1f9a-4035-99b6-1e96cf0bf0d7",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`diagnostics?`: optional warning strings",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 4741,
+        "end": 4781,
+        "exact": "`diagnostics?`: optional warning strings",
+        "prefix": "edsUnimportedCheck?, line? }]` (overrides built-in comment ref extraction when provided)\n     - ",
+        "suffix": "\n3. **`shutdown` / `exit`** (Kankei → Adapter): Cleanly terminates the adapter process after t"
+      }
+    },
+    {
+      "id": "a_f1613e8d-195c-41fc-948a-91725f09e2e4",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**`shutdown` / `exit`** (Kankei → Adapter): Cleanly terminates the adapter process after the indexing pass finishes.",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 4785,
+        "end": 4903,
+        "exact": "**`shutdown` / `exit`** (Kankei → Adapter): Cleanly terminates the adapter process after the indexing pass finishes.",
+        "prefix": "ilt-in comment ref extraction when provided)\n     - `diagnostics?`: optional warning strings\n3. ",
+        "suffix": "\n\n## Wire Endpoints & Human Locators\n\nOn the wire, `source` and `target` accept either an anchor"
+      }
+    },
+    {
+      "id": "a_277a736c-23be-4790-9872-ee548cf42b20",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "`path::req=FR-001` or `path::FR-001` — requirement ID span",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 6032,
+        "end": 6092,
+        "exact": "`path::req=FR-001` or `path::FR-001` — requirement ID span",
+        "prefix": "— 1-based inclusive line or line range\n- `path::#heading-slug` — Markdown heading by slug\n- ",
+        "suffix": "\n- `path::bytes=START,END` — exact UTF-8 half-open byte range\n- `image.png::xywh=X,Y,W,H` — "
+      }
+    },
+    {
+      "id": "a_641b395b-bfdb-48e9-8edc-910dbdcc52e5",
+      "path": "docs/protocol.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "See `test/interop.test.cjs` and `test/custom-adapters.test.cjs` for full subprocess round-trip tests.",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
+        "start": 7151,
+        "end": 7252,
+        "exact": "See `test/interop.test.cjs` and `test/custom-adapters.test.cjs` for full subprocess round-trip tests.",
+        "prefix": "0,\"message\":\"File changed. Index again: pricing.py\",\"data\":{\"reason\":\"revisionMismatch\"}}}\n```\n\n",
+        "suffix": "\n"
+      }
     },
     {
       "id": "a_742733fe-f729-46c2-9b6c-9c7f6fa04dab",
@@ -385,7 +1085,7 @@
       "label": "1. What Is Exchanged",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+        "revision": "sha256:5885bc1a125933332f4e3af8fe627ecd2ef67af743ba09af91465fe7d551487c",
         "start": 477,
         "end": 497,
         "exact": "1. What Is Exchanged",
@@ -395,6 +1095,22 @@
       "fingerprint": "sha256:8af25428ffdb2617c0ce4e3afb23a5e6310633716bc89a563ff24d8c0c8917fe"
     },
     {
+      "id": "a_ab40ea1d-f6fb-4e19-96cd-ab48ecc63d59",
+      "path": "docs/spec.md",
+      "kind": "selection",
+      "label": "`revision` is `\"sha256:\"` followed by the 64-character lowercase hexadecimal SHA-256 digest of the raw file bytes withou",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5885bc1a125933332f4e3af8fe627ecd2ef67af743ba09af91465fe7d551487c",
+        "start": 2412,
+        "end": 2938,
+        "exact": "`revision` is `\"sha256:\"` followed by the 64-character lowercase hexadecimal SHA-256 digest of the raw file bytes without newline, Unicode, or BOM normalization. `size` is the exact byte length. `format` identifies the parser category: built-in categories (`python`, `typescript`, `tsx`, `javascript`, `go`, `rust`, `java`, `markdown`, `text`, `png`, `jpeg`, `webp`, `asset`, `directory`) or custom lowercase language identifiers (`^[a-z][a-z0-9._-]{0,31}$`) declared via `kankei.config.json` `languages` or external adapters.",
+        "prefix": "Consumers **MUST NOT** pass received paths directly to shell commands or execute them as URIs.\n\n",
+        "suffix": " Directory resources use `format: \"directory\"`, `size: 0`, and the fixed revision digest of `\"di"
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_98d4ae23-1d4c-4a4b-8d16-e30e9b0004b0",
       "path": "docs/spec.md",
       "kind": "heading",
@@ -402,9 +1118,9 @@
       "label": "3. Anchors",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
-        "start": 2986,
-        "end": 2996,
+        "revision": "sha256:5885bc1a125933332f4e3af8fe627ecd2ef67af743ba09af91465fe7d551487c",
+        "start": 3144,
+        "end": 3154,
         "exact": "3. Anchors",
         "prefix": "isions verify span location validity; they do not establish authorship or provenance trust.\n\n## ",
         "suffix": "\n\n`id` is a persistent identifier within a workspace graph that is preserved across renames and "
@@ -419,9 +1135,9 @@
       "label": "5. State Transitions and Consistency",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
-        "start": 9496,
-        "end": 9532,
+        "revision": "sha256:5885bc1a125933332f4e3af8fe627ecd2ef67af743ba09af91465fe7d551487c",
+        "start": 9654,
+        "end": 9690,
         "exact": "5. State Transitions and Consistency",
         "prefix": "tc.)\n\n`owner` and `reviewedBy` are informational labels, not cryptographic identity proofs.\n\n## ",
         "suffix": "\n\n1. Readers **MUST** limit normal navigation to `active` links whose endpoints are both `resolv"
@@ -512,6 +1228,17 @@
       "fingerprint": "sha256:eaed1b8cb69bfb53f0f41212dd91978cbc90602bf5e31d77b11641b5af60f9b6"
     },
     {
+      "id": "a_f52e2516-d20d-49de-9ac1-332d95c6dc54",
+      "path": "scripts/build.mjs",
+      "kind": "file",
+      "label": "scripts/build.mjs",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:a2138e4753c082ce54e83d280c7fc1b0773a79dca05a515c1eec97a82066a5c8"
+      },
+      "status": "resolved"
+    },
+    {
       "id": "a_c734593e-d410-4047-8c52-3450a2e85d82",
       "path": "skills/kankei-bootstrap/SKILL.md",
       "kind": "heading",
@@ -574,6 +1301,40 @@
       "fingerprint": "sha256:4bb69d85bc05c86bad8f8d05e1ef6c174d795a4a0202306c7a48b8961725dbce"
     },
     {
+      "id": "a_74512669-bdd6-4810-8148-0e0548b59094",
+      "path": "src/actions.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "locate",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:e39463eb5a967b5aa4e70fdf24dccdf8e739509e525f5335895b8f5085c304d2",
+        "start": 18393,
+        "end": 18399,
+        "exact": "locate",
+        "prefix": "e CLI locators are resolved before persistence. The wire format uses selectors.\nexport function ",
+        "suffix": "(ws: Workspace, g: Graph, input: string): Endpoint {\n  if (g.anchors.some((a) => a.id === input)"
+      },
+      "fingerprint": "sha256:e79487a68bdbdd1a96412978be36749d98da15a985dc005207bb4fb3eb23f776"
+    },
+    {
+      "id": "a_8398f217-cee5-4c74-ae8a-291eead897a3",
+      "path": "src/adapters.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "discover",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:fe38538000fada6678d31f171f03bb51d50e2b03214c148d6a245ef049ad1ad7",
+        "start": 3705,
+        "end": 3713,
+        "exact": "discover",
+        "prefix": "= {\n  pool?: ExternalAdapterPool\n  pushedFacts?: PushedAdapterFactsMap\n}\n\nexport async function ",
+        "suffix": "(\n  docs: Map<string, Document>,\n  config: Config,\n  includeAsset: (p: string) => Document | und"
+      },
+      "fingerprint": "sha256:8d93f6d8ec530c1a845e14f2abaae52b01404d59b952bfcf43db54ba00d5fe9d"
+    },
+    {
       "id": "a_e052db87-e692-405e-9344-536753e0079f",
       "path": "src/code.ts",
       "kind": "definition",
@@ -591,6 +1352,40 @@
       "fingerprint": "sha256:6e1fe42d378dbea1eab7c2ad5826dc2fc592bb27b71126acb9dabe7e2a24d0e1"
     },
     {
+      "id": "a_23591613-e725-40d4-905a-228115f94315",
+      "path": "src/comments.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "commentProfileFor",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:edf391e925bf629ebce29919e210a4196ef9de87f04be5ec18b6aea35c142ca5",
+        "start": 2207,
+        "end": 2224,
+        "exact": "commentProfileFor",
+        "prefix": "257 / Sphinx / Google / NumPy)',\n    skipDocCommentsForMentions: false,\n  },\n}\n\nexport function ",
+        "suffix": "(\n  lang: string,\n  customLanguages?: CustomLanguageConfig[],\n): LanguageCommentProfile {\n  if ("
+      },
+      "fingerprint": "sha256:035761529a634d04f9dd6f59d6a8d1bb0f9eeb0856e8d109c75654d4f552daa7"
+    },
+    {
+      "id": "a_a3f2edc5-7e3b-4914-97bc-3005da61836f",
+      "path": "src/comments.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "extractGenericCodeComments",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:edf391e925bf629ebce29919e210a4196ef9de87f04be5ec18b6aea35c142ca5",
+        "start": 28723,
+        "end": 28749,
+        "exact": "extractGenericCodeComments",
+        "prefix": ") for custom languages without requiring\n * a built-in Tree-sitter grammar.\n */\nexport function ",
+        "suffix": "(\n  text: string,\n  syntax: CustomCommentSyntax,\n): ExtractedCommentBlock[] {\n  if (!text) retur"
+      },
+      "fingerprint": "sha256:90c2452ee7c1821791548ef4f7c6bcbceaeb6dc93b1afac13bf754a3e0d42b4a"
+    },
+    {
       "id": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
       "path": "src/coverage.ts",
       "kind": "definition",
@@ -598,14 +1393,14 @@
       "label": "computeCoverage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 32596,
-        "end": 32611,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 32672,
+        "end": 32687,
         "exact": "computeCoverage",
         "prefix": "rify whether it should be linked to enforcing code/config`\n  }\n  return null\n}\n\nexport function ",
         "suffix": "(\n  ws: Workspace,\n  g: Graph,\n  options?: ComputeCoverageOptions,\n): CoverageReport {\n  const s"
       },
-      "fingerprint": "sha256:a7d0dfbaede47cfbac8e9ac2da61757432a18745a13a2d26b5a94980d123ef48"
+      "fingerprint": "sha256:c18dcd91200c4e97b889a86da48ef98560db5f18aeaa12d5bbf923bac6f9170f"
     },
     {
       "id": "a_d7cdc13d-8c86-4a47-ace1-3f5af85e529e",
@@ -615,14 +1410,14 @@
       "label": "discoverLinkCandidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
-        "start": 42140,
-        "end": 42162,
+        "revision": "sha256:c7671abc9d97dcce640a9ea10d94b602a2ea65354640f1c4ca12d0f9d5a906b0",
+        "start": 43626,
+        "end": 43648,
         "exact": "discoverLinkCandidates",
         "prefix": "atch {\n        return undefined\n      }\n    }\n    return undefined\n  }\n}\n\nexport async function ",
         "suffix": "(\n  ws: Workspace,\n  options: DiscoverOptions = {},\n): Promise<DiscoverReport> {\n  const limit ="
       },
-      "fingerprint": "sha256:420c571075f68931078f1b7353fdeea1a73410c207dfa76cd3bd6fa0f330f251"
+      "fingerprint": "sha256:8cb380eb4b4ea8589080eea3d3ccf768d86288341f117ed3deb8e9bd128cf855"
     },
     {
       "id": "a_837de79d-1236-4c75-a3c7-80c08f24b7f9",
@@ -632,14 +1427,14 @@
       "label": "runDoctor",
       "binding": {
         "kind": "text",
-        "revision": "sha256:404ba191759a59f48e89e250e3caba5b77834336be2075cef477f863575ebddf",
-        "start": 5330,
-        "end": 5339,
+        "revision": "sha256:c57ced0ea0f2679de13a8bf630e7b50c505235dde3249c20a2fabed55b0abb0e",
+        "start": 5532,
+        "end": 5541,
         "exact": "runDoctor",
         "prefix": ": configs.slice(0, limit),\n    sdd: detectSddPresets(allDocPaths),\n  }\n}\n\nexport async function ",
         "suffix": "(args: RunDoctorArgs = {}): Promise<DoctorReport> {\n  const scopeRaw = args.scope ?? 'local'\n  i"
       },
-      "fingerprint": "sha256:63dc55cc01f08f6eefcca8d82af84dbfb70c6340ed8b9f4c1e4d4b0df1976b68"
+      "fingerprint": "sha256:78e39dccd514202a3bed15eb709ee20977ba16ed747977112ea8906f49e5a015"
     },
     {
       "id": "a_a1d58f5f-6446-463a-8e8d-d564ec51ff3d",
@@ -649,14 +1444,110 @@
       "label": "Document",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1147f49bf85128b1f3c59e93c808d24936f64d5d3cea4cab77be8ce761436cd3",
-        "start": 6477,
-        "end": 6485,
+        "revision": "sha256:a41b8c71a60882d46ce44bf9980d0ef7dbe8e54d6e2c7026c24c80946bcff80c",
+        "start": 6135,
+        "end": 6143,
         "exact": "Document",
         "prefix": " offsets are bytes in the original file. Tree-sitter JS and VS Code use UTF-16. */\nexport class ",
         "suffix": " {\n  readonly info: Resource\n  readonly text: string\n  readonly lines: number[] = [0]\n  private "
       },
       "fingerprint": "sha256:5f266a9d95294e87efaea707f7aae8b0019daf5bc50ea7356959b3f77b3b3a76"
+    },
+    {
+      "id": "a_c5316aaa-67d4-4e17-be07-32f62d4c195a",
+      "path": "src/external-adapter.ts",
+      "kind": "file",
+      "label": "src/external-adapter.ts",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:3a6d564bc2efeeb3ff3ec66beab90128715536f95fa7abfab2bed56f018fe7d4"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_06593ffd-5b85-45f2-a53e-47c2b99b94db",
+      "path": "src/external-adapter.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "ADAPTER_PROTOCOL_VERSION",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:3a6d564bc2efeeb3ff3ec66beab90128715536f95fa7abfab2bed56f018fe7d4",
+        "start": 692,
+        "end": 716,
+        "exact": "ADAPTER_PROTOCOL_VERSION",
+        "prefix": "ctGenericCodeComments,\n} from './comments'\nimport { assertPath } from './storage'\n\nexport const ",
+        "suffix": " = '0.1'\nexport const ADAPTERS_CONFIG_VERSION = '0.1'\nexport const ADAPTER_FACTS_STORE_VERSION ="
+      },
+      "fingerprint": "sha256:93812b96aefa99bc4dc3cd8b10b26e82b7209f500dbfef51f73efb66a32c40a2"
+    },
+    {
+      "id": "a_84dc3e8c-45df-49d4-84b3-b15a6b7fccac",
+      "path": "src/external-adapter.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "loadExternalAdaptersConfig",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:3a6d564bc2efeeb3ff3ec66beab90128715536f95fa7abfab2bed56f018fe7d4",
+        "start": 8174,
+        "end": 8200,
+        "exact": "loadExternalAdaptersConfig",
+        "prefix": "ined ? { timeoutMs } : {}),\n        enabled,\n      })\n    }\n  }\n  return out\n}\n\nexport function ",
+        "suffix": "(options?: ExternalAdapterOptions): ExternalAdapterEntry[] {\n  if (options?.noAdapters) return ["
+      },
+      "fingerprint": "sha256:34764cd3fd1bf58c60f2af524e5aa0351081b277160cb8b8939ab718247ff3bc"
+    },
+    {
+      "id": "a_431a230e-0f63-4c96-8fab-176d09ee58f5",
+      "path": "src/external-adapter.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "savePushedAdapterFacts",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:3a6d564bc2efeeb3ff3ec66beab90128715536f95fa7abfab2bed56f018fe7d4",
+        "start": 10650,
+        "end": 10672,
+        "exact": "savePushedAdapterFacts",
+        "prefix": "   // Ignore corrupt or missing pushed adapter facts cache.\n  }\n  return map\n}\n\nexport function ",
+        "suffix": "(cacheDir: string, store: PushedAdapterFactsMap): void {\n  fs.mkdirSync(cacheDir, { recursive: t"
+      },
+      "fingerprint": "sha256:5bafd4d3c055b4c133c56045d3b6deeda5c21ffce85993eee23def3ff9666368"
+    },
+    {
+      "id": "a_75e2a697-3705-4f3c-9b50-1e6cbfce5f6b",
+      "path": "src/external-adapter.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "applyAdapterFacts",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:3a6d564bc2efeeb3ff3ec66beab90128715536f95fa7abfab2bed56f018fe7d4",
+        "start": 12577,
+        "end": 12594,
+        "exact": "applyAdapterFacts",
+        "prefix": "n in ${context}: ${e?.message ?? 'invalid range'}`)\n    return undefined\n  }\n}\n\nexport function ",
+        "suffix": "(\n  f: Facts,\n  payload: AdapterExtractResult,\n  options: {\n    commentMentions?: boolean\n    cu"
+      },
+      "fingerprint": "sha256:38dcb2b9aa461518132639d201faa956a9b3e7b9e6e2b7638396c5b84a7ee41e"
+    },
+    {
+      "id": "a_430a8ee0-cfa3-43d0-bd7a-47c467185054",
+      "path": "src/external-adapter.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "ExternalAdapterSession",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:3a6d564bc2efeeb3ff3ec66beab90128715536f95fa7abfab2bed56f018fe7d4",
+        "start": 22534,
+        "end": 22556,
+        "exact": "ExternalAdapterSession",
+        "prefix": "}),\n            line: block.startLine,\n          })\n        }\n      }\n    }\n  }\n}\n\nexport class ",
+        "suffix": " {\n  readonly entry: ExternalAdapterEntry\n  readonly timeoutMs: number\n  private child?: ChildPr"
+      },
+      "fingerprint": "sha256:67396012ad5a5468ac82a474eb160d5e92da6560a3b960d0e1634337c6b48ca2"
     },
     {
       "id": "a_2cd17e08-75d5-4a1b-b1bf-e43678076994",
@@ -691,6 +1582,51 @@
         "suffix": "(id: TargetId, opts: InstallOptions): TargetOutcome {\n  const { scope, hookMode, skill, permissi"
       },
       "fingerprint": "sha256:7f85516407e43ffd215e7cc9612a12c04e68351835c05fd2ba32d13a4d2f77a4"
+    },
+    {
+      "id": "a_ecc510a1-292d-47e1-8507-3fb0c7842adc",
+      "path": "src/languages.ts",
+      "kind": "file",
+      "label": "src/languages.ts",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:a5efdfb83fae6c52569ecd6c54d43170e415f944184bea4c3473bacdda113f06"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_0940b399-fa35-4eb5-aa4d-ee0da7937e5f",
+      "path": "src/languages.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "validateCustomLanguages",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a5efdfb83fae6c52569ecd6c54d43170e415f944184bea4c3473bacdda113f06",
+        "start": 5478,
+        "end": 5501,
+        "exact": "validateCustomLanguages",
+        "prefix": "pDocCommentsForMentions = obj.skipDocCommentsForMentions\n  }\n  return result\n}\n\nexport function ",
+        "suffix": "(raw: unknown): CustomLanguageConfig[] {\n  if (!Array.isArray(raw) || raw.length > 64) {\n    fai"
+      },
+      "fingerprint": "sha256:867cc4c3a95a7fe9c11331d4c83feab9583bf00394010d933171805ddd26edb9"
+    },
+    {
+      "id": "a_cdbdecf5-3124-4b5b-8561-8dcc6df7a59a",
+      "path": "src/languages.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "resolveLspLanguageId",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:a5efdfb83fae6c52569ecd6c54d43170e415f944184bea4c3473bacdda113f06",
+        "start": 14287,
+        "end": 14307,
+        "exact": "resolveLspLanguageId",
+        "prefix": "Files?.some((m) => m.toLowerCase() === base)) return true\n  }\n  return false\n}\n\nexport function ",
+        "suffix": "(\n  filePath: string,\n  format: string,\n  customLanguages?: CustomLanguageConfig[],\n): string {\n"
+      },
+      "fingerprint": "sha256:c1cde2ff247f79dab8867495d5a14e1ba84008b73aa6c2d48986bd5ed497e066"
     },
     {
       "id": "a_0c039959-1c60-47da-b568-6876591d9108",
@@ -768,14 +1704,14 @@
       "label": "reconcileGraph",
       "binding": {
         "kind": "text",
-        "revision": "sha256:412aae72313544b4acad7734b9a3734e3f1ac4f76abc8f1210a247bef3bcf502",
-        "start": 11631,
-        "end": 11645,
+        "revision": "sha256:028b5941aab9843cf4984dded93d704b15f369ecb42d1f8eccb202fe71327283",
+        "start": 11773,
+        "end": 11787,
         "exact": "reconcileGraph",
         "prefix": "d\n  const [dest] = destinations\n  return allDirs.has(dest) ? dest : undefined\n}\n\nasync function ",
-        "suffix": "(ws: Workspace, g: Graph, writeCache = false): Promise<Graph> {\n  const cfg = ws.config()\n  cons"
+        "suffix": "(\n  ws: Workspace,\n  g: Graph,\n  writeCache = false,\n  adapterOptions?: ExternalAdapterOptions,\n"
       },
-      "fingerprint": "sha256:fe43f8986a5f3c6fb0ac3791fba3a5c61f50090611b94376852df1aa7eb8dc54"
+      "fingerprint": "sha256:575c6e134e3260525ac6a032c8c77903ac788a78c8c4baabc73bdaaf017e67bf"
     },
     {
       "id": "a_f7199e9c-9f5e-4b07-b510-1f389831b265",
@@ -785,14 +1721,14 @@
       "label": "dispatch",
       "binding": {
         "kind": "text",
-        "revision": "sha256:5e36a472522c5d60524a62492a0c4dbdd2643917b84d72d4e8cfaf1b030b36da",
-        "start": 888,
-        "end": 896,
+        "revision": "sha256:7fc2eb0f2f3d70414064a269951754cf45bffc1e786ed37460825a0df1bc64d3",
+        "start": 1280,
+        "end": 1288,
         "exact": "dispatch",
         "prefix": "ace) {\n  if (listLinkbaseFiles(ws).length) writeLinkbase(ws, ws.load())\n}\nexport async function ",
         "suffix": "(ws: Workspace, method: string, p: Record<string, any>) {\n  switch (method) {\n    case 'initiali"
       },
-      "fingerprint": "sha256:ee12700c667e64097226a9a8ae70d7a6b7056793f6d88f8a952e01ac9a2dae57"
+      "fingerprint": "sha256:be562881d72eda8524fe7ac4e2b0f29569ec872c8fafd7ede8e647c410e50e0b"
     },
     {
       "id": "a_a56c27c8-70a8-4869-8ced-f7a5a39561b3",
@@ -802,14 +1738,31 @@
       "label": "Workspace",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
-        "start": 5809,
-        "end": 5818,
+        "revision": "sha256:f13c14ece6b6cefdd2b65fb7a536a8af9499671c7c65ebe5547e4fb37868c0c0",
+        "start": 5885,
+        "end": 5894,
         "exact": "Workspace",
         "prefix": "ON.parse(readFile(file, MAX_GRAPH).toString('utf8'))\n  checkGraph(g)\n  return g\n}\n\nexport class ",
         "suffix": " {\n  readonly root: string\n  readonly dir: string\n  readonly cacheDir: string\n  readonly file: s"
       },
-      "fingerprint": "sha256:839cc63b973ea4d9300771276ef6f0cb9d709ba2d795563ab70b80276df9211e"
+      "fingerprint": "sha256:37510015623f35004a3f4daf083187796c0728d76f67faaf2e933e9def074aa2"
+    },
+    {
+      "id": "a_292a6204-9ea1-4daa-a9e0-957a46ad499f",
+      "path": "src/storage.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "config",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:f13c14ece6b6cefdd2b65fb7a536a8af9499671c7c65ebe5547e4fb37868c0c0",
+        "start": 14103,
+        "end": 14109,
+        "exact": "config",
+        "prefix": "p + '/', nextChain)\n      }\n    }\n    walk('', [])\n    return hash(JSON.stringify(items))\n  }\n  ",
+        "suffix": "(): Config {\n    const raw = this.optional('kankei.config.json')\n    if (raw === undefined) retu"
+      },
+      "fingerprint": "sha256:070faeb1deebb9c94559f6c74cd1a3f3ff14c33b4a5fc522e82a9e356396836a"
     },
     {
       "id": "a_977e9554-d0ce-4d75-9afb-162234e0c6cf",
@@ -827,6 +1780,17 @@
         "suffix": "(ws: Workspace, options: WebServerOptions = {}): Promise<RunningWebServer> {\n  const host = opti"
       },
       "fingerprint": "sha256:f6e451ad3591ee3493f3e1b453348899b51bb8971fd0c27b1be474869b34edf5"
+    },
+    {
+      "id": "a_d49340f1-dc21-45fd-950f-b58701090009",
+      "path": "test/custom-adapters.test.cjs",
+      "kind": "file",
+      "label": "test/custom-adapters.test.cjs",
+      "binding": {
+        "kind": "file",
+        "revision": "sha256:36d86cb4028930e3d66e8b7c428eaecb27dc7990443243ec4460130dfb330d56"
+      },
+      "status": "resolved"
     },
     {
       "id": "a_749ba951-cb47-47e0-a5b8-fd8e9204f33f",
@@ -932,6 +1896,26 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_c8fdb27c-77ca-4b6d-b281-cd985b9dcacf",
+      "source": "a_72cffd4d-178d-4c95-818c-47dc9d0db9fa",
+      "target": "a_c5316aaa-67d4-4e17-be07-32f62d4c195a",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "External fact adapters are never configured in or executed from repository kankei.config.json",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_d0f1cbd9-7ea2-4967-b465-b4aaed90905e",
+      "source": "a_d288a716-bde3-4789-ab2d-5ac09bf557de",
+      "target": "a_84dc3e8c-45df-49d4-84b3-b15a6b7fccac",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "Adapter commands loaded solely from ~/.kankei/adapters.json, $KANKEI_ADAPTERS_FILE, or explicit CLI flags with shell:false",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_1f69221b-9d50-4a02-b5ff-bbcd2b09d32e",
       "source": "a_e57c64e6-2456-4b52-a3ef-0e83539b2e68",
       "target": "a_b7a9d861-9935-46e3-888d-41dd46bb9ffe",
@@ -942,6 +1926,46 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_097bac5d-8604-4c54-945a-6e1894e86ea2",
+      "source": "a_72cffd4d-178d-4c95-818c-47dc9d0db9fa",
+      "target": "a_292a6204-9ea1-4daa-a9e0-957a46ad499f",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "kankei.config.json only accepts declarative languages metadata",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_ef714200-8e38-423b-9b1f-ad9f727aa5f6",
+      "source": "a_e0a04fde-34bf-4878-aeb5-4899d71b7541",
+      "target": "a_f52e2516-d20d-49de-9ac1-332d95c6dc54",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Core built-in Tree-sitter grammar bundling in scripts/build.mjs",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_c8762659-8133-4e7f-805c-569268d1b8fe",
+      "source": "a_f51f31cc-a687-4a21-8a4e-b81671518f1f",
+      "target": "a_8398f217-cee5-4c74-ae8a-291eead897a3",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Declarative custom languages integrate into indexing, commentMentions, discover, coverage audit, doctor, and capture",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_0244ef45-30bd-48d4-bf73-766c5e6f26de",
+      "source": "a_e0a04fde-34bf-4878-aeb5-4899d71b7541",
+      "target": "a_e052db87-e692-405e-9344-536753e0079f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Core built-in Tree-sitter code extraction in src/code.ts",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_938895c7-b5fa-4deb-9dfd-52528362e263",
       "source": "a_9efb9359-43ca-49cf-bdf2-667488a06ab3",
       "target": "a_e052db87-e692-405e-9344-536753e0079f",
@@ -949,6 +1973,186 @@
       "rel": "explains",
       "status": "active",
       "note": "Adapter docs must stay aligned with Tree-sitter extraction coverage",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_57c38a62-8dfb-4e13-b686-51b7a8162655",
+      "source": "a_19f6281d-b2ca-4f0e-a703-58332c669642",
+      "target": "a_a3f2edc5-7e3b-4914-97bc-3005da61836f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Declarative languages enable indexing, generic comment extraction, dense audit, doctor, and LSP languageId mapping",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_c50223fe-3558-49e6-a780-052083564d51",
+      "source": "a_e0a04fde-34bf-4878-aeb5-4899d71b7541",
+      "target": "a_23591613-e725-40d4-905a-228115f94315",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Core built-in comment profiles in src/comments.ts",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_643fd9f1-6685-4b44-99e3-f42252235ebd",
+      "source": "a_90cd1c40-c78c-475d-95d7-8b642757a085",
+      "target": "a_431a230e-0f63-4c96-8fab-176d09ee58f5",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Push facts stored in .kankei/cache/adapter-facts.json and invalidated on file revision change",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_8ce64540-0af5-4a2b-b42e-07fb8b195301",
+      "source": "a_9e36f385-a605-44e7-84c7-1697e4bdd01f",
+      "target": "a_c5316aaa-67d4-4e17-be07-32f62d4c195a",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Three composable custom language adapter layers backed by src/external-adapter.ts",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_d144e4eb-d08f-4c5e-962c-e4c07c6c9e49",
+      "source": "a_c4ebf966-59a9-42a5-8de8-64d09e5943d5",
+      "target": "a_430a8ee0-cfa3-43d0-bd7a-47c467185054",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Single-spawn stdio NDJSON lifecycle (initialize -> adapter/extract -> shutdown/exit) and parse-cache keying",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_f27b1b08-7568-4226-910d-926834e6aea3",
+      "source": "a_67afd741-469c-4e36-8eca-caee715523fd",
+      "target": "a_84dc3e8c-45df-49d4-84b3-b15a6b7fccac",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "External Fact Adapter Protocol 0.1 trusted local registration outside the repository",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_051244ff-ff14-43c4-95f1-6335871062c4",
+      "source": "a_cc87c1aa-2401-47d0-b4f1-1dfc582b385c",
+      "target": "a_0940b399-fa35-4eb5-aa4d-ee0da7937e5f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Schema validation for custom languages entries (id, extensions, lspLanguageId, testPatterns, manifestFiles, comments)",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_137e7456-ef4e-4505-b23b-126537d425d1",
+      "source": "a_e0a04fde-34bf-4878-aeb5-4899d71b7541",
+      "target": "a_ecc510a1-292d-47e1-8507-3fb0c7842adc",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Core built-in adapter contribution touches src/languages.ts",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_1b52f746-c29a-42f0-835b-2f144d292d51",
+      "source": "a_9e36f385-a605-44e7-84c7-1697e4bdd01f",
+      "target": "a_ecc510a1-292d-47e1-8507-3fb0c7842adc",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Three composable custom language adapter layers backed by src/languages.ts",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_7ce2c065-d301-469a-b1cd-87b78fec5031",
+      "source": "a_581c5c92-7e70-45e8-a358-177468db39d3",
+      "target": "a_ecc510a1-292d-47e1-8507-3fb0c7842adc",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Declarative languages registry in src/languages.ts",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_c1a49a45-33e9-42e2-9a88-f7e6c2228565",
+      "source": "a_cfe3340b-c5c3-4ba7-bbcc-a9c4c23d41d3",
+      "target": "a_292a6204-9ea1-4daa-a9e0-957a46ad499f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Declarative kankei.config.json languages metadata is Git-shared with zero command execution",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_d293293d-8e93-4ddd-a4be-0592d9116817",
+      "source": "a_0cf32ff8-dba0-470c-a423-a9e005b28348",
+      "target": "a_31df4107-b32c-4388-8637-833b6a91ffcd",
+      "owner": "agent",
+      "rel": "references",
+      "status": "active",
+      "note": "Cross-reference to External Fact Adapter Protocol 0.1 wire schema in docs/protocol.md",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_220d5268-47ac-4061-8f77-2de48d81b256",
+      "source": "a_877aa22e-ebbd-4559-b36f-e6a3ccac940f",
+      "target": "a_75e2a697-3705-4f3c-9b50-1e6cbfce5f6b",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "External adapter offsets are validated as 0-based half-open UTF-8 byte spans",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_bddd9b7e-c803-4121-8dee-dc79583597e5",
+      "source": "a_4426d63c-d4a3-4445-b80c-845d2ef1c54a",
+      "target": "a_a3f2edc5-7e3b-4914-97bc-3005da61836f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Generic string-aware comment scanner feeding commentMentions and discover commentReferences",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_7aad6fbf-f38f-437f-976e-f5c18a10442c",
+      "source": "a_0aa297dc-35b4-4d6f-94c0-5a15e19c2a9e",
+      "target": "a_75e2a697-3705-4f3c-9b50-1e6cbfce5f6b",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "External Fact Adapter Protocol 0.1 comments and pre-extracted commentMentions handling",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_71560ba1-e248-4785-93dd-8ddab79f8e27",
+      "source": "a_a770e880-7f16-4a9f-b290-5b96c36ee58d",
+      "target": "a_0940b399-fa35-4eb5-aa4d-ee0da7937e5f",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Declarative languages[].comments configuration options",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_8db761b3-8401-40b2-a825-0f18c13466b9",
+      "source": "a_9c35b50b-42d9-4ee1-b9a3-1940650ae63c",
+      "target": "a_940f5f61-7685-4b7f-b890-6c149ccbb90b",
+      "owner": "agent",
+      "rel": "references",
+      "status": "active",
+      "note": "Custom language comment support cross-reference to docs/adapters.md",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_74aee985-70b1-43d3-b67f-096e8e4c5a6a",
+      "source": "a_25900038-fb43-4ccb-b554-352e00bc5ac4",
+      "target": "a_cdbdecf5-3124-4b5b-8561-8dcc6df7a59a",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "LSP textDocument/didOpen languageId resolution chain",
       "reviewedBy": "agent"
     },
     {
@@ -972,6 +2176,196 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_c30c10b6-d8b9-4635-9265-3ad504379038",
+      "source": "a_277a736c-23be-4790-9872-ee548cf42b20",
+      "target": "a_74512669-bdd6-4810-8148-0e0548b59094",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Requirement ID locator syntax",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_08a09d30-fb6e-4e34-8830-99b62baa0bd7",
+      "source": "a_2686b719-a718-46a8-8f57-9cfa51a4615e",
+      "target": "a_75e2a697-3705-4f3c-9b50-1e6cbfce5f6b",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "Optional packageName field in AdapterExtractResult",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_1007e4d7-fa5f-45d0-9405-135edd184c54",
+      "source": "a_1a20310a-208b-441d-98a1-26dad3639043",
+      "target": "a_430a8ee0-cfa3-43d0-bd7a-47c467185054",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "External adapter initialize handshake",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_2273fe38-4bab-4deb-85e0-4cd366428c81",
+      "source": "a_ab402f9a-c100-48f9-9d8a-e242c669b02b",
+      "target": "a_430a8ee0-cfa3-43d0-bd7a-47c467185054",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "External adapter initialize response fields",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_2fd9c4a5-bdf8-449c-b0ee-d263fb733409",
+      "source": "a_1a317290-ab50-4e38-a322-7041c5d38014",
+      "target": "a_75e2a697-3705-4f3c-9b50-1e6cbfce5f6b",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "comments field processed by built-in comment ref extractor",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_36074d35-d561-4a48-a290-402e9a5dffdd",
+      "source": "a_f1613e8d-195c-41fc-948a-91725f09e2e4",
+      "target": "a_430a8ee0-cfa3-43d0-bd7a-47c467185054",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "External adapter shutdown and exit teardown",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_3ce01324-2c9a-48c8-95c8-49fb8d32df88",
+      "source": "a_41081d0c-88a4-4056-9f14-2c186fca2493",
+      "target": "a_06593ffd-5b85-45f2-a53e-47c2b99b94db",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "External adapter initialize request params",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_444e0dd2-69bc-4ad4-bda4-e25ab2242776",
+      "source": "a_1651b771-1f9a-4035-99b6-1e96cf0bf0d7",
+      "target": "a_75e2a697-3705-4f3c-9b50-1e6cbfce5f6b",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "diagnostics field in AdapterExtractResult",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_4cfae63b-6309-49f0-b90d-92a6a7f92df6",
+      "source": "a_40b26cca-73f4-4180-9aa6-5789b9fae27d",
+      "target": "a_75e2a697-3705-4f3c-9b50-1e6cbfce5f6b",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "imports and reexports fields with adapter-resolved paths",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_4e4e9fd3-6229-41b1-be08-7f08bb6a6145",
+      "source": "a_27796c01-91d2-45dc-a467-5787d535f933",
+      "target": "a_75e2a697-3705-4f3c-9b50-1e6cbfce5f6b",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "uses field in AdapterExtractResult",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_611f7234-0358-4873-b901-97124a5a642d",
+      "source": "a_77d1ee93-326f-4152-8771-27d44b6b6b93",
+      "target": "a_75e2a697-3705-4f3c-9b50-1e6cbfce5f6b",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "Shared AdapterExtractResult schema for pull and push adapters",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_727a6beb-3b4c-40fe-99bb-9cd4feb8dd4b",
+      "source": "a_508bf037-1c93-4f9f-b349-b5a1e2e01fda",
+      "target": "a_430a8ee0-cfa3-43d0-bd7a-47c467185054",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "External adapter adapter/extract method invoked for uncached files",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_7c2f24bc-cf94-4216-a423-af04a82d46f4",
+      "source": "a_1b91cad4-17be-4bce-b367-b983a6906fa9",
+      "target": "a_75e2a697-3705-4f3c-9b50-1e6cbfce5f6b",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "commentMentions field overriding built-in comment ref extraction",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_9c819c4f-19a9-409c-930e-7c1427b092d2",
+      "source": "a_15636bf7-b0d5-414b-8c2e-93d2522efe65",
+      "target": "a_75e2a697-3705-4f3c-9b50-1e6cbfce5f6b",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "definitions field with signature/fingerprint hashing in AdapterExtractResult",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_dd5db434-92a9-4420-9b77-073d978a5223",
+      "source": "a_7344807d-360b-490f-b5de-fab469cd6ef6",
+      "target": "a_84dc3e8c-45df-49d4-84b3-b15a6b7fccac",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "External adapter registration outside repository for security",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_f4d7bd5b-862b-47b9-bd74-6a6063338ea0",
+      "source": "a_6af6764a-4ddb-4087-a8a0-c6732469fe46",
+      "target": "a_430a8ee0-cfa3-43d0-bd7a-47c467185054",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "External Fact Adapter Protocol 0.1 stdio NDJSON transport and UTF-8 byte offsets",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_f815b576-cc0b-498e-a765-7b40970f1cef",
+      "source": "a_a69e504d-32a4-41bd-97b0-ee647f3dbb2c",
+      "target": "a_430a8ee0-cfa3-43d0-bd7a-47c467185054",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "adapter/extract request params",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_f89655cf-284d-4586-9b97-f87484660d99",
+      "source": "a_8db86e51-8063-4d8f-9e30-a30f4f82cbdf",
+      "target": "a_75e2a697-3705-4f3c-9b50-1e6cbfce5f6b",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "HTTP requests and handlers fields in AdapterExtractResult",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_3d79ca1e-6625-4b51-8e70-56bf56bf5ee4",
+      "source": "a_e5bfb0a9-842f-4a4f-9f20-1ae1107e3bd8",
+      "target": "a_f7199e9c-9f5e-4b07-b510-1f389831b265",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "JSON-RPC adapter/facts method contract",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_49ad6577-5675-4237-821f-94fccc042852",
       "source": "a_c4400dd3-41e7-4328-9340-4e8cab4d3b2d",
       "target": "a_f7199e9c-9f5e-4b07-b510-1f389831b265",
@@ -982,6 +2376,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_8f652575-8971-4011-a4cf-c38e4153ea06",
+      "source": "a_641b395b-bfdb-48e9-8edc-910dbdcc52e5",
+      "target": "a_d49340f1-dc21-45fd-950f-b58701090009",
+      "owner": "agent",
+      "rel": "verifies",
+      "status": "active",
+      "note": "End-to-end verification suite for custom languages and External Fact Adapter Protocol 0.1",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_ccbbe1cb-d811-416e-85b5-04bdb7cbe218",
       "source": "a_98d4ae23-1d4c-4a4b-8d16-e30e9b0004b0",
       "target": "a_a1d58f5f-6446-463a-8e8d-d564ec51ff3d",
@@ -989,6 +2393,16 @@
       "rel": "specifies",
       "status": "active",
       "note": "Documented optional revision on directory bindings (dir::entries / dir/*) in docs/spec.md Section 3; Document bindings unchanged",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_b4db19e8-ede8-4adb-b7c8-80ec0ffeb8bb",
+      "source": "a_ab40ea1d-f6fb-4e19-96cd-ab48ecc63d59",
+      "target": "a_0940b399-fa35-4eb5-aa4d-ee0da7937e5f",
+      "owner": "agent",
+      "rel": "specifies",
+      "status": "active",
+      "note": "Custom lowercase format identifiers accepted for resources",
       "reviewedBy": "agent"
     },
     {

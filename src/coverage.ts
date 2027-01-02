@@ -13,6 +13,12 @@ import {
 import { Document } from './document'
 import { Workspace, assertPath, normalizePath } from './storage'
 import { isHtmlFile, isJsxFile, isWebPageFile } from './webpage'
+import {
+  CustomLanguageConfig,
+  isCodeExtension,
+  isCustomManifestFile,
+  isTestPath,
+} from './languages'
 
 export const COVERAGE_FILE = 'coverage.json'
 export const COVERAGE_VERSION = '0.1'
@@ -153,7 +159,6 @@ export type CoverageReport = {
 }
 
 const PROSE_EXT_RE = /\.(?:md|markdown|mdx|rst|adoc|asciidoc|txt)$/i
-const CODE_EXT_RE = /\.(?:ts|tsx|mts|cts|js|jsx|mjs|cjs|py|pyi|go|rs|java)$/i
 const TEST_FILE_RE = /(?:^|\/)(?:test|tests|__tests__)\/|\.(?:test|spec)\.[^./]+$/i
 const TEST_HELPER_RE = /(?:^|\/)(?:test|tests|__tests__)\/(?:helpers?|utils?|fixtures?|mocks?|setup)\.[^./]+$/i
 const EXCLUDED_DOC_RE =
@@ -171,21 +176,15 @@ export function isCoverageDocument(rel: string, explicit = false): boolean {
   return true
 }
 
-export function isTestCandidateFile(rel: string): boolean {
-  const norm = normalizePath(rel).replace(/\\/g, '/').toLowerCase()
-  const base = path.posix.basename(norm)
-  if (!CODE_EXT_RE.test(norm) || norm.endsWith('.d.ts')) return false
-  if (TEST_HELPER_RE.test(norm)) return false
-  return (
-    /(?:^|\/)(?:test|tests|__tests__)\//.test(norm) ||
-    /\.(?:test|spec)\.[^./]+$/.test(base) ||
-    /^test_.*\.py$/.test(base) ||
-    /_test\.(?:py|go|rs)$/.test(base) ||
-    /test\.java$/.test(base)
-  )
+export function isTestCandidateFile(rel: string, customLanguages?: CustomLanguageConfig[]): boolean {
+  const norm = normalizePath(rel).replace(/\\/g, '/')
+  const lower = norm.toLowerCase()
+  if (!isCodeExtension(norm, customLanguages) || lower.endsWith('.d.ts')) return false
+  if (TEST_HELPER_RE.test(lower)) return false
+  return isTestPath(norm, customLanguages)
 }
 
-export function isHighSignalConfigFile(rel: string): boolean {
+export function isHighSignalConfigFile(rel: string, customLanguages?: CustomLanguageConfig[]): boolean {
   const norm = normalizePath(rel).replace(/\\/g, '/')
   const lower = norm.toLowerCase()
   const base = path.posix.basename(lower)
@@ -202,6 +201,7 @@ export function isHighSignalConfigFile(rel: string): boolean {
   ) {
     return false
   }
+  if (isCustomManifestFile(norm, customLanguages)) return true
   if (
     base === '.kankeiignore' ||
     base === 'kankei.config.json' ||
@@ -229,11 +229,11 @@ export function isHighSignalConfigFile(rel: string): boolean {
   return false
 }
 
-export function isHighSignalSourceFile(rel: string): boolean {
+export function isHighSignalSourceFile(rel: string, customLanguages?: CustomLanguageConfig[]): boolean {
   const norm = normalizePath(rel).replace(/\\/g, '/')
   const lower = norm.toLowerCase()
-  if (!CODE_EXT_RE.test(lower) || lower.endsWith('.d.ts')) return false
-  if (isTestCandidateFile(norm) || TEST_HELPER_RE.test(lower)) return false
+  if (!isCodeExtension(norm, customLanguages) || lower.endsWith('.d.ts')) return false
+  if (isTestCandidateFile(norm, customLanguages) || TEST_HELPER_RE.test(lower)) return false
   return true
 }
 
@@ -1368,6 +1368,12 @@ export function computeCoverage(
 
   let audit: CoverageAuditReport | undefined
   if (auditEnabled) {
+    let customLanguages: CustomLanguageConfig[] | undefined
+    try {
+      customLanguages = ws.config().languages
+    } catch {
+      customLanguages = undefined
+    }
     const unlinkedDocs: string[] = []
     const unlinkedTests: string[] = []
     const unlinkedConfigs: string[] = []
@@ -1384,11 +1390,11 @@ export function computeCoverage(
       if (linkedFilePaths.has(rel)) continue
       if (isCoverageDocument(rel, false)) {
         unlinkedDocs.push(rel)
-      } else if (isTestCandidateFile(rel)) {
+      } else if (isTestCandidateFile(rel, customLanguages)) {
         unlinkedTests.push(rel)
-      } else if (isHighSignalConfigFile(rel)) {
+      } else if (isHighSignalConfigFile(rel, customLanguages)) {
         unlinkedConfigs.push(rel)
-      } else if (isHighSignalSourceFile(rel)) {
+      } else if (isHighSignalSourceFile(rel, customLanguages)) {
         unlinkedSources.push(rel)
       }
     }

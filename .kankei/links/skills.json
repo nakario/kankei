@@ -45,39 +45,39 @@
     },
     {
       "path": "src/adapters.ts",
-      "revision": "sha256:0a80818feb877cb0fa8b766128ecac2f623e177e0cc81bc6ba2c3d3119ef2ef2",
+      "revision": "sha256:fe38538000fada6678d31f171f03bb51d50e2b03214c148d6a245ef049ad1ad7",
       "format": "typescript",
-      "size": 13152
+      "size": 17004
     },
     {
       "path": "src/comments.ts",
-      "revision": "sha256:75b07a5f33e55f163ff6596b901befea365c6d35264cec6d02636ca087f2c74f",
+      "revision": "sha256:edf391e925bf629ebce29919e210a4196ef9de87f04be5ec18b6aea35c142ca5",
       "format": "typescript",
-      "size": 26606
+      "size": 33583
     },
     {
       "path": "src/coverage.ts",
-      "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+      "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
       "format": "typescript",
-      "size": 59219
+      "size": 59516
     },
     {
       "path": "src/discover.ts",
-      "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
+      "revision": "sha256:c7671abc9d97dcce640a9ea10d94b602a2ea65354640f1c4ca12d0f9d5a906b0",
       "format": "typescript",
-      "size": 85771
+      "size": 88437
     },
     {
       "path": "src/doctor.ts",
-      "revision": "sha256:404ba191759a59f48e89e250e3caba5b77834336be2075cef477f863575ebddf",
+      "revision": "sha256:c57ced0ea0f2679de13a8bf630e7b50c505235dde3249c20a2fabed55b0abb0e",
       "format": "typescript",
-      "size": 13225
+      "size": 13689
     },
     {
       "path": "src/document.ts",
-      "revision": "sha256:1147f49bf85128b1f3c59e93c808d24936f64d5d3cea4cab77be8ce761436cd3",
+      "revision": "sha256:a41b8c71a60882d46ce44bf9980d0ef7dbe8e54d6e2c7026c24c80946bcff80c",
       "format": "typescript",
-      "size": 10822
+      "size": 10480
     },
     {
       "path": "src/linkbase.ts",
@@ -93,9 +93,9 @@
     },
     {
       "path": "src/relocate.ts",
-      "revision": "sha256:412aae72313544b4acad7734b9a3734e3f1ac4f76abc8f1210a247bef3bcf502",
+      "revision": "sha256:028b5941aab9843cf4984dded93d704b15f369ecb42d1f8eccb202fe71327283",
       "format": "typescript",
-      "size": 24410
+      "size": 26836
     },
     {
       "path": "src/sdd.ts",
@@ -105,9 +105,9 @@
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
+      "revision": "sha256:f13c14ece6b6cefdd2b65fb7a536a8af9499671c7c65ebe5547e4fb37868c0c0",
       "format": "typescript",
-      "size": 20305
+      "size": 21181
     },
     {
       "path": "src/structured.ts",
@@ -3026,14 +3026,14 @@
       "label": "discover",
       "binding": {
         "kind": "text",
-        "revision": "sha256:0a80818feb877cb0fa8b766128ecac2f623e177e0cc81bc6ba2c3d3119ef2ef2",
-        "start": 3061,
-        "end": 3069,
+        "revision": "sha256:fe38538000fada6678d31f171f03bb51d50e2b03214c148d6a245ef049ad1ad7",
+        "start": 3705,
+        "end": 3713,
         "exact": "discover",
-        "prefix": ".push(val)\n}\nconst key = (...fields: string[]) => JSON.stringify(fields)\n\nexport async function ",
+        "prefix": "= {\n  pool?: ExternalAdapterPool\n  pushedFacts?: PushedAdapterFactsMap\n}\n\nexport async function ",
         "suffix": "(\n  docs: Map<string, Document>,\n  config: Config,\n  includeAsset: (p: string) => Document | und"
       },
-      "fingerprint": "sha256:2728392cbf410202b64a57b8fd1adad52266f15b22d060ee4f9b972e7651da95"
+      "fingerprint": "sha256:8d93f6d8ec530c1a845e14f2abaae52b01404d59b952bfcf43db54ba00d5fe9d"
     },
     {
       "id": "a_bee8afd1-bee9-4f71-84c0-230fc294152a",
@@ -3043,9 +3043,9 @@
       "label": "LANGUAGE_COMMENT_PROFILES",
       "binding": {
         "kind": "text",
-        "revision": "sha256:75b07a5f33e55f163ff6596b901befea365c6d35264cec6d02636ca087f2c74f",
-        "start": 686,
-        "end": 711,
+        "revision": "sha256:edf391e925bf629ebce29919e210a4196ef9de87f04be5ec18b6aea35c142ca5",
+        "start": 1034,
+        "end": 1059,
         "exact": "LANGUAGE_COMMENT_PROFILES",
         "prefix": "s (`//`, `/*`) are still extracted.\n   */\n  skipDocCommentsForMentions: boolean\n}\n\nexport const ",
         "suffix": ": Record<string, LanguageCommentProfile> = {\n  rust: {\n    format: 'rust',\n    lspDocSupport: 'f"
@@ -3060,9 +3060,9 @@
       "label": "extractCodeComments",
       "binding": {
         "kind": "text",
-        "revision": "sha256:75b07a5f33e55f163ff6596b901befea365c6d35264cec6d02636ca087f2c74f",
-        "start": 15889,
-        "end": 15908,
+        "revision": "sha256:edf391e925bf629ebce29919e210a4196ef9de87f04be5ec18b6aea35c142ca5",
+        "start": 16728,
+        "end": 16747,
         "exact": "extractCodeComments",
         "prefix": "riables, parameters, and self-references can be filtered deterministically.\n */\nexport function ",
         "suffix": "(root: SyntaxNode, lang: string, text: string): ExtractedCommentBlock[] {\n  type RawComment = {\n"
@@ -3077,9 +3077,9 @@
       "label": "isCoverageDocument",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 3869,
-        "end": 3887,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 3902,
+        "end": 3920,
         "exact": "isCoverageDocument",
         "prefix": ".[^./]+)?$)/i\nconst ARCHIVE_DOC_RE = /(?:^|\\/)(?:history|archive|archived)\\//i\n\nexport function ",
         "suffix": "(rel: string, explicit = false): boolean {\n  const norm = normalizePath(rel).replace(/\\\\/g, '/')"
@@ -3094,9 +3094,9 @@
       "label": "loadCoverageStore",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 6847,
-        "end": 6864,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 6923,
+        "end": 6940,
         "exact": "loadCoverageStore",
         "prefix": "eFilePath(ws: Workspace): string {\n  return path.join(ws.dir, COVERAGE_FILE)\n}\n\nexport function ",
         "suffix": "(ws: Workspace): CoverageStore {\n  const file = coverageFilePath(ws)\n  if (!fs.existsSync(file))"
@@ -3111,9 +3111,9 @@
       "label": "initDenseCoverageStore",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 9346,
-        "end": 9368,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 9422,
+        "end": 9444,
         "exact": "initDenseCoverageStore",
         "prefix": "p, file)\n  } finally {\n    try {\n      fs.unlinkSync(tmp)\n    } catch {}\n  }\n}\n\nexport function ",
         "suffix": "(ws: Workspace): { created: boolean; file: string; mode: CoverageMode } {\n  const file = coverag"
@@ -3128,9 +3128,9 @@
       "label": "buildLocator",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 11507,
-        "end": 11519,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 11583,
+        "end": 11595,
         "exact": "buildLocator",
         "prefix": "*_~#>|[\\](){}<>.,:;!?'\"/\\\\\\-–—=+@$%^&0-9\\s]/g, '')\n  return cleaned.length >= 2\n}\n\nfunction ",
         "suffix": "(doc: Document, startByte: number, endByte: number, exact: string): string {\n  if (!exact.includ"
@@ -3145,9 +3145,9 @@
       "label": "extractSegments",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 23943,
-        "end": 23958,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 24019,
+        "end": 24034,
         "exact": "extractSegments",
         "prefix": " a.start - b.start || a.end - b.end).map((u, idx) => ({ ...u, index: idx }))\n}\n\nexport function ",
         "suffix": "(doc: Document): CoverageSegment[] {\n  if (isHtmlFile(doc.path)) return extractHtmlSentences(doc"
@@ -3162,9 +3162,9 @@
       "label": "matchAnnotationToUnit",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 24812,
-        "end": 24833,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 24888,
+        "end": 24909,
         "exact": "matchAnnotationToUnit",
         "prefix": "th) && a.suffix[suffix] === b.suffix[suffix])\n    suffix++\n  return prefix + suffix\n}\n\nfunction ",
         "suffix": "(\n  doc: Document,\n  ann: CoverageAnnotation,\n  units: CoverageSegment[],\n): CoverageSegment | u"
@@ -3179,14 +3179,14 @@
       "label": "computeCoverage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 32596,
-        "end": 32611,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 32672,
+        "end": 32687,
         "exact": "computeCoverage",
         "prefix": "rify whether it should be linked to enforcing code/config`\n  }\n  return null\n}\n\nexport function ",
         "suffix": "(\n  ws: Workspace,\n  g: Graph,\n  options?: ComputeCoverageOptions,\n): CoverageReport {\n  const s"
       },
-      "fingerprint": "sha256:a7d0dfbaede47cfbac8e9ac2da61757432a18745a13a2d26b5a94980d123ef48"
+      "fingerprint": "sha256:c18dcd91200c4e97b889a86da48ef98560db5f18aeaa12d5bbf923bac6f9170f"
     },
     {
       "id": "a_ee2481ba-df97-4a19-a375-246de167b51e",
@@ -3196,9 +3196,9 @@
       "label": "upsertCoverageAnnotations",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 48374,
-        "end": 48399,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 48671,
+        "end": 48696,
         "exact": "upsertCoverageAnnotations",
         "prefix": "nnotationStatus\n  reason: string\n  hint?: string\n  owner?: 'agent' | 'human'\n}\n\nexport function ",
         "suffix": "(\n  ws: Workspace,\n  items: MarkCoverageItem[],\n  mode?: CoverageMode,\n): { saved: CoverageAnnot"
@@ -3213,9 +3213,9 @@
       "label": "clearCoverageAnnotations",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 50011,
-        "end": 50035,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 50308,
+        "end": 50332,
         "exact": "clearCoverageAnnotations",
         "prefix": "CoverageStore(ws, store)\n  return { saved, total: store.annotations.length }\n}\n\nexport function ",
         "suffix": "(\n  ws: Workspace,\n  g: Graph,\n  options: { ids?: string[]; pruneStale?: boolean },\n): { removed"
@@ -3230,9 +3230,9 @@
       "label": "formatCoverageMarkdown",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 56355,
-        "end": 56377,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 56652,
+        "end": 56674,
         "exact": "formatCoverageMarkdown",
         "prefix": "s (${sources.length}): ${sources.join(', ')}`)\n  }\n  return lines.join('\\n')\n}\n\nexport function ",
         "suffix": "(report: CoverageReport): string {\n  const s = report.summary\n  const lines: string[] = [\n    `#"
@@ -3247,9 +3247,9 @@
       "label": "extractContractTokens",
       "binding": {
         "kind": "text",
-        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
-        "start": 24033,
-        "end": 24054,
+        "revision": "sha256:c7671abc9d97dcce640a9ea10d94b602a2ea65354640f1c4ca12d0f9d5a906b0",
+        "start": 25460,
+        "end": 25481,
         "exact": "extractContractTokens",
         "prefix": ") || trimmed.startsWith('/*') || trimmed.startsWith('*') || trimmed.startsWith('#')\n}\n\nfunction ",
         "suffix": "(text: string, isManifest: boolean, isCode = false): (TokenHit & { commentOnly?: boolean })[] {\n"
@@ -3264,9 +3264,9 @@
       "label": "extractDocReferences",
       "binding": {
         "kind": "text",
-        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
-        "start": 29566,
-        "end": 29586,
+        "revision": "sha256:c7671abc9d97dcce640a9ea10d94b602a2ea65354640f1c4ca12d0f9d5a906b0",
+        "start": 30993,
+        "end": 31013,
         "exact": "extractDocReferences",
         "prefix": "ial',\n  'fails',\n  'extend',\n  'mark',\n  'url',\n  'version',\n  'args',\n  'kwargs',\n])\n\nfunction ",
         "suffix": "(text: string, docPath: string): DocRef[] {\n  const refs: DocRef[] = []\n  const seen = new Set<s"
@@ -3281,9 +3281,9 @@
       "label": "mineGitCochange",
       "binding": {
         "kind": "text",
-        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
-        "start": 33218,
-        "end": 33233,
+        "revision": "sha256:c7671abc9d97dcce640a9ea10d94b602a2ea65354640f1c4ca12d0f9d5a906b0",
+        "start": 34645,
+        "end": 34660,
         "exact": "mineGitCochange",
         "prefix": "fs\n}\n\ntype CochangeStat = {\n  count: number\n  weight: number\n  latestCommit: string\n}\n\nfunction ",
         "suffix": "(\n  root: string,\n  docSet: Set<string>,\n  codeSet: Set<string>,\n  maxCommits: number,\n): { comm"
@@ -3298,14 +3298,14 @@
       "label": "discoverLinkCandidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
-        "start": 42140,
-        "end": 42162,
+        "revision": "sha256:c7671abc9d97dcce640a9ea10d94b602a2ea65354640f1c4ca12d0f9d5a906b0",
+        "start": 43626,
+        "end": 43648,
         "exact": "discoverLinkCandidates",
         "prefix": "atch {\n        return undefined\n      }\n    }\n    return undefined\n  }\n}\n\nexport async function ",
         "suffix": "(\n  ws: Workspace,\n  options: DiscoverOptions = {},\n): Promise<DiscoverReport> {\n  const limit ="
       },
-      "fingerprint": "sha256:420c571075f68931078f1b7353fdeea1a73410c207dfa76cd3bd6fa0f330f251"
+      "fingerprint": "sha256:8cb380eb4b4ea8589080eea3d3ccf768d86288341f117ed3deb8e9bd128cf855"
     },
     {
       "id": "a_1ea3df0c-af0b-4a27-bdfa-a133cb05e4aa",
@@ -3315,14 +3315,14 @@
       "label": "discoverCommentReferences",
       "binding": {
         "kind": "text",
-        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
-        "start": 66830,
-        "end": 66855,
+        "revision": "sha256:c7671abc9d97dcce640a9ea10d94b602a2ea65354640f1c4ca12d0f9d5a906b0",
+        "start": 68818,
+        "end": 68843,
         "exact": "discoverCommentReferences",
         "prefix": "dates: selected,\n    detectedAgents,\n    webPages,\n    commentReferences,\n  }\n}\n\nasync function ",
         "suffix": "(ctx: {\n  ws: Workspace\n  g: Graph\n  allCodePaths: string[]\n  codeUnitsByPath: Map<string, CodeU"
       },
-      "fingerprint": "sha256:0d0f5ce4b29cf174a58fa2af7e71b0d530780bc858b534bfc62d53e8e29f9a11"
+      "fingerprint": "sha256:9aea0b98c204df6a31344495193fd81831ac4e07230fedc597f20ce0e859d114"
     },
     {
       "id": "a_60cc91b2-9474-4bcc-b6a0-28402b122844",
@@ -3332,9 +3332,9 @@
       "label": "appendWebPageHint",
       "binding": {
         "kind": "text",
-        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
-        "start": 80429,
-        "end": 80446,
+        "revision": "sha256:c7671abc9d97dcce640a9ea10d94b602a2ea65354640f1c4ca12d0f9d5a906b0",
+        "start": 83095,
+        "end": 83112,
         "exact": "appendWebPageHint",
         "prefix": "\n    deduped.push(c)\n    if (deduped.length >= maxItems) break\n  }\n  return deduped\n}\n\nfunction ",
         "suffix": "(lines: string[], report: DiscoverReport) {\n  if (!report.webPages.length) return\n  const rep = "
@@ -3349,14 +3349,14 @@
       "label": "runDoctor",
       "binding": {
         "kind": "text",
-        "revision": "sha256:404ba191759a59f48e89e250e3caba5b77834336be2075cef477f863575ebddf",
-        "start": 5330,
-        "end": 5339,
+        "revision": "sha256:c57ced0ea0f2679de13a8bf630e7b50c505235dde3249c20a2fabed55b0abb0e",
+        "start": 5532,
+        "end": 5541,
         "exact": "runDoctor",
         "prefix": ": configs.slice(0, limit),\n    sdd: detectSddPresets(allDocPaths),\n  }\n}\n\nexport async function ",
         "suffix": "(args: RunDoctorArgs = {}): Promise<DoctorReport> {\n  const scopeRaw = args.scope ?? 'local'\n  i"
       },
-      "fingerprint": "sha256:63dc55cc01f08f6eefcca8d82af84dbfb70c6340ed8b9f4c1e4d4b0df1976b68"
+      "fingerprint": "sha256:78e39dccd514202a3bed15eb709ee20977ba16ed747977112ea8906f49e5a015"
     },
     {
       "id": "a_feeab456-30f0-4670-8b61-f11b15f95682",
@@ -3366,9 +3366,9 @@
       "label": "inspectImage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1147f49bf85128b1f3c59e93c808d24936f64d5d3cea4cab77be8ce761436cd3",
-        "start": 6244,
-        "end": 6256,
+        "revision": "sha256:a41b8c71a60882d46ce44bf9980d0ef7dbe8e54d6e2c7026c24c80946bcff80c",
+        "start": 5902,
+        "end": 5914,
         "exact": "inspectImage",
         "prefix": "{ format: 'webp', mime: 'image/webp', width, height }\n  }\n  return undefined\n}\n\nexport function ",
         "suffix": "(data: Buffer): ImageInfo | undefined {\n  return inspectPng(data) ?? inspectJpeg(data) ?? inspec"
@@ -3485,14 +3485,14 @@
       "label": "reconcileGraph",
       "binding": {
         "kind": "text",
-        "revision": "sha256:412aae72313544b4acad7734b9a3734e3f1ac4f76abc8f1210a247bef3bcf502",
-        "start": 11631,
-        "end": 11645,
+        "revision": "sha256:028b5941aab9843cf4984dded93d704b15f369ecb42d1f8eccb202fe71327283",
+        "start": 11773,
+        "end": 11787,
         "exact": "reconcileGraph",
         "prefix": "d\n  const [dest] = destinations\n  return allDirs.has(dest) ? dest : undefined\n}\n\nasync function ",
-        "suffix": "(ws: Workspace, g: Graph, writeCache = false): Promise<Graph> {\n  const cfg = ws.config()\n  cons"
+        "suffix": "(\n  ws: Workspace,\n  g: Graph,\n  writeCache = false,\n  adapterOptions?: ExternalAdapterOptions,\n"
       },
-      "fingerprint": "sha256:fe43f8986a5f3c6fb0ac3791fba3a5c61f50090611b94376852df1aa7eb8dc54"
+      "fingerprint": "sha256:575c6e134e3260525ac6a032c8c77903ac788a78c8c4baabc73bdaaf017e67bf"
     },
     {
       "id": "a_cfe3384c-8802-4c8a-86ca-b058663662dc",
@@ -3570,9 +3570,9 @@
       "label": "readDirectoryEntries",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
-        "start": 7135,
-        "end": 7155,
+        "revision": "sha256:f13c14ece6b6cefdd2b65fb7a536a8af9499671c7c65ebe5547e4fb37868c0c0",
+        "start": 7564,
+        "end": 7584,
         "exact": "readDirectoryEntries",
         "prefix": "rel)\n    return { path: rel, revision: DIRECTORY_REVISION, format: 'directory', size: 0 }\n  }\n  ",
         "suffix": "(rel: string): { entries: string[]; revision: string } {\n    const abs = this.absolute(rel)\n    "

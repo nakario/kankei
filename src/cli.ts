@@ -64,15 +64,17 @@ Core workflow:
                                        Remove Kankei MCP, skill, and hook entries from agents
   kankei doctor [--scope global|local] [--json]
                                        Diagnose workspace health, agent setup, and unlinked docs/tests
-  kankei check [--strict] [--fast] [--format text|json|markdown] [--no-sync]
+  kankei check [--strict] [--fast] [--format text|json|markdown] [--no-sync] [--adapters-file FILE] [--no-adapters]
                                        Detect link/spec drift against current files
-  kankei sync                          Flush cleanly relocated durable links to .kankei/links.json
+  kankei sync [--adapters-file FILE] [--no-adapters]
+                                       Flush cleanly relocated durable links to .kankei/links.json
   kankei view [--port PORT] [--host 127.0.0.1]
                                        Start local web viewer to browse, traverse, and review links
   kankei mcp                           Start MCP stdio server for AI coding agents
   kankei hook [--agent NAME] [--event stop|post-tool]
                                        Agent lifecycle hook runner (reads event JSON on stdin)
-  kankei index [--strict]              Build or refresh local .kankei/cache/index.json
+  kankei index [--strict] [--adapters-file FILE] [--no-adapters] [-- ADAPTER_CMD [ARGS...]]
+                                       Build or refresh local .kankei/cache/index.json
   kankei status                        Summarize the saved graph
 
 Link & review workflow:
@@ -91,7 +93,7 @@ Exchange & integrations:
   kankei import FILE                   Import curated Kankei JSON and sync .kankei/links.json
   kankei suggest ID --model NAME       Ask local Ollama for relocation candidates
   kankei lsp                           Read-only LSP over stdio (Content-Length)
-  kankei capture FILE LINE:COL -- SERVER [ARGS...]
+  kankei capture FILE LINE:COL [--language-id ID] [--shard NAME] -- SERVER [ARGS...]
   kankei capture --scip INDEX.scip [--file PATH] [--symbol TEXT] [--include-same-file] [--max-links N] [--shard NAME]
   kankei serve                         Kankei JSON-RPC 2.0 over stdio (ndjson)
 
@@ -189,6 +191,9 @@ async function main() {
       hint: { type: 'string' },
       prune: { type: 'boolean' },
       audit: { type: 'boolean' },
+      'adapters-file': { type: 'string' },
+      'no-adapters': { type: 'boolean' },
+      'language-id': { type: 'string' },
     },
   })
   if (v.version) return console.log(TOOL_VERSION)
@@ -457,7 +462,13 @@ async function main() {
     }
     case 'sync':
       arity(0)
-      return summarize(await indexWorkspace(ws, { syncLinkbase: true }))
+      return summarize(
+        await indexWorkspace(ws, {
+          syncLinkbase: true,
+          adaptersFile: v['adapters-file'],
+          noAdapters: !!v['no-adapters'],
+        }),
+      )
     case 'lsp':
       arity(0)
       return serveLsp(ws)
@@ -479,16 +490,34 @@ async function main() {
       const delimiter = process.argv.indexOf('--')
       if (delimiter < 0 || args.length < 3 || process.argv.length - delimiter - 1 !== args.length - 2)
         fail('usage', 'Specify --scip FILE or a trusted executable after --')
-      const captured = await capture(ws, first, second, args.slice(2))
+      const captured = await capture(ws, first, second, args.slice(2), {
+        languageId: v['language-id'],
+      })
       writeLinkbase(ws, ws.load(), { shard: v.shard, linkIds: captured.links.map((l) => l.id) })
       return show(captured)
     }
     case 'serve':
       arity(0)
       return serve(ws)
-    case 'index':
-      arity(0)
-      return summarize(await indexWorkspace(ws))
+    case 'index': {
+      const delimiter = process.argv.indexOf('--')
+      let cliAdapters: { name: string; command: string[] }[] | undefined
+      if (delimiter >= 0) {
+        const trailing = process.argv.slice(delimiter + 1)
+        if (!trailing.length || trailing.length !== args.length)
+          fail('usage', 'index [--strict] [--adapters-file FILE] [--no-adapters] [-- ADAPTER_CMD [ARGS...]]')
+        cliAdapters = [{ name: 'cli', command: trailing }]
+      } else {
+        arity(0)
+      }
+      return summarize(
+        await indexWorkspace(ws, {
+          adaptersFile: v['adapters-file'],
+          noAdapters: !!v['no-adapters'],
+          ...(cliAdapters ? { adapters: cliAdapters } : {}),
+        }),
+      )
+    }
     case 'check': {
       arity(0)
       if (v.format && !['text', 'json', 'markdown'].includes(v.format))
@@ -498,7 +527,11 @@ async function main() {
         validateWorkspace(ws, g)
         return summarize(g)
       }
-      const g = await reconcileWorkspace(ws, { fast: !!v.fast })
+      const g = await reconcileWorkspace(ws, {
+        fast: !!v.fast,
+        adaptersFile: v['adapters-file'],
+        noAdapters: !!v['no-adapters'],
+      })
       return summarize(g)
     }
     case 'status': {

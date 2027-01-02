@@ -4,9 +4,10 @@ Kankei provides both an LSP capture client (importing type-checked references fr
 
 ## Capturing References from an External Language Server
 
-`kankei capture FILE LINE:COLUMN -- SERVER ARG...` launches a trusted local language server once and queries `textDocument/definition` and `textDocument/references` at the specified cursor location:
-- `FILE` is workspace-relative
+`kankei capture FILE LINE:COLUMN [--language-id ID] [--shard NAME] -- SERVER ARG...` launches a trusted local language server once and queries `textDocument/definition` and `textDocument/references` at the specified cursor location:
+- `FILE` is workspace-relative (works for both built-in languages and any tracked non-built-in UTF-8 text file in the workspace)
 - `LINE` and `COLUMN` are **1-based** (column in UTF-16 code units)
+- `languageId` for `textDocument/didOpen` is resolved from `--language-id`, `kankei.config.json` `languages[].lspLanguageId`, built-in formats, or common extension defaults (`ruby`, `csharp`, `cpp`, `kotlin`, `swift`, `php`, `dart`, etc.)
 - The server runs with the workspace root as `cwd` without invoking a shell
 
 Example using the bundled `typescript-language-server` devDependency after `npm ci && npm run build`:
@@ -17,13 +18,13 @@ node dist/cli.cjs capture cart.ts 3:7 --root examples/lsp -- node ../../node_mod
 node dist/cli.cjs links --all --root examples/lsp
 ```
 
-Because `cart.total()` is a member call on an arbitrary variable, static syntax extraction alone does not guess its receiver type. Capturing from TypeScript's language server records a durable `owner: "capture"` reference (`evidence: "lsp"`) and syncs `.kankei/links.json` if present. Both endpoints must be saved and indexed, ambiguous definitions are rejected, and changing either file flags the captured link for reconfirmation.
+Because `cart.total()` is a member call on an arbitrary variable, static syntax extraction alone does not guess its receiver type. Capturing from TypeScript's language server records a durable `owner: "capture"` reference (`evidence: "lsp"`) and syncs `.kankei/links.json` if present. Ambiguous definitions are rejected, and changing either file flags the captured link for reconfirmation.
 
 Limits: UTF-16 positions, stdio transport, 1 local definition, up to 500 references, 30-second timeout.
 
 ## Capturing References from a SCIP Index (`.scip`)
 
-When you already generate compiler-verified [SCIP](https://github.com/sourcegraph/scip) indexes (for example via `scip-typescript`, `scip-go`, `scip-python`, `rust-analyzer scip`, or `scip-java`), you can import references without starting a language server:
+When you already generate compiler-verified [SCIP](https://github.com/sourcegraph/scip) indexes (for example via `scip-typescript`, `scip-go`, `scip-python`, `rust-analyzer scip`, `scip-java`, `scip-ruby`, or `scip-clang`), you can import references without starting a language server:
 
 ```sh
 kankei index
@@ -32,8 +33,8 @@ kankei capture --scip index.scip [--file PATH] [--symbol TEXT] [--include-same-f
 
 - Records durable `owner: "capture"` (`rel: "references"`) links with `evidence: "scip:<symbol>"`.
 - Supports SCIP UTF-8, UTF-16, and UTF-32 `position_encoding` and both 3-element and 4-element ranges.
-- Defaults to cross-file references only (pass `--include-same-file` to include intra-file references) and a 1,000-link cap (`--max-links` up to 50,000; `.scip` file size up to 64 MiB).
-- Skips external symbols, `local` symbols, ambiguous multi-definition symbols, and unindexed files. Changing either endpoint file flags the captured link for reconfirmation.
+- Works for both built-in languages and tracked non-built-in UTF-8 workspace files (skipping missing, ignored, binary, external, `local`, and ambiguous multi-definition symbols).
+- Defaults to cross-file references only (pass `--include-same-file` to include intra-file references) and a 1,000-link cap (`--max-links` up to 50,000; `.scip` file size up to 64 MiB). Changing either endpoint file flags the captured link for reconfirmation.
 
 ## Serving Kankei Links to Any LSP-Capable Editor
 

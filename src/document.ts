@@ -1,39 +1,16 @@
 import { isUtf8 } from 'node:buffer'
 import { Binding, fail, hash, Resource, Selector, TextBinding } from './model'
+import { BUILTIN_FORMATS, CustomLanguageConfig, resolveFormat } from './languages'
 
 export const MAX_TEXT = 2 * 1024 * 1024,
   MAX_ASSET = 32 * 1024 * 1024
-export const formats = new Map(
-  Object.entries({
-    py: 'python',
-    pyi: 'python',
-    js: 'javascript',
-    mjs: 'javascript',
-    cjs: 'javascript',
-    jsx: 'javascript',
-    ts: 'typescript',
-    mts: 'typescript',
-    cts: 'typescript',
-    tsx: 'tsx',
-    go: 'go',
-    rs: 'rust',
-    java: 'java',
-    md: 'markdown',
-    mdx: 'markdown',
-    markdown: 'markdown',
-    txt: 'text',
-    text: 'text',
-    rst: 'text',
-    adoc: 'text',
-    asciidoc: 'text',
-    png: 'png',
-    jpg: 'jpeg',
-    jpeg: 'jpeg',
-    webp: 'webp',
-  }),
-)
+export const formats = BUILTIN_FORMATS
 export const isImageFormat = (fmt: string) => fmt === 'png' || fmt === 'jpeg' || fmt === 'webp'
-export const formatOf = (path: string) => formats.get(path.toLowerCase().split('.').pop()!) || 'asset'
+export const formatOf = (
+  path: string,
+  customLanguages?: CustomLanguageConfig[],
+  extraExtensions?: Map<string, string>,
+) => resolveFormat(path, customLanguages, extraExtensions)
 const boundary = (bytes: Buffer, n: number) => n === bytes.length || (bytes[n] & 0xc0) !== 0x80
 
 export type ImageInfo = {

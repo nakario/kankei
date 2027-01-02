@@ -77,11 +77,14 @@ export type ConfigLimits = {
   maxAnchors?: number
   maxAnchorsPerFile?: number
 }
+import type { CustomLanguageConfig } from './languages'
+
 export type Config = {
   mentions?: boolean
   commentMentions?: boolean
   services?: { name: string; clients: string[]; servers: string[] }[]
   limits?: ConfigLimits
+  languages?: CustomLanguageConfig[]
 }
 export type Endpoint = string | { path: string; revision?: string; selector: Selector }
 export function empty(): Graph {

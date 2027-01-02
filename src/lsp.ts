@@ -6,6 +6,7 @@ import { Workspace, assertPath } from './storage'
 import { Document } from './document'
 import { anchorAt, Endpoint, fail, Graph, shape, TOOL_VERSION } from './model'
 import { verify, createLink } from './actions'
+import { CustomLanguageConfig, resolveLspLanguageId } from './languages'
 
 type Point = { line: number; character: number }
 type Span = { start: Point; end: Point }
@@ -142,7 +143,13 @@ export function serveLsp(ws: Workspace) {
   rpc.listen()
 }
 
-function asSpec(ws: Workspace, g: Graph, l: Location | LocationLink): Spec | undefined {
+function asSpec(
+  ws: Workspace,
+  g: Graph,
+  l: Location | LocationLink,
+  customLanguages?: CustomLanguageConfig[],
+  trackedFiles?: Set<string>,
+): Spec | undefined {
   const uri = 'targetUri' in l ? l.targetUri : l.uri
   const r = 'targetUri' in l ? (l.targetSelectionRange ?? l.targetRange) : l.range
   let p: string
@@ -152,35 +159,64 @@ function asSpec(ws: Workspace, g: Graph, l: Location | LocationLink): Spec | und
     return
   }
   const indexed = g.resources.find((res) => res.path === p)
-  if (!indexed) return
-  const doc = ws.current(p, indexed.revision)
+  let doc: Document
+  let revision: string
+  if (indexed) {
+    doc = ws.current(p, indexed.revision)
+    revision = indexed.revision
+  } else if (trackedFiles?.has(p)) {
+    try {
+      doc = ws.read(p, customLanguages)
+    } catch {
+      return
+    }
+    if (!doc.text) return
+    revision = doc.info.revision
+  } else {
+    return
+  }
   const start = offset(doc, r.start),
     end = offset(doc, r.end)
   if (end <= start) return
-  return { path: p, revision: indexed.revision, selector: { kind: 'text', start, end } }
+  return { path: p, revision, selector: { kind: 'text', start, end } }
 }
 const key = (s: Spec) => JSON.stringify([s.path, shape(s.selector)])
 
+export type CaptureLspOptions = {
+  languageId?: string
+}
+
 // An executable is accepted solely from the user-supplied CLI after "--".
 // No commands are inferred from workspace files or from RPC messages.
-export async function capture(ws: Workspace, file: string, at: string, argv: string[]) {
+export async function capture(
+  ws: Workspace,
+  file: string,
+  at: string,
+  argv: string[],
+  options?: CaptureLspOptions,
+) {
   if (!argv.length || !/^[1-9]\d*:[1-9]\d*$/.test(at))
     fail('usage', 'capture FILE LINE:COLUMN -- SERVER [ARGS...]')
-  const before = ws.load(),
-    resource = before.resources.find((r) => r.path === file)
-  if (!resource) fail('notIndexed', 'Index the source file first')
-  const source = ws.current(file, resource.revision)
+  const before = ws.load()
+  const cfg = ws.config()
+  const trackedFiles = new Set(ws.listFiles())
+  const resource = before.resources.find((r) => r.path === file)
+  let source: Document
+  if (resource) {
+    source = ws.current(file, resource.revision)
+  } else if (trackedFiles.has(file)) {
+    source = ws.read(file, cfg.languages)
+    if (!source.text) fail('unsupportedFile', 'Expected UTF-8 text file for LSP capture: ' + file)
+  } else {
+    fail('notIndexed', 'Index the source file first')
+  }
   const [line, character] = at.split(':').map((n) => Number(n) - 1)
   const position = { line, character }
   offset(source, position)
   const rootUri = pathToFileURL(ws.root).href,
     uri = pathToFileURL(ws.absolute(file)).href
   const languageId =
-    source.info.format === 'tsx'
-      ? 'typescriptreact'
-      : file.endsWith('.jsx')
-        ? 'javascriptreact'
-        : source.info.format
+    options?.languageId?.trim() || resolveLspLanguageId(file, source.info.format, cfg.languages)
   const child = spawn(argv[0], argv.slice(1), {
     cwd: ws.root,
     shell: false,
@@ -224,7 +260,7 @@ export async function capture(ws: Workspace, file: string, at: string, argv: str
     )
     const candidates = new Map<string, Spec>()
     for (const r of Array.isArray(definitions) ? definitions : definitions ? [definitions] : []) {
-      const s = asSpec(ws, before, r)
+      const s = asSpec(ws, before, r, cfg.languages, trackedFiles)
       if (s) candidates.set(key(s), s)
     }
     if (candidates.size !== 1)
@@ -238,14 +274,14 @@ export async function capture(ws: Workspace, file: string, at: string, argv: str
     if (refs.length > 500) fail('tooLarge', 'At most 500 locations per capture')
     const specs = new Map<string, Spec>()
     for (const r of refs) {
-      const s = asSpec(ws, before, r)
+      const s = asSpec(ws, before, r, cfg.languages, trackedFiles)
       if (s && key(s) !== key(target)) specs.set(key(s), s)
     }
     if (!specs.size) fail('notFound', 'No indexed local references')
     await request('shutdown')
     await rpc.sendNotification('exit')
     return await ws.update((g) => {
-      ws.current(file, resource.revision)
+      ws.current(file, source.info.revision)
       const links = [...specs.values()].map((s) =>
         createLink(ws, g, s, target, 'references', 'capture', { evidence: 'lsp' }),
       )

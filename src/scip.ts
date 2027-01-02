@@ -332,6 +332,8 @@ export async function captureScip(
   const data = readScipFile(scipFile)
   const index = parseScipIndex(data)
   const before = ws.load()
+  const cfg = ws.config()
+  const trackedFiles = new Set(ws.listFiles())
   const resourcesByPath = new Map(before.resources.map((r) => [r.path, r]))
   const docs = new Map<string, { doc: Document; revision: string }>()
   const definitions = new Map<string, Map<string, Spec>>()
@@ -345,18 +347,28 @@ export async function captureScip(
       continue
     }
     const resource = resourcesByPath.get(rel)
-    if (!resource) {
+    if (!resource && !trackedFiles.has(rel)) {
       skippedDocuments++
       continue
     }
     let loaded = docs.get(rel)
     if (!loaded) {
-      const doc = ws.current(rel, resource.revision)
+      let doc: Document
+      if (resource) {
+        doc = ws.current(rel, resource.revision)
+      } else {
+        try {
+          doc = ws.read(rel, cfg.languages)
+        } catch {
+          skippedDocuments++
+          continue
+        }
+      }
       if (!doc.text) {
         skippedDocuments++
         continue
       }
-      loaded = { doc, revision: resource.revision }
+      loaded = { doc, revision: resource ? resource.revision : doc.info.revision }
       docs.set(rel, loaded)
     }
 

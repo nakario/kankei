@@ -45,9 +45,9 @@
     },
     {
       "path": "SECURITY.md",
-      "revision": "sha256:b78f641e850c7ac5196ff5dba803f76ec08cbd8fa664c71ca5bd6dd304eab532",
+      "revision": "sha256:87c3c1699034165e0f695daf71946949da5bd002df5c9d3cae4defe84b4daa0b",
       "format": "markdown",
-      "size": 3662
+      "size": 4115
     },
     {
       "path": "action.yml",
@@ -57,15 +57,15 @@
     },
     {
       "path": "docs/adapters.md",
-      "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728",
+      "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93",
       "format": "markdown",
-      "size": 8319
+      "size": 11511
     },
     {
       "path": "docs/comments.md",
-      "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695",
+      "revision": "sha256:6c97005796d1220ab3a98d1f6ed004aa9990a912d83b1ad8f4a15107bba966cd",
       "format": "markdown",
-      "size": 8481
+      "size": 9406
     },
     {
       "path": "docs/comparison.md",
@@ -75,9 +75,9 @@
     },
     {
       "path": "docs/lsp.md",
-      "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143",
+      "revision": "sha256:853a092a722444076488db0aea2e79c477e981f3c7471d7c2118081a16ca636b",
       "format": "markdown",
-      "size": 4143
+      "size": 4578
     },
     {
       "path": "docs/plan.md",
@@ -87,15 +87,15 @@
     },
     {
       "path": "docs/protocol.md",
-      "revision": "sha256:587e37f178072280944ae5b155ab2c3928ef14e65019a3649423993a7f75ffba",
+      "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c",
       "format": "markdown",
-      "size": 4607
+      "size": 7253
     },
     {
       "path": "docs/spec.md",
-      "revision": "sha256:c9d6913af428b601599458438d1dbdf1de002fc6448d60e62db57b400b37f7de",
+      "revision": "sha256:5885bc1a125933332f4e3af8fe627ecd2ef67af743ba09af91465fe7d551487c",
       "format": "markdown",
-      "size": 14046
+      "size": 14204
     },
     {
       "path": "docs/verification.md",
@@ -165,27 +165,27 @@
     },
     {
       "path": "src/cli.ts",
-      "revision": "sha256:7301c2b829cb03a9b62d99739c46167962aca33e2157150852438761232f33e7",
+      "revision": "sha256:6d58d23488c08380110294e7e90984e2344c43f80eb26e1244684b858a69c943",
       "format": "typescript",
-      "size": 26302
+      "size": 27569
     },
     {
       "path": "src/coverage.ts",
-      "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+      "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
       "format": "typescript",
-      "size": 59219
+      "size": 59516
     },
     {
       "path": "src/discover.ts",
-      "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
+      "revision": "sha256:c7671abc9d97dcce640a9ea10d94b602a2ea65354640f1c4ca12d0f9d5a906b0",
       "format": "typescript",
-      "size": 85771
+      "size": 88437
     },
     {
       "path": "src/document.ts",
-      "revision": "sha256:1147f49bf85128b1f3c59e93c808d24936f64d5d3cea4cab77be8ce761436cd3",
+      "revision": "sha256:a41b8c71a60882d46ce44bf9980d0ef7dbe8e54d6e2c7026c24c80946bcff80c",
       "format": "typescript",
-      "size": 10822
+      "size": 10480
     },
     {
       "path": "src/hook.ts",
@@ -213,15 +213,15 @@
     },
     {
       "path": "src/relocate.ts",
-      "revision": "sha256:412aae72313544b4acad7734b9a3734e3f1ac4f76abc8f1210a247bef3bcf502",
+      "revision": "sha256:028b5941aab9843cf4984dded93d704b15f369ecb42d1f8eccb202fe71327283",
       "format": "typescript",
-      "size": 24410
+      "size": 26836
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
+      "revision": "sha256:f13c14ece6b6cefdd2b65fb7a536a8af9499671c7c65ebe5547e4fb37868c0c0",
       "format": "typescript",
-      "size": 20305
+      "size": 21181
     },
     {
       "path": "test/graph.test.cjs",
@@ -3083,7 +3083,7 @@
       "label": "docs/adapters.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:a8eb3be4a6a1de264941df953c61e5c6526a72f7b5bb483ba42462e76b381728"
+        "revision": "sha256:1df61a45182f3864bcde9325384909d6bda0028ea229d2d54dc66a20b15f6b93"
       }
     },
     {
@@ -3094,7 +3094,7 @@
       "label": "docs/comments.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:c5dbcd942f5084ddd95362f154b46b1d7f03b6b83b68902040a9206b108f4695"
+        "revision": "sha256:6c97005796d1220ab3a98d1f6ed004aa9990a912d83b1ad8f4a15107bba966cd"
       }
     },
     {
@@ -3115,7 +3115,7 @@
       "label": "docs/lsp.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:3af38116dcecc18abf9caa0b31f8b1e9155ddfd1bd2ca78f90a9725eeba31143"
+        "revision": "sha256:853a092a722444076488db0aea2e79c477e981f3c7471d7c2118081a16ca636b"
       }
     },
     {
@@ -3146,7 +3146,7 @@
       "label": "docs/protocol.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:587e37f178072280944ae5b155ab2c3928ef14e65019a3649423993a7f75ffba"
+        "revision": "sha256:a9e99a4d6c6895f03d40fdf496c5381d033da090055801c8135a071bbf2f795c"
       }
     },
     {
@@ -3405,14 +3405,14 @@
       "label": "main",
       "binding": {
         "kind": "text",
-        "revision": "sha256:7301c2b829cb03a9b62d99739c46167962aca33e2157150852438761232f33e7",
-        "start": 6492,
-        "end": 6496,
+        "revision": "sha256:6d58d23488c08380110294e7e90984e2344c43f80eb26e1244684b858a69c943",
+        "start": 6710,
+        "end": 6714,
         "exact": "main",
         "prefix": "by ' + link.reviewedBy : '') +\n  ')' +\n  (link.note ? ' — ' + link.note : '')\n\nasync function ",
         "suffix": "() {\n  const {\n    values: v,\n    positionals: [cmd, ...args],\n  } = parseArgs({\n    allowPositi"
       },
-      "fingerprint": "sha256:a4926395255e23a86991aaed203746be31d760bf3775c2c5a451b869b0edc796"
+      "fingerprint": "sha256:146449061b3dd7c90d63f7d211dc9ad4c4130fa906d664ced9c6e1918965cc2a"
     },
     {
       "id": "a_a0220230-5441-4fa9-b7e2-2802b6381ff3",
@@ -3422,11 +3422,11 @@
       "label": "COVERAGE_FILE",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 378,
-        "end": 391,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 489,
+        "end": 502,
         "exact": "COVERAGE_FILE",
-        "prefix": "from './storage'\nimport { isHtmlFile, isJsxFile, isWebPageFile } from './webpage'\n\nexport const ",
+        "prefix": "ig,\n  isCodeExtension,\n  isCustomManifestFile,\n  isTestPath,\n} from './languages'\n\nexport const ",
         "suffix": " = 'coverage.json'\nexport const COVERAGE_VERSION = '0.1'\n\nexport type CoverageMode = 'dense' | '"
       },
       "fingerprint": "sha256:64123545ca8adec67c31a27f7a2bffb4185f7aec2cb34e83de4115a43142c5db"
@@ -3439,9 +3439,9 @@
       "label": "initDenseCoverageStore",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 9346,
-        "end": 9368,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 9422,
+        "end": 9444,
         "exact": "initDenseCoverageStore",
         "prefix": "p, file)\n  } finally {\n    try {\n      fs.unlinkSync(tmp)\n    } catch {}\n  }\n}\n\nexport function ",
         "suffix": "(ws: Workspace): { created: boolean; file: string; mode: CoverageMode } {\n  const file = coverag"
@@ -3456,9 +3456,9 @@
       "label": "extractSegments",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 23943,
-        "end": 23958,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 24019,
+        "end": 24034,
         "exact": "extractSegments",
         "prefix": " a.start - b.start || a.end - b.end).map((u, idx) => ({ ...u, index: idx }))\n}\n\nexport function ",
         "suffix": "(doc: Document): CoverageSegment[] {\n  if (isHtmlFile(doc.path)) return extractHtmlSentences(doc"
@@ -3473,9 +3473,9 @@
       "label": "matchAnnotationToUnit",
       "binding": {
         "kind": "text",
-        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
-        "start": 24812,
-        "end": 24833,
+        "revision": "sha256:cbd4bb06714734f7fa01fcfc74777f2647afdcbf2b923701e9e1712a7f1d7cab",
+        "start": 24888,
+        "end": 24909,
         "exact": "matchAnnotationToUnit",
         "prefix": "th) && a.suffix[suffix] === b.suffix[suffix])\n    suffix++\n  return prefix + suffix\n}\n\nfunction ",
         "suffix": "(\n  doc: Document,\n  ann: CoverageAnnotation,\n  units: CoverageSegment[],\n): CoverageSegment | u"
@@ -3490,14 +3490,14 @@
       "label": "discoverLinkCandidates",
       "binding": {
         "kind": "text",
-        "revision": "sha256:edba3733ac9c1c388c8695680dc4a68faa4991a81a714f7c879b1202d358bbad",
-        "start": 42140,
-        "end": 42162,
+        "revision": "sha256:c7671abc9d97dcce640a9ea10d94b602a2ea65354640f1c4ca12d0f9d5a906b0",
+        "start": 43626,
+        "end": 43648,
         "exact": "discoverLinkCandidates",
         "prefix": "atch {\n        return undefined\n      }\n    }\n    return undefined\n  }\n}\n\nexport async function ",
         "suffix": "(\n  ws: Workspace,\n  options: DiscoverOptions = {},\n): Promise<DiscoverReport> {\n  const limit ="
       },
-      "fingerprint": "sha256:420c571075f68931078f1b7353fdeea1a73410c207dfa76cd3bd6fa0f330f251"
+      "fingerprint": "sha256:8cb380eb4b4ea8589080eea3d3ccf768d86288341f117ed3deb8e9bd128cf855"
     },
     {
       "id": "a_3be265b3-5d10-44f9-8065-ceb09f1c4bbe",
@@ -3507,14 +3507,14 @@
       "label": "formats",
       "binding": {
         "kind": "text",
-        "revision": "sha256:1147f49bf85128b1f3c59e93c808d24936f64d5d3cea4cab77be8ce761436cd3",
-        "start": 202,
-        "end": 209,
+        "revision": "sha256:a41b8c71a60882d46ce44bf9980d0ef7dbe8e54d6e2c7026c24c80946bcff80c",
+        "start": 285,
+        "end": 292,
         "exact": "formats",
-        "prefix": "'./model'\n\nexport const MAX_TEXT = 2 * 1024 * 1024,\n  MAX_ASSET = 32 * 1024 * 1024\nexport const ",
-        "suffix": " = new Map(\n  Object.entries({\n    py: 'python',\n    pyi: 'python',\n    js: 'javascript',\n    mj"
+        "prefix": "anguages'\n\nexport const MAX_TEXT = 2 * 1024 * 1024,\n  MAX_ASSET = 32 * 1024 * 1024\nexport const ",
+        "suffix": " = BUILTIN_FORMATS\nexport const isImageFormat = (fmt: string) => fmt === 'png' || fmt === 'jpeg'"
       },
-      "fingerprint": "sha256:296650f9005dd1defcc43c0d97d3ac0ded8d63b51536136602bd3447d4cba140"
+      "fingerprint": "sha256:500be428da2a154694b41c8787adba6264ab68e832d2ed2904998a75da23b4a9"
     },
     {
       "id": "a_dcafd351-1188-4445-a21e-61b4a8b4877d",
@@ -3762,9 +3762,9 @@
       "label": "matchDocument",
       "binding": {
         "kind": "text",
-        "revision": "sha256:412aae72313544b4acad7734b9a3734e3f1ac4f76abc8f1210a247bef3bcf502",
-        "start": 6949,
-        "end": 6962,
+        "revision": "sha256:028b5941aab9843cf4984dded93d704b15f369ecb42d1f8eccb202fe71327283",
+        "start": 7091,
+        "end": 7104,
         "exact": "matchDocument",
         "prefix": "f[1]!.trim() : ''\n  return [sameBefore, sameAfter, prevBlock, nextBlock].join('\\0')\n}\n\nfunction ",
         "suffix": "(\n  doc: Document,\n  previous: Anchor[],\n  next: Anchor[],\n  pinned: Set<string>,\n  changed: Set"
@@ -3779,14 +3779,14 @@
       "label": "reconcileGraph",
       "binding": {
         "kind": "text",
-        "revision": "sha256:412aae72313544b4acad7734b9a3734e3f1ac4f76abc8f1210a247bef3bcf502",
-        "start": 11631,
-        "end": 11645,
+        "revision": "sha256:028b5941aab9843cf4984dded93d704b15f369ecb42d1f8eccb202fe71327283",
+        "start": 11773,
+        "end": 11787,
         "exact": "reconcileGraph",
         "prefix": "d\n  const [dest] = destinations\n  return allDirs.has(dest) ? dest : undefined\n}\n\nasync function ",
-        "suffix": "(ws: Workspace, g: Graph, writeCache = false): Promise<Graph> {\n  const cfg = ws.config()\n  cons"
+        "suffix": "(\n  ws: Workspace,\n  g: Graph,\n  writeCache = false,\n  adapterOptions?: ExternalAdapterOptions,\n"
       },
-      "fingerprint": "sha256:fe43f8986a5f3c6fb0ac3791fba3a5c61f50090611b94376852df1aa7eb8dc54"
+      "fingerprint": "sha256:575c6e134e3260525ac6a032c8c77903ac788a78c8c4baabc73bdaaf017e67bf"
     },
     {
       "id": "a_a56c27c8-70a8-4869-8ced-f7a5a39561b3",
@@ -3796,14 +3796,14 @@
       "label": "Workspace",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e89d96cc05bd6eb76f072e75fce60cb95dd47cbb6904d803e35021f995b1fcd3",
-        "start": 5809,
-        "end": 5818,
+        "revision": "sha256:f13c14ece6b6cefdd2b65fb7a536a8af9499671c7c65ebe5547e4fb37868c0c0",
+        "start": 5885,
+        "end": 5894,
         "exact": "Workspace",
         "prefix": "ON.parse(readFile(file, MAX_GRAPH).toString('utf8'))\n  checkGraph(g)\n  return g\n}\n\nexport class ",
         "suffix": " {\n  readonly root: string\n  readonly dir: string\n  readonly cacheDir: string\n  readonly file: s"
       },
-      "fingerprint": "sha256:839cc63b973ea4d9300771276ef6f0cb9d709ba2d795563ab70b80276df9211e"
+      "fingerprint": "sha256:37510015623f35004a3f4daf083187796c0728d76f67faaf2e933e9def074aa2"
     },
     {
       "id": "a_da051d2d-047a-4b0f-ad68-7f4093a9e4f9",
