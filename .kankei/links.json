@@ -9,15 +9,15 @@
     },
     {
       "path": "README.ja.md",
-      "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
+      "revision": "sha256:be27e171b26003eb4aa060690f6928f279e175c92627beb3a9637c77b8c57bcc",
       "format": "markdown",
-      "size": 22592
+      "size": 22729
     },
     {
       "path": "README.md",
-      "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
+      "revision": "sha256:bb78c7777d118db94403434dc3e2049c8370f1fe5fa89330cf09399dbffc20c1",
       "format": "markdown",
-      "size": 18618
+      "size": 18742
     },
     {
       "path": "SECURITY.md",
@@ -81,9 +81,9 @@
     },
     {
       "path": "skills/kankei-dense/SKILL.md",
-      "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+      "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
       "format": "markdown",
-      "size": 5755
+      "size": 7327
     },
     {
       "path": "skills/kankei/SKILL.md",
@@ -99,9 +99,9 @@
     },
     {
       "path": "src/coverage.ts",
-      "revision": "sha256:29444b277deadf216b359e15f68d1453c5cb79d214c57b4483b6257fdc6d1d58",
+      "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
       "format": "typescript",
-      "size": 39623
+      "size": 59219
     },
     {
       "path": "src/discover.ts",
@@ -111,9 +111,9 @@
     },
     {
       "path": "src/doctor.ts",
-      "revision": "sha256:6de73cde0cff3bb8f960a2e9cfd44dcbc7808bb02c18d86178f98ccd9ae1c6c0",
+      "revision": "sha256:404ba191759a59f48e89e250e3caba5b77834336be2075cef477f863575ebddf",
       "format": "typescript",
-      "size": 13777
+      "size": 13225
     },
     {
       "path": "src/document.ts",
@@ -141,9 +141,9 @@
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:e7971dbe70019a370d82f20be29ccf90cb25fcd828648dc10aa0c3499a1ff766",
+      "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
       "format": "typescript",
-      "size": 46398
+      "size": 46843
     },
     {
       "path": "src/relocate.ts",
@@ -159,9 +159,9 @@
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+      "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
       "format": "typescript",
-      "size": 19077
+      "size": 20206
     },
     {
       "path": "src/web.ts",
@@ -201,7 +201,7 @@
       "label": "AI コーディングエージェント連携",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
+        "revision": "sha256:be27e171b26003eb4aa060690f6928f279e175c92627beb3a9637c77b8c57bcc",
         "start": 8368,
         "end": 8413,
         "exact": "AI コーディングエージェント連携",
@@ -218,9 +218,9 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
-        "start": 15404,
-        "end": 15417,
+        "revision": "sha256:be27e171b26003eb4aa060690f6928f279e175c92627beb3a9637c77b8c57bcc",
+        "start": 15541,
+        "end": 15554,
         "exact": "GitHub Action",
         "prefix": "量のドリフトも `batch_resolve_reviews` で AI が一気に解消できます。\n\n---\n\n## ",
         "suffix": "\n\n`.github/workflows/kankei.yml` を追加すると、Pull Request ごとに `.kankei/links.json"
@@ -235,9 +235,9 @@
       "label": "リポジトリに作成されるファイル",
       "binding": {
         "kind": "text",
-        "revision": "sha256:c59862d9b162422843e337db829bbd67bc2a03974f0de0a9eeee525815971523",
-        "start": 17897,
-        "end": 17942,
+        "revision": "sha256:be27e171b26003eb4aa060690f6928f279e175c92627beb3a9637c77b8c57bcc",
+        "start": 18034,
+        "end": 18079,
         "exact": "リポジトリに作成されるファイル",
         "prefix": "よる移動候補提案（`kankei suggest`）— [docs/adapters.md](docs/adapters.md)\n\n---\n\n## ",
         "suffix": "\n\nKankei は「Git 管理する永続リンク・カバレッジ注釈」と「ローカル専"
@@ -252,7 +252,7 @@
       "label": "AI Coding Agents",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
+        "revision": "sha256:bb78c7777d118db94403434dc3e2049c8370f1fe5fa89330cf09399dbffc20c1",
         "start": 6613,
         "end": 6629,
         "exact": "AI Coding Agents",
@@ -269,9 +269,9 @@
       "label": "GitHub Action",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
-        "start": 12417,
-        "end": 12430,
+        "revision": "sha256:bb78c7777d118db94403434dc3e2049c8370f1fe5fa89330cf09399dbffc20c1",
+        "start": 12541,
+        "end": 12554,
         "exact": "GitHub Action",
         "prefix": "de or docs change later, the agent resolves drift in bulk via `batch_resolve_reviews`.\n\n---\n\n## ",
         "suffix": "\n\nAdd `.github/workflows/kankei.yml` to check links on every pull request. Kankei reconciles `.k"
@@ -286,9 +286,9 @@
       "label": "What Kankei Stores in Your Repository",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a235eabdeeb67faccba3163d4f5207bc77626eba2a1d8743d1b83b59bf3afc21",
-        "start": 14598,
-        "end": 14635,
+        "revision": "sha256:bb78c7777d118db94403434dc3e2049c8370f1fe5fa89330cf09399dbffc20c1",
+        "start": 14722,
+        "end": 14759,
         "exact": "What Kankei Stores in Your Repository",
         "prefix": "relocation suggestions (`kankei suggest`) — see [docs/adapters.md](docs/adapters.md)\n\n---\n\n## ",
         "suffix": "\n\nKankei separates durable links and coverage annotations (committed to Git) from local index ca"
@@ -553,7 +553,7 @@
       "label": "skills/kankei-dense/SKILL.md",
       "binding": {
         "kind": "file",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c"
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67"
       }
     },
     {
@@ -598,14 +598,14 @@
       "label": "computeCoverage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:29444b277deadf216b359e15f68d1453c5cb79d214c57b4483b6257fdc6d1d58",
-        "start": 23314,
-        "end": 23329,
+        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+        "start": 32596,
+        "end": 32611,
         "exact": "computeCoverage",
-        "prefix": "geDocument(p, false)) found.add(p)\n  }\n  return [...found].sort(compareText)\n}\n\nexport function ",
+        "prefix": "rify whether it should be linked to enforcing code/config`\n  }\n  return null\n}\n\nexport function ",
         "suffix": "(\n  ws: Workspace,\n  g: Graph,\n  options?: ComputeCoverageOptions,\n): CoverageReport {\n  const s"
       },
-      "fingerprint": "sha256:ac8863901957a60348d9c7a5c04df226108bd1962eff29b084d132575c1c39f2"
+      "fingerprint": "sha256:a7d0dfbaede47cfbac8e9ac2da61757432a18745a13a2d26b5a94980d123ef48"
     },
     {
       "id": "a_d7cdc13d-8c86-4a47-ace1-3f5af85e529e",
@@ -632,14 +632,14 @@
       "label": "runDoctor",
       "binding": {
         "kind": "text",
-        "revision": "sha256:6de73cde0cff3bb8f960a2e9cfd44dcbc7808bb02c18d86178f98ccd9ae1c6c0",
-        "start": 6211,
-        "end": 6220,
+        "revision": "sha256:404ba191759a59f48e89e250e3caba5b77834336be2075cef477f863575ebddf",
+        "start": 5330,
+        "end": 5339,
         "exact": "runDoctor",
-        "prefix": "ts: tests.slice(0, limit),\n    sdd: detectSddPresets(allDocPaths),\n  }\n}\n\nexport async function ",
+        "prefix": ": configs.slice(0, limit),\n    sdd: detectSddPresets(allDocPaths),\n  }\n}\n\nexport async function ",
         "suffix": "(args: RunDoctorArgs = {}): Promise<DoctorReport> {\n  const scopeRaw = args.scope ?? 'local'\n  i"
       },
-      "fingerprint": "sha256:c1fa6d1c190f90df25d0412aeae7bf05c8e107a333a56ad7b6763322e82715ed"
+      "fingerprint": "sha256:63dc55cc01f08f6eefcca8d82af84dbfb70c6340ed8b9f4c1e4d4b0df1976b68"
     },
     {
       "id": "a_a1d58f5f-6446-463a-8e8d-d564ec51ff3d",
@@ -734,14 +734,14 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e7971dbe70019a370d82f20be29ccf90cb25fcd828648dc10aa0c3499a1ff766",
-        "start": 17781,
-        "end": 17792,
+        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
+        "start": 18100,
+        "end": 18111,
         "exact": "callMcpTool",
         "prefix": "tializedWorkspace(ws)) fail('notInitialized', NOT_INITIALIZED_MESSAGE)\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
       },
-      "fingerprint": "sha256:241f2dd82b15105055d89dc0bfbf49042eb37327c14b38cf108a6578f390d3f8"
+      "fingerprint": "sha256:7ef4102009bf3e0057875300c85d33ae56078d0461ee61d7983bce71ae6e7656"
     },
     {
       "id": "a_8f3f1d3d-33dd-478f-91ef-8dbfd3a8a8bd",
@@ -751,9 +751,9 @@
       "label": "handleMcpMessage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e7971dbe70019a370d82f20be29ccf90cb25fcd828648dc10aa0c3499a1ff766",
-        "start": 40426,
-        "end": 40442,
+        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
+        "start": 40871,
+        "end": 40887,
         "exact": "handleMcpMessage",
         "prefix": "03,\n        message: e.message ?? 'Internal error',\n      },\n    }\n  }\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, line: string) {\n  let msg: any\n  try {\n    msg = JSON.parse(line)\n  } catch {\n  "
@@ -802,14 +802,14 @@
       "label": "Workspace",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
         "start": 5809,
         "end": 5818,
         "exact": "Workspace",
         "prefix": "ON.parse(readFile(file, MAX_GRAPH).toString('utf8'))\n  checkGraph(g)\n  return g\n}\n\nexport class ",
         "suffix": " {\n  readonly root: string\n  readonly dir: string\n  readonly cacheDir: string\n  readonly file: s"
       },
-      "fingerprint": "sha256:7738f9a89c5459448dbda32a8509d1de0f644342c869973c19c2773045591360"
+      "fingerprint": "sha256:8b882db1661d554f3273629aa6d6ca24486142ad6fef5df1f265c72f12dfa182"
     },
     {
       "id": "a_977e9554-d0ce-4d75-9afb-162234e0c6cf",

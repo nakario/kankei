@@ -68,6 +68,8 @@ Dense links produce more drift notifications when code or docs change — handle
 
 ```sh
 kankei coverage                                        # Text summary & uncovered segments
+kankei coverage --audit                                # Also audit explicit ref gaps, partial-span masking, normative exempts & unlinked files
+kankei coverage --audit --strict                       # Exit with code 2 if warning-level audit findings remain
 kankei coverage --format markdown                      # Markdown coverage table + needs-human list
 kankei coverage --badge docs-coverage.svg              # Generate SVG badge
 kankei coverage --badge-json docs-coverage.json        # Generate Shields.io endpoint JSON
@@ -76,3 +78,14 @@ kankei exempt "docs/guide.md::Welcome to the guide." --reason "Introductory gree
 kankei escalate "docs/guide.md::Retries use exponential backoff." --reason "No retry logic found in src/client.ts; where is it implemented?"
 kankei coverage-clear --prune                          # Remove stale annotations after edits
 ```
+
+## 6. Semantic Quality Audit (Beyond 100% Coverage)
+
+Reaching 100% segment coverage does not guarantee every semantic claim is backed (for example, a single short inline command link can mask a long multi-feature sentence, or a segment referencing two files may only link one). After closing uncovered segments, run a quality audit via MCP `inspect_coverage({ audit: true, includeSegments: false })` or CLI `kankei coverage --audit`:
+
+- **`missing-explicit-ref`**: Segment explicitly names a local file or directory without a durable link to it — add links to every referenced artifact.
+- **`partial-span-only`**: Long segment is covered only via short sub-span link(s) (< 50% of segment bytes) — add a segment-level link backing the full claim.
+- **`multi-claim-single-target`**: Long multi-item segment links to only 1 target — verify every listed behavior is backed by its own link.
+- **`normative-exempt`**: `exempt` segment contains `MUST` / `MUST NOT` or concrete numeric limits — link it to enforcing code/tests or escalate as `needs-human` unless it is purely an external-consumer convention.
+- **`unlinkedFiles`**: High-signal docs, tests, configs, or source files with zero durable links (also surfaced for docs/tests/configs by `kankei doctor`) — link any undocumented or untested contracts.
+

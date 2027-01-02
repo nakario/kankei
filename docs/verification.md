@@ -18,6 +18,11 @@
 - `test/adapters.test.cjs`: Comments, string literals, import aliases, shadowed parameters, HTTP method separation, syntax error suspension, and ignore-rule enforcement.
 - `test/interop.test.cjs`: JSON-RPC framing & error codes, batch `adapter/references`, CLI `--no-sync` vs. auto-reconcile, path traversal & symlink rejection, and lockfile contention.
 - `test/lsp.test.cjs`: Read-only LSP server UTF-16 navigation and live `typescript-language-server` reference capture.
+- `test/coverage.test.cjs`: Dense-mode segment extraction (Markdown/HTML/JSX/TSX), `.kankei/coverage.json` `exempt` / `needs-human` / stale handling, CLI badges & `--min-coverage` gate, MCP `batch_resolve_reviews`, and GitHub Action coverage outputs.
+- `test/mcp.test.cjs`: MCP stdio workspace-root auto-resolution, `.git` boundary fallback, `roots/list` & `notifications/roots/list_changed` switching, and `--root` precedence.
+- `test/scip.test.cjs`: SCIP Protobuf decoding (`parseScipIndex`), cross-file `captureScip` import (`owner: "capture"`), shard/filter options, and UTF-8/UTF-16/UTF-32 position conversion.
+- `test/sdd.test.cjs`: Spec Kit / Kiro / OpenSpec preset detection, requirement-ID (`FR-###` / `REQ-###`) locator resolution, and `discover --preset sdd` / `doctor` / MCP integration.
+- `test/web.test.cjs`: Local web explorer (`kankei view`) API & security headers, owner filtering, History API navigation, drift review, and Coverage tab / segment overlays / inline annotation editing.
 
 ## Exit Codes
 

@@ -323,6 +323,11 @@ export const MCP_TOOLS = [
           enum: ['json', 'markdown'],
           description: 'Optional report format (default json).',
         },
+        audit: {
+          type: 'boolean',
+          description:
+            'Run semantic quality audit alongside coverage: detects missing explicit file references, short sub-span masking, long multi-claim single-target segments, normative exempts, and unlinked high-signal docs/tests/configs/sources.',
+        },
       },
       additionalProperties: false,
     },
@@ -724,9 +729,14 @@ export async function callMcpTool(ws: Workspace, name: string, args: Record<stri
         includeSegments,
         limit,
         offset,
+        audit: !!args.audit,
       })
       if (args.format === 'markdown') {
-        return { summary: report.summary, markdown: formatCoverageMarkdown(report) }
+        return {
+          summary: report.summary,
+          ...(report.audit ? { audit: report.audit.summary } : {}),
+          markdown: formatCoverageMarkdown(report),
+        }
       }
       return report
     }

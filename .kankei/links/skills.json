@@ -9,9 +9,9 @@
     },
     {
       "path": "plugin/skills/kankei-dense/SKILL.md",
-      "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+      "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
       "format": "markdown",
-      "size": 5755
+      "size": 7327
     },
     {
       "path": "plugin/skills/kankei/SKILL.md",
@@ -27,9 +27,9 @@
     },
     {
       "path": "skills/kankei-dense/SKILL.md",
-      "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+      "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
       "format": "markdown",
-      "size": 5755
+      "size": 7327
     },
     {
       "path": "skills/kankei/SKILL.md",
@@ -45,15 +45,21 @@
     },
     {
       "path": "src/coverage.ts",
-      "revision": "sha256:29444b277deadf216b359e15f68d1453c5cb79d214c57b4483b6257fdc6d1d58",
+      "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
       "format": "typescript",
-      "size": 39623
+      "size": 59219
     },
     {
       "path": "src/discover.ts",
       "revision": "sha256:f43f24625ccc5911cb89bd80151b6c3052162f83ed820f8c21fcbf7b37e70470",
       "format": "typescript",
       "size": 70118
+    },
+    {
+      "path": "src/doctor.ts",
+      "revision": "sha256:404ba191759a59f48e89e250e3caba5b77834336be2075cef477f863575ebddf",
+      "format": "typescript",
+      "size": 13225
     },
     {
       "path": "src/document.ts",
@@ -69,9 +75,9 @@
     },
     {
       "path": "src/mcp.ts",
-      "revision": "sha256:e7971dbe70019a370d82f20be29ccf90cb25fcd828648dc10aa0c3499a1ff766",
+      "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
       "format": "typescript",
-      "size": 46398
+      "size": 46843
     },
     {
       "path": "src/relocate.ts",
@@ -87,9 +93,9 @@
     },
     {
       "path": "src/storage.ts",
-      "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+      "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
       "format": "typescript",
-      "size": 19077
+      "size": 20206
     },
     {
       "path": "src/structured.ts",
@@ -513,7 +519,7 @@
       "label": "Use this skill when the user wants **high-density, segment-level traceability** (or when `.kankei/coverage.json` has `\"m",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 442,
         "end": 635,
         "exact": "Use this skill when the user wants **high-density, segment-level traceability** (or when `.kankei/coverage.json` has `\"mode\": \"dense\"`) so subtle documentation or UI copy drift is never missed.",
@@ -529,7 +535,7 @@
       "label": "If Kankei is not initialized yet, run `kankei init --dense`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 885,
         "end": 945,
         "exact": "If Kankei is not initialized yet, run `kankei init --dense`.",
@@ -545,7 +551,7 @@
       "label": "Call MCP `inspect_coverage` (defaults to `granularity: \"segment\"`, `status: \"uncovered\"`, `limit: 50`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 949,
         "end": 1052,
         "exact": "Call MCP `inspect_coverage` (defaults to `granularity: \"segment\"`, `status: \"uncovered\"`, `limit: 50`).",
@@ -561,7 +567,7 @@
       "label": "Optionally scope to a file or directory with `path` (e.g. `docs/`, `README.md`, `site/index.html`, `src/pages/Checkout.t",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 1058,
         "end": 1183,
         "exact": "Optionally scope to a file or directory with `path` (e.g. `docs/`, `README.md`, `site/index.html`, `src/pages/Checkout.tsx`).",
@@ -577,7 +583,7 @@
       "label": "Segments cover individual sentences, list items, table rows, and visible HTML/JSX/TSX UI copy.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 1189,
         "end": 1283,
         "exact": "Segments cover individual sentences, list items, table rows, and visible HTML/JSX/TSX UI copy.",
@@ -593,7 +599,7 @@
       "label": "Note that in `segment` granularity, **heading links (`#heading`), whole-file links, and multi-segment block links do not",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 1289,
         "end": 1568,
         "exact": "Note that in `segment` granularity, **heading links (`#heading`), whole-file links, and multi-segment block links do not count as covering individual segments** (`blockOnlyLinkIds` flags segments that only have a coarse block link so you can split them into segment-level links).",
@@ -608,7 +614,7 @@
       "label": "If `staleAnnotations` is non-empty, the underlying segment text changed or was removed.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 1572,
         "end": 1659,
         "exact": "If `staleAnnotations` is non-empty, the underlying segment text changed or was removed.",
@@ -624,7 +630,7 @@
       "label": "Re-evaluate the newly uncovered segment(s) and call `clear_coverage({ pruneStale: true })` once handled.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 1660,
         "end": 1764,
         "exact": "Re-evaluate the newly uncovered segment(s) and call `clear_coverage({ pruneStale: true })` once handled.",
@@ -641,7 +647,7 @@
       "label": "Use the segment's `locator` from `inspect_coverage` (`path::unique quote` or `path::bytes=start,end`) as `from`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 2066,
         "end": 2178,
         "exact": "Use the segment's `locator` from `inspect_coverage` (`path::unique quote` or `path::bytes=start,end`) as `from`.",
@@ -657,7 +663,7 @@
       "label": "Call `batch_create_links` to persist links in batches with a concise contract `note` and `owner: \"agent\"`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 2184,
         "end": 2290,
         "exact": "Call `batch_create_links` to persist links in batches with a concise contract `note` and `owner: \"agent\"`.",
@@ -673,7 +679,7 @@
       "label": "Prefer focused targets (`src/pricing.py::amount`, `package.json::scripts`, `dir::entries`, `test/pricing.test.ts::L10-L2",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 2296,
         "end": 2420,
         "exact": "Prefer focused targets (`src/pricing.py::amount`, `package.json::scripts`, `dir::entries`, `test/pricing.test.ts::L10-L25`).",
@@ -689,7 +695,7 @@
       "label": "Call `mark_coverage` with `status: \"exempt\"` and a brief `reason`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 2648,
         "end": 2714,
         "exact": "Call `mark_coverage` with `status: \"exempt\"` and a brief `reason`.",
@@ -705,7 +711,7 @@
       "label": "Safe by design: if the segment is later edited into a real claim, `.kankei/coverage.json` detects the text change and au",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 2720,
         "end": 2878,
         "exact": "Safe by design: if the segment is later edited into a real claim, `.kankei/coverage.json` detects the text change and automatically returns it to `uncovered`.",
@@ -721,7 +727,7 @@
       "label": "If you cannot find the backing code, suspect the documented behavior is unimplemented/outdated, or it depends on externa",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 3028,
         "end": 3303,
         "exact": "If you cannot find the backing code, suspect the documented behavior is unimplemented/outdated, or it depends on external infrastructure/manual ops, call `mark_coverage` with `status: \"needs-human\"` and a specific `reason` explaining what you searched and what hint you need.",
@@ -737,7 +743,7 @@
       "label": "Updated coverage summary (`covered / linkable`, percentage, and any generated report/badge if requested).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 3432,
         "end": 3537,
         "exact": "Updated coverage summary (`covered / linkable`, percentage, and any generated report/badge if requested).",
@@ -753,7 +759,7 @@
       "label": "A concise table of **`needs-human` segments** asking the user for hints:",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 3541,
         "end": 3613,
         "exact": "A concise table of **`needs-human` segments** asking the user for hints:",
@@ -769,7 +775,7 @@
       "label": "Create the corresponding links via `batch_create_links` (or re-mark as `exempt`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 3946,
         "end": 4027,
         "exact": "Create the corresponding links via `batch_create_links` (or re-mark as `exempt`).",
@@ -785,7 +791,7 @@
       "label": "Remove resolved `needs-human` entries via `clear_coverage({ ids: [...] })` (or overwrite via `mark_coverage`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 4031,
         "end": 4141,
         "exact": "Remove resolved `needs-human` entries via `clear_coverage({ ids: [...] })` (or overwrite via `mark_coverage`).",
@@ -801,7 +807,7 @@
       "label": "Run `check_drift` / `list_reviews`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 4327,
         "end": 4362,
         "exact": "Run `check_drift` / `list_reviews`.",
@@ -817,7 +823,7 @@
       "label": "Call `batch_resolve_reviews` to accept relocated anchors and confirm/retire affected links in a single round trip (omit ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 4464,
         "end": 4720,
         "exact": "Call `batch_resolve_reviews` to accept relocated anchors and confirm/retire affected links in a single round trip (omit `token` to auto-refresh link tokens after anchor relocation; omit `note` on normal confirms to preserve the durable contract statement).",
@@ -833,7 +839,7 @@
       "label": "Re-run `inspect_coverage` on edited docs to link any newly added or rewritten segments and prune stale annotations (`cle",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 4724,
         "end": 4880,
         "exact": "Re-run `inspect_coverage` on edited docs to link any newly added or rewritten segments and prune stale annotations (`clear_coverage({ pruneStale: true })`).",
@@ -849,12 +855,124 @@
       "label": "Re-run `check_drift` until `drifted: false`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 4884,
         "end": 4928,
         "exact": "Re-run `check_drift` until `drifted: false`.",
         "prefix": " or rewritten segments and prune stale annotations (`clear_coverage({ pruneStale: true })`).\n5. ",
         "suffix": "\n\n## 5. Coverage Reports & Badges (CLI)\n\n```sh\nkankei coverage                                  "
+      }
+    },
+    {
+      "id": "a_1988eb3b-beff-44fc-b070-f4e206185166",
+      "path": "plugin/skills/kankei-dense/SKILL.md",
+      "kind": "selection",
+      "label": "Reaching 100% segment coverage does not guarantee every semantic claim is backed (for example, a single short inline com",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "start": 6066,
+        "end": 6290,
+        "exact": "Reaching 100% segment coverage does not guarantee every semantic claim is backed (for example, a single short inline command link can mask a long multi-feature sentence, or a segment referencing two files may only link one).",
+        "prefix": " Remove stale annotations after edits\n```\n\n## 6. Semantic Quality Audit (Beyond 100% Coverage)\n\n",
+        "suffix": " After closing uncovered segments, run a quality audit via MCP `inspect_coverage({ audit: true, "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_f7db7a24-7390-476c-80f6-125c08e8c011",
+      "path": "plugin/skills/kankei-dense/SKILL.md",
+      "kind": "selection",
+      "label": "After closing uncovered segments, run a quality audit via MCP `inspect_coverage({ audit: true, includeSegments: false })",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "start": 6291,
+        "end": 6446,
+        "exact": "After closing uncovered segments, run a quality audit via MCP `inspect_coverage({ audit: true, includeSegments: false })` or CLI `kankei coverage --audit`:",
+        "prefix": " can mask a long multi-feature sentence, or a segment referencing two files may only link one). ",
+        "suffix": "\n\n- **`missing-explicit-ref`**: Segment explicitly names a local file or directory without a dur"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_3b99a1eb-cbb6-4bc6-b187-cc4668ba2bf5",
+      "path": "plugin/skills/kankei-dense/SKILL.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**`missing-explicit-ref`**: Segment explicitly names a local file or directory without a durable link to it — add links ",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "start": 6450,
+        "end": 6601,
+        "exact": "**`missing-explicit-ref`**: Segment explicitly names a local file or directory without a durable link to it — add links to every referenced artifact.",
+        "prefix": "inspect_coverage({ audit: true, includeSegments: false })` or CLI `kankei coverage --audit`:\n\n- ",
+        "suffix": "\n- **`partial-span-only`**: Long segment is covered only via short sub-span link(s) (< 50% of se"
+      }
+    },
+    {
+      "id": "a_9d6c80e7-90f5-4ef4-a2bc-ae12cfd58c5a",
+      "path": "plugin/skills/kankei-dense/SKILL.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**`partial-span-only`**: Long segment is covered only via short sub-span link(s) (< 50% of segment bytes) — add a segmen",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "start": 6604,
+        "end": 6762,
+        "exact": "**`partial-span-only`**: Long segment is covered only via short sub-span link(s) (< 50% of segment bytes) — add a segment-level link backing the full claim.",
+        "prefix": "al file or directory without a durable link to it — add links to every referenced artifact.\n- ",
+        "suffix": "\n- **`multi-claim-single-target`**: Long multi-item segment links to only 1 target — verify ev"
+      }
+    },
+    {
+      "id": "a_71945338-c233-4e23-bd64-88d91412f9eb",
+      "path": "plugin/skills/kankei-dense/SKILL.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**`multi-claim-single-target`**: Long multi-item segment links to only 1 target — verify every listed behavior is backed",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "start": 6765,
+        "end": 6904,
+        "exact": "**`multi-claim-single-target`**: Long multi-item segment links to only 1 target — verify every listed behavior is backed by its own link.",
+        "prefix": "ub-span link(s) (< 50% of segment bytes) — add a segment-level link backing the full claim.\n- ",
+        "suffix": "\n- **`normative-exempt`**: `exempt` segment contains `MUST` / `MUST NOT` or concrete numeric lim"
+      }
+    },
+    {
+      "id": "a_21733def-3d2f-4594-b4e3-5215810e2735",
+      "path": "plugin/skills/kankei-dense/SKILL.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**`normative-exempt`**: `exempt` segment contains `MUST` / `MUST NOT` or concrete numeric limits — link it to enforcing ",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "start": 6907,
+        "end": 7121,
+        "exact": "**`normative-exempt`**: `exempt` segment contains `MUST` / `MUST NOT` or concrete numeric limits — link it to enforcing code/tests or escalate as `needs-human` unless it is purely an external-consumer convention.",
+        "prefix": "em segment links to only 1 target — verify every listed behavior is backed by its own link.\n- ",
+        "suffix": "\n- **`unlinkedFiles`**: High-signal docs, tests, configs, or source files with zero durable link"
+      }
+    },
+    {
+      "id": "a_f4137870-b0fb-49a1-b1b5-88a568e3040b",
+      "path": "plugin/skills/kankei-dense/SKILL.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**`unlinkedFiles`**: High-signal docs, tests, configs, or source files with zero durable links (also surfaced for docs/t",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "start": 7124,
+        "end": 7325,
+        "exact": "**`unlinkedFiles`**: High-signal docs, tests, configs, or source files with zero durable links (also surfaced for docs/tests/configs by `kankei doctor`) — link any undocumented or untested contracts.",
+        "prefix": " code/tests or escalate as `needs-human` unless it is purely an external-consumer convention.\n- ",
+        "suffix": "\n\n"
       }
     },
     {
@@ -1724,7 +1842,7 @@
       "label": "Use this skill when the user wants **high-density, segment-level traceability** (or when `.kankei/coverage.json` has `\"m",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 442,
         "end": 635,
         "exact": "Use this skill when the user wants **high-density, segment-level traceability** (or when `.kankei/coverage.json` has `\"mode\": \"dense\"`) so subtle documentation or UI copy drift is never missed.",
@@ -1740,7 +1858,7 @@
       "label": "If Kankei is not initialized yet, run `kankei init --dense`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 885,
         "end": 945,
         "exact": "If Kankei is not initialized yet, run `kankei init --dense`.",
@@ -1756,7 +1874,7 @@
       "label": "Call MCP `inspect_coverage` (defaults to `granularity: \"segment\"`, `status: \"uncovered\"`, `limit: 50`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 949,
         "end": 1052,
         "exact": "Call MCP `inspect_coverage` (defaults to `granularity: \"segment\"`, `status: \"uncovered\"`, `limit: 50`).",
@@ -1772,7 +1890,7 @@
       "label": "Optionally scope to a file or directory with `path` (e.g. `docs/`, `README.md`, `site/index.html`, `src/pages/Checkout.t",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 1058,
         "end": 1183,
         "exact": "Optionally scope to a file or directory with `path` (e.g. `docs/`, `README.md`, `site/index.html`, `src/pages/Checkout.tsx`).",
@@ -1788,7 +1906,7 @@
       "label": "Segments cover individual sentences, list items, table rows, and visible HTML/JSX/TSX UI copy.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 1189,
         "end": 1283,
         "exact": "Segments cover individual sentences, list items, table rows, and visible HTML/JSX/TSX UI copy.",
@@ -1804,7 +1922,7 @@
       "label": "Note that in `segment` granularity, **heading links (`#heading`), whole-file links, and multi-segment block links do not",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 1289,
         "end": 1568,
         "exact": "Note that in `segment` granularity, **heading links (`#heading`), whole-file links, and multi-segment block links do not count as covering individual segments** (`blockOnlyLinkIds` flags segments that only have a coarse block link so you can split them into segment-level links).",
@@ -1819,7 +1937,7 @@
       "label": "If `staleAnnotations` is non-empty, the underlying segment text changed or was removed.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 1572,
         "end": 1659,
         "exact": "If `staleAnnotations` is non-empty, the underlying segment text changed or was removed.",
@@ -1835,7 +1953,7 @@
       "label": "Re-evaluate the newly uncovered segment(s) and call `clear_coverage({ pruneStale: true })` once handled.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 1660,
         "end": 1764,
         "exact": "Re-evaluate the newly uncovered segment(s) and call `clear_coverage({ pruneStale: true })` once handled.",
@@ -1852,7 +1970,7 @@
       "label": "Use the segment's `locator` from `inspect_coverage` (`path::unique quote` or `path::bytes=start,end`) as `from`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 2066,
         "end": 2178,
         "exact": "Use the segment's `locator` from `inspect_coverage` (`path::unique quote` or `path::bytes=start,end`) as `from`.",
@@ -1868,7 +1986,7 @@
       "label": "Call `batch_create_links` to persist links in batches with a concise contract `note` and `owner: \"agent\"`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 2184,
         "end": 2290,
         "exact": "Call `batch_create_links` to persist links in batches with a concise contract `note` and `owner: \"agent\"`.",
@@ -1884,7 +2002,7 @@
       "label": "Prefer focused targets (`src/pricing.py::amount`, `package.json::scripts`, `dir::entries`, `test/pricing.test.ts::L10-L2",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 2296,
         "end": 2420,
         "exact": "Prefer focused targets (`src/pricing.py::amount`, `package.json::scripts`, `dir::entries`, `test/pricing.test.ts::L10-L25`).",
@@ -1900,7 +2018,7 @@
       "label": "Call `mark_coverage` with `status: \"exempt\"` and a brief `reason`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 2648,
         "end": 2714,
         "exact": "Call `mark_coverage` with `status: \"exempt\"` and a brief `reason`.",
@@ -1916,7 +2034,7 @@
       "label": "Safe by design: if the segment is later edited into a real claim, `.kankei/coverage.json` detects the text change and au",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 2720,
         "end": 2878,
         "exact": "Safe by design: if the segment is later edited into a real claim, `.kankei/coverage.json` detects the text change and automatically returns it to `uncovered`.",
@@ -1932,7 +2050,7 @@
       "label": "If you cannot find the backing code, suspect the documented behavior is unimplemented/outdated, or it depends on externa",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 3028,
         "end": 3303,
         "exact": "If you cannot find the backing code, suspect the documented behavior is unimplemented/outdated, or it depends on external infrastructure/manual ops, call `mark_coverage` with `status: \"needs-human\"` and a specific `reason` explaining what you searched and what hint you need.",
@@ -1948,7 +2066,7 @@
       "label": "Updated coverage summary (`covered / linkable`, percentage, and any generated report/badge if requested).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 3432,
         "end": 3537,
         "exact": "Updated coverage summary (`covered / linkable`, percentage, and any generated report/badge if requested).",
@@ -1964,7 +2082,7 @@
       "label": "A concise table of **`needs-human` segments** asking the user for hints:",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 3541,
         "end": 3613,
         "exact": "A concise table of **`needs-human` segments** asking the user for hints:",
@@ -1980,7 +2098,7 @@
       "label": "Create the corresponding links via `batch_create_links` (or re-mark as `exempt`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 3946,
         "end": 4027,
         "exact": "Create the corresponding links via `batch_create_links` (or re-mark as `exempt`).",
@@ -1996,7 +2114,7 @@
       "label": "Remove resolved `needs-human` entries via `clear_coverage({ ids: [...] })` (or overwrite via `mark_coverage`).",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 4031,
         "end": 4141,
         "exact": "Remove resolved `needs-human` entries via `clear_coverage({ ids: [...] })` (or overwrite via `mark_coverage`).",
@@ -2012,7 +2130,7 @@
       "label": "Run `check_drift` / `list_reviews`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 4327,
         "end": 4362,
         "exact": "Run `check_drift` / `list_reviews`.",
@@ -2028,7 +2146,7 @@
       "label": "Call `batch_resolve_reviews` to accept relocated anchors and confirm/retire affected links in a single round trip (omit ",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 4464,
         "end": 4720,
         "exact": "Call `batch_resolve_reviews` to accept relocated anchors and confirm/retire affected links in a single round trip (omit `token` to auto-refresh link tokens after anchor relocation; omit `note` on normal confirms to preserve the durable contract statement).",
@@ -2044,7 +2162,7 @@
       "label": "Re-run `inspect_coverage` on edited docs to link any newly added or rewritten segments and prune stale annotations (`cle",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 4724,
         "end": 4880,
         "exact": "Re-run `inspect_coverage` on edited docs to link any newly added or rewritten segments and prune stale annotations (`clear_coverage({ pruneStale: true })`).",
@@ -2060,12 +2178,124 @@
       "label": "Re-run `check_drift` until `drifted: false`.",
       "binding": {
         "kind": "text",
-        "revision": "sha256:eb3c57ef511353a0d852efef165488f939076d431e95666d7ae9ae22555bdc4c",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
         "start": 4884,
         "end": 4928,
         "exact": "Re-run `check_drift` until `drifted: false`.",
         "prefix": " or rewritten segments and prune stale annotations (`clear_coverage({ pruneStale: true })`).\n5. ",
         "suffix": "\n\n## 5. Coverage Reports & Badges (CLI)\n\n```sh\nkankei coverage                                  "
+      }
+    },
+    {
+      "id": "a_8a8bd42c-9472-401a-9db3-adc1400e871a",
+      "path": "skills/kankei-dense/SKILL.md",
+      "kind": "selection",
+      "label": "Reaching 100% segment coverage does not guarantee every semantic claim is backed (for example, a single short inline com",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "start": 6066,
+        "end": 6290,
+        "exact": "Reaching 100% segment coverage does not guarantee every semantic claim is backed (for example, a single short inline command link can mask a long multi-feature sentence, or a segment referencing two files may only link one).",
+        "prefix": " Remove stale annotations after edits\n```\n\n## 6. Semantic Quality Audit (Beyond 100% Coverage)\n\n",
+        "suffix": " After closing uncovered segments, run a quality audit via MCP `inspect_coverage({ audit: true, "
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_a93cccb9-cf96-4a36-8844-56190158e70f",
+      "path": "skills/kankei-dense/SKILL.md",
+      "kind": "selection",
+      "label": "After closing uncovered segments, run a quality audit via MCP `inspect_coverage({ audit: true, includeSegments: false })",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "start": 6291,
+        "end": 6446,
+        "exact": "After closing uncovered segments, run a quality audit via MCP `inspect_coverage({ audit: true, includeSegments: false })` or CLI `kankei coverage --audit`:",
+        "prefix": " can mask a long multi-feature sentence, or a segment referencing two files may only link one). ",
+        "suffix": "\n\n- **`missing-explicit-ref`**: Segment explicitly names a local file or directory without a dur"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "a_670cc7f4-0440-4ab7-90d4-f766462a6ef6",
+      "path": "skills/kankei-dense/SKILL.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**`missing-explicit-ref`**: Segment explicitly names a local file or directory without a durable link to it — add links ",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "start": 6450,
+        "end": 6601,
+        "exact": "**`missing-explicit-ref`**: Segment explicitly names a local file or directory without a durable link to it — add links to every referenced artifact.",
+        "prefix": "inspect_coverage({ audit: true, includeSegments: false })` or CLI `kankei coverage --audit`:\n\n- ",
+        "suffix": "\n- **`partial-span-only`**: Long segment is covered only via short sub-span link(s) (< 50% of se"
+      }
+    },
+    {
+      "id": "a_cdcdddbf-1243-4038-b79e-42518f06df32",
+      "path": "skills/kankei-dense/SKILL.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**`partial-span-only`**: Long segment is covered only via short sub-span link(s) (< 50% of segment bytes) — add a segmen",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "start": 6604,
+        "end": 6762,
+        "exact": "**`partial-span-only`**: Long segment is covered only via short sub-span link(s) (< 50% of segment bytes) — add a segment-level link backing the full claim.",
+        "prefix": "al file or directory without a durable link to it — add links to every referenced artifact.\n- ",
+        "suffix": "\n- **`multi-claim-single-target`**: Long multi-item segment links to only 1 target — verify ev"
+      }
+    },
+    {
+      "id": "a_e4bb6711-eebe-44ca-a02b-459c24d202b5",
+      "path": "skills/kankei-dense/SKILL.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**`multi-claim-single-target`**: Long multi-item segment links to only 1 target — verify every listed behavior is backed",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "start": 6765,
+        "end": 6904,
+        "exact": "**`multi-claim-single-target`**: Long multi-item segment links to only 1 target — verify every listed behavior is backed by its own link.",
+        "prefix": "ub-span link(s) (< 50% of segment bytes) — add a segment-level link backing the full claim.\n- ",
+        "suffix": "\n- **`normative-exempt`**: `exempt` segment contains `MUST` / `MUST NOT` or concrete numeric lim"
+      }
+    },
+    {
+      "id": "a_1446517b-fdd6-4bee-b172-bc6694fb1258",
+      "path": "skills/kankei-dense/SKILL.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**`normative-exempt`**: `exempt` segment contains `MUST` / `MUST NOT` or concrete numeric limits — link it to enforcing ",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "start": 6907,
+        "end": 7121,
+        "exact": "**`normative-exempt`**: `exempt` segment contains `MUST` / `MUST NOT` or concrete numeric limits — link it to enforcing code/tests or escalate as `needs-human` unless it is purely an external-consumer convention.",
+        "prefix": "em segment links to only 1 target — verify every listed behavior is backed by its own link.\n- ",
+        "suffix": "\n- **`unlinkedFiles`**: High-signal docs, tests, configs, or source files with zero durable link"
+      }
+    },
+    {
+      "id": "a_19857cd7-58aa-440b-b52d-bc70e4102b60",
+      "path": "skills/kankei-dense/SKILL.md",
+      "kind": "paragraph",
+      "status": "resolved",
+      "label": "**`unlinkedFiles`**: High-signal docs, tests, configs, or source files with zero durable links (also surfaced for docs/t",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:5c8824e79e748074eb8a72b12a94ecb8b7293e890686ed099cf4394f489c0b67",
+        "start": 7124,
+        "end": 7325,
+        "exact": "**`unlinkedFiles`**: High-signal docs, tests, configs, or source files with zero durable links (also surfaced for docs/tests/configs by `kankei doctor`) — link any undocumented or untested contracts.",
+        "prefix": " code/tests or escalate as `needs-human` unless it is purely an external-consumer convention.\n- ",
+        "suffix": "\n\n"
       }
     },
     {
@@ -2592,9 +2822,9 @@
       "label": "loadCoverageStore",
       "binding": {
         "kind": "text",
-        "revision": "sha256:29444b277deadf216b359e15f68d1453c5cb79d214c57b4483b6257fdc6d1d58",
-        "start": 3521,
-        "end": 3538,
+        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+        "start": 6847,
+        "end": 6864,
         "exact": "loadCoverageStore",
         "prefix": "eFilePath(ws: Workspace): string {\n  return path.join(ws.dir, COVERAGE_FILE)\n}\n\nexport function ",
         "suffix": "(ws: Workspace): CoverageStore {\n  const file = coverageFilePath(ws)\n  if (!fs.existsSync(file))"
@@ -2609,9 +2839,9 @@
       "label": "initDenseCoverageStore",
       "binding": {
         "kind": "text",
-        "revision": "sha256:29444b277deadf216b359e15f68d1453c5cb79d214c57b4483b6257fdc6d1d58",
-        "start": 6020,
-        "end": 6042,
+        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+        "start": 9346,
+        "end": 9368,
         "exact": "initDenseCoverageStore",
         "prefix": "p, file)\n  } finally {\n    try {\n      fs.unlinkSync(tmp)\n    } catch {}\n  }\n}\n\nexport function ",
         "suffix": "(ws: Workspace): { created: boolean; file: string; mode: CoverageMode } {\n  const file = coverag"
@@ -2626,9 +2856,9 @@
       "label": "buildLocator",
       "binding": {
         "kind": "text",
-        "revision": "sha256:29444b277deadf216b359e15f68d1453c5cb79d214c57b4483b6257fdc6d1d58",
-        "start": 8181,
-        "end": 8193,
+        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+        "start": 11507,
+        "end": 11519,
         "exact": "buildLocator",
         "prefix": "*_~#>|[\\](){}<>.,:;!?'\"/\\\\\\-–—=+@$%^&0-9\\s]/g, '')\n  return cleaned.length >= 2\n}\n\nfunction ",
         "suffix": "(doc: Document, startByte: number, endByte: number, exact: string): string {\n  if (!exact.includ"
@@ -2643,9 +2873,9 @@
       "label": "extractSegments",
       "binding": {
         "kind": "text",
-        "revision": "sha256:29444b277deadf216b359e15f68d1453c5cb79d214c57b4483b6257fdc6d1d58",
-        "start": 20617,
-        "end": 20632,
+        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+        "start": 23943,
+        "end": 23958,
         "exact": "extractSegments",
         "prefix": " a.start - b.start || a.end - b.end).map((u, idx) => ({ ...u, index: idx }))\n}\n\nexport function ",
         "suffix": "(doc: Document): CoverageSegment[] {\n  if (isHtmlFile(doc.path)) return extractHtmlSentences(doc"
@@ -2660,9 +2890,9 @@
       "label": "matchAnnotationToUnit",
       "binding": {
         "kind": "text",
-        "revision": "sha256:29444b277deadf216b359e15f68d1453c5cb79d214c57b4483b6257fdc6d1d58",
-        "start": 21486,
-        "end": 21507,
+        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+        "start": 24812,
+        "end": 24833,
         "exact": "matchAnnotationToUnit",
         "prefix": "th) && a.suffix[suffix] === b.suffix[suffix])\n    suffix++\n  return prefix + suffix\n}\n\nfunction ",
         "suffix": "(\n  doc: Document,\n  ann: CoverageAnnotation,\n  units: CoverageSegment[],\n): CoverageSegment | u"
@@ -2677,14 +2907,14 @@
       "label": "computeCoverage",
       "binding": {
         "kind": "text",
-        "revision": "sha256:29444b277deadf216b359e15f68d1453c5cb79d214c57b4483b6257fdc6d1d58",
-        "start": 23314,
-        "end": 23329,
+        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+        "start": 32596,
+        "end": 32611,
         "exact": "computeCoverage",
-        "prefix": "geDocument(p, false)) found.add(p)\n  }\n  return [...found].sort(compareText)\n}\n\nexport function ",
+        "prefix": "rify whether it should be linked to enforcing code/config`\n  }\n  return null\n}\n\nexport function ",
         "suffix": "(\n  ws: Workspace,\n  g: Graph,\n  options?: ComputeCoverageOptions,\n): CoverageReport {\n  const s"
       },
-      "fingerprint": "sha256:ac8863901957a60348d9c7a5c04df226108bd1962eff29b084d132575c1c39f2"
+      "fingerprint": "sha256:a7d0dfbaede47cfbac8e9ac2da61757432a18745a13a2d26b5a94980d123ef48"
     },
     {
       "id": "a_ee2481ba-df97-4a19-a375-246de167b51e",
@@ -2694,9 +2924,9 @@
       "label": "upsertCoverageAnnotations",
       "binding": {
         "kind": "text",
-        "revision": "sha256:29444b277deadf216b359e15f68d1453c5cb79d214c57b4483b6257fdc6d1d58",
-        "start": 31217,
-        "end": 31242,
+        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+        "start": 48374,
+        "end": 48399,
         "exact": "upsertCoverageAnnotations",
         "prefix": "nnotationStatus\n  reason: string\n  hint?: string\n  owner?: 'agent' | 'human'\n}\n\nexport function ",
         "suffix": "(\n  ws: Workspace,\n  items: MarkCoverageItem[],\n  mode?: CoverageMode,\n): { saved: CoverageAnnot"
@@ -2711,9 +2941,9 @@
       "label": "clearCoverageAnnotations",
       "binding": {
         "kind": "text",
-        "revision": "sha256:29444b277deadf216b359e15f68d1453c5cb79d214c57b4483b6257fdc6d1d58",
-        "start": 32854,
-        "end": 32878,
+        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+        "start": 50011,
+        "end": 50035,
         "exact": "clearCoverageAnnotations",
         "prefix": "CoverageStore(ws, store)\n  return { saved, total: store.annotations.length }\n}\n\nexport function ",
         "suffix": "(\n  ws: Workspace,\n  g: Graph,\n  options: { ids?: string[]; pruneStale?: boolean },\n): { removed"
@@ -2728,14 +2958,14 @@
       "label": "formatCoverageMarkdown",
       "binding": {
         "kind": "text",
-        "revision": "sha256:29444b277deadf216b359e15f68d1453c5cb79d214c57b4483b6257fdc6d1d58",
-        "start": 38198,
-        "end": 38220,
+        "revision": "sha256:252ad62e105a8a5c37119b74b2cb6ac42d80cbb91f0c9d99f68291ff8feb75be",
+        "start": 56355,
+        "end": 56377,
         "exact": "formatCoverageMarkdown",
-        "prefix": " ${tag} ${u.text}${blockHint}${reason}`)\n    }\n  }\n  return lines.join('\\n')\n}\n\nexport function ",
+        "prefix": "s (${sources.length}): ${sources.join(', ')}`)\n  }\n  return lines.join('\\n')\n}\n\nexport function ",
         "suffix": "(report: CoverageReport): string {\n  const s = report.summary\n  const lines: string[] = [\n    `#"
       },
-      "fingerprint": "sha256:591055e1c17e7482d2f7471e73d47c505da632d5c5916719218ee1077219b3b9"
+      "fingerprint": "sha256:63a74dffc8d70a6ac53c65df77eaf72aa6b145500ccf668fd5ea1a39b95389a3"
     },
     {
       "id": "a_fc64e2b4-7fcc-4ecc-a1d3-ff560e3dc3fa",
@@ -2823,6 +3053,23 @@
       "fingerprint": "sha256:802e227a3aeb87b1e78c49ddec1d1ecd3c889489daf6711aa7850021e101b9db"
     },
     {
+      "id": "a_837de79d-1236-4c75-a3c7-80c08f24b7f9",
+      "path": "src/doctor.ts",
+      "kind": "definition",
+      "status": "resolved",
+      "label": "runDoctor",
+      "binding": {
+        "kind": "text",
+        "revision": "sha256:404ba191759a59f48e89e250e3caba5b77834336be2075cef477f863575ebddf",
+        "start": 5330,
+        "end": 5339,
+        "exact": "runDoctor",
+        "prefix": ": configs.slice(0, limit),\n    sdd: detectSddPresets(allDocPaths),\n  }\n}\n\nexport async function ",
+        "suffix": "(args: RunDoctorArgs = {}): Promise<DoctorReport> {\n  const scopeRaw = args.scope ?? 'local'\n  i"
+      },
+      "fingerprint": "sha256:63dc55cc01f08f6eefcca8d82af84dbfb70c6340ed8b9f4c1e4d4b0df1976b68"
+    },
+    {
       "id": "a_feeab456-30f0-4670-8b61-f11b15f95682",
       "path": "src/document.ts",
       "kind": "definition",
@@ -2898,14 +3145,14 @@
       "label": "MCP_TOOLS",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e7971dbe70019a370d82f20be29ccf90cb25fcd828648dc10aa0c3499a1ff766",
+        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
         "start": 1116,
         "end": 1125,
         "exact": "MCP_TOOLS",
         "prefix": "geAnnotations,\n} from './coverage'\n\nconst DEFAULT_PROTOCOL_VERSION = '2025-03-26'\n\nexport const ",
         "suffix": " = [\n  {\n    name: 'index_workspace',\n    description:\n      'Re-index the workspace, reconcile "
       },
-      "fingerprint": "sha256:24a62409b91a73e1a7114fee4bf6f88fa435a810eb7f833ad9cda0e255621f89"
+      "fingerprint": "sha256:19969bfdca0da4e6272b7e1253b01de25ed899fb2eb0d06281890dfeaa016e4d"
     },
     {
       "id": "a_74b68ae8-4d80-4d60-b543-574439c662b9",
@@ -2915,9 +3162,9 @@
       "label": "isInitializedWorkspace",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e7971dbe70019a370d82f20be29ccf90cb25fcd828648dc10aa0c3499a1ff766",
-        "start": 17534,
-        "end": 17556,
+        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
+        "start": 17853,
+        "end": 17875,
         "exact": "isInitializedWorkspace",
         "prefix": "lized in this workspace (.kankei/links.json not found). Run `kankei init` to enable.'\n\nfunction ",
         "suffix": "(ws: Workspace): boolean {\n  return listLinkbaseFiles(ws).length > 0\n}\n\nfunction requireInitiali"
@@ -2932,14 +3179,14 @@
       "label": "callMcpTool",
       "binding": {
         "kind": "text",
-        "revision": "sha256:e7971dbe70019a370d82f20be29ccf90cb25fcd828648dc10aa0c3499a1ff766",
-        "start": 17781,
-        "end": 17792,
+        "revision": "sha256:22fdd4b1a39bf79fd5201fdc4772123d7a0a5195fc6f477a6a09faa17345a6fd",
+        "start": 18100,
+        "end": 18111,
         "exact": "callMcpTool",
         "prefix": "tializedWorkspace(ws)) fail('notInitialized', NOT_INITIALIZED_MESSAGE)\n}\n\nexport async function ",
         "suffix": "(ws: Workspace, name: string, args: Record<string, any>) {\n  switch (name) {\n    case 'index_wor"
       },
-      "fingerprint": "sha256:241f2dd82b15105055d89dc0bfbf49042eb37327c14b38cf108a6578f390d3f8"
+      "fingerprint": "sha256:7ef4102009bf3e0057875300c85d33ae56078d0461ee61d7983bce71ae6e7656"
     },
     {
       "id": "a_460ae745-571f-42b9-a61e-d3a1bef83c86",
@@ -3034,7 +3281,7 @@
       "label": "readDirectoryEntries",
       "binding": {
         "kind": "text",
-        "revision": "sha256:a9422c87fec24a333f8f35374f101d78c60278cf0eb34e8b3808dae73eb6171d",
+        "revision": "sha256:8ad94e76a75655cf8a2e799de08d5e696d6073a7c6ecbe8c44a9b83c407b4393",
         "start": 7135,
         "end": 7155,
         "exact": "readDirectoryEntries",
@@ -3411,6 +3658,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_22bdc133-8c9f-4f9b-acf6-bf0ac68d58b6",
+      "source": "a_71945338-c233-4e23-bd64-88d91412f9eb",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Coverage quality audit check implemented in computeCoverage",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_251d2cdb-6e90-4100-9afa-7b78b6145e02",
       "source": "a_dc4a378f-41ae-4eac-96a4-eab0076d1885",
       "target": "a_a5441a5e-4a31-482b-8ed6-3dd78050e6ec",
@@ -3481,6 +3738,26 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_8d14c0af-a7ff-4b0f-8eec-b14a88bcca10",
+      "source": "a_f7db7a24-7390-476c-80f6-125c08e8c011",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Coverage quality audit check implemented in computeCoverage",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_94acd3af-f372-44ca-ae01-be69a403a572",
+      "source": "a_9d6c80e7-90f5-4ef4-a2bc-ae12cfd58c5a",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Coverage quality audit check implemented in computeCoverage",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_98c36aac-1a9a-4b37-b4bf-d4f11e730b7a",
       "source": "a_94b4ddbf-77db-4539-b74e-8a7fc9ee3eaa",
       "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
@@ -3511,6 +3788,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_d40e0465-cae1-4c32-9c0a-120cebc0b3b6",
+      "source": "a_3b99a1eb-cbb6-4bc6-b187-cc4668ba2bf5",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Coverage quality audit check implemented in computeCoverage",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_d8aa4769-8914-4956-aa2f-502f132c7152",
       "source": "a_969c5f2d-e14a-438a-93e5-36bca29317ed",
       "target": "a_d9f5aa09-e2c8-47af-afe4-ed82d5beafdc",
@@ -3518,6 +3805,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Re-running inspect_coverage on edited docs and pruning stale annotations",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_dcf7bab6-4cf5-4a6a-be83-da7f64cd855b",
+      "source": "a_f4137870-b0fb-49a1-b1b5-88a568e3040b",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Coverage quality audit check implemented in computeCoverage",
       "reviewedBy": "agent"
     },
     {
@@ -3541,6 +3838,36 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_f4e6d670-4ca2-43c6-bba4-1d59f1ad698b",
+      "source": "a_21733def-3d2f-4594-b4e3-5215810e2735",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Coverage quality audit check implemented in computeCoverage",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_f57094a3-a58d-4bdc-be3a-25c95dca5419",
+      "source": "a_1988eb3b-beff-44fc-b070-f4e206185166",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Coverage quality audit check implemented in computeCoverage",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_62571a8d-9dd6-4ff9-88dc-9e2122a6b4df",
+      "source": "a_f4137870-b0fb-49a1-b1b5-88a568e3040b",
+      "target": "a_837de79d-1236-4c75-a3c7-80c08f24b7f9",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Unlinked docs/tests/configs surfaced by kankei doctor",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_46395bb4-5e5a-4f35-9ec7-54359f77dcc8",
       "source": "a_dd7478b8-5cae-4838-8055-948024b72d17",
       "target": "a_ab477660-fc3e-4bcc-a15e-2f1f6a833dbd",
@@ -3558,6 +3885,16 @@
       "rel": "explains",
       "status": "active",
       "note": "MCP inspect_coverage defaults: segment granularity, uncovered status, limit 50",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_8502df53-4d65-4f59-91d7-7b3b0f05fc9e",
+      "source": "a_f7db7a24-7390-476c-80f6-125c08e8c011",
+      "target": "a_4108f609-c545-4bc2-ac12-904562160653",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "MCP inspect_coverage audit option",
       "reviewedBy": "agent"
     },
     {
@@ -4141,6 +4478,26 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_0d1da38d-ff23-4df0-85d8-19a86a99ffc8",
+      "source": "a_cdcdddbf-1243-4038-b79e-42518f06df32",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Coverage quality audit check implemented in computeCoverage",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_11413702-34cd-4aa3-b47f-37442f9ab321",
+      "source": "a_1446517b-fdd6-4bee-b172-bc6694fb1258",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Coverage quality audit check implemented in computeCoverage",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_26b1ae4c-80a4-45a5-ba54-514cb6e9eddb",
       "source": "a_55dbc0f5-d7b8-41b8-81c5-d4340ec8e863",
       "target": "a_ee2481ba-df97-4a19-a375-246de167b51e",
@@ -4181,6 +4538,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_3394f80b-f070-4317-825c-d2354d705bab",
+      "source": "a_a93cccb9-cf96-4a36-8844-56190158e70f",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Coverage quality audit check implemented in computeCoverage",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_5052bf43-129e-4d27-9429-f6a23a80c906",
       "source": "a_89b34026-22f4-456c-8ab8-5691dbf62e3e",
       "target": "a_232019b2-489b-4056-9fda-36dd1a5d54b5",
@@ -4201,6 +4568,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_83300979-d021-422a-a47f-f28dce6ac574",
+      "source": "a_670cc7f4-0440-4ab7-90d4-f766462a6ef6",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Coverage quality audit check implemented in computeCoverage",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_865fba18-dd6c-4497-8977-721f8faa6baf",
       "source": "a_899f5a3b-3838-4815-8831-30898345d727",
       "target": "a_72843d93-845f-43fb-97cc-aeb26b512f0f",
@@ -4208,6 +4585,16 @@
       "rel": "explains",
       "status": "active",
       "note": "Reporting updated covered/linkable summary, percentage, and generated badge",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_88c55161-a5d2-4895-b4c5-fe70680da941",
+      "source": "a_e4bb6711-eebe-44ca-a02b-459c24d202b5",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Coverage quality audit check implemented in computeCoverage",
       "reviewedBy": "agent"
     },
     {
@@ -4271,6 +4658,16 @@
       "reviewedBy": "agent"
     },
     {
+      "id": "l_d9521a3f-73e6-42f8-bcbc-10b8cbfdc5eb",
+      "source": "a_19857cd7-58aa-440b-b52d-bc70e4102b60",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Coverage quality audit check implemented in computeCoverage",
+      "reviewedBy": "agent"
+    },
+    {
       "id": "l_da99da12-0acb-4240-b8fe-f3b67816b139",
       "source": "a_509a94bb-0865-41f5-a9d2-9b71f2444adb",
       "target": "a_ee2481ba-df97-4a19-a375-246de167b51e",
@@ -4288,6 +4685,36 @@
       "rel": "explains",
       "status": "active",
       "note": "MCP clear_coverage({ pruneStale: true }) removes stale coverage annotations",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_f33b469a-e24c-4962-ba0e-5d9a002af685",
+      "source": "a_8a8bd42c-9472-401a-9db3-adc1400e871a",
+      "target": "a_81a76111-65f9-44e5-afd7-f35ae04eaf2e",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Coverage quality audit check implemented in computeCoverage",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_cb66a9d7-9a26-4f3c-9140-7002472ee074",
+      "source": "a_19857cd7-58aa-440b-b52d-bc70e4102b60",
+      "target": "a_837de79d-1236-4c75-a3c7-80c08f24b7f9",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "Unlinked docs/tests/configs surfaced by kankei doctor",
+      "reviewedBy": "agent"
+    },
+    {
+      "id": "l_0cddf5fa-13a7-4ffa-a2c0-8f96f448c1ac",
+      "source": "a_a93cccb9-cf96-4a36-8844-56190158e70f",
+      "target": "a_4108f609-c545-4bc2-ac12-904562160653",
+      "owner": "agent",
+      "rel": "explains",
+      "status": "active",
+      "note": "MCP inspect_coverage audit option",
       "reviewedBy": "agent"
     },
     {

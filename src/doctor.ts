@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { Workspace, excluded } from './storage'
+import { Workspace } from './storage'
 import { TOOL_VERSION, durable, fail, stats } from './model'
 import { hydrateGraph, listLinkbaseFiles } from './linkbase'
 import { reconcileWorkspace } from './relocate'
@@ -14,6 +14,7 @@ import {
 } from './install'
 import { empty } from './model'
 import { SddPresetSummary, classifySddPath, detectSddPresets } from './sdd'
+import { isHighSignalConfigFile, isTestCandidateFile } from './coverage'
 
 export type GitignoreStatus = 'ok' | 'ignores-linkbase' | 'missing-index-ignore' | 'missing'
 
@@ -49,6 +50,7 @@ export type DoctorReport = {
   suggestions: {
     unlinkedDocs: string[]
     unlinkedTests: string[]
+    unlinkedConfigs: string[]
   }
   issues: string[]
   nextSteps: string[]
@@ -60,8 +62,6 @@ export type RunDoctorArgs = {
   homeDir?: string
   platform?: NodeJS.Platform
 }
-
-const SKIP_DIRS = new Set([...excluded, 'artifacts'])
 
 function readIgnoreLines(file: string): string[] | null {
   if (!fs.existsSync(file)) return null
@@ -138,62 +138,31 @@ function docPriority(rel: string): number {
   return 5
 }
 
-function isTestCandidate(rel: string): boolean {
-  const lower = rel.toLowerCase()
-  const base = path.posix.basename(lower)
-  if (!/\.(ts|tsx|js|jsx|mjs|cjs|py|go|rs|java)$/.test(lower)) return false
-  return (
-    /(^|\/)(test|tests|__tests__)\//.test(lower) ||
-    /\.(test|spec)\.[^./]+$/.test(base) ||
-    /^test_.*\.py$/.test(base) ||
-    /_test\.(py|go|rs)$/.test(base) ||
-    /test\.java$/.test(base)
-  )
-}
-
-function findUnlinkedCandidates(root: string, linkedPaths: Set<string>, limit = 8) {
+function findUnlinkedCandidates(ws: Workspace, linkedPaths: Set<string>, limit = 8) {
   const docs: string[] = []
   const tests: string[] = []
+  const configs: string[] = []
   const allDocPaths: string[] = []
-  let visited = 0
-  const maxEntries = 3000
 
-  function walk(absDir: string, relDir: string) {
-    if (visited >= maxEntries) return
-    let entries: fs.Dirent[]
-    try {
-      entries = fs.readdirSync(absDir, { withFileTypes: true })
-    } catch {
-      return
-    }
-    entries.sort((a, b) => a.name.localeCompare(b.name))
-    for (const ent of entries) {
-      if (visited >= maxEntries) return
-      if (ent.isSymbolicLink()) continue
-      if (ent.isDirectory()) {
-        if (SKIP_DIRS.has(ent.name)) continue
-        visited++
-        walk(path.join(absDir, ent.name), relDir ? `${relDir}/${ent.name}` : ent.name)
-      } else if (ent.isFile()) {
-        if (SKIP_DIRS.has(ent.name)) continue
-        visited++
-        const rel = relDir ? `${relDir}/${ent.name}` : ent.name
-        if (isDocCandidate(rel)) {
-          allDocPaths.push(rel)
-          if (!linkedPaths.has(rel)) docs.push(rel)
-        } else if (!linkedPaths.has(rel) && isTestCandidate(rel)) {
-          tests.push(rel)
-        }
-      }
+  for (const rel of ws.listFiles(5000)) {
+    if (rel === 'artifacts' || rel.startsWith('artifacts/')) continue
+    if (isDocCandidate(rel)) {
+      allDocPaths.push(rel)
+      if (!linkedPaths.has(rel)) docs.push(rel)
+    } else if (!linkedPaths.has(rel) && isTestCandidateFile(rel)) {
+      tests.push(rel)
+    } else if (!linkedPaths.has(rel) && isHighSignalConfigFile(rel)) {
+      configs.push(rel)
     }
   }
 
-  walk(root, '')
   docs.sort((a, b) => docPriority(a) - docPriority(b) || a.localeCompare(b))
   tests.sort((a, b) => a.localeCompare(b))
+  configs.sort((a, b) => a.localeCompare(b))
   return {
     unlinkedDocs: docs.slice(0, limit),
     unlinkedTests: tests.slice(0, limit),
+    unlinkedConfigs: configs.slice(0, limit),
     sdd: detectSddPresets(allDocPaths),
   }
 }
@@ -307,13 +276,18 @@ export async function runDoctor(args: RunDoctorArgs = {}): Promise<DoctorReport>
     )
   }
 
-  const scanned = findUnlinkedCandidates(root, linkedPaths)
+  const scanned = findUnlinkedCandidates(ws, linkedPaths)
   const suggestions = {
     unlinkedDocs: scanned.unlinkedDocs,
     unlinkedTests: scanned.unlinkedTests,
+    unlinkedConfigs: scanned.unlinkedConfigs,
   }
   const sdd = scanned.sdd
-  if (initialized && linksSummary.total === 0 && (suggestions.unlinkedDocs.length || suggestions.unlinkedTests.length)) {
+  if (
+    initialized &&
+    linksSummary.total === 0 &&
+    (suggestions.unlinkedDocs.length || suggestions.unlinkedTests.length || suggestions.unlinkedConfigs.length)
+  ) {
     if (sdd.length) {
       nextSteps.push(
         'kankei discover --preset sdd    # Propose requirement-ID links for detected SDD specs (or ask your AI agent to run kankei-bootstrap)',
@@ -384,13 +358,20 @@ export function formatDoctorReport(r: DoctorReport): string {
     )
   }
 
-  if (r.suggestions.unlinkedDocs.length || r.suggestions.unlinkedTests.length) {
+  if (
+    r.suggestions.unlinkedDocs.length ||
+    r.suggestions.unlinkedTests.length ||
+    r.suggestions.unlinkedConfigs.length
+  ) {
     lines.push('', 'Unlinked High-Signal Candidates:')
     if (r.suggestions.unlinkedDocs.length) {
-      lines.push(`  Docs (${r.suggestions.unlinkedDocs.length}):  ${r.suggestions.unlinkedDocs.join(', ')}`)
+      lines.push(`  Docs (${r.suggestions.unlinkedDocs.length}):    ${r.suggestions.unlinkedDocs.join(', ')}`)
     }
     if (r.suggestions.unlinkedTests.length) {
-      lines.push(`  Tests (${r.suggestions.unlinkedTests.length}): ${r.suggestions.unlinkedTests.join(', ')}`)
+      lines.push(`  Tests (${r.suggestions.unlinkedTests.length}):   ${r.suggestions.unlinkedTests.join(', ')}`)
+    }
+    if (r.suggestions.unlinkedConfigs.length) {
+      lines.push(`  Configs (${r.suggestions.unlinkedConfigs.length}): ${r.suggestions.unlinkedConfigs.join(', ')}`)
     }
   }
 
