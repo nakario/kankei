@@ -30,6 +30,12 @@ import {
   writeLinkbase,
   writeSyncMarker,
 } from './linkbase'
+import {
+  ExternalAdapterOptions,
+  ExternalAdapterPool,
+  loadExternalAdaptersConfig,
+  loadPushedAdapterFacts,
+} from './external-adapter'
 
 function group<T>(items: T[], key: (x: T) => string) {
   const m = new Map<string, T[]>()
@@ -314,154 +320,182 @@ function inferMovedDirectory(oldDir: string, moved: Map<string, string>, allDirs
   return allDirs.has(dest) ? dest : undefined
 }
 
-async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Promise<Graph> {
+async function reconcileGraph(
+  ws: Workspace,
+  g: Graph,
+  writeCache = false,
+  adapterOptions?: ExternalAdapterOptions,
+): Promise<Graph> {
   const cfg = ws.config()
   const policy = ws.policy()
   const diagnostics: Graph['diagnostics'] = []
-  const retained = new Set(g.links.filter(durable).flatMap((l) => [l.source, l.target]))
-  const extra = new Set(g.anchors.filter((a) => retained.has(a.id)).map((a) => a.path))
-  const { docs, dirs, allDirs, stamps, includeAsset } = ws.scan(extra, diagnostics, cfg)
-  const cache = loadParseCache(ws.cacheDir)
-  const { all, edges, nextCache } = await discover(docs, cfg, includeAsset, cache)
-  const oldFiles = new Set(g.resources.filter((d) => d.format !== 'directory').map((d) => d.path))
-  const freshFiles = group(
-    [...docs.values()].filter((d) => !oldFiles.has(d.path)),
-    (d) => d.info.revision,
-  )
-  const gone = group(
-    g.resources.filter((d) => d.format !== 'directory' && !docs.has(d.path)),
-    (d) => d.revision,
-  )
-  const moved = new Map<string, string>()
-  for (const [rev, prev] of gone) {
-    const possible = freshFiles.get(rev)
-    if (prev.length === 1 && possible?.length === 1 && possible[0].info.format === prev[0].format)
-      moved.set(prev[0].path, possible[0].path)
-  }
-  const before = group(
-    g.anchors
-      .filter((a) => a.binding.kind !== 'directory')
-      .map((a) => {
-        if (a.binding.kind === 'path') return a
-        return {
-          ...a,
-          path: moved.get(a.path) ?? a.path,
-          label: a.kind === 'file' ? (moved.get(a.path) ?? a.label) : a.label,
-        }
-      }),
-    (a) => a.path,
-  )
-  const oldById = new Map(g.anchors.map((a) => [a.id, a]))
-  const failed = new Set<string>()
-  for (const f of all.values()) {
-    diagnostics.push(...f.diagnostics)
-    if (f.diagnostics.some((d) => d.message.startsWith('Syntax error'))) failed.add(f.path)
-  }
-  const preserved = g.links.filter(
-    (l) => durable(l) || [l.source, l.target].some((id) => failed.has(oldById.get(id)!.path)),
-  )
-  const pinned = new Set(preserved.flatMap((l) => [l.source, l.target]))
-  const changed = new Set<string>()
-  const anchors: Anchor[] = []
-  for (const [p, f] of all) {
-    anchors.push(...f.items, ...matchDocument(f.doc, before.get(p) ?? [], f.items, pinned, changed))
-  }
-  for (const [p, old] of before)
-    if (!docs.has(p)) {
-      for (const a of old)
-        if (pinned.has(a.id)) {
-          if (a.binding.kind === 'path' && moved.has(p)) {
-            const dest = moved.get(p)!
+  const adapterEntries = loadExternalAdaptersConfig(adapterOptions)
+  const pushedFacts = loadPushedAdapterFacts(ws.cacheDir)
+  const pool = adapterEntries.length ? new ExternalAdapterPool(ws.root, adapterEntries) : undefined
+  try {
+    if (pool) await pool.discoverDynamicCapabilities()
+    const retained = new Set(g.links.filter(durable).flatMap((l) => [l.source, l.target]))
+    const extra = new Set(g.anchors.filter((a) => retained.has(a.id)).map((a) => a.path))
+    for (const p of pushedFacts.keys()) extra.add(p)
+    const { docs, dirs, allDirs, stamps, includeAsset } = ws.scan(
+      extra,
+      diagnostics,
+      cfg,
+      pool?.extraExtensions,
+    )
+    for (const [p, rec] of pushedFacts) {
+      const existing = docs.get(p)
+      if (existing && existing.info.format === 'asset' && rec.format && rec.format !== 'asset') {
+        docs.set(p, new Document(p, existing.data, rec.format))
+      }
+    }
+    const cache = loadParseCache(ws.cacheDir)
+    const { all, edges, nextCache } = await discover(docs, cfg, includeAsset, cache, {
+      pool,
+      pushedFacts,
+    })
+    const oldFiles = new Set(g.resources.filter((d) => d.format !== 'directory').map((d) => d.path))
+    const freshFiles = group(
+      [...docs.values()].filter((d) => !oldFiles.has(d.path)),
+      (d) => d.info.revision,
+    )
+    const gone = group(
+      g.resources.filter((d) => d.format !== 'directory' && !docs.has(d.path)),
+      (d) => d.revision,
+    )
+    const moved = new Map<string, string>()
+    for (const [rev, prev] of gone) {
+      const possible = freshFiles.get(rev)
+      if (prev.length === 1 && possible?.length === 1 && possible[0].info.format === prev[0].format)
+        moved.set(prev[0].path, possible[0].path)
+    }
+    const before = group(
+      g.anchors
+        .filter((a) => a.binding.kind !== 'directory')
+        .map((a) => {
+          if (a.binding.kind === 'path') return a
+          return {
+            ...a,
+            path: moved.get(a.path) ?? a.path,
+            label: a.kind === 'file' ? (moved.get(a.path) ?? a.label) : a.label,
+          }
+        }),
+      (a) => a.path,
+    )
+    const oldById = new Map(g.anchors.map((a) => [a.id, a]))
+    const failed = new Set<string>()
+    for (const f of all.values()) {
+      diagnostics.push(...f.diagnostics)
+      if (f.diagnostics.some((d) => d.message.startsWith('Syntax error'))) failed.add(f.path)
+    }
+    const preserved = g.links.filter(
+      (l) => durable(l) || [l.source, l.target].some((id) => failed.has(oldById.get(id)!.path)),
+    )
+    const pinned = new Set(preserved.flatMap((l) => [l.source, l.target]))
+    const changed = new Set<string>()
+    const anchors: Anchor[] = []
+    for (const [p, f] of all) {
+      anchors.push(...f.items, ...matchDocument(f.doc, before.get(p) ?? [], f.items, pinned, changed))
+    }
+    for (const [p, old] of before)
+      if (!docs.has(p)) {
+        for (const a of old)
+          if (pinned.has(a.id)) {
+            if (a.binding.kind === 'path' && moved.has(p)) {
+              const dest = moved.get(p)!
+              anchors.push(
+                pending(a, 'File moved or renamed', [
+                  { path: dest, binding: { kind: 'path' }, reason: 'moved file (identical content)' },
+                ]),
+              )
+            } else {
+              anchors.push(pending(a, 'File missing, ignored or unavailable'))
+            }
+            changed.add(a.id)
+          }
+      }
+    const dirResources = new Map<string, Resource>(dirs)
+    for (const a of g.anchors) {
+      if (a.binding.kind !== 'directory' || !pinned.has(a.id)) continue
+      if (dirs.has(a.path)) {
+        if (a.binding.revision) {
+          const current = ws.readDirectoryEntries(a.path)
+          if (a.status === 'resolved' && a.binding.revision === current.revision) {
+            anchors.push(a)
+          } else {
+            const issue = a.status === 'unresolved' ? 'Directory reappeared' : 'Directory entries changed'
             anchors.push(
-              pending(a, 'File moved or renamed', [
-                { path: dest, binding: { kind: 'path' }, reason: 'moved file (identical content)' },
+              pending(a, issue, [
+                {
+                  binding: { kind: 'directory', revision: current.revision },
+                  reason: `updated directory entries (${current.entries.length} items)`,
+                },
               ]),
             )
-          } else {
-            anchors.push(pending(a, 'File missing, ignored or unavailable'))
+            changed.add(a.id)
           }
-          changed.add(a.id)
-        }
-    }
-  const dirResources = new Map<string, Resource>(dirs)
-  for (const a of g.anchors) {
-    if (a.binding.kind !== 'directory' || !pinned.has(a.id)) continue
-    if (dirs.has(a.path)) {
-      if (a.binding.revision) {
-        const current = ws.readDirectoryEntries(a.path)
-        if (a.status === 'resolved' && a.binding.revision === current.revision) {
+        } else if (a.status === 'resolved') {
           anchors.push(a)
         } else {
-          const issue = a.status === 'unresolved' ? 'Directory reappeared' : 'Directory entries changed'
-          anchors.push(
-            pending(a, issue, [
-              {
-                binding: { kind: 'directory', revision: current.revision },
-                reason: `updated directory entries (${current.entries.length} items)`,
-              },
-            ]),
-          )
+          anchors.push(pending(a, 'Directory reappeared', [{ binding: { kind: 'directory' }, reason: 'same path' }]))
           changed.add(a.id)
         }
-      } else if (a.status === 'resolved') {
-        anchors.push(a)
       } else {
-        anchors.push(pending(a, 'Directory reappeared', [{ binding: { kind: 'directory' }, reason: 'same path' }]))
+        const dest = inferMovedDirectory(a.path, moved, allDirs)
+        if (dest) {
+          dirResources.set(dest, { path: dest, revision: DIRECTORY_REVISION, format: 'directory', size: 0 })
+          const movedBinding: Binding = a.binding.revision
+            ? { kind: 'directory', revision: ws.readDirectoryEntries(dest).revision }
+            : { kind: 'directory' }
+          anchors.push(
+            pending(a, 'Directory moved or renamed', [
+              { path: dest, binding: movedBinding, reason: 'moved directory (matching files)' },
+            ]),
+          )
+        } else {
+          anchors.push(pending(a, 'Directory missing, ignored or unavailable'))
+        }
         changed.add(a.id)
       }
-    } else {
-      const dest = inferMovedDirectory(a.path, moved, allDirs)
-      if (dest) {
-        dirResources.set(dest, { path: dest, revision: DIRECTORY_REVISION, format: 'directory', size: 0 })
-        const movedBinding: Binding = a.binding.revision
-          ? { kind: 'directory', revision: ws.readDirectoryEntries(dest).revision }
-          : { kind: 'directory' }
-        anchors.push(
-          pending(a, 'Directory moved or renamed', [
-            { path: dest, binding: movedBinding, reason: 'moved directory (matching files)' },
-          ]),
-        )
-      } else {
-        anchors.push(pending(a, 'Directory missing, ignored or unavailable'))
-      }
-      changed.add(a.id)
     }
-  }
-  const current = new Map(anchors.map((a) => [a.id, a]))
-  const links: Link[] = preserved.map((l) => {
-    const stale = [l.source, l.target].some(
-      (id) =>
-        changed.has(id) ||
-        current.get(id)?.status !== 'resolved' ||
-        (l.owner === 'capture' && captureRevisionChanged(oldById.get(id), current.get(id))),
-    )
-    if (l.status === 'retired') return l
-    return stale || !durable(l) ? { ...l, status: 'review' } : l
-  })
-  const known = new Set(links.map(pair))
-  const priorLinks = new Map(g.links.map((l) => [pair(l), l.id]))
-  for (const { source, target, owner, rel, evidence } of edges) {
-    const e = { source: source.id, target: target.id, owner, rel }
-    const k = pair(e)
-    if (known.has(k) || e.source === e.target) continue
-    known.add(k)
-    links.push({ ...e, id: priorLinks.get(k) ?? fresh('l'), status: 'active', evidence })
-  }
-  // Verify files did not change concurrently during indexing without re-hashing unchanged files.
-  for (const d of docs.values()) {
-    const stamp = stamps.get(d.path)
-    if (stamp) ws.unchangedSince(d.path, stamp, d.info.revision)
-    else ws.current(d.path, d.info.revision)
-  }
-  if (policy !== ws.policy()) fail('revisionMismatch', 'Configuration changed during indexing')
-  if (writeCache) saveParseCache(ws.cacheDir, nextCache)
-  return {
-    kankei: VERSION,
-    policy,
-    resources: [...[...docs.values()].map((d) => d.info), ...dirResources.values()],
-    anchors,
-    links,
-    diagnostics,
+    const current = new Map(anchors.map((a) => [a.id, a]))
+    const links: Link[] = preserved.map((l) => {
+      const stale = [l.source, l.target].some(
+        (id) =>
+          changed.has(id) ||
+          current.get(id)?.status !== 'resolved' ||
+          (l.owner === 'capture' && captureRevisionChanged(oldById.get(id), current.get(id))),
+      )
+      if (l.status === 'retired') return l
+      return stale || !durable(l) ? { ...l, status: 'review' } : l
+    })
+    const known = new Set(links.map(pair))
+    const priorLinks = new Map(g.links.map((l) => [pair(l), l.id]))
+    for (const { source, target, owner, rel, evidence } of edges) {
+      const e = { source: source.id, target: target.id, owner, rel }
+      const k = pair(e)
+      if (known.has(k) || e.source === e.target) continue
+      known.add(k)
+      links.push({ ...e, id: priorLinks.get(k) ?? fresh('l'), status: 'active', evidence })
+    }
+    // Verify files did not change concurrently during indexing without re-hashing unchanged files.
+    for (const d of docs.values()) {
+      const stamp = stamps.get(d.path)
+      if (stamp) ws.unchangedSince(d.path, stamp, d.info.revision)
+      else ws.current(d.path, d.info.revision)
+    }
+    if (policy !== ws.policy()) fail('revisionMismatch', 'Configuration changed during indexing')
+    if (writeCache) saveParseCache(ws.cacheDir, nextCache)
+    return {
+      kankei: VERSION,
+      policy,
+      resources: [...[...docs.values()].map((d) => d.info), ...dirResources.values()],
+      anchors,
+      links,
+      diagnostics,
+    }
+  } finally {
+    if (pool) await pool.close()
   }
 }
 
@@ -471,7 +505,11 @@ async function reconcileGraph(ws: Workspace, g: Graph, writeCache = false): Prom
  * to a full workspace scan (returns undefined) if any linked file is missing
  * (so unchanged file moves are still detected cleanly).
  */
-async function reconcileLinkedFast(ws: Workspace, base: Graph): Promise<Graph | undefined> {
+async function reconcileLinkedFast(
+  ws: Workspace,
+  base: Graph,
+  adapterOptions?: ExternalAdapterOptions,
+): Promise<Graph | undefined> {
   const durableLinks = base.links.filter(durable)
   if (!durableLinks.length) {
     return { kankei: VERSION, resources: [], anchors: [], links: [], diagnostics: [] }
@@ -485,6 +523,7 @@ async function reconcileLinkedFast(ws: Workspace, base: Graph): Promise<Graph | 
   const before = group(oldAnchors, (a) => a.path)
   const linkedPaths = [...before.keys()].sort()
 
+  const cfg = ws.config()
   const docs = new Map<string, Document>()
   const dirs = new Map<string, Resource>()
   for (const p of linkedPaths) {
@@ -503,7 +542,7 @@ async function reconcileLinkedFast(ws: Workspace, base: Graph): Promise<Graph | 
           }
         }
       } else {
-        docs.set(p, ws.read(p))
+        docs.set(p, ws.read(p, cfg.languages))
       }
     } catch {
       // Missing or unreadable linked entry -> fall back to full scan for move detection.
@@ -538,8 +577,32 @@ async function reconcileLinkedFast(ws: Workspace, base: Graph): Promise<Graph | 
   }
 
   // Partial parse: parse only the modified linked files without loading the full-repo parse cache.
-  const cfg = ws.config()
-  const { all } = dirtyDocs.size ? await discover(dirtyDocs, cfg, () => undefined) : { all: new Map() }
+  const adapterEntries = loadExternalAdaptersConfig(adapterOptions)
+  const pushedFacts = loadPushedAdapterFacts(ws.cacheDir)
+  const dirtyFormats = new Set([...dirtyDocs.values()].map((d) => d.info.format))
+  const relevantAdapters = adapterEntries.filter(
+    (e) => !e.formats?.length || e.formats.some((fmt) => dirtyFormats.has(fmt)),
+  )
+  const pool = relevantAdapters.length ? new ExternalAdapterPool(ws.root, relevantAdapters) : undefined
+  let all: Map<string, import('./facts').Facts>
+  try {
+    if (pool) {
+      await pool.discoverDynamicCapabilities()
+      for (const [p, doc] of dirtyDocs) {
+        if (doc.info.format === 'asset') {
+          const upgraded = ws.read(p, cfg.languages, pool.extraExtensions)
+          dirtyDocs.set(p, upgraded)
+          docs.set(p, upgraded)
+        }
+      }
+    }
+    const discovered = dirtyDocs.size
+      ? await discover(dirtyDocs, cfg, () => undefined, undefined, { pool, pushedFacts })
+      : { all: new Map() }
+    all = discovered.all
+  } finally {
+    if (pool) await pool.close()
+  }
   const diagnostics: Graph['diagnostics'] = []
   for (const f of all.values()) {
     for (const d of f.diagnostics) {
@@ -571,21 +634,25 @@ async function reconcileLinkedFast(ws: Workspace, base: Graph): Promise<Graph | 
 
   // Keep only anchors referenced by durableLinks so the fast graph stays compact and valid.
   const keptAnchors = anchors.filter((a) => pinned.has(a.id))
+  const finalResources = linkedPaths.map((p) => dirs.get(p) ?? docs.get(p)!.info)
   return {
     kankei: VERSION,
-    resources,
+    resources: finalResources,
     anchors: keptAnchors,
     links,
     diagnostics,
   }
 }
 
-export async function reconcileWorkspace(ws: Workspace, options?: { fast?: boolean }): Promise<Graph> {
+export async function reconcileWorkspace(
+  ws: Workspace,
+  options?: { fast?: boolean } & ExternalAdapterOptions,
+): Promise<Graph> {
   const digest = linkbaseDigest(ws)
   if (options?.fast && digest) {
     // Hydrate directly from committed .kankei/links.json without loading the full .kankei/cache/index.json cache.
     const fastBase = hydrateGraph(ws, empty(), true)
-    const fastGraph = await reconcileLinkedFast(ws, fastBase)
+    const fastGraph = await reconcileLinkedFast(ws, fastBase, options)
     if (fastGraph) {
       checkGraph(fastGraph)
       return fastGraph
@@ -596,27 +663,27 @@ export async function reconcileWorkspace(ws: Workspace, options?: { fast?: boole
   const shouldHydrate = !!digest && (!hasIndex || readSyncMarker(ws) !== digest)
   const base = hydrateGraph(ws, local, shouldHydrate)
   if (options?.fast && !digest) {
-    const fastGraph = await reconcileLinkedFast(ws, base)
+    const fastGraph = await reconcileLinkedFast(ws, base, options)
     if (fastGraph) {
       checkGraph(fastGraph)
       return fastGraph
     }
   }
-  const next = await reconcileGraph(ws, base, false)
+  const next = await reconcileGraph(ws, base, false, options)
   checkGraph(next)
   return next
 }
 
 export async function indexWorkspace(
   ws: Workspace,
-  options?: { syncLinkbase?: boolean },
+  options?: { syncLinkbase?: boolean } & ExternalAdapterOptions,
 ): Promise<Graph> {
   const hasIndex = ws.hasIndex()
   const digest = linkbaseDigest(ws)
   const shouldHydrate = !!digest && (!hasIndex || readSyncMarker(ws) !== digest)
   const graph = await ws.update(async (g) => {
     const base = hydrateGraph(ws, g, shouldHydrate)
-    const next = await reconcileGraph(ws, base, true)
+    const next = await reconcileGraph(ws, base, true, options)
     Object.assign(g, next)
     return g
   }, true)

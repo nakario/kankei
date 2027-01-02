@@ -16,6 +16,7 @@ import {
   Binding,
 } from './model'
 import { Document, formatOf, isImageFormat, MAX_ASSET, MAX_TEXT } from './document'
+import { CustomLanguageConfig, validateCustomLanguages } from './languages'
 
 // Generated from the distributed schema at build time, no dynamic compilation at runtime.
 const validate = require('./validate.cjs')
@@ -197,8 +198,20 @@ export class Workspace {
     }
     return file
   }
-  read(rel: string) {
-    return new Document(rel, readFile(this.absolute(rel), MAX_ASSET))
+  private safeLanguages(): CustomLanguageConfig[] | undefined {
+    try {
+      return this.config().languages
+    } catch {
+      return undefined
+    }
+  }
+  read(
+    rel: string,
+    customLanguages?: CustomLanguageConfig[],
+    extraExtensions?: Map<string, string>,
+  ) {
+    const langs = customLanguages ?? this.safeLanguages()
+    return new Document(rel, readFile(this.absolute(rel), MAX_ASSET), formatOf(rel, langs, extraExtensions))
   }
   statKind(rel: string): 'file' | 'directory' {
     const st = fs.lstatSync(this.absolute(rel))
@@ -410,11 +423,12 @@ export class Workspace {
       !obj ||
       Array.isArray(obj) ||
       typeof obj !== 'object' ||
-      Object.keys(obj).some((k) => !['mentions', 'commentMentions', 'services', 'limits'].includes(k)) ||
+      Object.keys(obj).some((k) => !['mentions', 'commentMentions', 'services', 'limits', 'languages'].includes(k)) ||
       ('mentions' in obj && typeof obj.mentions !== 'boolean') ||
       ('commentMentions' in obj && typeof obj.commentMentions !== 'boolean') ||
       ('services' in obj && !Array.isArray(obj.services)) ||
-      ('limits' in obj && (!obj.limits || Array.isArray(obj.limits) || typeof obj.limits !== 'object'))
+      ('limits' in obj && (!obj.limits || Array.isArray(obj.limits) || typeof obj.limits !== 'object')) ||
+      ('languages' in obj && !Array.isArray(obj.languages))
     )
       fail('badConfig', 'Invalid kankei.config.json')
     if (obj.limits) {
@@ -446,6 +460,9 @@ export class Workspace {
       names.add(s.name)
       for (const p of [...s.clients, ...s.servers]) assertPath(p)
     }
+    if (obj.languages !== undefined) {
+      obj.languages = validateCustomLanguages(obj.languages)
+    }
     return obj
   }
   unchangedSince(rel: string, prev: { mtimeMs: number; size: number }, revision: string) {
@@ -457,8 +474,15 @@ export class Workspace {
     }
     this.current(rel, revision)
   }
-  scan(extra: Set<string>, diagnostics: Diagnostic[], cfg?: Config) {
-    const limits = this.resolvedLimits(cfg)
+  scan(
+    extra: Set<string>,
+    diagnostics: Diagnostic[],
+    cfg?: Config,
+    extraExtensions?: Map<string, string>,
+  ) {
+    const resolvedCfg = cfg ?? this.config()
+    const customLanguages = resolvedCfg.languages
+    const limits = this.resolvedLimits(resolvedCfg)
     const docs = new Map<string, Document>()
     const dirs = new Map<string, Resource>()
     const allDirs = new Set<string>()
@@ -469,7 +493,7 @@ export class Workspace {
     // A document may request a non-code target only if its path was admitted by this traversal.
     const assets = new Set<string>()
     const include = (p: string) => {
-      const fmt = formatOf(p)
+      const fmt = formatOf(p, customLanguages, extraExtensions)
       const st = fs.lstatSync(this.absolute(p))
       const size = st.size
       if (size > (fmt === 'asset' || isImageFormat(fmt) ? MAX_ASSET : MAX_TEXT)) {
@@ -493,7 +517,7 @@ export class Workspace {
           `Index limit (${limits.maxFiles} files, ${Math.round(limits.maxTotalBytes / (1024 * 1024))} MiB).${hint} Use .kankeiignore or kankei.config.json limits`,
         )
       }
-      const doc = this.read(p)
+      const doc = this.read(p, customLanguages, extraExtensions)
       if (doc.data.length && !doc.text && fmt !== 'asset' && !isImageFormat(fmt)) {
         diagnostics.push({ path: p, message: 'Expected UTF-8 text' })
         return
@@ -528,7 +552,7 @@ export class Workspace {
           continue
         }
         if (!entry.isFile()) continue
-        if (formatOf(p) === 'asset' && !extra.has(p)) assets.add(p)
+        if (formatOf(p, customLanguages, extraExtensions) === 'asset' && !extra.has(p)) assets.add(p)
         else include(p)
       }
     }

@@ -26,7 +26,7 @@ Bundled Tree-sitter WASM grammars provide fast, deterministic static extraction 
 
 ## Optional Configuration (`kankei.config.json`)
 
-Place `kankei.config.json` at the workspace root (features are opt-in and disabled by default):
+Place `kankei.config.json` at the workspace root (features are opt-in and disabled by default; `kankei.config.json` is strictly declarative and never executes shell commands):
 
 ```json
 {
@@ -41,14 +41,29 @@ Place `kankei.config.json` at the workspace root (features are opt-in and disabl
     "maxEntries": 100000,
     "maxAnchors": 200000,
     "maxAnchorsPerFile": 20000
-  }
+  },
+  "languages": [
+    {
+      "id": "ruby",
+      "extensions": [".rb", ".rake"],
+      "lspLanguageId": "ruby",
+      "testPatterns": ["_spec.rb", "spec/**"],
+      "manifestFiles": ["Gemfile", "Rakefile"],
+      "comments": {
+        "line": ["#"],
+        "block": [["=begin", "=end"]],
+        "lspDocSupport": "none"
+      }
+    }
+  ]
 }
 ```
 
 - `mentions`: Creates a `mentions` link when a standalone backticked identifier in Markdown/text matches a unique definition in the workspace.
-- `commentMentions`: Creates cache-layer `mentions` links from code comments (backticked identifiers, qualified `Class.method` / `module.fn` names, Python Sphinx roles, unimported JS/TS JSDoc `{@link}` targets, and workspace file paths), deferring Tier 1 native-LSP doc comments (Rust `///`, Go declaration doc comments, Java `/** */`) and filtering out local variables, parameters, and adjacent declarations — see [docs/comments.md](comments.md).
+- `commentMentions`: Creates cache-layer `mentions` links from code comments (backticked identifiers, qualified `Class.method` / `module.fn` names, Python Sphinx roles, unimported JS/TS JSDoc `{@link}` targets, and workspace file paths), deferring Tier 1 native-LSP doc comments (Rust `///`, Go declaration doc comments, Java `/** */`, or custom languages with `lspDocSupport: "full"`) and filtering out local variables, parameters, and adjacent declarations — see [docs/comments.md](comments.md).
 - `services`: Maps exact workspace-relative client and server file paths (not globs). Matches static root-relative `fetch("/path", { method })` calls in JS/TS against Python `@app.<method>("/path")` or `@router.<method>("/path")` handlers for `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, and `HEAD`.
 - `limits`: Optional workspace scale limits for larger monorepos (defaults: `maxFiles: 5000`, `maxTotalBytes: 67108864` [64 MiB], `maxEntries: 50000`, `maxAnchors: 80000`, `maxAnchorsPerFile: 10000`; upper bounds: `maxFiles <= 50000`, `maxTotalBytes <= 536870912` [512 MiB], `maxEntries <= 500000`, `maxAnchors <= 500000`, `maxAnchorsPerFile <= 100000`).
+- `languages`: Declarative registry for languages not bundled with Kankei's built-in Tree-sitter adapters (`src/languages.ts`). Each entry defines `id` (`^[a-z][a-z0-9._-]{0,31}$`), `extensions`, and optional `lspLanguageId`, `testPatterns` (safe suffix/glob patterns such as `_spec.rb` or `spec/**`), `manifestFiles`, and `comments` (`line`, `block`, `docLine`, `docBlock`, `lspDocSupport`, `skipDocCommentsForMentions`). Declaring a language here immediately integrates it into workspace indexing, `commentMentions`, `discover` (including `commentReferences`), Dense Mode `--audit` (`unlinkedFiles.sources`, `tests`, `configs`), `doctor`, `capture` (LSP), and `capture --scip`.
 - A `calls` link is emitted only when `(service, method, route)` resolves to a unique handler. Dynamic routes, router prefixes, path parameters, and proxy rewrites are not guessed.
 - Markdown heading slugs lowercase the heading text, strip punctuation outside letters/numbers/combining marks/spaces/hyphens/underscores, and replace whitespace runs with `-` (duplicates receive `-1`, `-2`, ...). Explicit `{#id}` / `{ #id }` attributes and inline HTML `<a id="...">` tags are also registered as heading targets.
 
@@ -72,6 +87,28 @@ kankei review
 
 Only `suggest` contacts `127.0.0.1:11434/api/generate`. The model proposes a line number; Kankei verifies that the line exists in the current file and leaves the anchor in `review` for confirmation.
 
-## Adding an Adapter
+## Adding a Custom Language Adapter (Without Modifying Kankei Core)
 
-Populate `Facts` with anchors and symbol/call candidates, then resolve cross-file edges in `discover()`. Always compute spans with `Document.range()`. Test ambiguous matches, renames, UTF-8/CRLF/astral characters, syntax errors, and preservation of durable links. External tools can also inject verified references via JSON-RPC `adapter/references` or MCP `create_link`.
+Users can add support for any language in their own environment using three composable layers (`src/languages.ts`, `src/external-adapter.ts`):
+
+1. **Declarative workspace metadata (`kankei.config.json` `languages`)**: Shared in Git with teammates and CI; contains zero executable commands. Enables first-class indexing, generic string-aware comment extraction (`commentMentions` and `discover` `commentReferences`), Dense Mode `--audit` / `doctor` coverage of custom sources, tests, and manifests, and LSP `languageId` mapping.
+2. **External Fact Adapter Protocol `0.1` (pull over stdio NDJSON)**: For full AST definitions, body `signature`/`fingerprint` rename tracking, cross-file `uses`/`imports` (`paths`), and scope-aware `comments`, register a trusted local adapter executable outside the repository in `~/.kankei/adapters.json` (or `$KANKEI_ADAPTERS_FILE`, or pass `--adapters-file FILE` / `kankei index -- CMD [ARGS...]`; pass `--no-adapters` to disable):
+
+```json
+{
+  "kankeiAdapters": "0.1",
+  "adapters": [
+    {
+      "name": "ruby",
+      "formats": ["ruby"],
+      "extensions": [".rb", ".rake"],
+      "command": ["ruby", "/usr/local/bin/kankei-adapter-ruby"]
+    }
+  ]
+}
+```
+
+   Kankei spawns each adapter once per indexing pass (`shell: false`, `cwd: workspaceRoot`) and exchanges newline-delimited JSON-RPC 2.0 messages (`initialize` → `adapter/extract` per uncached file → `shutdown` / `exit`), caching extracted facts in `.kankei/cache/parse-cache.json` keyed by file revision and adapter `name@version`. All offsets are 0-based half-open UTF-8 byte spans `[start, end)`. See [docs/protocol.md](protocol.md) for the full wire schema.
+3. **Push & capture integrations**: External tools can push verified per-file facts via JSON-RPC `adapter/facts` (stored in `.kankei/cache/adapter-facts.json` and automatically invalidated on file revision changes) or inject durable `owner: "capture"` references via JSON-RPC `adapter/references`, `kankei capture` (LSP), `kankei capture --scip`, or MCP `create_link`.
+
+For contributing a built-in Tree-sitter adapter directly to Kankei core, register the language in `src/languages.ts` and `scripts/build.mjs`, populate `Facts` in `src/code.ts` (and comment profiles in `src/comments.ts`), and test ambiguous matches, renames, UTF-8/CRLF/astral characters, syntax errors, and preservation of durable links.

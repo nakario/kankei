@@ -2,13 +2,29 @@ import fs from 'node:fs'
 import osPath from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { posix as path } from 'node:path'
-import { Anchor, Config, fail } from './model'
+import { Anchor, Config, fail, hash } from './model'
 import { Document } from './document'
 import { Facts, Edge, Imported, SerializedFacts, deserializeFacts, serializeFacts } from './facts'
 import { parseCode } from './code'
 import { parseProse, slug } from './prose'
+import {
+  CustomLanguageConfig,
+  findCustomLanguageById,
+  isBuiltinCodeFormat,
+  isTestPath,
+} from './languages'
+import {
+  commentProfileFor,
+  extractCommentRefs,
+  extractGenericCodeComments,
+} from './comments'
+import {
+  ExternalAdapterPool,
+  PushedAdapterFactsMap,
+  applyAdapterFacts,
+} from './external-adapter'
 
-const CACHE_VERSION = 5
+const CACHE_VERSION = 6
 const CACHE_FILE = 'parse-cache.json'
 const MAX_CACHE_BYTES = 32 * 1024 * 1024
 
@@ -33,6 +49,18 @@ export function loadParseCache(metaDir: string): ParseCache {
   return cache
 }
 
+export function findCachedFacts(
+  cache: ParseCache,
+  filePath: string,
+  revision: string,
+): SerializedFacts | undefined {
+  const prefix = `${filePath}\0${revision}\0`
+  for (const [k, v] of cache) {
+    if (k.startsWith(prefix)) return v
+  }
+  return undefined
+}
+
 export function saveParseCache(metaDir: string, cache: ParseCache) {
   try {
     fs.mkdirSync(metaDir, { recursive: true })
@@ -52,17 +80,12 @@ export function saveParseCache(metaDir: string, cache: ParseCache) {
   }
 }
 
-export function isTestFile(p: string) {
-  return (
-    /(?:^|\/)(?:__tests__|tests?)\//.test(p) ||
-    /\.(?:test|spec)\.[a-z0-9]+$/i.test(p) ||
-    /(?:^|\/)test_[^/]+\.py$/.test(p) ||
-    /_test\.(?:py|go|rs)$/.test(p) ||
-    /Test\.java$/.test(p)
-  )
+export function isTestFile(p: string, customLanguages?: CustomLanguageConfig[]) {
+  return isTestPath(p, customLanguages)
 }
 
 function importedPaths(f: Facts, s: Imported) {
+  if (s.paths?.length) return s.paths
   const dir = path.dirname(f.path)
   if (f.doc.info.format === 'python') {
     const dots = s.module.match(/^\.+/)?.[0].length ?? 0
@@ -73,6 +96,7 @@ function importedPaths(f: Facts, s: Imported) {
     )
     return [base + '.py', path.join(base, '__init__.py')]
   }
+  if (!s.module) return []
   const base = path.join(dir, s.module)
   return [
     base,
@@ -92,11 +116,17 @@ function add<K, V>(map: Map<K, V[]>, key: K, val: V) {
 }
 const key = (...fields: string[]) => JSON.stringify(fields)
 
+export type DiscoverExternalContext = {
+  pool?: ExternalAdapterPool
+  pushedFacts?: PushedAdapterFactsMap
+}
+
 export async function discover(
   docs: Map<string, Document>,
   config: Config,
   includeAsset: (p: string) => Document | undefined,
   cache?: ParseCache,
+  external?: DiscoverExternalContext,
 ) {
   const all = new Map<string, Facts>(),
     edges: Edge[] = []
@@ -106,7 +136,7 @@ export async function discover(
   const defs = new Map<string, Anchor[]>(),
     names = new Map<string, Anchor[]>(),
     qualifiedDefs = new Map<string, Anchor[]>(),
-    go = new Map<string, Anchor[]>(),
+    pkgDefs = new Map<string, Anchor[]>(),
     routes = new Map<string, Anchor[]>()
   const addUnique = (map: Map<string, Anchor[]>, k: string, val: Anchor) => {
     let bucket = map.get(k)
@@ -117,10 +147,30 @@ export async function discover(
     }
     if (!bucket.includes(val)) bucket.push(val)
   }
-  const goKey = (f: Facts, name: string) => key(path.dirname(f.path), f.packageName ?? '', name)
+  const pkgKey = (f: Facts, name: string) => key(path.dirname(f.path), f.packageName ?? '', name)
   let count = 0
   const maxAnchorsPerFile = config.limits?.maxAnchorsPerFile ?? 10000
   for (const [p, doc] of docs) {
+    const customLang = findCustomLanguageById(doc.info.format, config.languages)
+    const adapterSession = external?.pool?.forFormat(doc.info.format)
+    const rawPushed = external?.pushedFacts?.get(p)
+    const pushed = rawPushed && rawPushed.revision === doc.info.revision ? rawPushed : undefined
+
+    let adapterTag = ''
+    if (adapterSession) {
+      adapterTag = 'ext:' + adapterSession.cacheTag
+    } else if (pushed) {
+      adapterTag =
+        'push:' +
+        (pushed.adapterName ?? 'rpc') +
+        '@' +
+        (pushed.adapterVersion ?? '0') +
+        ':' +
+        hash(JSON.stringify(pushed.payload)).slice(7, 19)
+    } else if (customLang?.comments) {
+      adapterTag = 'decl:' + hash(JSON.stringify(customLang.comments)).slice(7, 19)
+    }
+
     const cacheKey = [
       p,
       doc.info.revision,
@@ -128,6 +178,7 @@ export async function discover(
       config.mentions ? '1' : '0',
       config.commentMentions ? '1' : '0',
       String(maxAnchorsPerFile),
+      adapterTag,
     ].join('\0')
     let f: Facts
     const cached = cache?.get(cacheKey)
@@ -145,10 +196,59 @@ export async function discover(
         case 'png':
         case 'jpeg':
         case 'webp':
+          break
         case 'asset':
+          if (pushed && doc.text) {
+            applyAdapterFacts(f, pushed.payload, {
+              commentMentions: !!config.commentMentions,
+              customLang,
+              customLanguages: config.languages,
+            })
+          }
           break
         default:
-          await parseCode(f, { commentMentions: !!config.commentMentions })
+          if (adapterSession) {
+            try {
+              const extracted = await adapterSession.extract(doc, {
+                commentMentions: !!config.commentMentions,
+                maxAnchors: maxAnchorsPerFile,
+              })
+              applyAdapterFacts(f, extracted, {
+                commentMentions: !!config.commentMentions,
+                customLang,
+                customLanguages: config.languages,
+              })
+            } catch (e: any) {
+              f.warn(`External adapter "${adapterSession.entry.name}" failed: ${e?.message ?? 'unknown error'}`)
+            }
+          } else if (pushed) {
+            applyAdapterFacts(f, pushed.payload, {
+              commentMentions: !!config.commentMentions,
+              customLang,
+              customLanguages: config.languages,
+            })
+          } else if (isBuiltinCodeFormat(doc.info.format)) {
+            await parseCode(f, { commentMentions: !!config.commentMentions })
+          } else if (customLang?.comments && config.commentMentions && doc.text) {
+            const profile = commentProfileFor(doc.info.format, config.languages)
+            const blocks = extractGenericCodeComments(doc.text, customLang.comments)
+            for (const block of blocks) {
+              if (block.kind === 'doc' && profile.skipDocCommentsForMentions) continue
+              for (const ref of extractCommentRefs(block, doc.info.format)) {
+                if (f.atLimit()) break
+                const a = f.add('mention', f.doc.range(ref.start, ref.end), ref.rawText)
+                f.commentMentions.push({
+                  a,
+                  symbol: ref.symbol,
+                  ...(ref.qualifier ? { qualifier: ref.qualifier } : {}),
+                  ...(ref.filePath ? { filePath: ref.filePath } : {}),
+                  refKind: ref.refKind,
+                  ...(ref.needsUnimportedCheck ? { needsUnimportedCheck: true } : {}),
+                  line: block.startLine,
+                })
+              }
+            }
+          }
       }
       nextCache.set(cacheKey, serializeFacts(f))
       cacheMisses++
@@ -176,7 +276,7 @@ export async function discover(
     for (const { a, scope } of f.definitions) {
       add(defs, key(p, scope, a.label), a)
       add(names, a.label, a)
-      if (f.packageName) add(go, goKey(f, a.label), a)
+      if (f.packageName) add(pkgDefs, pkgKey(f, a.label), a)
       if (scope) {
         const qual = scope.includes(':') ? scope.slice(scope.indexOf(':') + 1) : scope
         if (qual) addUnique(qualifiedDefs, key(qual, a.label), a)
@@ -205,9 +305,12 @@ export async function discover(
     if (found.length || isDefault) return found
     for (const re of from.reexports) {
       if (!re.star && re.exportedAs !== name) continue
-      const targets = importedPaths(from, { name: re.name, local: re.exportedAs, module: re.module }).filter((m) =>
-        all.has(m),
-      )
+      const targets = importedPaths(from, {
+        name: re.name,
+        local: re.exportedAs,
+        module: re.module,
+        paths: re.paths,
+      }).filter((m) => all.has(m))
       if (targets.length !== 1) continue
       const next = all.get(targets[0])!
       found.push(...resolveExport(next, re.star ? name : re.name, false, new Set(seen)))
@@ -225,15 +328,15 @@ export async function discover(
         add(alias, imp.local, a)
       }
     }
-    const callerIsTest = isTestFile(p)
+    const callerIsTest = isTestFile(p, config.languages)
     for (const { a, scope } of f.uses) {
       const local =
-        f.packageName && scope === '' ? go.get(goKey(f, a.label)) : defs.get(key(p, scope, a.label))
+        f.packageName && scope === '' ? pkgDefs.get(pkgKey(f, a.label)) : defs.get(key(p, scope, a.label))
       const imported = scope === '' ? alias.get(a.label) : undefined
       const options = [...(local ?? []), ...(imported ?? [])]
       if (options.length === 1) {
         const target = options[0]
-        const verifies = callerIsTest && !isTestFile(target.path)
+        const verifies = callerIsTest && !isTestFile(target.path, config.languages)
         edges.push({
           source: a,
           target,
@@ -244,7 +347,9 @@ export async function discover(
             : imported
               ? 'import'
               : f.packageName
-                ? 'Go package'
+                ? f.doc.info.format === 'go'
+                  ? 'Go package'
+                  : 'package call'
                 : scope.startsWith('class:') || scope.startsWith('impl:')
                   ? 'method call'
                   : 'unqualified call',

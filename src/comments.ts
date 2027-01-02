@@ -1,8 +1,19 @@
 import type { Node as SyntaxNode } from '@vscode/tree-sitter-wasm'
+import type { Document } from './document'
+import type { CustomCommentSyntax, CustomLanguageConfig, LspDocSupport } from './languages'
 
-export type LspDocSupport = 'full' | 'partial' | 'none'
+export type { LspDocSupport }
 export type CommentKind = 'doc' | 'normal'
 export type CommentRefKind = 'backtick' | 'qualified' | 'sphinx-role' | 'jsdoc-link' | 'file-path'
+
+export type SerializedCommentBlock = {
+  kind: CommentKind
+  start: number // 0-based UTF-8 byte offset
+  end: number // 0-based half-open UTF-8 byte offset
+  enclosingName?: string
+  localExcluded?: string[]
+  calledInScope?: string[]
+}
 
 export type LanguageCommentProfile = {
   format: string
@@ -61,15 +72,29 @@ export const LANGUAGE_COMMENT_PROFILES: Record<string, LanguageCommentProfile> =
   },
 }
 
-export function commentProfileFor(lang: string): LanguageCommentProfile {
-  return (
-    LANGUAGE_COMMENT_PROFILES[lang] ?? {
+export function commentProfileFor(
+  lang: string,
+  customLanguages?: CustomLanguageConfig[],
+): LanguageCommentProfile {
+  if (LANGUAGE_COMMENT_PROFILES[lang]) return LANGUAGE_COMMENT_PROFILES[lang]
+  const custom = customLanguages?.find((l) => l.id === lang)
+  if (custom?.comments) {
+    const lspDocSupport: LspDocSupport = custom.comments.lspDocSupport ?? 'none'
+    const skipDocCommentsForMentions =
+      custom.comments.skipDocCommentsForMentions ?? lspDocSupport === 'full'
+    return {
       format: lang,
-      lspDocSupport: 'none',
-      docSyntax: 'Plain comments',
-      skipDocCommentsForMentions: false,
+      lspDocSupport,
+      docSyntax: `Custom (${lang})`,
+      skipDocCommentsForMentions,
     }
-  )
+  }
+  return {
+    format: lang,
+    lspDocSupport: 'none',
+    docSyntax: 'Plain comments',
+    skipDocCommentsForMentions: false,
+  }
 }
 
 export type ExtractedCommentBlock = {
@@ -977,3 +1002,183 @@ export function extractCommentRefs(
 
   return refs
 }
+
+function followingDeclarationName(text: string, endIndex: number): string | undefined {
+  let i = endIndex
+  // Skip rest of current line (if any) and at most one newline + indentation (no blank line gap).
+  while (i < text.length && (text[i] === ' ' || text[i] === '\t' || text[i] === '\r')) i++
+  if (i < text.length && text[i] === '\n') i++
+  while (i < text.length && (text[i] === ' ' || text[i] === '\t')) i++
+  if (i >= text.length || text[i] === '\n' || text[i] === '\r') return undefined
+  const lineEnd = text.indexOf('\n', i)
+  const line = text.slice(i, lineEnd < 0 ? text.length : lineEnd).trim()
+  const m =
+    /^(?:(?:export|public|private|protected|internal|static|final|abstract|override|async|pub(?:\([^)]*\))?|virtual|inline|extern|open|sealed|data|suspend|const|readonly)\s+)*(?:def|func|fn|fun|function|class|struct|enum|trait|interface|module|record|protocol|type|sub|proc)\s+([A-Za-z_$][A-Za-z0-9_$]*)/.exec(
+      line,
+    )
+  return m?.[1]
+}
+
+/**
+ * Language-agnostic, string-literal-aware comment scanner driven by declarative
+ * `languages[].comments` syntax in `kankei.config.json`. Powers `commentMentions`
+ * and `discover_links` (`commentReferences`) for custom languages without requiring
+ * a built-in Tree-sitter grammar.
+ */
+export function extractGenericCodeComments(
+  text: string,
+  syntax: CustomCommentSyntax,
+): ExtractedCommentBlock[] {
+  if (!text) return []
+  type Delim =
+    | { kind: CommentKind; isLine: true; open: string }
+    | { kind: CommentKind; isLine: false; open: string; close: string }
+
+  const delims: Delim[] = []
+  for (const open of syntax.docLine ?? []) delims.push({ kind: 'doc', isLine: true, open })
+  for (const open of syntax.line ?? []) delims.push({ kind: 'normal', isLine: true, open })
+  for (const [open, close] of syntax.docBlock ?? []) delims.push({ kind: 'doc', isLine: false, open, close })
+  for (const [open, close] of syntax.block ?? []) delims.push({ kind: 'normal', isLine: false, open, close })
+  if (!delims.length) return []
+
+  // Match longest opening delimiter first; prefer doc over normal on ties.
+  delims.sort((a, b) => b.open.length - a.open.length || (a.kind === 'doc' ? -1 : 0) - (b.kind === 'doc' ? -1 : 0))
+
+  type RawSpan = { kind: CommentKind; isLine: boolean; startIndex: number; endIndex: number }
+  const raw: RawSpan[] = []
+  const n = text.length
+  let i = 0
+
+  while (i < n) {
+    const ch = text[i]
+    // Skip double-quoted string literals (allowing escapes) so URLs or `#` inside strings are ignored.
+    if (ch === '"') {
+      i++
+      while (i < n && text[i] !== '\n') {
+        if (text[i] === '\\') {
+          i += 2
+          continue
+        }
+        if (text[i] === '"') {
+          i++
+          break
+        }
+        i++
+      }
+      continue
+    }
+    // Skip single-line single-quoted strings when a matching quote exists on the same line.
+    if (ch === "'") {
+      const nl = text.indexOf('\n', i + 1)
+      const lineLimit = nl < 0 ? n : nl
+      let j = i + 1
+      let closed = false
+      while (j < lineLimit) {
+        if (text[j] === '\\') {
+          j += 2
+          continue
+        }
+        if (text[j] === "'") {
+          closed = true
+          j++
+          break
+        }
+        j++
+      }
+      if (closed) {
+        i = j
+        continue
+      }
+    }
+
+    let matched: Delim | undefined
+    for (const d of delims) {
+      if (!text.startsWith(d.open, i)) continue
+      // Avoid classifying decorative `/***` banners as `/**` doc blocks.
+      if (!d.isLine && d.kind === 'doc' && d.open === '/**' && text[i + 3] === '*') continue
+      matched = d
+      break
+    }
+
+    if (!matched) {
+      i++
+      continue
+    }
+
+    const startIndex = i
+    if (matched.isLine) {
+      let endIndex = i + matched.open.length
+      while (endIndex < n && text[endIndex] !== '\n' && text[endIndex] !== '\r') endIndex++
+      raw.push({ kind: matched.kind, isLine: true, startIndex, endIndex })
+      i = endIndex
+    } else {
+      const closeIdx = text.indexOf(matched.close, i + matched.open.length)
+      const endIndex = closeIdx < 0 ? n : closeIdx + matched.close.length
+      raw.push({ kind: matched.kind, isLine: false, startIndex, endIndex })
+      i = endIndex
+    }
+  }
+
+  const blocks: ExtractedCommentBlock[] = []
+  let idx = 0
+  while (idx < raw.length) {
+    const first = raw[idx]
+    let last = first
+    let j = idx + 1
+    if (first.isLine) {
+      while (j < raw.length) {
+        const next = raw[j]
+        if (!next.isLine || next.kind !== first.kind) break
+        const gap = text.slice(last.endIndex, next.startIndex)
+        if (!/^\r?\n[ \t]*$/.test(gap)) break
+        last = next
+        j++
+      }
+    }
+    const localExcluded = new Set<string>()
+    const enclosingName = followingDeclarationName(text, last.endIndex)
+    if (enclosingName) localExcluded.add(enclosingName)
+    blocks.push({
+      kind: first.kind,
+      startIndex: first.startIndex,
+      endIndex: last.endIndex,
+      startLine: lineNumberAt(text, first.startIndex),
+      endLine: lineNumberAt(text, last.endIndex),
+      text: text.slice(first.startIndex, last.endIndex),
+      enclosingName,
+      localExcluded,
+      calledInScope: new Set<string>(),
+    })
+    idx = j
+  }
+  return blocks
+}
+
+export function commentBlocksFromSerialized(
+  doc: Document,
+  serialized: SerializedCommentBlock[],
+): ExtractedCommentBlock[] {
+  const blocks: ExtractedCommentBlock[] = []
+  for (const s of serialized) {
+    try {
+      const startIndex = doc.utf16(s.start)
+      const endIndex = doc.utf16(s.end)
+      if (endIndex <= startIndex) continue
+      blocks.push({
+        kind: s.kind,
+        startIndex,
+        endIndex,
+        startLine: doc.lineAt(startIndex) + 1,
+        endLine: doc.lineAt(Math.max(startIndex, endIndex - 1)) + 1,
+        text: doc.text.slice(startIndex, endIndex),
+        ...(s.enclosingName ? { enclosingName: s.enclosingName } : {}),
+        localExcluded: new Set(s.localExcluded ?? []),
+        calledInScope: new Set(s.calledInScope ?? []),
+      })
+    } catch {
+      // Skip out-of-range cached comment blocks defensively.
+    }
+  }
+  return blocks
+}
+

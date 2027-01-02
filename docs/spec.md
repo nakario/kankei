@@ -29,7 +29,7 @@ Kankei uses two-layer storage:
 
 `path` **MUST** be relative to the workspace root using `/` separators. Absolute paths, empty segments, `.`, `..`, backslashes, control characters, and colons are **MUST NOT** be used. The reference implementation also rejects symlinks, `.git`/`.kankei` directories, and Windows reserved filenames. Consumers **MUST NOT** pass received paths directly to shell commands or execute them as URIs.
 
-`revision` is `"sha256:"` followed by the 64-character lowercase hexadecimal SHA-256 digest of the raw file bytes without newline, Unicode, or BOM normalization. `size` is the exact byte length. `format` identifies the parser category (`python`, `typescript`, `tsx`, `javascript`, `go`, `rust`, `java`, `markdown`, `text`, `png`, `jpeg`, `webp`, `asset`, `directory`). Directory resources use `format: "directory"`, `size: 0`, and the fixed revision digest of `"directory"`. Revisions verify span location validity; they do not establish authorship or provenance trust.
+`revision` is `"sha256:"` followed by the 64-character lowercase hexadecimal SHA-256 digest of the raw file bytes without newline, Unicode, or BOM normalization. `size` is the exact byte length. `format` identifies the parser category: built-in categories (`python`, `typescript`, `tsx`, `javascript`, `go`, `rust`, `java`, `markdown`, `text`, `png`, `jpeg`, `webp`, `asset`, `directory`) or custom lowercase language identifiers (`^[a-z][a-z0-9._-]{0,31}$`) declared via `kankei.config.json` `languages` or external adapters. Directory resources use `format: "directory"`, `size: 0`, and the fixed revision digest of `"directory"`. Revisions verify span location validity; they do not establish authorship or provenance trust.
 
 ## 3. Anchors
 

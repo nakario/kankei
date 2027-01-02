@@ -5,7 +5,7 @@ import path from 'node:path'
 import { Anchor, Graph, TextBinding, durable } from './model'
 import { Document } from './document'
 import { Workspace } from './storage'
-import { isTestFile } from './adapters'
+import { findCachedFacts, isTestFile, loadParseCache } from './adapters'
 import { slug } from './prose'
 import { locate } from './actions'
 import { ensureSyncedIndex } from './relocate'
@@ -25,11 +25,21 @@ import { parseCodeComments } from './code'
 import {
   CommentKind,
   CommentRefKind,
+  ExtractedCommentBlock,
   LspDocSupport,
+  commentBlocksFromSerialized,
   commentProfileFor,
   detectContractCues,
   extractCommentRefs,
+  extractGenericCodeComments,
 } from './comments'
+import {
+  CustomLanguageConfig,
+  findCustomLanguageById,
+  isBuiltinCodeFormat,
+  isCodeFormat,
+  isCustomManifestFile,
+} from './languages'
 
 export type DiscoveryLayer = 'tokens' | 'references' | 'git-cochange'
 
@@ -117,7 +127,6 @@ export type DiscoverReport = {
   commentReferences: CommentRefCandidate[]
 }
 
-const CODE_FORMATS = new Set(['python', 'typescript', 'tsx', 'javascript', 'go', 'rust', 'java'])
 const DOC_EXT_RE = /\.(md|markdown|mdx|rst|adoc|asciidoc)$/i
 const MANIFEST_NAMES = new Set(['pom.xml', 'pyproject.toml', 'package.json', 'cargo.toml', 'go.mod', 'action.yml'])
 
@@ -386,17 +395,25 @@ function isDiscoverDoc(rel: string): boolean {
   return true
 }
 
-function isDiscoverCode(rel: string, format: string): boolean {
-  if (!CODE_FORMATS.has(format)) return false
-  if (isTestFile(rel)) return false
+function isDiscoverCode(
+  rel: string,
+  format: string,
+  customLanguages?: CustomLanguageConfig[],
+  extraFormats?: Set<string>,
+): boolean {
+  if (!isCodeFormat(format, customLanguages, extraFormats)) return false
+  if (isTestFile(rel, customLanguages)) return false
   if (EXCLUDED_CODE_RE.test(rel)) return false
   return true
 }
 
-function isManifestFile(rel: string): boolean {
+function isManifestFile(rel: string, customLanguages?: CustomLanguageConfig[]): boolean {
   const depth = rel.split('/').length
   if (depth > 2) return false
-  return MANIFEST_NAMES.has(path.posix.basename(rel).toLowerCase())
+  return (
+    MANIFEST_NAMES.has(path.posix.basename(rel).toLowerCase()) ||
+    isCustomManifestFile(rel, customLanguages)
+  )
 }
 
 function normalizePathPrefix(prefix?: string): string | undefined {
@@ -663,7 +680,32 @@ function buildCodeUnits(ws: Workspace, g: Graph, codePaths: string[], manifestPa
     const defs = (defsByPath.get(p) ?? []).slice().sort((a, b) => {
       return (a.binding as TextBinding).start - (b.binding as TextBinding).start
     })
-    if (!defs.length) continue
+    if (!defs.length) {
+      if (!isBuiltinCodeFormat(doc.info.format) && doc.text && doc.data.length <= 256 * 1024) {
+        const units: CodeUnit[] = []
+        const windowSize = doc.lines.length <= 60 ? doc.lines.length : 40
+        for (let start = 0; start < doc.lines.length; start += windowSize) {
+          const end = Math.min(doc.lines.length - 1, start + windowSize - 1)
+          const sOff = doc.lineRange(start).start
+          const eOff = doc.lineRange(end).end
+          const slice = doc.text.slice(sOff, eOff)
+          if (!slice.trim()) continue
+          units.push({
+            key: `${p}\0w:${start + 1}-${end + 1}`,
+            path: p,
+            locator: lineRangeLocator(p, start + 1, end + 1),
+            label: `${path.posix.basename(p)} (L${start + 1}-L${end + 1})`,
+            startLine: start + 1,
+            endLine: end + 1,
+            text: slice,
+            excerpt: excerptOf(slice),
+            isManifest: false,
+          })
+        }
+        if (units.length) unitsByPath.set(p, units)
+      }
+      continue
+    }
 
     const isRust = doc.info.format === 'rust'
     const labelCounts = new Map<string, number>()
@@ -1238,7 +1280,7 @@ function parseHunkNewLines(root: string, sha: string, relPath: string): number[]
   }
 }
 
-function collectManifestPaths(ws: Workspace): string[] {
+function collectManifestPaths(ws: Workspace, customLanguages?: CustomLanguageConfig[]): string[] {
   const found: string[] = []
   const scanDir = (relDir: string, depth: number) => {
     if (depth > 1) return
@@ -1252,7 +1294,7 @@ function collectManifestPaths(ws: Workspace): string[] {
     for (const ent of entries) {
       if (ent.isSymbolicLink() || ent.name.startsWith('.')) continue
       const rel = relDir ? `${relDir}/${ent.name}` : ent.name
-      if (ent.isFile() && isManifestFile(rel)) {
+      if (ent.isFile() && isManifestFile(rel, customLanguages)) {
         found.push(rel)
       } else if (ent.isDirectory() && depth === 0 && !['node_modules', 'dist', 'build', 'target', 'vendor'].includes(ent.name)) {
         scanDir(rel, depth + 1)
@@ -1496,9 +1538,24 @@ export async function discoverLinkCandidates(
     if (isDiscoverDoc(t.path) && !isTranslationDoc(t.path)) primaryLinkedCodePaths.add(s.path)
   }
 
+  let customLanguages: CustomLanguageConfig[] | undefined
+  try {
+    customLanguages = ws.config().languages
+  } catch {
+    customLanguages = undefined
+  }
+  const definedPaths = new Set(
+    g.anchors.filter((a) => a.status === 'resolved' && a.kind === 'definition').map((a) => a.path),
+  )
+  const extraDefinedFormats = new Set(
+    g.resources.filter((r) => definedPaths.has(r.path)).map((r) => r.format),
+  )
+
   const allDocPaths = g.resources.map((r) => r.path).filter(isDiscoverDoc)
-  const allCodePaths = g.resources.filter((r) => isDiscoverCode(r.path, r.format)).map((r) => r.path)
-  const manifestPaths = collectManifestPaths(ws)
+  const allCodePaths = g.resources
+    .filter((r) => isDiscoverCode(r.path, r.format, customLanguages, extraDefinedFormats))
+    .map((r) => r.path)
+  const manifestPaths = collectManifestPaths(ws, customLanguages)
   const repoLayout = collectWorkspaceFileSet(ws, g)
   const legacyVersionDirs = detectLegacyVersionDirs(allDocPaths)
   const sddPresets = detectSddPresets(allDocPaths)
@@ -2040,6 +2097,7 @@ export async function discoverLinkCandidates(
     codeUnitsByPath,
     repoFiles: repoLayout.files,
     existingFilePairs,
+    customLanguages,
     prefix,
     includeExisting: !!options.includeExisting,
     maxItems: Math.min(12, Math.max(limit, 8)),
@@ -2068,11 +2126,23 @@ async function discoverCommentReferences(ctx: {
   codeUnitsByPath: Map<string, CodeUnit[]>
   repoFiles: Set<string>
   existingFilePairs: Set<string>
+  customLanguages?: CustomLanguageConfig[]
   prefix?: string
   includeExisting: boolean
   maxItems: number
 }): Promise<CommentRefCandidate[]> {
-  const { ws, g, allCodePaths, codeUnitsByPath, repoFiles, existingFilePairs, prefix, includeExisting, maxItems } = ctx
+  const {
+    ws,
+    g,
+    allCodePaths,
+    codeUnitsByPath,
+    repoFiles,
+    existingFilePairs,
+    customLanguages,
+    prefix,
+    includeExisting,
+    maxItems,
+  } = ctx
 
   const unitsBySymbol = new Map<string, CodeUnit[]>()
   const unitsByQualified = new Map<string, CodeUnit[]>()
@@ -2090,7 +2160,7 @@ async function discoverCommentReferences(ctx: {
     const fileStem = path.posix.basename(p, path.posix.extname(p))
     let currentType: string | undefined
     for (const cu of units) {
-      if (cu.isManifest) continue
+      if (cu.isManifest || !cu.anchor) continue
       pushUnique(unitsBySymbol, cu.label, cu)
       const firstLine = cu.text.slice(0, cu.text.indexOf('\n') < 0 ? cu.text.length : cu.text.indexOf('\n'))
       const indented = /^[ \t]+/.test(firstLine)
@@ -2114,22 +2184,33 @@ async function discoverCommentReferences(ctx: {
     }
   }
 
+  const parseCache = loadParseCache(ws.cacheDir)
   const rawCandidates: CommentRefCandidate[] = []
   const scannedCodeFiles = allCodePaths.slice(0, 500)
 
   for (const p of scannedCodeFiles) {
     let doc: Document
     try {
-      doc = ws.read(p)
+      doc = ws.read(p, customLanguages)
     } catch {
       continue
     }
     if (doc.data.length > 256 * 1024) continue
     const lang = doc.info.format
-    const profile = commentProfileFor(lang)
-    let blocks
+    const profile = commentProfileFor(lang, customLanguages)
+    let blocks: ExtractedCommentBlock[]
     try {
-      blocks = await parseCodeComments(doc)
+      if (isBuiltinCodeFormat(lang)) {
+        blocks = await parseCodeComments(doc)
+      } else {
+        const cached = findCachedFacts(parseCache, p, doc.info.revision)
+        if (cached?.comments?.length) {
+          blocks = commentBlocksFromSerialized(doc, cached.comments)
+        } else {
+          const customLang = findCustomLanguageById(lang, customLanguages)
+          blocks = customLang?.comments ? extractGenericCodeComments(doc.text, customLang.comments) : []
+        }
+      }
     } catch {
       continue
     }

@@ -1,9 +1,20 @@
 import readline from 'node:readline'
-import { Workspace } from './storage'
+import { Workspace, assertPath } from './storage'
+import { Document } from './document'
+import { Facts } from './facts'
 import { DurableOwner, VERSION, fail, stats, anchorAt, findAnchor } from './model'
 import { accept, createLink, decide, related, remove, review, validateWorkspace, verify } from './actions'
 import { indexWorkspace } from './relocate'
 import { listLinkbaseFiles, writeLinkbase } from './linkbase'
+import { RESERVED_NON_CODE_FORMATS } from './languages'
+import {
+  ADAPTER_PROTOCOL_VERSION,
+  AdapterExtractResult,
+  MAX_ADAPTER_FACTS_BATCH,
+  applyAdapterFacts,
+  loadPushedAdapterFacts,
+  savePushedAdapterFacts,
+} from './external-adapter'
 
 export const methods = [
   'initialize',
@@ -18,7 +29,9 @@ export const methods = [
   'review/accept',
   'review/decide',
   'adapter/references',
+  'adapter/facts',
 ] as const
+const LANG_ID_RE = /^[a-z][a-z0-9._-]{0,31}$/
 function string(x: unknown) {
   if (typeof x !== 'string' || !x) fail('badParams', 'Expected a non-empty string')
   return x
@@ -29,7 +42,13 @@ function syncIfLinkbase(ws: Workspace) {
 export async function dispatch(ws: Workspace, method: string, p: Record<string, any>) {
   switch (method) {
     case 'initialize':
-      return { kankei: VERSION, methods, positionEncoding: 'utf-8', framing: 'ndjson' }
+      return {
+        kankei: VERSION,
+        adapterProtocol: ADAPTER_PROTOCOL_VERSION,
+        methods,
+        positionEncoding: 'utf-8',
+        framing: 'ndjson',
+      }
     case 'workspace/index':
       return stats(await indexWorkspace(ws))
     case 'workspace/check': {
@@ -89,6 +108,89 @@ export async function dispatch(ws: Workspace, method: string, p: Record<string, 
       )
       syncIfLinkbase(ws)
       return res
+    }
+    case 'adapter/facts': {
+      const entries: any[] = Array.isArray(p.files)
+        ? p.files
+        : p.path && p.facts
+          ? [{ path: p.path, revision: p.revision, format: p.format, facts: p.facts }]
+          : fail('badParams', 'Expected files array or { path, revision, format, facts }')
+      if (!entries.length || entries.length > MAX_ADAPTER_FACTS_BATCH)
+        fail('badParams', `Expected 1..${MAX_ADAPTER_FACTS_BATCH} file fact entries`)
+      const adapterName = typeof p.adapter?.name === 'string' && p.adapter.name.trim() ? p.adapter.name.trim() : undefined
+      const adapterVersion =
+        typeof p.adapter?.version === 'string' && p.adapter.version.trim() ? p.adapter.version.trim() : undefined
+      const cfg = ws.config()
+      const maxAnchorsPerFile = cfg.limits?.maxAnchorsPerFile ?? 10000
+      const validated: {
+        path: string
+        revision: string
+        format: string
+        payload: AdapterExtractResult
+        definitions: number
+        uses: number
+        comments: number
+        commentMentions: number
+      }[] = []
+      // All-or-nothing validation before persisting pushed adapter facts.
+      for (const item of entries) {
+        if (!item || typeof item !== 'object') fail('badParams', 'Expected file fact object')
+        const rel = string(item.path)
+        assertPath(rel)
+        const rev = string(item.revision)
+        const docOnDisk = ws.current(rel, rev)
+        if (!docOnDisk.text) fail('unsupportedFile', 'Adapter facts require a UTF-8 text file: ' + rel)
+        const fmt =
+          typeof item.format === 'string' && item.format.trim()
+            ? item.format.trim()
+            : docOnDisk.info.format
+        if (!LANG_ID_RE.test(fmt) || RESERVED_NON_CODE_FORMATS.has(fmt)) {
+          fail('badParams', `Invalid language format "${fmt}" for ${rel}`)
+        }
+        const doc = new Document(rel, docOnDisk.data, fmt)
+        const f = new Facts(doc, maxAnchorsPerFile)
+        applyAdapterFacts(f, item.facts as AdapterExtractResult, {
+          commentMentions: !!cfg.commentMentions,
+          customLanguages: cfg.languages,
+          strict: true,
+        })
+        validated.push({
+          path: rel,
+          revision: rev,
+          format: fmt,
+          payload: item.facts as AdapterExtractResult,
+          definitions: f.definitions.length,
+          uses: f.uses.length,
+          comments: f.comments.length,
+          commentMentions: f.commentMentions.length,
+        })
+      }
+      const cacheDir = ws.ensureCacheDir()
+      const store = loadPushedAdapterFacts(cacheDir)
+      for (const v of validated) {
+        store.set(v.path, {
+          revision: v.revision,
+          format: v.format,
+          ...(adapterName ? { adapterName } : {}),
+          ...(adapterVersion ? { adapterVersion } : {}),
+          payload: v.payload,
+        })
+      }
+      savePushedAdapterFacts(cacheDir, store)
+      const indexed = p.reindex ? stats(await indexWorkspace(ws)) : undefined
+      return {
+        stored: validated.length,
+        files: validated.map(({ path: fp, format, revision, definitions, uses, comments, commentMentions }) => ({
+          path: fp,
+          format,
+          revision,
+          definitions,
+          uses,
+          comments,
+          commentMentions,
+        })),
+        ...(indexed ? { indexed } : {}),
+      }
     }
     case 'review/list':
       return review(ws.load())
